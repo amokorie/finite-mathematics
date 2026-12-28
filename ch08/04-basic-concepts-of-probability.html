@@ -507,11 +507,11 @@
 <p><strong>Example 8.4.1.</strong> Draw one card from a standard deck. Find the probability that it is a heart or a king.</p>
 <p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(H\)</span> be “a heart” and <span class="math notranslate nohighlight">\(K\)</span> be “a king”. One card, the king of hearts, is in both.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(H \cup K) &amp;= \frac{13}{52} + \frac{4}{52} - \frac{1}{52} \\[4pt] &amp;= \frac{16}{52} \\[4pt] &amp;= \frac{4}{13} \end{aligned}\end{split}\]</div>
+\[P(H \cup K) = \frac{13}{52} + \frac{4}{52} - \frac{1}{52} = \frac{16}{52} = \frac{4}{13}\]</div>
 <p><strong>Example 8.4.2.</strong> Roll two dice. Find the probability that the sum is 8 or the dice are the same.</p>
 <p><em>Solution.</em> There are 36 outcomes. A sum of 8 has 5 of them, and doubles have 6. One outcome, <span class="math notranslate nohighlight">\((4, 4)\)</span>, is in both.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P &amp;= \frac{5}{36} + \frac{6}{36} - \frac{1}{36} \\[4pt] &amp;= \frac{10}{36} \\[4pt] &amp;= \frac{5}{18} \end{aligned}\end{split}\]</div>
+\[P = \frac{5}{36} + \frac{6}{36} - \frac{1}{36} = \frac{10}{36} = \frac{5}{18}\]</div>
 <p><strong>Quick Check 1.</strong> <span class="math notranslate nohighlight">\(P(E) = 0.5\)</span>, <span class="math notranslate nohighlight">\(P(F) = 0.4\)</span> and <span class="math notranslate nohighlight">\(P(E \cap F) = 0.2\)</span>. Find <span class="math notranslate nohighlight">\(P(E \cup F)\)</span>.</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Answer to Quick Check 1</p>
@@ -537,17 +537,17 @@
 <div class="admonition-property-8-4-3-complement-rule admonition">
 <p class="admonition-title">Property 8.4.3 (Complement rule)</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(E') &amp;= 1 - P(E) \\ \text{and} \qquad P(E) &amp;= 1 - P(E'). \end{aligned}\end{split}\]</div>
+\[P(E') = 1 - P(E) \qquad \text{and} \qquad P(E) = 1 - P(E').\]</div>
 </div>
 <p>Use this rule when the opposite event is easier to count. The words <strong>at least</strong> are a hint. The complement of “at least one” is “none”.</p>
 <p><strong>Example 8.4.4.</strong> Roll two dice. Find the probability that the sum is at least 4.</p>
 <p><em>Solution.</em> The long way is to count the sums 4, 5, …, 12. The short way is to count the sums <em>less than</em> 4. These are 2 and 3, with <span class="math notranslate nohighlight">\(1 + 2 = 3\)</span> outcomes.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(\text{at least } 4) &amp;= 1 - \frac{3}{36} \\[4pt] &amp;= \frac{33}{36} \\[4pt] &amp;= \frac{11}{12} \end{aligned}\end{split}\]</div>
+\[P(\text{at least } 4) = 1 - \frac{3}{36} = \frac{33}{36} = \frac{11}{12}\]</div>
 <p><strong>Example 8.4.5.</strong> Toss a coin five times. Find the probability of at least one head.</p>
 <p><em>Solution.</em> There are <span class="math notranslate nohighlight">\(2^5 = 32\)</span> equally likely outcomes. The complement is “no heads”, which is only <span class="math notranslate nohighlight">\(ttttt\)</span>.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(\text{at least one head}) &amp;= 1 - \frac{1}{32} \\[4pt] &amp;= \frac{31}{32} \\[4pt] &amp;\approx 0.97 \end{aligned}\end{split}\]</div>
+\[P(\text{at least one head}) = 1 - \frac{1}{32} = \frac{31}{32} \approx 0.97\]</div>
 <p><strong>Quick Check 2.</strong> The probability that a flight is late is 0.18. What is the probability that it is not late?</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Answer to Quick Check 2</p>
@@ -563,7 +563,7 @@
 <p><em>Figure 8.7. The four regions add to 1.</em></p>
 <p>(a)</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(B \cup L) &amp;= 0.25 + 0.20 + 0.15 \\ &amp;= 0.60. \end{aligned}\end{split}\]</div>
+\[P(B \cup L) = 0.25 + 0.20 + 0.15 = 0.60.\]</div>
 <p>The addition rule agrees: <span class="math notranslate nohighlight">\(0.45 + 0.35 - 0.20\)</span>.</p>
 <p>(b) <span class="math notranslate nohighlight">\(P((B \cup L)') = 1 - 0.60 = 0.40\)</span></p>
 <p>(c) <span class="math notranslate nohighlight">\(P(B \cap L') = 0.25\)</span></p>
@@ -604,7 +604,7 @@
 <p>(a) <span class="math notranslate nohighlight">\(\frac{69}{200} = 0.345\)</span> (b) <span class="math notranslate nohighlight">\(\frac{42}{200} = 0.21\)</span></p>
 <p>(c)</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \frac{90}{200} + \frac{69}{200} - \frac{42}{200} &amp;= \frac{117}{200} \\[4pt] &amp;= 0.585 \end{aligned}\end{split}\]</div>
+\[\frac{90}{200} + \frac{69}{200} - \frac{42}{200} = \frac{117}{200} = 0.585\]</div>
 <p>(d) <span class="math notranslate nohighlight">\(1 - \frac{90}{200} = \frac{110}{200} = 0.55\)</span></p>
 <p><strong>Quick Check 3.</strong> For the same clinic, find <span class="math notranslate nohighlight">\(P(Y' \cup I)\)</span>. Use the complement.</p>
 <div class="dropdown admonition">
@@ -1090,7 +1090,7 @@ Odds in favor of Adelie	=O2&amp;" to "&amp;(O5-O2)
 <p><strong>11.</strong> Size or color: <span class="math notranslate nohighlight">\(0.24 + 0.09 - 0.04 = 0.29\)</span>. Exactly one: <span class="math notranslate nohighlight">\(0.29 - 0.04 = 0.25\)</span>.</p>
 <p><strong>12.</strong> (a) <span class="math notranslate nohighlight">\(\frac{47}{250} = 0.188\)</span> (b) <span class="math notranslate nohighlight">\(\frac{14}{250} = 0.056\)</span> (c)</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \frac{47 + 75 - 14}{250} &amp;= \frac{108}{250} \\[4pt] &amp;= 0.432 \end{aligned}\end{split}\]</div>
+\[\frac{47 + 75 - 14}{250} = \frac{108}{250} = 0.432\]</div>
 <p>(d) <span class="math notranslate nohighlight">\(1 - \frac{150}{250} = 0.4\)</span> (e) 203 to 47</p>
 <p><strong>13.</strong> In favor: 6 to 2, or 3 to 1. Against: 1 to 3.</p>
 </div>
@@ -1108,7 +1108,7 @@ Odds in favor of Adelie	=O2&amp;" to "&amp;(O5-O2)
 <p><strong>20.</strong> <code class="docutils literal notranslate"><span class="pre">=1-COUNTBLANK(F2:F345)/344</span></code> gives <span class="math notranslate nohighlight">\(1 - \frac{11}{344} \approx 0.968\)</span>.</p>
 <p><strong>21.</strong> 165 are female, 68 are Chinstraps, and 34 are both.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \frac{165 + 68 - 34}{344} &amp;= \frac{199}{344} \\[4pt] &amp;\approx 0.578. \end{aligned}\end{split}\]</div>
+\[\frac{165 + 68 - 34}{344} = \frac{199}{344} \approx 0.578.\]</div>
 <p><strong>22.</strong> <span class="math notranslate nohighlight">\(\frac{172}{342} \approx 0.503\)</span>. Two penguins were not weighed, so only 342 have a mass. For the Gentoo penguins it is <span class="math notranslate nohighlight">\(\frac{122}{123} \approx 0.992\)</span>, which is much higher. Knowing the species changes the probability. This is the idea of Section 8.5.</p>
 </div>
 <div class="dropdown admonition">
@@ -1118,7 +1118,7 @@ Odds in favor of Adelie	=O2&amp;" to "&amp;(O5-O2)
 \[\begin{split}\begin{aligned} P(E \cup F \cup G) = {} &amp; P(E) + P(F) + P(G) \\ &amp; - P(E \cap F) - P(E \cap G) - P(F \cap G) \\ &amp; + P(E \cap F \cap G) \end{aligned}\end{split}\]</div>
 <p>From 1 to 60 there are 20 multiples of 3, 15 of 4 and 12 of 5. There are 5 of both 3 and 4, 4 of both 3 and 5, 3 of both 4 and 5, and 1 of all three. So</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \frac{20 + 15 + 12 - 5 - 4 - 3 + 1}{60} &amp;= \frac{36}{60} \\[4pt] &amp;= \frac35. \end{aligned}\end{split}\]</div>
+\[\frac{20 + 15 + 12 - 5 - 4 - 3 + 1}{60} = \frac{36}{60} = \frac35.\]</div>
 <p><strong>24.</strong> With <span class="math notranslate nohighlight">\(n\)</span> dice, <span class="math notranslate nohighlight">\(P(\text{no 6}) = \left(\frac56\right)^n\)</span>. For <span class="math notranslate nohighlight">\(n = 3\)</span> the probability of at least one 6 is <span class="math notranslate nohighlight">\(1 - \frac{125}{216} \approx 0.42\)</span>. For <span class="math notranslate nohighlight">\(n = 4\)</span> it is <span class="math notranslate nohighlight">\(1 - \frac{625}{1296} \approx 0.52\)</span>. You need 4 dice.</p>
 </div>
 </section>

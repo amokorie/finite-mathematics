@@ -544,7 +544,7 @@
 <h2>8.5.2 The formula<a class="headerlink" href="#the-formula" title="Link to this heading">#</a></h2>
 <p>In part (b) above, divide the top and the bottom by 200:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \frac{42}{90} &amp;= \frac{42/200}{90/200} \\[4pt] &amp;= \frac{P(V \cap Y)}{P(Y)}. \end{aligned}\end{split}\]</div>
+\[\frac{42}{90} = \frac{42/200}{90/200} = \frac{P(V \cap Y)}{P(Y)}.\]</div>
 <div class="admonition-definition-8-5-1-conditional-probability admonition">
 <p class="admonition-title">Definition 8.5.1 (Conditional probability)</p>
 <p>The probability of <span class="math notranslate nohighlight">\(E\)</span> given <span class="math notranslate nohighlight">\(F\)</span> is</p>
@@ -556,7 +556,7 @@
 <p><em>Solution.</em> The sample space is <span class="math notranslate nohighlight">\(\{bb, bg, gb, gg\}\)</span>. The condition leaves <span class="math notranslate nohighlight">\(\{bg, gb, gg\}\)</span>. One of these three is <span class="math notranslate nohighlight">\(gg\)</span>, so the probability is <span class="math notranslate nohighlight">\(\frac13\)</span>.</p>
 <p>With the formula,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \frac{P(\text{both girls})}{P(\text{at least one girl})} &amp;= \frac{1/4}{3/4} \\[4pt] &amp;= \frac13. \end{aligned}\end{split}\]</div>
+\[\frac{P(\text{both girls})}{P(\text{at least one girl})} = \frac{1/4}{3/4} = \frac13.\]</div>
 <p>Many people say <span class="math notranslate nohighlight">\(\frac12\)</span>. They forget that <span class="math notranslate nohighlight">\(bg\)</span> and <span class="math notranslate nohighlight">\(gb\)</span> are two different outcomes.</p>
 <p><strong>Example 8.5.3.</strong> For the campus app in Section 8.4, <span class="math notranslate nohighlight">\(P(B) = 0.45\)</span>, <span class="math notranslate nohighlight">\(P(L) = 0.35\)</span> and <span class="math notranslate nohighlight">\(P(B \cap L) = 0.20\)</span>. A student uses the app for the library. What is the probability that the student also uses it for the bus?</p>
 <p><em>Solution.</em> The library is given: <span class="math notranslate nohighlight">\(P(B \mid L) = \frac{0.20}{0.35} \approx 0.571\)</span>.</p>
@@ -600,7 +600,7 @@
 <p>Find <span class="math notranslate nohighlight">\(P(T \mid D)\)</span> and <span class="math notranslate nohighlight">\(P(D \mid T)\)</span>. What does each one say?</p>
 <p><em>Solution.</em></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(T \mid D) &amp;= \frac{45}{50} = 0.90, \\[4pt] P(D \mid T) &amp;= \frac{45}{140} \approx 0.32 \end{aligned}\end{split}\]</div>
+\[P(T \mid D) = \frac{45}{50} = 0.90, \qquad P(D \mid T) = \frac{45}{140} \approx 0.32\]</div>
 <p>The test finds 90% of the people who have the disease. But of the people with a positive test, only about 32% have it. The disease is rare, so most of the positive tests come from the large healthy group.</p>
 <p>Taking one of these numbers for the other is called <strong>confusing the inverse</strong>. Before you compute, ask: <em>of whom?</em> The answer is the bottom of the fraction.</p>
 </section>
@@ -616,7 +616,7 @@
 <p><strong>Example 8.5.5.</strong> A box holds 10 phones, and 3 of them do not work. You take two at random, without putting the first one back. Find the probability that neither works.</p>
 <p><em>Solution.</em> For the first phone, <span class="math notranslate nohighlight">\(\frac{3}{10}\)</span>. If it does not work, 9 phones are left and 2 of them do not work.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(\text{neither works}) &amp;= \frac{3}{10} \cdot \frac{2}{9} \\[4pt] &amp;= \frac{6}{90} \\[4pt] &amp;= \frac{1}{15} \end{aligned}\end{split}\]</div>
+\[P(\text{neither works}) = \frac{3}{10} \cdot \frac{2}{9} = \frac{6}{90} = \frac{1}{15}\]</div>
 <p><strong>Example 8.5.6.</strong> In a college, 60% of students live off campus. Of these, 75% drive to class. What percent of all students live off campus and drive?</p>
 <p><em>Solution.</em> “Of these” tells you that 75% is conditional: <span class="math notranslate nohighlight">\(P(D \mid O) = 0.75\)</span>. So <span class="math notranslate nohighlight">\(P(O \cap D) = 0.60 \times 0.75 = 0.45\)</span>, or 45%.</p>
 </section>
@@ -638,18 +638,18 @@
 <p><em>Figure 8.8. The numbers on the second branches depend on the first phone.</em></p>
 <p>Two paths have exactly one phone that works:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P &amp;= \frac{21}{90} + \frac{21}{90} \\[4pt] &amp;= \frac{42}{90} \\[4pt] &amp;= \frac{7}{15}. \end{aligned}\end{split}\]</div>
+\[P = \frac{21}{90} + \frac{21}{90} = \frac{42}{90} = \frac{7}{15}.\]</div>
 <p><em>Check:</em> <span class="math notranslate nohighlight">\(42 + 21 + 21 + 6 = 90\)</span>.</p>
 <p><strong>Example 8.5.8 (Two suppliers).</strong> A store buys 70% of its lamps from supplier <span class="math notranslate nohighlight">\(A\)</span> and 30% from supplier <span class="math notranslate nohighlight">\(B\)</span>. Of the lamps from <span class="math notranslate nohighlight">\(A\)</span>, 2% are broken. Of the lamps from <span class="math notranslate nohighlight">\(B\)</span>, 6% are broken. What is the probability that a lamp is broken?</p>
 <p><em>Solution.</em> A broken lamp comes from <span class="math notranslate nohighlight">\(A\)</span> <em>or</em> from <span class="math notranslate nohighlight">\(B\)</span>, so two paths end in “broken”:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P &amp;= 0.70(0.02) + 0.30(0.06) \\ &amp;= 0.014 + 0.018 \\ &amp;= 0.032. \end{aligned}\end{split}\]</div>
+\[P = 0.70(0.02) + 0.30(0.06) = 0.014 + 0.018 = 0.032.\]</div>
 <p>About 3.2% of all the lamps are broken.</p>
 <p><strong>Quick Check 3.</strong> In Example 8.5.8, a lamp is broken. What is the probability that it came from <span class="math notranslate nohighlight">\(B\)</span>?</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Answer to Quick Check 3</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(B \mid \text{broken}) &amp;= \frac{0.018}{0.032} \\[4pt] &amp;= 0.5625. \end{aligned}\end{split}\]</div>
+\[P(B \mid \text{broken}) = \frac{0.018}{0.032} = 0.5625.\]</div>
 <p>Supplier <span class="math notranslate nohighlight">\(B\)</span> sends fewer lamps, but more than half of the broken ones.</p>
 </div>
 </section>
@@ -676,7 +676,7 @@
 <p><strong>Example 8.5.10.</strong> A smoke alarm works with probability 0.9. A house has three alarms that work independently. Find the probability that at least one works.</p>
 <p><em>Solution.</em> The complement is “none works”. Each one fails with probability 0.1.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(\text{at least one}) &amp;= 1 - (0.1)^3 \\ &amp;= 1 - 0.001 \\ &amp;= 0.999 \end{aligned}\end{split}\]</div>
+\[P(\text{at least one}) = 1 - (0.1)^3 = 1 - 0.001 = 0.999\]</div>
 <p>Is it safe to assume independence? If all three alarms use the same power line, one problem can stop them all. Then the true probability can be much lower.</p>
 <p><strong>Quick Check 4.</strong> <span class="math notranslate nohighlight">\(P(E) = 0.4\)</span>, <span class="math notranslate nohighlight">\(P(F) = 0.5\)</span> and <span class="math notranslate nohighlight">\(P(E \cap F) = 0.25\)</span>. Are <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> independent?</p>
 <div class="dropdown admonition">
@@ -1166,7 +1166,7 @@ P(J)	=C6/(B6+C6)
 <p><strong>10.</strong> (a) <span class="math notranslate nohighlight">\(\frac{226}{400} = 0.565\)</span> (b) <span class="math notranslate nohighlight">\(\frac{132}{200} = 0.66\)</span> (c) <span class="math notranslate nohighlight">\(\frac{94}{200} = 0.47\)</span> (d) <span class="math notranslate nohighlight">\(\frac{132}{226} \approx 0.584\)</span> (e) No. <span class="math notranslate nohighlight">\(P(H \mid X) \ne P(H)\)</span>.</p>
 <p><strong>11.</strong> (a)</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} 0.40(0.95) + 0.60(0.02) &amp;= 0.38 + 0.012 \\ &amp;= 0.392 \end{aligned}\end{split}\]</div>
+\[0.40(0.95) + 0.60(0.02) = 0.38 + 0.012 = 0.392\]</div>
 <p>(b) <span class="math notranslate nohighlight">\(\frac{0.38}{0.392} \approx 0.969\)</span></p>
 <p><strong>12.</strong> (a) <span class="math notranslate nohighlight">\(0.05 \times 0.08 = 0.004\)</span> (b) <span class="math notranslate nohighlight">\(0.95 \times 0.92 = 0.874\)</span> (c) <span class="math notranslate nohighlight">\(1 - 0.874 = 0.126\)</span></p>
 <p><strong>13.</strong> (a) <span class="math notranslate nohighlight">\(0.7^3 = 0.343\)</span> (b) <span class="math notranslate nohighlight">\(1 - 0.3^3 = 0.973\)</span></p>
@@ -1186,16 +1186,16 @@ P(J)	=C6/(B6+C6)
 <p><strong>21.</strong> About <span class="math notranslate nohighlight">\(69{,}336 \times \frac{4{,}531}{148{,}488} \approx 2{,}116\)</span> thousand. The true count is 1,607 thousand, which is lower.</p>
 <p><strong>22.</strong></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(\text{Adelie} \mid \text{Dream}) &amp;= \frac{56}{124} \\[4pt] &amp;\approx 0.452 \end{aligned}\end{split}\]</div>
+\[P(\text{Adelie} \mid \text{Dream}) = \frac{56}{124} \approx 0.452\]</div>
 <p>and</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(\text{Dream} \mid \text{Adelie}) &amp;= \frac{56}{152} \\[4pt] &amp;\approx 0.368. \end{aligned}\end{split}\]</div>
+\[P(\text{Dream} \mid \text{Adelie}) = \frac{56}{152} \approx 0.368.\]</div>
 </div>
 <div class="dropdown admonition">
 <p class="admonition-title">Solutions to Challenge</p>
 <p><strong>23.</strong> <span class="math notranslate nohighlight">\(E\)</span> is made of two disjoint parts, <span class="math notranslate nohighlight">\(E \cap F\)</span> and <span class="math notranslate nohighlight">\(E \cap F'\)</span>. So</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} P(E \cap F') &amp;= P(E) - P(E \cap F) \\ &amp;= P(E) - P(E) \cdot P(F) \\ &amp;= P(E) \cdot (1 - P(F)) \\ &amp;= P(E) \cdot P(F'). \end{aligned}\end{split}\]</div>
+\[\begin{split}\begin{aligned} P(E \cap F') &amp;= P(E) - P(E \cap F) = P(E) - P(E) \cdot P(F) \\ &amp;= P(E) \cdot (1 - P(F)) = P(E) \cdot P(F'). \end{aligned}\end{split}\]</div>
 <p><strong>24.</strong> All different: <span class="math notranslate nohighlight">\(\frac{365}{365} \cdot \frac{364}{365} \cdots \frac{343}{365} \approx 0.493\)</span>. At least two the same: about 0.507. In Excel, <code class="docutils literal notranslate"><span class="pre">=1-PERMUT(365,23)/365^23</span></code> gives the same number.</p>
 </div>
 </section>

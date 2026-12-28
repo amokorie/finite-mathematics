@@ -512,7 +512,7 @@
 <p>The total is $3,545.95. If you deposit that today, you can make all four withdrawals, and the account ends at zero.</p>
 <p>There is a shorter way. In Section 5.3 the same four payments had a <em>future</em> value of <span class="math notranslate nohighlight">\(1000\left[\frac{(1.05)^4 - 1}{0.05}\right]\)</span>. Bring that single amount back 4 years by multiplying by <span class="math notranslate nohighlight">\((1.05)^{-4}\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} 1000\left[\frac{(1.05)^4 - 1}{0.05}\right](1.05)^{-4} &amp;= 1000\left[\frac{1 - (1.05)^{-4}}{0.05}\right] \\[4pt] &amp;\approx 3{,}545.95. \end{aligned}\end{split}\]</div>
+\[1000\left[\frac{(1.05)^4 - 1}{0.05}\right](1.05)^{-4} = 1000\left[\frac{1 - (1.05)^{-4}}{0.05}\right] \approx 3{,}545.95.\]</div>
 <div class="admonition-property-5-4-1-present-value-of-an-ordinary-annuity admonition">
 <p class="admonition-title">Property 5.4.1 (Present value of an ordinary annuity)</p>
 <p>If <span class="math notranslate nohighlight">\(PMT\)</span> dollars are paid at the end of each of <span class="math notranslate nohighlight">\(n\)</span> periods, at interest rate <span class="math notranslate nohighlight">\(i\)</span> per period, the present value is</p>
@@ -522,7 +522,7 @@
 <p><strong>Example 5.4.2 (Retirement income).</strong> A retiree wants $2,000 at the end of each month for 20 years. The account earns 5.4%, compounded monthly. How much must be in it at the start?</p>
 <p><em>Solution.</em> <span class="math notranslate nohighlight">\(i = 0.0045\)</span> and <span class="math notranslate nohighlight">\(n = 240\)</span>.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} PV &amp;= 2000\left[\frac{1 - (1.0045)^{-240}}{0.0045}\right] \\[4pt] &amp;\approx 293{,}146.99. \end{aligned}\end{split}\]</div>
+\[PV = 2000\left[\frac{1 - (1.0045)^{-240}}{0.0045}\right] \approx 293{,}146.99.\]</div>
 <p>The account needs $293,146.99. It pays out <span class="math notranslate nohighlight">\(2000 \times 240 = 480000\)</span> dollars in all. The rest comes from interest.</p>
 <p><strong>Quick Check 1.</strong> For each question, do you need future value or present value? (a) You save $100 a month. How much will you have? (b) You will receive $100 a month. What is that worth today?</p>
 <div class="dropdown admonition">
@@ -562,12 +562,12 @@
 <p><strong>Example 5.4.4 (Car loan).</strong> You borrow $18,000 at 7.2%, compounded monthly, for 5 years. Find the monthly payment and the total interest.</p>
 <p><em>Solution.</em> <span class="math notranslate nohighlight">\(i = 0.006\)</span> and <span class="math notranslate nohighlight">\(n = 60\)</span>.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} PMT &amp;= \frac{18000(0.006)}{1 - (1.006)^{-60}} \\[4pt] &amp;\approx 358.12. \end{aligned}\end{split}\]</div>
+\[PMT = \frac{18000(0.006)}{1 - (1.006)^{-60}} \approx 358.12.\]</div>
 <p>The payment is $358.12. You pay <span class="math notranslate nohighlight">\(358.12 \times 60 = 21{,}487.20\)</span> dollars in all, so the interest is $3,487.20.</p>
 <p><strong>Example 5.4.5 (Mortgage).</strong> Find the monthly payment on a $250,000, 30-year mortgage at 7.21%.</p>
 <p><em>Solution.</em> <span class="math notranslate nohighlight">\(i = \frac{0.0721}{12}\)</span> and <span class="math notranslate nohighlight">\(n = 360\)</span>. Keep <span class="math notranslate nohighlight">\(i\)</span> unrounded.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} PMT &amp;= \frac{250000\left(\frac{0.0721}{12}\right)}{1 - \left(1 + \frac{0.0721}{12}\right)^{-360}} \\[4pt] &amp;\approx 1{,}698.66. \end{aligned}\end{split}\]</div>
+\[PMT = \frac{250000\left(\frac{0.0721}{12}\right)}{1 - \left(1 + \frac{0.0721}{12}\right)^{-360}} \approx 1{,}698.66.\]</div>
 <p>The payment is $1,698.66. At last year’s rate of 6.18% it would have been $1,527.93. Taxes and insurance are extra.</p>
 </section>
 <section id="the-amortization-schedule">
@@ -659,7 +659,7 @@
 <p><strong>Example 5.4.7.</strong> Find the balance on the mortgage in Example 5.4.5 after 10 years.</p>
 <p><em>Solution.</em> 120 payments are made and 240 are left:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} B &amp;= 1{,}698.66\left[\frac{1 - \left(1 + \frac{0.0721}{12}\right)^{-240}}{\frac{0.0721}{12}}\right] \\[4pt] &amp;\approx 215{,}579. \end{aligned}\end{split}\]</div>
+\[B = 1{,}698.66\left[\frac{1 - \left(1 + \frac{0.0721}{12}\right)^{-240}}{\frac{0.0721}{12}}\right] \approx 215{,}579.\]</div>
 <p>You have paid about $203,839 and still owe about $215,579. Only about $34,421 of the debt is gone. The other $169,418 was interest.</p>
 <p><img alt="Left, interest and principal in each year of the mortgage. Right, the balance over 30 years" src="../_images/fig_5_4_mortgage.png" /></p>
 <p><em>Figure 5.4. The mortgage in Example 5.4.5. Left: in year 1 most of each payment is interest, and by year 30 almost none is. Right: half of the debt is still unpaid after about 22 years.</em></p>

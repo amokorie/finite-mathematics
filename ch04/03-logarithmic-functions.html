@@ -563,7 +563,7 @@
 <h2>4.3.2 Properties of logarithms<a class="headerlink" href="#properties-of-logarithms" title="Link to this heading">#</a></h2>
 <p>Raising <span class="math notranslate nohighlight">\(a\)</span> to a power and taking <span class="math notranslate nohighlight">\(\log_a\)</span> undo each other:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \log_a a^x &amp;= x \\ \text{and} \qquad a^{\log_a x} &amp;= x \ \text{ for } x &gt; 0. \end{aligned}\end{split}\]</div>
+\[\log_a a^x = x \qquad \text{and} \qquad a^{\log_a x} = x \ \text{ for } x &gt; 0.\]</div>
 <p>Since logarithms are exponents, the laws of exponents (Section 4.1.1) become rules for logarithms.</p>
 <div class="admonition-properties-4-3-2-product-quotient-and-power admonition">
 <p class="admonition-title">Properties 4.3.2 (Product, quotient and power)</p>
@@ -576,18 +576,18 @@
 </div>
 <p><em>Why the product property works.</em> Let</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} m &amp;= \log_a x \\ n &amp;= \log_a y \\ x &amp;= a^m \\ y &amp;= a^n \\ xy &amp;= a^m a^n = a^{m+n}, \end{aligned}\end{split}\]</div>
+\[m = \log_a x, \quad n = \log_a y, \quad x = a^m, \quad y = a^n, \quad xy = a^m a^n = a^{m+n},\]</div>
 <p>which says that <span class="math notranslate nohighlight">\(\log_a (xy) = m + n\)</span>.</p>
 <p><strong>Example 4.3.3 (Condense).</strong> Write each as a single logarithm.</p>
 <p>(a) <span class="math notranslate nohighlight">\(\log 6 + \log 10 - \log 3 = \log \dfrac{6 \cdot 10}{3} = \log 20\)</span></p>
 <p>(b) <span class="math notranslate nohighlight">\(3 \ln x - 2 \ln y = \ln x^3 - \ln y^2 = \ln \dfrac{x^3}{y^2}\)</span></p>
 <p><strong>Example 4.3.4 (Expand).</strong> For positive <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \log_2 \frac{8x^5}{y} &amp;= \log_2 8 + \log_2 x^5 - \log_2 y \\[4pt] &amp;= 3 + 5\log_2 x - \log_2 y. \end{aligned}\end{split}\]</div>
+\[\log_2 \frac{8x^5}{y} = \log_2 8 + \log_2 x^5 - \log_2 y = 3 + 5\log_2 x - \log_2 y.\]</div>
 <p><strong>Example 4.3.5 (Use known values).</strong> Given <span class="math notranslate nohighlight">\(\log 2 \approx 0.3010\)</span> and <span class="math notranslate nohighlight">\(\log 3 \approx 0.4771\)</span>, estimate <span class="math notranslate nohighlight">\(\log 12\)</span>.</p>
 <p><em>Solution.</em> Since <span class="math notranslate nohighlight">\(12 = 2^2 \cdot 3\)</span>, we have</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \log 12 &amp;= 2\log 2 + \log 3 \\ &amp;\approx 2(0.3010) + 0.4771 \\ &amp;= 1.0791. \end{aligned}\end{split}\]</div>
+\[\log 12 = 2\log 2 + \log 3 \approx 2(0.3010) + 0.4771 = 1.0791.\]</div>
 <p>A calculator gives 1.0792. The small difference comes from rounding.</p>
 <div class="warning admonition">
 <p class="admonition-title">Common Mistakes</p>
@@ -607,14 +607,14 @@
 </div>
 <p><strong>Example 4.3.6 (Answer the opening question).</strong> The solution of <span class="math notranslate nohighlight">\(2^x = 10\)</span> is</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} x &amp;= \log_2 10 \\[4pt] &amp;= \frac{\ln 10}{\ln 2} \\[4pt] &amp;\approx \frac{2.3026}{0.6931} \\[4pt] &amp;\approx 3.3219. \end{aligned}\end{split}\]</div>
+\[x = \log_2 10 = \frac{\ln 10}{\ln 2} \approx \frac{2.3026}{0.6931} \approx 3.3219.\]</div>
 <p>As expected, it is between 3 and 4.</p>
 <p><strong>Quick Check 2.</strong> Estimate <span class="math notranslate nohighlight">\(\log_5 40\)</span> to four decimal places. Between which two whole numbers must it lie?</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Answer to Quick Check 2</p>
 <p><span class="math notranslate nohighlight">\(5^2 = 25\)</span> and <span class="math notranslate nohighlight">\(5^3 = 125\)</span>, so it is between 2 and 3.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \log_5 40 &amp;= \frac{\ln 40}{\ln 5} \\[4pt] &amp;\approx \frac{3.6889}{1.6094} \\[4pt] &amp;\approx 2.2920. \end{aligned}\end{split}\]</div>
+\[\log_5 40 = \frac{\ln 40}{\ln 5} \approx \frac{3.6889}{1.6094} \approx 2.2920.\]</div>
 </div>
 </section>
 <section id="graphs-of-logarithmic-functions">
@@ -1072,7 +1072,7 @@ product of the ln	=LN(A2)*LN(B2)
 <p><strong>18.</strong> <code class="docutils literal notranslate"><span class="pre">=LN(A2^B2)</span></code> and <code class="docutils literal notranslate"><span class="pre">=B2*LN(A2)</span></code> agree. <code class="docutils literal notranslate"><span class="pre">=LN(A2)^B2</span></code> usually does not.</p>
 <p><strong>19.</strong> The line is <span class="math notranslate nohighlight">\(y = 0.1573x + 5.2345\)</span> with</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} R^2 &amp;= 0.9815 \\ e^{5.2345} &amp;\approx 187.6 \\ e^{0.1573} &amp;\approx 1.1703, \end{aligned}\end{split}\]</div>
+\[R^2 = 0.9815, \quad e^{5.2345} \approx 187.6, \quad e^{0.1573} \approx 1.1703,\]</div>
 <p>so the model is about <span class="math notranslate nohighlight">\(187.6(1.1703)^t\)</span> thousand people. This is the same model as the exponential trendline.</p>
 <p><strong>20.</strong> For the logarithms, <span class="math notranslate nohighlight">\(R^2\)</span> is about 0.998, which is closer to 1. The logarithms follow a line much more closely than the original data do, which supports an exponential model over a linear one.</p>
 </div>

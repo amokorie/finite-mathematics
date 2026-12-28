@@ -510,13 +510,13 @@
 <p class="admonition-title">Property 4.2.2 (Two-point formula)</p>
 <p>If an exponential model passes through <span class="math notranslate nohighlight">\((t_1, y_1)\)</span> and <span class="math notranslate nohighlight">\((t_2, y_2)\)</span>, with <span class="math notranslate nohighlight">\(t_1 \neq t_2\)</span> and both <span class="math notranslate nohighlight">\(y\)</span>-values positive, then</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} b &amp;= \left(\frac{y_2}{y_1}\right)^{1/(t_2 - t_1)} \\[4pt] \text{and} \qquad y_0 &amp;= \frac{y_1}{b^{t_1}}. \end{aligned}\end{split}\]</div>
+\[b = \left(\frac{y_2}{y_1}\right)^{1/(t_2 - t_1)} \qquad \text{and} \qquad y_0 = \frac{y_1}{b^{t_1}}.\]</div>
 </div>
 <p><strong>Quick Check 1.</strong> Find the exponential model through <span class="math notranslate nohighlight">\((0, 80)\)</span> and <span class="math notranslate nohighlight">\((4, 5)\)</span>.</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Answer to Quick Check 1</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} y_0 &amp;= 80 \\[4pt] 80b^4 &amp;= 5 \\[4pt] b^4 &amp;= \frac{1}{16} \\[4pt] b &amp;= \frac12. \end{aligned}\end{split}\]</div>
+\[y_0 = 80, \quad 80b^4 = 5, \quad b^4 = \frac{1}{16}, \quad b = \frac12.\]</div>
 <p>The model is <span class="math notranslate nohighlight">\(y = 80\left(\frac12\right)^t\)</span>, which is decay.</p>
 </div>
 <div class="warning admonition">
@@ -539,7 +539,7 @@
 <p><strong>Example 4.2.4 (Texas, by hand).</strong> The census counted about 3.897 million people in Texas in 1910 and 29.146 million in 2020. Find an exponential model, with <span class="math notranslate nohighlight">\(t\)</span> in decades since 1910.</p>
 <p><em>Solution.</em> The end points are <span class="math notranslate nohighlight">\((0, 3.897)\)</span> and <span class="math notranslate nohighlight">\((11, 29.146)\)</span>, so <span class="math notranslate nohighlight">\(y_0 = 3.897\)</span> and</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} b &amp;= \left(\frac{29.146}{3.897}\right)^{1/11} \\[4pt] &amp;\approx (7.4791)^{1/11} \\[4pt] &amp;\approx 1.2007. \end{aligned}\end{split}\]</div>
+\[b = \left(\frac{29.146}{3.897}\right)^{1/11} \approx (7.4791)^{1/11} \approx 1.2007.\]</div>
 <p>The model is <span class="math notranslate nohighlight">\(H(t) = 3.897(1.2007)^t\)</span> million people (<span class="math notranslate nohighlight">\(H\)</span> for <em>by hand</em>). It describes growth of about 20.07% per decade. Rounded, this is the model from Section 4.1.</p>
 <p>On a calculator or in Excel, put the exponent in parentheses: <code class="docutils literal notranslate"><span class="pre">=(29.146/3.897)^(1/11)</span></code>.</p>
 <!-- paste-ready -->
@@ -598,12 +598,12 @@ Base b	=(B2/B1)^(1/B3)
 </ol>
 <p>The chart should show about</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} y &amp;= 3.8285e^{0.1856x}, \\ R^2 &amp;= 0.9981. \end{aligned}\end{split}\]</div>
+\[y = 3.8285e^{0.1856x}, \qquad R^2 = 0.9981.\]</div>
 <p><img alt="Texas counts with an exponential trendline and its equation" src="../_images/fig_4_5_trendline.png" /></p>
 <p><em>Figure 4.5. The Texas counts with their exponential trendline.</em></p>
 <p><strong>Read the result.</strong> Here <span class="math notranslate nohighlight">\(x\)</span> is our <span class="math notranslate nohighlight">\(t\)</span>. Since <span class="math notranslate nohighlight">\(b = e^{0.1856} \approx 1.2039\)</span> (type <code class="docutils literal notranslate"><span class="pre">=EXP(0.1856)</span></code>), the model is</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} E(t) &amp;= 3.8285e^{0.1856t} \\ &amp;\approx 3.8285(1.2039)^t, \end{aligned}\end{split}\]</div>
+\[E(t) = 3.8285e^{0.1856t} \approx 3.8285(1.2039)^t,\]</div>
 <p>with <span class="math notranslate nohighlight">\(E\)</span> for <em>Excel</em>. It describes growth of about 20.4% per decade.</p>
 <p><strong>What <span class="math notranslate nohighlight">\(R^2\)</span> says.</strong> The number <span class="math notranslate nohighlight">\(R^2\)</span> is between 0 and 1. A value close to 1 means that the points lie close to an exponential curve. It does not say that the pattern will continue.</p>
 <div class="warning admonition">
@@ -856,7 +856,7 @@ Base b	=(B2/B1)^(1/B3)
 <p class="admonition-title">Definition 4.2.3 (Leveling-off model)</p>
 <p>A <strong>logistic</strong> model has the form</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} f(t) &amp;= \frac{c}{1 + ae^{kt}}, \\[4pt] a &amp;&gt; 0,\ c &gt; 0,\ k &lt; 0. \end{aligned}\end{split}\]</div>
+\[f(t) = \frac{c}{1 + ae^{kt}}, \qquad a &gt; 0,\ c &gt; 0,\ k &lt; 0.\]</div>
 <p>As <span class="math notranslate nohighlight">\(t\)</span> grows, <span class="math notranslate nohighlight">\(e^{kt}\)</span> approaches 0, so <span class="math notranslate nohighlight">\(f(t)\)</span> approaches the limit <span class="math notranslate nohighlight">\(c\)</span>.</p>
 </div>
 <p><strong>Example 4.2.5 (News on a campus).</strong> Suppose the number of students who have heard a piece of news after <span class="math notranslate nohighlight">\(t\)</span> days is <span class="math notranslate nohighlight">\(N(t) = \dfrac{1200}{1 + 59e^{-0.8t}}\)</span>. (This is an illustration.)</p>
@@ -1073,16 +1073,16 @@ Base b	=(B2/B1)^(1/B3)
 <p><strong>4.</strong> <span class="math notranslate nohighlight">\(7b^2 = 63\)</span>, so <span class="math notranslate nohighlight">\(b = 3\)</span> and <span class="math notranslate nohighlight">\(y = 7 \cdot 3^t\)</span>.</p>
 <p><strong>5.</strong></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} 160b^3 &amp;= 20 \\[4pt] b^3 &amp;= \frac18 \\[4pt] b &amp;= \frac12 \\[4pt] y &amp;= 160\left(\frac12\right)^t. \end{aligned}\end{split}\]</div>
+\[160b^3 = 20, \quad b^3 = \frac18, \quad b = \frac12, \quad y = 160\left(\frac12\right)^t.\]</div>
 <p><strong>6.</strong></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} b^3 &amp;= \frac{96}{12} = 8 \\[4pt] b &amp;= 2 \\[4pt] y_0 &amp;= \frac{12}{2^2} = 3 \\[4pt] y &amp;= 3 \cdot 2^t. \end{aligned}\end{split}\]</div>
+\[b^3 = \frac{96}{12} = 8, \quad b = 2, \quad y_0 = \frac{12}{2^2} = 3, \quad y = 3 \cdot 2^t.\]</div>
 <p><strong>7.</strong></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} b^2 &amp;= \frac{18}{50} = 0.36 \\[4pt] b &amp;= 0.6 \\[4pt] y_0 &amp;= \frac{50}{0.6} \approx 83.33 \\[4pt] y &amp;\approx 83.33(0.6)^t. \end{aligned}\end{split}\]</div>
+\[b^2 = \frac{18}{50} = 0.36, \quad b = 0.6, \quad y_0 = \frac{50}{0.6} \approx 83.33, \quad y \approx 83.33(0.6)^t.\]</div>
 <p><strong>8.</strong></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} b^2 &amp;= \frac{3380}{2000} = 1.69 \\[4pt] b &amp;= 1.3 \\[4pt] y &amp;= 2000(1.3)^t. \end{aligned}\end{split}\]</div>
+\[b^2 = \frac{3380}{2000} = 1.69, \quad b = 1.3, \quad y = 2000(1.3)^t.\]</div>
 <p>After 5 months, <span class="math notranslate nohighlight">\(y \approx 7426\)</span> subscribers.</p>
 </div>
 <div class="dropdown admonition">
@@ -1095,7 +1095,7 @@ Base b	=(B2/B1)^(1/B3)
 <p><strong>13.</strong> (a) By hand: <span class="math notranslate nohighlight">\(202.322(1.1553)^t\)</span>, with average error about 31.1 thousand. Trendline: <span class="math notranslate nohighlight">\(187.6278e^{0.1573x}\)</span> with <span class="math notranslate nohighlight">\(R^2 = 0.9815\)</span>, or about <span class="math notranslate nohighlight">\(187.63(1.1703)^t\)</span>, with average error about 27.3 thousand. (b) The hand model, which was built to pass through 2020. The trendline gives about 1,059 thousand, about 69 thousand too high. (c) About 1,144 thousand by hand and 1,239 thousand from the trendline. Answers vary. One good argument is that the trendline is already well above the count in 2020, so its 2030 estimate is probably too high.</p>
 <p><strong>14.</strong></p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} b &amp;= \left(\frac{9.580}{3.897}\right)^{1/5} \\[4pt] &amp;\approx 1.1971, \end{aligned}\end{split}\]</div>
+\[b = \left(\frac{9.580}{3.897}\right)^{1/5} \approx 1.1971,\]</div>
 <p>so the model gives about 28.19 million for 2020. That is about 0.95 million below the count. A hand model depends on which two points you choose.</p>
 </div>
 <div class="dropdown admonition">
@@ -1104,12 +1104,12 @@ Base b	=(B2/B1)^(1/B3)
 <p><strong>16.</strong> Invalid. A trendline balances all of the points, so it usually misses each one by a little.</p>
 <p><strong>17.</strong> The factor for one step is a fourth root, not a quotient by 4:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} b &amp;= \left(\frac{160}{10}\right)^{1/4} \\[4pt] &amp;= 16^{1/4} \\[4pt] &amp;= 2. \end{aligned}\end{split}\]</div>
+\[b = \left(\frac{160}{10}\right)^{1/4} = 16^{1/4} = 2.\]</div>
 <p><strong>18.</strong> The student probably used the year as <span class="math notranslate nohighlight">\(x\)</span>, so the starting value describes the year 0. Use <span class="math notranslate nohighlight">\(t\)</span> = years since 1990.</p>
 <p><strong>19.</strong> <span class="math notranslate nohighlight">\(N(0) = \frac{900}{45} = 20\)</span>. <span class="math notranslate nohighlight">\(N(8) = \frac{900}{1 + 44e^{-4}} \approx 498\)</span>. The limit is 900.</p>
 <p><strong>20.</strong> Dividing gives</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned} \frac{y_2}{y_1} &amp;= \frac{y_0 b^{t_2}}{y_0 b^{t_1}} \\[4pt] &amp;= b^{t_2 - t_1}. \end{aligned}\end{split}\]</div>
+\[\frac{y_2}{y_1} = \frac{y_0 b^{t_2}}{y_0 b^{t_1}} = b^{t_2 - t_1}.\]</div>
 <p>Raise both sides to the power <span class="math notranslate nohighlight">\(\frac{1}{t_2 - t_1}\)</span>.</p>
 <p><strong>21.</strong> Answers vary. It is possible: 5 of the 66 pairs do. The best pair is 1920 and 1990, which gives about <span class="math notranslate nohighlight">\(3.8767(1.2028)^t\)</span> and an average error of about 0.27 million.</p>
 </div>
