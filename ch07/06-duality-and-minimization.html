@@ -1,0 +1,1377 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.6 The Simplex Method: Duality and Minimization &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/06-duality-and-minimization';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 8 · Sets and Probability" href="../ch08/00-overview-module-7.html" />
+    <link rel="prev" title="7.5 Maximization Applications" href="05-maximization-applications.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-maximization-applications.html">7.5 Maximization Applications</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.6 The Simplex Method: Duality and Minimization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.6 The Simplex Method: Duality and Minimization</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-transpose-of-a-matrix">7.6.1 The transpose of a matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-dual-problem">7.6.2 The dual problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-theorem-of-duality">7.6.3 The theorem of duality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-a-minimization-problem">7.6.4 Solving a minimization problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shadow-costs">7.6.5 Shadow costs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.6.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.6.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-the-price-of-a-calorie">7.6.8 Explore real data: the price of a calorie</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.6.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.6.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-simplex-method-duality-and-minimization">
+<h1>7.6 The Simplex Method: Duality and Minimization<a class="headerlink" href="#the-simplex-method-duality-and-minimization" title="Link to this heading">#</a></h1>
+<p>A gardener wants the cheapest mix of two fertilizers. That is a minimization problem with <span class="math notranslate nohighlight">\(\ge\)</span> constraints, so the simplex method of Section 7.4 does not fit. But every problem of this kind has a partner, called its <em>dual</em>, that is a maximization problem in standard form. Solve the partner, and the answer to the gardener’s problem is waiting in the last row of the final tableau.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="Two pots of tomato plants: the fertilized plants are much taller than the others" src="../_images/tomato.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 30 </span><span class="caption-text">Tomato plants with fertilizer (left) and without (right). What is the cheapest mix that gives plants what they need? Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Reuse_of_urine_demonstration_-_fertilised_and_not_fertilised_tomato_plant_experiment_%283617543234%29.jpg">SuSanA Secretariat</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.6.1 The transpose of a matrix</p></li>
+<li><p>7.6.2 The dual problem</p></li>
+<li><p>7.6.3 The theorem of duality</p></li>
+<li><p>7.6.4 Solving a minimization problem</p></li>
+<li><p>7.6.5 Shadow costs</p></li>
+<li><p>7.6.6 Use Excel</p></li>
+<li><p>7.6.7 Use the TI-84 calculator</p></li>
+<li><p>7.6.8 Explore real data: the price of a calorie</p></li>
+<li><p>7.6.9 Exercises</p></li>
+<li><p>7.6.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>how a minimization problem and its dual are related;</p></li>
+<li><p>why the minimum of one equals the maximum of the other;</p></li>
+<li><p>what the dual variables mean in a cost problem.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write the transpose of a matrix;</p></li>
+<li><p>write the dual of a minimization problem;</p></li>
+<li><p>solve a minimization problem with the simplex method;</p></li>
+<li><p>use shadow costs to predict a change in the minimum cost;</p></li>
+<li><p>check the result in Excel.</p></li>
+</ul>
+</div>
+<section id="the-transpose-of-a-matrix">
+<h2>7.6.1 The transpose of a matrix<a class="headerlink" href="#the-transpose-of-a-matrix" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-7-6-1-transpose admonition">
+<p class="admonition-title">Definition 7.6.1 (Transpose)</p>
+<p>The <strong>transpose</strong> of a matrix <span class="math notranslate nohighlight">\(A\)</span>, written <span class="math notranslate nohighlight">\(A^T\)</span>, is the matrix whose rows are the columns of <span class="math notranslate nohighlight">\(A\)</span>, in the same order.</p>
+</div>
+<p><strong>Example 7.6.1.</strong> Find the transpose of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 4 &amp; 0 &amp; 7 \\ 1 &amp; 5 &amp; -2 \end{bmatrix}.\end{split}\]</div>
+<p><em>Solution.</em> The first row of <span class="math notranslate nohighlight">\(A\)</span> becomes the first column, and the second row becomes the second column:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A^T = \begin{bmatrix} 4 &amp; 1 \\ 0 &amp; 5 \\ 7 &amp; -2 \end{bmatrix}.\end{split}\]</div>
+<p>A <span class="math notranslate nohighlight">\(2 \times 3\)</span> matrix has a <span class="math notranslate nohighlight">\(3 \times 2\)</span> transpose.</p>
+</section>
+<section id="the-dual-problem">
+<h2>7.6.2 The dual problem<a class="headerlink" href="#the-dual-problem" title="Link to this heading">#</a></h2>
+<p>This section works with minimization problems of one kind.</p>
+<div class="admonition-definition-7-6-2-standard-minimum-form admonition">
+<p class="admonition-title">Definition 7.6.2 (Standard minimum form)</p>
+<p>A linear programming problem is in <strong>standard minimum form</strong> if</p>
+<ol class="arabic simple">
+<li><p>the objective function is to be <strong>minimized</strong>, and its coefficients are nonnegative;</p></li>
+<li><p>every variable is nonnegative;</p></li>
+<li><p>every other constraint has the form (linear expression) <span class="math notranslate nohighlight">\(\ge\)</span> (constant).</p></li>
+</ol>
+</div>
+<p>We use <span class="math notranslate nohighlight">\(y_1, y_2, \ldots\)</span> and <span class="math notranslate nohighlight">\(w\)</span> for the minimization problem, and <span class="math notranslate nohighlight">\(x_1, x_2, \ldots\)</span> and <span class="math notranslate nohighlight">\(z\)</span> for its dual.</p>
+<div class="admonition-method-7-6-3-write-the-dual admonition">
+<p class="admonition-title">Method 7.6.3 (Write the dual)</p>
+<ol class="arabic simple">
+<li><p>Write a matrix with one row for each constraint: the coefficients, then the constant. Put the coefficients of the objective function in the last row, <em>without</em> changing signs, and a 0 in the corner.</p></li>
+<li><p>Write the <strong>transpose</strong> of this matrix.</p></li>
+<li><p>Read the new matrix as a maximization problem. Each row except the last is a <span class="math notranslate nohighlight">\(\le\)</span> constraint. The last row is the objective function.</p></li>
+</ol>
+</div>
+<p><strong>Example 7.6.2 (The gardener).</strong> A gardener needs at least 16 pounds of nitrogen and 12 pounds of potash. A bag of Brand A has 2 pounds of nitrogen and 1 of potash, and costs $9. A bag of Brand B has 1 pound of each, and costs $6. Write the problem and its dual.</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(y_1\)</span> and <span class="math notranslate nohighlight">\(y_2\)</span> be the numbers of bags.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 9y_1 + 6y_2 \\ \text{subject to} \quad 2y_1 + y_2 &amp;\ge 16 \\ y_1 + y_2 &amp;\ge 12 \\ y_1 \ge 0, \quad y_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Write the matrix and its transpose:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rr|r} 2 &amp; 1 &amp; 16 \\ 1 &amp; 1 &amp; 12 \\ \hline 9 &amp; 6 &amp; 0 \end{array}\right] \qquad \xrightarrow{\text{transpose}} \qquad \left[\begin{array}{rr|r} 2 &amp; 1 &amp; 9 \\ 1 &amp; 1 &amp; 6 \\ \hline 16 &amp; 12 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p>The second matrix is the dual problem:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 16x_1 + 12x_2 \\ \text{subject to} \quad 2x_1 + x_2 &amp;\le 9 \\ x_1 + x_2 &amp;\le 6 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The dual is in standard maximum form. Its constants, 9 and 6, are the costs in the first problem.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Minimization problem</p></th>
+<th class="head"><p>Dual problem</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Minimize</p></td>
+<td><p>Maximize</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\ge\)</span> constraints</p></td>
+<td><p><span class="math notranslate nohighlight">\(\le\)</span> constraints</p></td>
+</tr>
+<tr class="row-even"><td><p>One variable for each brand</p></td>
+<td><p>One constraint for each brand</p></td>
+</tr>
+<tr class="row-odd"><td><p>One constraint for each nutrient</p></td>
+<td><p>One variable for each nutrient</p></td>
+</tr>
+<tr class="row-even"><td><p>Costs in the objective function</p></td>
+<td><p>Costs are the constants</p></td>
+</tr>
+<tr class="row-odd"><td><p>Requirements are the constants</p></td>
+<td><p>Requirements in the objective function</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Quick Check 1.</strong> Write the dual of:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 5y_1 + 9y_2 \\ \text{subject to} \quad y_1 + y_2 &amp;\ge 20 \\ y_1 + 3y_2 &amp;\ge 30 \\ y_1 \ge 0, \quad y_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 20x_1 + 30x_2 \\ \text{subject to} \quad x_1 + x_2 &amp;\le 5 \\ x_1 + 3x_2 &amp;\le 9 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+</div>
+</section>
+<section id="the-theorem-of-duality">
+<h2>7.6.3 The theorem of duality<a class="headerlink" href="#the-theorem-of-duality" title="Link to this heading">#</a></h2>
+<p>Both problems of Example 7.6.2 have two variables, so we can solve them with graphs.</p>
+<p><img alt="Left, the unbounded region of the gardener's problem with corners (0, 16), (4, 8) and (12, 0). Right, the bounded region of the dual with corners (0, 0), (4.5, 0), (3, 3) and (0, 6)" src="../_images/fig_7_11_duality.png" /></p>
+<p><em>Figure 7.11. The minimum on the left is 84, at <span class="math notranslate nohighlight">\((4, 8)\)</span>. The maximum on the right is 84, at <span class="math notranslate nohighlight">\((3, 3)\)</span>.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Minimization: corner</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(w = 9y_1 + 6y_2\)</span></p></th>
+<th class="head"><p></p></th>
+<th class="head"><p>Dual: corner</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z = 16x_1 + 12x_2\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, 16)\)</span></p></td>
+<td><p>96</p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\((0, 0)\)</span></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((4, 8)\)</span></p></td>
+<td><p><strong>84</strong></p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\((4.5, 0)\)</span></p></td>
+<td><p>72</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((12, 0)\)</span></p></td>
+<td><p>108</p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\((3, 3)\)</span></p></td>
+<td><p><strong>84</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\((0, 6)\)</span></p></td>
+<td><p>72</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The regions are different and the corners are different, but the best values are the same.</p>
+<div class="admonition-theorem-7-6-4-duality admonition">
+<p class="admonition-title">Theorem 7.6.4 (Duality)</p>
+<p>A minimization problem in standard form has a minimum exactly when its dual has a maximum. The minimum of <span class="math notranslate nohighlight">\(w\)</span> <strong>equals</strong> the maximum of <span class="math notranslate nohighlight">\(z\)</span>.</p>
+</div>
+<p><strong>Why can the gardener not do better than 84?</strong> The dual solution is <span class="math notranslate nohighlight">\(x_1 = 3\)</span> and <span class="math notranslate nohighlight">\(x_2 = 3\)</span>. Multiply the nitrogen constraint by 3 and the potash constraint by 3, and add:</p>
+<div class="math notranslate nohighlight">
+\[3(2y_1 + y_2) + 3(y_1 + y_2) \ge 3(16) + 3(12), \qquad \text{which is} \qquad 9y_1 + 6y_2 \ge 84.\]</div>
+<p>The left side is the cost. So <em>every</em> feasible plan costs at least $84, and the plan <span class="math notranslate nohighlight">\((4, 8)\)</span> costs exactly that. The dual solution is a proof.</p>
+</section>
+<section id="solving-a-minimization-problem">
+<h2>7.6.4 Solving a minimization problem<a class="headerlink" href="#solving-a-minimization-problem" title="Link to this heading">#</a></h2>
+<div class="admonition-method-7-6-5-minimization-with-the-dual admonition">
+<p class="admonition-title">Method 7.6.5 (Minimization with the dual)</p>
+<ol class="arabic simple">
+<li><p>Check that the problem is in <strong>standard minimum form</strong>, and write the <strong>dual</strong>.</p></li>
+<li><p>Solve the dual with the <strong>simplex method</strong>.</p></li>
+<li><p>Read the minimization problem from the <strong>last row</strong> of the final tableau: <span class="math notranslate nohighlight">\(y_1\)</span> is under <span class="math notranslate nohighlight">\(s_1\)</span>, <span class="math notranslate nohighlight">\(y_2\)</span> is under <span class="math notranslate nohighlight">\(s_2\)</span>, and so on. The minimum of <span class="math notranslate nohighlight">\(w\)</span> is in the lower right corner.</p></li>
+</ol>
+</div>
+<p><strong>Example 7.6.3.</strong> Solve the gardener’s problem with the simplex method.</p>
+<p><em>Solution.</em> Start with the dual from Example 7.6.2. As in Section 7.5, we do not write the <span class="math notranslate nohighlight">\(z\)</span> column.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r|l} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; \enclose{circle}{2} &amp; 1 &amp; 1 &amp; 0 &amp; 9 &amp; 9 \div 2 = \frac{9}{2} \\[6pt] R_2 &amp; \enclose{box}{1} &amp; 1 &amp; 0 &amp; 1 &amp; 6 &amp; 6 \div 1 = 6 \\[6pt] \hline R_3 &amp; \enclose{box}{-16} &amp; -12 &amp; 0 &amp; 0 &amp; 0 &amp;  \end{array}\end{split}\]</div>
+<p><em>Round 1.</em> The pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrr|r} R_1: &amp; 2 &amp; 1 &amp; 1 &amp; 0 &amp; 9 \\[3pt] \frac{1}{2}R_1: &amp; 1 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; \frac{9}{2} \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrr|r} -R_1: &amp; -1 &amp; -\frac{1}{2} &amp; -\frac{1}{2} &amp; 0 &amp; -\frac{9}{2} \\[3pt] +\,R_2: &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 6 \\[3pt] \hline \text{new } R_2: &amp; 0 &amp; \frac{1}{2} &amp; -\frac{1}{2} &amp; 1 &amp; \frac{3}{2} \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(16R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((16R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrr|r} 16R_1: &amp; 16 &amp; 8 &amp; 8 &amp; 0 &amp; 72 \\[3pt] +\,R_3: &amp; -16 &amp; -12 &amp; 0 &amp; 0 &amp; 0 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; -4 &amp; 8 &amp; 0 &amp; 72 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 1 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; \frac{9}{2} \\[4pt] R_2 &amp; 0 &amp; \frac{1}{2} &amp; -\frac{1}{2} &amp; 1 &amp; \frac{3}{2} \\[4pt] \hline R_3 &amp; 0 &amp; -4 &amp; 8 &amp; 0 &amp; 72 \end{array}\end{split}\]</div>
+<p><em>Round 2.</em> The only negative indicator is <span class="math notranslate nohighlight">\(-4\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r|l} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; 1 &amp; \enclose{box}{\frac{1}{2}} &amp; \frac{1}{2} &amp; 0 &amp; \frac{9}{2} &amp; \frac{9}{2} \div \frac{1}{2} = 9 \\[6pt] R_2 &amp; 0 &amp; \enclose{circle}{\frac{1}{2}} &amp; -\frac{1}{2} &amp; 1 &amp; \frac{3}{2} &amp; \frac{3}{2} \div \frac{1}{2} = 3 \\[6pt] \hline R_3 &amp; 0 &amp; \enclose{box}{-4} &amp; 8 &amp; 0 &amp; 72 &amp;  \end{array}\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(2R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((2R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrr|r} R_2: &amp; 0 &amp; \frac{1}{2} &amp; -\frac{1}{2} &amp; 1 &amp; \frac{3}{2} \\[3pt] 2R_2: &amp; 0 &amp; 1 &amp; -1 &amp; 2 &amp; 3 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-\frac{1}{2}R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}R_2 + R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrr|r} -\frac{1}{2}R_2: &amp; 0 &amp; -\frac{1}{2} &amp; \frac{1}{2} &amp; -1 &amp; -\frac{3}{2} \\[3pt] +\,R_1: &amp; 1 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; \frac{9}{2} \\[3pt] \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 1 &amp; -1 &amp; 3 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(4R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((4R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrr|r} 4R_2: &amp; 0 &amp; 4 &amp; -4 &amp; 8 &amp; 12 \\ +\,R_3: &amp; 0 &amp; -4 &amp; 8 &amp; 0 &amp; 72 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 4 &amp; 8 &amp; 84 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; 1 &amp; -1 &amp; 3 \\ R_2 &amp; 0 &amp; 1 &amp; -1 &amp; 2 &amp; 3 \\ \hline R_3 &amp; 0 &amp; 0 &amp; 4 &amp; 8 &amp; 84 \end{array}\end{split}\]</div>
+<p>No indicator is negative. Read the last row:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; 1 &amp; -1 &amp; 3 \\ R_2 &amp; 0 &amp; 1 &amp; -1 &amp; 2 &amp; 3 \\ \hline R_3 &amp; 0 &amp; 0 &amp; 4 &amp; 8 &amp; 84 \\ \hline &amp;  &amp;  &amp; y_1 &amp; y_2 &amp; w \end{array}\end{split}\]</div>
+<p>The gardener should buy <span class="math notranslate nohighlight">\(y_1 = 4\)</span> bags of Brand A and <span class="math notranslate nohighlight">\(y_2 = 8\)</span> bags of Brand B. The minimum cost is $84.</p>
+<p><em>Check:</em> nitrogen <span class="math notranslate nohighlight">\(2(4) + 8 = 16\)</span>, potash <span class="math notranslate nohighlight">\(4 + 8 = 12\)</span>, and cost <span class="math notranslate nohighlight">\(9(4) + 6(8) = 84\)</span>.</p>
+<p><strong>Example 7.6.4 (Three variables).</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 40y_1 + 30y_2 + 60y_3 \\ \text{subject to} \quad 2y_1 + 2y_2 + y_3 &amp;\ge 12 \\ 2y_1 + y_2 + 4y_3 &amp;\ge 10 \\ \text{every variable} &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> Write the matrix and its transpose:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} 2 &amp; 2 &amp; 1 &amp; 12 \\ 2 &amp; 1 &amp; 4 &amp; 10 \\ \hline 40 &amp; 30 &amp; 60 &amp; 0 \end{array}\right] \qquad \xrightarrow{\text{transpose}} \qquad \left[\begin{array}{rr|r} 2 &amp; 2 &amp; 40 \\ 2 &amp; 1 &amp; 30 \\ 1 &amp; 4 &amp; 60 \\ \hline 12 &amp; 10 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p>The dual has only two variables:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 12x_1 + 10x_2 \\ \text{subject to} \quad 2x_1 + 2x_2 &amp;\le 40 \\ 2x_1 + x_2 &amp;\le 30 \\ x_1 + 4x_2 &amp;\le 60. \end{aligned}\end{split}\]</div>
+<p><em>Round 1.</em> The pivot is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; \enclose{box}{2} &amp; 2 &amp; 1 &amp; 0 &amp; 0 &amp; 40 &amp; 40 \div 2 = 20 \\[6pt] R_2 &amp; \enclose{circle}{2} &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 30 &amp; 30 \div 2 = 15 \\[6pt] R_3 &amp; \enclose{box}{1} &amp; 4 &amp; 0 &amp; 0 &amp; 1 &amp; 60 &amp; 60 \div 1 = 60 \\[6pt] \hline R_4 &amp; \enclose{box}{-12} &amp; -10 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp;  \end{array}\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} R_2: &amp; 2 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 30 \\[3pt] \frac{1}{2}R_2: &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 15 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-2R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-2R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -2R_2: &amp; -2 &amp; -1 &amp; 0 &amp; -1 &amp; 0 &amp; -30 \\[3pt] +\,R_1: &amp; 2 &amp; 2 &amp; 1 &amp; 0 &amp; 0 &amp; 40 \\[3pt] \hline \text{new } R_1: &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 0 &amp; 10 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -R_2: &amp; -1 &amp; -\frac{1}{2} &amp; 0 &amp; -\frac{1}{2} &amp; 0 &amp; -15 \\[3pt] +\,R_3: &amp; 1 &amp; 4 &amp; 0 &amp; 0 &amp; 1 &amp; 60 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; \frac{7}{2} &amp; 0 &amp; -\frac{1}{2} &amp; 1 &amp; 45 \end{array}\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(12R_2 + R_4\)</span> replaces <span class="math notranslate nohighlight">\(R_4\)</span> <span class="math notranslate nohighlight">\((12R_2 + R_4 \to R_4)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} 12R_2: &amp; 12 &amp; 6 &amp; 0 &amp; 6 &amp; 0 &amp; 180 \\[3pt] +\,R_4: &amp; -12 &amp; -10 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\[3pt] \hline \text{new } R_4: &amp; 0 &amp; -4 &amp; 0 &amp; 6 &amp; 0 &amp; 180 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 0 &amp; 10 \\[4pt] R_2 &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 15 \\[4pt] R_3 &amp; 0 &amp; \frac{7}{2} &amp; 0 &amp; -\frac{1}{2} &amp; 1 &amp; 45 \\[4pt] \hline R_4 &amp; 0 &amp; -4 &amp; 0 &amp; 6 &amp; 0 &amp; 180 \end{array}\end{split}\]</div>
+<p><em>Round 2.</em> The pivot is the 1 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; 0 &amp; \enclose{circle}{1} &amp; 1 &amp; -1 &amp; 0 &amp; 10 &amp; 10 \div 1 = 10 \\[6pt] R_2 &amp; 1 &amp; \enclose{box}{\frac{1}{2}} &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 15 &amp; 15 \div \frac{1}{2} = 30 \\[6pt] R_3 &amp; 0 &amp; \enclose{box}{\frac{7}{2}} &amp; 0 &amp; -\frac{1}{2} &amp; 1 &amp; 45 &amp; 45 \div \frac{7}{2} = \frac{90}{7} \\[6pt] \hline R_4 &amp; 0 &amp; \enclose{box}{-4} &amp; 0 &amp; 6 &amp; 0 &amp; 180 &amp;  \end{array}\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-\frac{1}{2}R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}R_1 + R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -\frac{1}{2}R_1: &amp; 0 &amp; -\frac{1}{2} &amp; -\frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; -5 \\[3pt] +\,R_2: &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 15 \\[3pt] \hline \text{new } R_2: &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; 1 &amp; 0 &amp; 10 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-\frac{7}{2}R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{7}{2}R_1 + R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -\frac{7}{2}R_1: &amp; 0 &amp; -\frac{7}{2} &amp; -\frac{7}{2} &amp; \frac{7}{2} &amp; 0 &amp; -35 \\[3pt] +\,R_3: &amp; 0 &amp; \frac{7}{2} &amp; 0 &amp; -\frac{1}{2} &amp; 1 &amp; 45 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; -\frac{7}{2} &amp; 3 &amp; 1 &amp; 10 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(4R_1 + R_4\)</span> replaces <span class="math notranslate nohighlight">\(R_4\)</span> <span class="math notranslate nohighlight">\((4R_1 + R_4 \to R_4)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} 4R_1: &amp; 0 &amp; 4 &amp; 4 &amp; -4 &amp; 0 &amp; 40 \\ +\,R_4: &amp; 0 &amp; -4 &amp; 0 &amp; 6 &amp; 0 &amp; 180 \\ \hline \text{new } R_4: &amp; 0 &amp; 0 &amp; 4 &amp; 2 &amp; 0 &amp; 220 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 0 &amp; 10 \\[4pt] R_2 &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; 1 &amp; 0 &amp; 10 \\[4pt] R_3 &amp; 0 &amp; 0 &amp; -\frac{7}{2} &amp; 3 &amp; 1 &amp; 10 \\[4pt] \hline R_4 &amp; 0 &amp; 0 &amp; 4 &amp; 2 &amp; 0 &amp; 220 \end{array}\end{split}\]</div>
+<p>The last row gives <span class="math notranslate nohighlight">\(y_1 = 4\)</span>, <span class="math notranslate nohighlight">\(y_2 = 2\)</span> and <span class="math notranslate nohighlight">\(y_3 = 0\)</span>. The minimum is <span class="math notranslate nohighlight">\(w = 220\)</span>.</p>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(2(4) + 2(2) + 0 = 12\)</span>, <span class="math notranslate nohighlight">\(2(4) + 2 + 0 = 10\)</span>, and <span class="math notranslate nohighlight">\(40(4) + 30(2) + 60(0) = 220\)</span>.</p>
+<p><strong>Quick Check 2.</strong> In the final tableau of Example 7.6.4, what is the solution of the <em>dual</em> problem?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>Read it as in Section 7.4: <span class="math notranslate nohighlight">\(x_1 = 10\)</span>, <span class="math notranslate nohighlight">\(x_2 = 10\)</span>, and the maximum is 220.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Changing signs in the matrix.</strong> The matrix of Method 7.6.3 has the objective function with its own signs. The signs change only later, in the simplex tableau.</p>
+<p><strong>Reading <span class="math notranslate nohighlight">\(y\)</span> from the last column.</strong> The last column gives the dual solution, <span class="math notranslate nohighlight">\(x\)</span>. The <em>last row</em> gives <span class="math notranslate nohighlight">\(y\)</span>.</p>
+<p><strong>Reading <span class="math notranslate nohighlight">\(y\)</span> under the <span class="math notranslate nohighlight">\(x\)</span> columns.</strong> <span class="math notranslate nohighlight">\(y_1\)</span> is under <span class="math notranslate nohighlight">\(s_1\)</span> and <span class="math notranslate nohighlight">\(y_2\)</span> is under <span class="math notranslate nohighlight">\(s_2\)</span>.</p>
+<p><strong>Using this method with a <span class="math notranslate nohighlight">\(\le\)</span> constraint in the minimization problem.</strong> Then the problem is not in standard minimum form. Use Solver, or a graph when there are two variables.</p>
+<p><strong>Not checking.</strong> Put the <span class="math notranslate nohighlight">\(y\)</span> values in the original constraints. It takes a minute.</p>
+</div>
+</section>
+<section id="shadow-costs">
+<h2>7.6.5 Shadow costs<a class="headerlink" href="#shadow-costs" title="Link to this heading">#</a></h2>
+<p>The gardener’s dual has a variable for each nutrient: <span class="math notranslate nohighlight">\(x_1 = 3\)</span> for nitrogen and <span class="math notranslate nohighlight">\(x_2 = 3\)</span> for potash. The units are dollars for one pound.</p>
+<div class="admonition-definition-7-6-6-shadow-cost admonition">
+<p class="admonition-title">Definition 7.6.6 (Shadow cost)</p>
+<p>In a minimum cost problem, the solution of the dual gives the <strong>shadow cost</strong> of each requirement: the amount that the minimum cost grows when that requirement grows by one unit. This holds for small changes, as long as the same variables stay basic.</p>
+</div>
+<p>Together the shadow costs explain the whole bill:</p>
+<div class="math notranslate nohighlight">
+\[16 \text{ pounds} \times \$3 + 12 \text{ pounds} \times \$3 = \$48 + \$36 = \$84.\]</div>
+<p><strong>Example 7.6.5.</strong> The gardener now needs 18 pounds of nitrogen in place of 16. Predict the new minimum cost, and check it.</p>
+<p><em>Solution.</em> Two more pounds cost <span class="math notranslate nohighlight">\(2 \times \$3 = \$6\)</span> more, so we predict $90. <em>Check:</em> the lines <span class="math notranslate nohighlight">\(2y_1 + y_2 = 18\)</span> and <span class="math notranslate nohighlight">\(y_1 + y_2 = 12\)</span> meet at <span class="math notranslate nohighlight">\((6, 6)\)</span>, and <span class="math notranslate nohighlight">\(9(6) + 6(6) = 90\)</span>.</p>
+<p>This is the shadow price of Section 7.5, seen from the other side.</p>
+<p><strong>Quick Check 3.</strong> A shop sells pure nitrogen for $2.50 a pound. Should the gardener buy one pound?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p>Yes. A pound of nitrogen costs $3 inside the bags, so each pound bought for $2.50 saves 50 cents, for small amounts.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>7.6.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(range1,</span> <span class="pre">range2)</span></code></p></td>
+<td><p>multiplies matching cells, then adds; the ranges must have the same shape</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TRANSPOSE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=TRANSPOSE(matrix)</span></code></p></td>
+<td><p>turns rows into columns</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Transpose).</strong> In a new sheet type the matrix of Example 7.6.4 in <code class="docutils literal notranslate"><span class="pre">A1:D3</span></code>: <code class="docutils literal notranslate"><span class="pre">2,</span> <span class="pre">2,</span> <span class="pre">1,</span> <span class="pre">12</span></code>, then <code class="docutils literal notranslate"><span class="pre">2,</span> <span class="pre">1,</span> <span class="pre">4,</span> <span class="pre">10</span></code>, then <code class="docutils literal notranslate"><span class="pre">40,</span> <span class="pre">30,</span> <span class="pre">60,</span> <span class="pre">0</span></code>. Select <code class="docutils literal notranslate"><span class="pre">F1:H4</span></code>, type <code class="docutils literal notranslate"><span class="pre">=TRANSPOSE(A1:D3)</span></code> and press <strong>Ctrl+Shift+Enter</strong> (in Microsoft 365, just Enter). You should see the dual matrix, with <code class="docutils literal notranslate"><span class="pre">2,</span> <span class="pre">2,</span> <span class="pre">40</span></code> in the first row.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2	2	1	12		=A1	=A2	=A3
+2	1	4	10		=B1	=B2	=B3
+40	30	60	0		=C1	=C2	=C3
+					=D1	=D2	=D3
+</pre></div>
+</div>
+<p>This block copies each entry to its new place, so it works in every version of Excel. <code class="docutils literal notranslate"><span class="pre">=TRANSPOSE(A1:D3)</span></code> gives the same block.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Pivot).</strong> In a new sheet type <code class="docutils literal notranslate"><span class="pre">x1</span></code>, <code class="docutils literal notranslate"><span class="pre">x2</span></code>, <code class="docutils literal notranslate"><span class="pre">s1</span></code>, <code class="docutils literal notranslate"><span class="pre">s2</span></code>, <code class="docutils literal notranslate"><span class="pre">RHS</span></code> in <code class="docutils literal notranslate"><span class="pre">A1:E1</span></code>, and the first tableau of Example 7.6.3 in <code class="docutils literal notranslate"><span class="pre">A2:E4</span></code>.</p>
+<ol class="arabic simple">
+<li><p><em>Round 1</em>, pivot <code class="docutils literal notranslate"><span class="pre">A2</span></code>. In <code class="docutils literal notranslate"><span class="pre">A7</span></code> type <code class="docutils literal notranslate"><span class="pre">=A2/$A$2</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">E7</span></code>. In <code class="docutils literal notranslate"><span class="pre">A8</span></code> type <code class="docutils literal notranslate"><span class="pre">=A3-$A3*A$7</span></code>, fill right to <code class="docutils literal notranslate"><span class="pre">E8</span></code>, then down to <code class="docutils literal notranslate"><span class="pre">E9</span></code>.</p></li>
+<li><p><em>Round 2</em>, pivot <code class="docutils literal notranslate"><span class="pre">B8</span></code>. In <code class="docutils literal notranslate"><span class="pre">A13</span></code> type <code class="docutils literal notranslate"><span class="pre">=A8/$B$8</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">E13</span></code>. In <code class="docutils literal notranslate"><span class="pre">A12</span></code> type <code class="docutils literal notranslate"><span class="pre">=A7-$B7*A$13</span></code> and fill right. In <code class="docutils literal notranslate"><span class="pre">A14</span></code> type <code class="docutils literal notranslate"><span class="pre">=A9-$B9*A$13</span></code> and fill right.</p></li>
+</ol>
+<p>Row 14 shows <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">4,</span> <span class="pre">8,</span> <span class="pre">84</span></code>: the bags and the cost.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x1	x2	s1	s2	RHS
+2	1	1	0	9
+1	1	0	1	6
+-16	-12	0	0	0
+
+
+=A2/$A$2	=B2/$A$2	=C2/$A$2	=D2/$A$2	=E2/$A$2
+=A3-$A3*A$7	=B3-$A3*B$7	=C3-$A3*C$7	=D3-$A3*D$7	=E3-$A3*E$7
+=A4-$A4*A$7	=B4-$A4*B$7	=C4-$A4*C$7	=D4-$A4*D$7	=E4-$A4*E$7
+
+
+=A7-$B7*A$13	=B7-$B7*B$13	=C7-$B7*C$13	=D7-$B7*D$13	=E7-$B7*E$13
+=A8/$B$8	=B8/$B$8	=C8/$B$8	=D8/$B$8	=E8/$B$8
+=A9-$B9*A$13	=B9-$B9*B$13	=C9-$B9*C$13	=D9-$B9*D$13	=E9-$B9*E$13
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Solver, without the dual).</strong> Solver can minimize directly. In a new sheet put 0 in <code class="docutils literal notranslate"><span class="pre">B2</span></code> and <code class="docutils literal notranslate"><span class="pre">C2</span></code> for the bags. Type the costs 9 and 6 in <code class="docutils literal notranslate"><span class="pre">B3:C3</span></code>, nitrogen 2 and 1 in <code class="docutils literal notranslate"><span class="pre">B4:C4</span></code>, and potash 1 and 1 in <code class="docutils literal notranslate"><span class="pre">B5:C5</span></code>. In <code class="docutils literal notranslate"><span class="pre">D3</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B3:C3,$B$2:$C$2)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">D5</span></code>. Type the requirements 16 and 12 in <code class="docutils literal notranslate"><span class="pre">E4:E5</span></code>. In Solver set the objective <code class="docutils literal notranslate"><span class="pre">D3</span></code> to <strong>Min</strong>, change <code class="docutils literal notranslate"><span class="pre">B2:C2</span></code>, and add <code class="docutils literal notranslate"><span class="pre">D4:D5</span> <span class="pre">&gt;=</span> <span class="pre">E4:E5</span></code>. Choose <strong>Simplex LP</strong> and solve. You should see 4, 8 and 84.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fertilizer	Brand 1	Brand 2	Total	At least
+Bags	0	0
+Cost	9	6	=SUMPRODUCT(B3:C3,$B$2:$C$2)
+Nitrogen	2	1	=SUMPRODUCT(B4:C4,$B$2:$C$2)	16
+Potash	1	1	=SUMPRODUCT(B5:C5,$B$2:$C$2)	12
+</pre></div>
+</div>
+<p>The sheet is ready for Solver.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Two proofs of the same number).</strong> When Solver finishes Excel Example 3, choose the <strong>Sensitivity</strong> report. The <em>Shadow Price</em> column shows 3 and 3, the dual solution. In a blank cell of your sheet, next to the requirements, put 3 and 3 in <code class="docutils literal notranslate"><span class="pre">F4:F5</span></code> and type <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(E4:E5,F4:F5)</span></code>. It shows 84, the same as <code class="docutils literal notranslate"><span class="pre">D3</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Fertilizer	Brand 1	Brand 2	Total	At least	Shadow price
+Bags	4	8
+Cost	9	6	=SUMPRODUCT(B3:C3,$B$2:$C$2)
+Nitrogen	2	1	=SUMPRODUCT(B4:C4,$B$2:$C$2)	16	3
+Potash	1	1	=SUMPRODUCT(B5:C5,$B$2:$C$2)	12	3
+
+Cost from the shadow prices	=SUMPRODUCT(E4:E5,F4:F5)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Only one number from <code class="docutils literal notranslate"><span class="pre">TRANSPOSE</span></code></p></td>
+<td><p>One cell was selected in an older Excel</p></td>
+<td><p>Select the whole new shape first, then press Ctrl+Shift+Enter</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#VALUE!</span></code> from <code class="docutils literal notranslate"><span class="pre">TRANSPOSE</span></code></p></td>
+<td><p>Entered without Ctrl+Shift+Enter in an older Excel</p></td>
+<td><p>Enter it again with the three keys</p></td>
+</tr>
+<tr class="row-even"><td><p>Solver gives a cost of 0</p></td>
+<td><p>A constraint is missing, or it says <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code></p></td>
+<td><p>Requirements use <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Solver says the cells do not converge</p></td>
+<td><p><strong>Max</strong> is chosen in a cost problem</p></td>
+<td><p>Choose <strong>Min</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>The two numbers in Excel Example 4 are different</p></td>
+<td><p>A shadow price is next to the wrong requirement</p></td>
+<td><p>Keep the constraints in the same order</p></td>
+</tr>
+<tr class="row-odd"><td><p>You cannot change part of an array</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TRANSPOSE</span></code> fills a block</p></td>
+<td><p>Delete the whole block, then type again</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>7.6.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The calculator writes the transpose for you, and the row commands of Section 7.4 solve the dual. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The transpose).</strong> Enter the matrix of the gardener’s problem (Example 7.6.2) in <code class="docutils literal notranslate"><span class="pre">[A]</span></code>. It is 3 by 3, with the costs in the last row and 0 in the corner.</p>
+<ol class="arabic simple">
+<li><p>On the home screen press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>1</kbd> for <code class="docutils literal notranslate"><span class="pre">[A]</span></code>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd> <kbd>2</kbd> for the small <code class="docutils literal notranslate"><span class="pre">T</span></code>, and <kbd>enter</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The matrix of the dual problem" src="../_images/76-t.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The matrix of the dual problem</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Read the <em>rows</em> of the result. The dual is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 16x_1 + 12x_2 \\ \text{subject to} \quad 2x_1 + x_2 &amp;\le 9 \\ x_1 + x_2 &amp;\le 6. \end{aligned}\end{split}\]</div>
+<p><strong>TI-84 Example 2 (Solve the dual).</strong> Enter the initial tableau of Example 7.6.3 in <code class="docutils literal notranslate"><span class="pre">[B]</span></code>: 3 rows and 5 columns.</p>
+<p><em>Round 1.</em> The pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*row(1/2,[B],1)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(-1,Ans,1,2)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(16,Ans,1,3)</span></code></p></li>
+</ol>
+<p><em>Round 2.</em> The pivot is the <span class="math notranslate nohighlight">\(\frac12\)</span> in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*row(2,Ans,2)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(-1/2,Ans,2,1)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(4,Ans,2,3)</span></code></p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The end of round 1" src="../_images/76-r1.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The end of round 2" src="../_images/76-r2.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The end of round 1</p></td>
+<td class="text-center"><p>The end of round 2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Read the answer of the <em>minimization</em> problem in the last row, under <span class="math notranslate nohighlight">\(s_1\)</span> and <span class="math notranslate nohighlight">\(s_2\)</span>: <span class="math notranslate nohighlight">\(y_1 = 4\)</span>, <span class="math notranslate nohighlight">\(y_2 = 8\)</span>, and <span class="math notranslate nohighlight">\(w = 84\)</span>.</p>
+<p><strong>TI-84 Example 3 (Check).</strong> Put the numbers in the first problem. Nitrogen: <code class="docutils literal notranslate"><span class="pre">2*4+8</span></code> is 16. Potash: <code class="docutils literal notranslate"><span class="pre">4+8</span></code> is 12. Cost: <code class="docutils literal notranslate"><span class="pre">9*4+6*8</span></code> is 84. Both requirements are met, and the cost agrees with the tableau.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The check fails, but the tableau looks right</p></td>
+<td><p>You read the last column, which has the <span class="math notranslate nohighlight">\(x\)</span>-values of the dual</p></td>
+<td><p>Read the last <em>row</em>, under the slack variables</p></td>
+</tr>
+<tr class="row-odd"><td><p>The dual has the wrong size</p></td>
+<td><p>The matrix was entered without the cost row</p></td>
+<td><p>Use one row for each constraint, and one more for the costs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DATA</span> <span class="pre">TYPE</span></code></p></td>
+<td><p><strong>Ans</strong> holds a number from another calculation</p></td>
+<td><p>Start the round again from <code class="docutils literal notranslate"><span class="pre">[B]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>All indicators are positive at the start</p></td>
+<td><p>The signs of the last row were not changed</p></td>
+<td><p>Enter <span class="math notranslate nohighlight">\(-16\)</span> and <span class="math notranslate nohighlight">\(-12\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Use the transpose to write the dual of Quick Check 1:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 5y_1 + 9y_2 \\ \text{subject to} \quad y_1 + y_2 &amp;\ge 20 \\ y_1 + 3y_2 &amp;\ge 30. \end{aligned}\end{split}\]</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>Enter the rows <span class="math notranslate nohighlight">\(1, 1, 20\)</span>; <span class="math notranslate nohighlight">\(1, 3, 30\)</span>; <span class="math notranslate nohighlight">\(5, 9, 0\)</span>. The transpose has the rows <span class="math notranslate nohighlight">\(1, 1, 5\)</span>; <span class="math notranslate nohighlight">\(1, 3, 9\)</span>; <span class="math notranslate nohighlight">\(20, 30, 0\)</span>. So the dual is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 20x_1 + 30x_2 \\ \text{subject to} \quad x_1 + x_2 &amp;\le 5 \\ x_1 + 3x_2 &amp;\le 9 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-the-price-of-a-calorie">
+<h2>7.6.8 Explore real data: the price of a calorie<a class="headerlink" href="#explore-real-data-the-price-of-a-calorie" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="Cooked rice mixed with black beans" src="../_images/kongbap.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 31 </span><span class="caption-text">Rice cooked with black beans. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Kongbap_%28rice_with_beans%29_rice_cooker_ivps5009.jpg">InvisPerson5009</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>In Section 7.3 you found the cheapest day of rice and beans. The prices are U.S. averages for November 2026, and the nutrients are for 100 grams of dry food.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Enriched white rice, <span class="math notranslate nohighlight">\(y_1\)</span></p></th>
+<th class="head"><p>Black beans, <span class="math notranslate nohighlight">\(y_2\)</span></p></th>
+<th class="head"><p>One day</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Energy (calories)</p></td>
+<td><p>365</p></td>
+<td><p>341</p></td>
+<td><p>at least 2,000</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fiber (grams)</p></td>
+<td><p>1.3</p></td>
+<td><p>15.5</p></td>
+<td><p>at least 28</p></td>
+</tr>
+<tr class="row-even"><td><p>Protein (grams)</p></td>
+<td><p>7.13</p></td>
+<td><p>21.6</p></td>
+<td><p>at least 50</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cost (dollars)</p></td>
+<td><p>0.2458</p></td>
+<td><p>0.3560</p></td>
+<td><p>minimize</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The dual has one variable for each nutrient:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 2000x_1 + 28x_2 + 50x_3 \\ \text{subject to} \quad 365x_1 + 1.3x_2 + 7.13x_3 &amp;\le 0.2458 \\ 341x_1 + 15.5x_2 + 21.6x_3 &amp;\le 0.3560 \\ x_1 \ge 0, \quad x_2 \ge 0, \quad x_3 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(x_1\)</span> is a price for one calorie, <span class="math notranslate nohighlight">\(x_2\)</span> a price for one gram of fiber, and <span class="math notranslate nohighlight">\(x_3\)</span> a price for one gram of protein. The constraints say that no food may be worth more than it costs.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/03fdaa9eaef8508a5430ff08775e4621/section_7_6_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_7_6_data.xlsx</span></code></a>. On the <code class="docutils literal notranslate"><span class="pre">Dual</span></code> sheet the coefficients of <span class="math notranslate nohighlight">\(x_1\)</span>, <span class="math notranslate nohighlight">\(x_2\)</span> and <span class="math notranslate nohighlight">\(x_3\)</span> are in columns B to D. The objective is in row 2, rice in row 3 and beans in row 4. The costs are in column E.</p>
+<ol class="arabic simple">
+<li><p>Put 0 in <code class="docutils literal notranslate"><span class="pre">B6:D6</span></code> for the three prices.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">F2</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B2:D2,$B$6:$D$6)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">F4</span></code>.</p></li>
+<li><p>Maximize <code class="docutils literal notranslate"><span class="pre">F2</span></code> with Solver by changing <code class="docutils literal notranslate"><span class="pre">B6:D6</span></code>, with <code class="docutils literal notranslate"><span class="pre">F3:F4</span> <span class="pre">&lt;=</span> <span class="pre">E3:E4</span></code> and <strong>Simplex LP</strong>.</p></li>
+<li><p>Compare the maximum with the cost that you found in Section 7.3.</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the prices, all starting at 0</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A6</span></code> in the <code class="docutils literal notranslate"><span class="pre">Dual</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>price	0	0	0
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the totals</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">F1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Dual</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>total
+=SUMPRODUCT(B2:D2,$B$6:$D$6)
+=SUMPRODUCT(B3:D3,$B$6:$D$6)
+=SUMPRODUCT(B4:D4,$B$6:$D$6)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Shadow cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>100 calories</p></td>
+<td><p>$0.0642</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 gram of fiber</p></td>
+<td><p>$0.0088</p></td>
+</tr>
+<tr class="row-even"><td><p>1 gram of protein</p></td>
+<td><p>$0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The maximum is $1.53, the same as the minimum cost in Section 7.3. The final tableau of the dual also gives the food: about 411 grams of rice and 146 grams of beans.</p>
+<p>Calories make up $1.28 of the cost, and fiber makes up $0.25. Protein costs nothing extra, because a plan with enough calories and fiber already has more protein than it needs. A requirement with something left over has a shadow cost of 0.</p>
+</div>
+<p><strong>What the model leaves out.</strong> These shadow costs are true only for a diet of two foods with these prices. With more foods, the calories could be cheaper. This example is not nutrition advice.</p>
+<p><em>Data sources:</em> U.S. Bureau of Labor Statistics, Average Price Data, U.S. city average, November 2026, from FRED: <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000701312">rice</a> and <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000714233">dried beans, any type</a>. U.S. Department of Agriculture, FoodData Central, SR Legacy: <a class="reference external" href="https://fdc.nal.usda.gov/food-details/168877/nutrients">rice, white, long-grain, raw, enriched</a> and <a class="reference external" href="https://fdc.nal.usda.gov/food-details/173734/nutrients">black beans, raw</a>. U.S. Food and Drug Administration, <a class="reference external" href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels">Daily Value on the Nutrition and Supplement Facts Labels</a>. All accessed December 28, 2026. The 2,000 calories are our own round number.</p>
+</section>
+<section id="exercises">
+<h2>7.6.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Find the transpose of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 3 &amp; -1 \\ 0 &amp; 6 \\ 2 &amp; 8 \end{bmatrix}.\end{split}\]</div>
+</li>
+<li><p>A minimization problem has 4 variables and 2 constraints. How many variables and how many constraints does its dual have?</p></li>
+<li><p>The maximum of a dual problem is 57. What is the minimum of the original problem?</p></li>
+<li><p>A final tableau for a dual has the last row <span class="math notranslate nohighlight">\(0, 0, 6, 0, 2, 90\)</span> under <span class="math notranslate nohighlight">\(x_1, x_2, s_1, s_2, s_3\)</span> and the constant. Read the solution of the minimization problem.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<p>In Exercises 5 to 9, every variable is nonnegative.</p>
+<ol class="arabic" start="5">
+<li><p>Write the dual.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 9y_1 + 5y_2 \\ \text{subject to} \quad y_1 + y_2 &amp;\ge 4 \\ 3y_1 + y_2 &amp;\ge 6. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Solve Exercise 5 with the simplex method.</p></li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 8y_1 + 9y_2 \\ \text{subject to} \quad 2y_1 + y_2 &amp;\ge 12 \\ y_1 + 3y_2 &amp;\ge 16. \end{aligned}\end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 3y_1 + 4y_2 \\ \text{subject to} \quad 3y_1 + y_2 &amp;\ge 9 \\ y_1 + 2y_2 &amp;\ge 8. \end{aligned}\end{split}\]</div>
+<p>(Section 7.2, Exercise 7, solved it with a graph.)</p>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 70y_1 + 30y_2 + 50y_3 \\ \text{subject to} \quad 2y_1 + y_2 + 2y_3 &amp;\ge 8 \\ y_1 + 2y_2 + 2y_3 &amp;\ge 12. \end{aligned}\end{split}\]</div>
+</li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="10">
+<li><p>A charity rents vans and trucks for one day. A van costs $50 and carries 1 ton of food and 1 pallet of water. A truck costs $90 and carries 1 ton of food and 3 pallets of water. The charity must move at least 20 tons of food and 30 pallets of water. Find the cheapest plan with the dual.</p></li>
+<li><p>In Exercise 10, what is the shadow cost of a ton of food and of a pallet of water? Predict the cost if the charity must move 32 pallets, and check the plan.</p></li>
+<li><p>In Exercise 10, a driver offers to carry one pallet of water for $15. Is that a good offer?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Find the mistake.</strong> “The final tableau of the dual has <span class="math notranslate nohighlight">\(x_1 = 3\)</span> and <span class="math notranslate nohighlight">\(x_2 = 3\)</span> in the last column, so the gardener buys 3 bags of each brand.”</p></li>
+<li><p><strong>True or false?</strong> Every feasible point of the dual gives a value of <span class="math notranslate nohighlight">\(z\)</span> that is at most the minimum of <span class="math notranslate nohighlight">\(w\)</span>.</p></li>
+<li><p>A minimization problem has 2 constraints and 6 variables. Explain why the dual is easier to draw.</p></li>
+<li><p>Compare Exercise 9 with the print shop in Example 7.5.2. What do you notice?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p><strong>Check your work.</strong> Solve Exercises 7 and 9 directly with Solver, using <strong>Min</strong>.</p></li>
+<li><p><strong>Transpose twice.</strong> Use <code class="docutils literal notranslate"><span class="pre">TRANSPOSE</span></code> on the answer of Excel Example 1. What do you get? What does this say about the dual of the dual?</p></li>
+<li><p><strong>Pivot sheet.</strong> Use the sheet of Excel Example 2 for Exercise 7. Where are the pivots?</p></li>
+<li><p><strong>A lower bound.</strong> For the gardener, put <span class="math notranslate nohighlight">\(x_1 = 2\)</span> and <span class="math notranslate nohighlight">\(x_2 = 4\)</span> in the dual. Is it feasible? What does the value of <span class="math notranslate nohighlight">\(z\)</span> tell you about the cost of <em>any</em> plan?</p></li>
+<li><p><strong>Real data.</strong> In the <code class="docutils literal notranslate"><span class="pre">Dual</span></code> sheet, change 2,000 calories to 2,100. How much does the maximum change? Compare it with the shadow cost.</p></li>
+<li><p><strong>Real data.</strong> Change the fiber requirement to 38 grams. What happens to the maximum?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="23">
+<li><p>Show that if <span class="math notranslate nohighlight">\((y_1, y_2)\)</span> is feasible for the gardener’s problem and <span class="math notranslate nohighlight">\((x_1, x_2)\)</span> is feasible for its dual, then <span class="math notranslate nohighlight">\(9y_1 + 6y_2 \ge 16x_1 + 12x_2\)</span>.</p></li>
+<li><p>In the gardener’s problem, how much nitrogen can be required before the shadow cost of $3 stops being true? Use the corner where the two lines meet.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic">
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 3 &amp; 0 &amp; 2 \\ -1 &amp; 6 &amp; 8 \end{bmatrix}\end{split}\]</div>
+</li>
+<li><p>2 variables and 4 constraints.</p></li>
+<li><p>The minimum is 57.</p></li>
+<li><p><span class="math notranslate nohighlight">\(y_1 = 6\)</span>, <span class="math notranslate nohighlight">\(y_2 = 0\)</span>, <span class="math notranslate nohighlight">\(y_3 = 2\)</span>, and the minimum is 90.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 4x_1 + 6x_2 \\ \text{subject to} \quad x_1 + 3x_2 &amp;\le 9 \\ x_1 + x_2 &amp;\le 5 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><strong>6.</strong> The first pivot is the 3 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column. The second is the <span class="math notranslate nohighlight">\(\frac23\)</span> in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 0 &amp; 1 &amp; \frac{1}{2} &amp; -\frac{1}{2} &amp; 2 \\[4pt] R_2 &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; \frac{3}{2} &amp; 3 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 1 &amp; 3 &amp; 24 \end{array}\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(y_1 = 1\)</span>, <span class="math notranslate nohighlight">\(y_2 = 3\)</span>, and the minimum is 24. <em>Check:</em> <span class="math notranslate nohighlight">\(1 + 3 = 4\)</span> and <span class="math notranslate nohighlight">\(3(1) + 3 = 6\)</span>.</p>
+<p><strong>7.</strong> The dual is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 12x_1 + 16x_2 \\ \text{subject to} \quad 2x_1 + x_2 &amp;\le 8 \\ x_1 + 3x_2 &amp;\le 9. \end{aligned}\end{split}\]</div>
+<p>The first pivot is the 3 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column. The second is the <span class="math notranslate nohighlight">\(\frac53\)</span> in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; \frac{3}{5} &amp; -\frac{1}{5} &amp; 3 \\[4pt] R_2 &amp; 0 &amp; 1 &amp; -\frac{1}{5} &amp; \frac{2}{5} &amp; 2 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 4 &amp; 4 &amp; 68 \end{array}\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(y_1 = 4\)</span>, <span class="math notranslate nohighlight">\(y_2 = 4\)</span>, and the minimum is 68.</p>
+<p><strong>8.</strong> The dual is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 9x_1 + 8x_2 \\ \text{subject to} \quad 3x_1 + x_2 &amp;\le 3 \\ x_1 + 2x_2 &amp;\le 4. \end{aligned}\end{split}\]</div>
+<p>The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; \frac{2}{5} &amp; -\frac{1}{5} &amp; \frac{2}{5} \\[4pt] R_2 &amp; 0 &amp; 1 &amp; -\frac{1}{5} &amp; \frac{3}{5} &amp; \frac{9}{5} \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 2 &amp; 3 &amp; 18 \end{array}\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(y_1 = 2\)</span>, <span class="math notranslate nohighlight">\(y_2 = 3\)</span>, and the minimum is 18, as in Section 7.2.</p>
+<p><strong>9.</strong> The dual is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 8x_1 + 12x_2 \\ \text{subject to} \quad 2x_1 + x_2 &amp;\le 70 \\ x_1 + 2x_2 &amp;\le 30 \\ 2x_1 + 2x_2 &amp;\le 50. \end{aligned}\end{split}\]</div>
+<p>The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; -\frac{3}{2} &amp; 25 \\[4pt] R_2 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 5 \\[4pt] R_3 &amp; 1 &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \\[4pt] \hline R_4 &amp; 0 &amp; 0 &amp; 0 &amp; 4 &amp; 2 &amp; 220 \end{array}\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(y_1 = 0\)</span>, <span class="math notranslate nohighlight">\(y_2 = 4\)</span>, <span class="math notranslate nohighlight">\(y_3 = 2\)</span>, and the minimum is 220.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>10.</strong> Measure the cost in tens of dollars.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad w &amp;= 5y_1 + 9y_2 \\ \text{subject to} \quad y_1 + y_2 &amp;\ge 20 \\ y_1 + 3y_2 &amp;\ge 30. \end{aligned}\end{split}\]</div>
+<p>The dual is in Quick Check 1. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; \frac{3}{2} &amp; -\frac{1}{2} &amp; 3 \\[4pt] R_2 &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; \frac{1}{2} &amp; 2 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 15 &amp; 5 &amp; 120 \end{array}\end{split}\]</div>
+<p>Rent 15 vans and 5 trucks. The cost is 120 tens of dollars, which is $1,200.</p>
+<p><strong>11.</strong> The dual solution is <span class="math notranslate nohighlight">\(x_1 = 3\)</span> and <span class="math notranslate nohighlight">\(x_2 = 2\)</span>, in tens of dollars. A ton of food costs $30 and a pallet of water costs $20. For 32 pallets we predict <span class="math notranslate nohighlight">\(1200 + 2(20) = \$1{,}240\)</span>. The lines <span class="math notranslate nohighlight">\(y_1 + y_2 = 20\)</span> and <span class="math notranslate nohighlight">\(y_1 + 3y_2 = 32\)</span> meet at <span class="math notranslate nohighlight">\((14, 6)\)</span>, and <span class="math notranslate nohighlight">\(50(14) + 90(6) = 1240\)</span>.</p>
+<p><strong>12.</strong> Yes. A pallet costs $20 in the charity’s plan, so the offer saves $5, as an average for a small change. (Vans and trucks must be whole numbers, so check the real plan too.)</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> The last column gives the dual solution: $3 for each pound of nutrient. The bags are in the last row, under <span class="math notranslate nohighlight">\(s_1\)</span> and <span class="math notranslate nohighlight">\(s_2\)</span>: 4 and 8.</p>
+<p><strong>14.</strong> True. The maximum of <span class="math notranslate nohighlight">\(z\)</span> equals the minimum of <span class="math notranslate nohighlight">\(w\)</span>, and every other feasible value of <span class="math notranslate nohighlight">\(z\)</span> is at most the maximum.</p>
+<p><strong>15.</strong> The dual has 2 variables and 6 constraints. A problem with 2 variables can be drawn in the plane, and one with 6 variables cannot.</p>
+<p><strong>16.</strong> The dual of Exercise 9 is the print shop’s problem. Its solution, 0, 4 and 2, gives the shadow prices of printing, design and packing.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>17.</strong> Exercise 7 gives 4, 4 and 68. Exercise 9 gives 0, 4, 2 and 220.</p>
+<p><strong>18.</strong> You get the original matrix. The transpose of the transpose is the original, so the dual of the dual is the original problem.</p>
+<p><strong>19.</strong> The first pivot is <code class="docutils literal notranslate"><span class="pre">B3</span></code>. The second is <code class="docutils literal notranslate"><span class="pre">A7</span></code>.</p>
+<p><strong>20.</strong> Yes: <span class="math notranslate nohighlight">\(2(2) + 4 = 8 \le 9\)</span> and <span class="math notranslate nohighlight">\(2 + 4 = 6 \le 6\)</span>. It gives <span class="math notranslate nohighlight">\(z = 16(2) + 12(4) = 80\)</span>. So no plan can cost less than $80. The best plan costs $84.</p>
+<p><strong>21.</strong> It grows by about $0.064, which is 100 times the shadow cost of one calorie.</p>
+<p><strong>22.</strong> It grows by about $0.088, to $1.62. Ten more grams of fiber cost about 9 cents.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> From the dual, <span class="math notranslate nohighlight">\(9 \ge 2x_1 + x_2\)</span> and <span class="math notranslate nohighlight">\(6 \ge x_1 + x_2\)</span>. The numbers <span class="math notranslate nohighlight">\(y_1\)</span> and <span class="math notranslate nohighlight">\(y_2\)</span> are nonnegative, so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 9y_1 + 6y_2 &amp;\ge (2x_1 + x_2)y_1 + (x_1 + x_2)y_2 \\ &amp;= x_1(2y_1 + y_2) + x_2(y_1 + y_2) \ge 16x_1 + 12x_2. \end{aligned}\end{split}\]</div>
+<p>The last step uses the gardener’s constraints and <span class="math notranslate nohighlight">\(x_1, x_2 \ge 0\)</span>.</p>
+<p><strong>24.</strong> Let <span class="math notranslate nohighlight">\(N\)</span> be the nitrogen. The lines <span class="math notranslate nohighlight">\(2y_1 + y_2 = N\)</span> and <span class="math notranslate nohighlight">\(y_1 + y_2 = 12\)</span> meet at <span class="math notranslate nohighlight">\(y_1 = N - 12\)</span> and <span class="math notranslate nohighlight">\(y_2 = 24 - N\)</span>. Both must be nonnegative, so <span class="math notranslate nohighlight">\(12 \le N \le 24\)</span>. Above 24 pounds, only Brand A is used, and a pound of nitrogen costs <span class="math notranslate nohighlight">\(9 \div 2 = \$4.50\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.6.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A minimization problem in <strong>standard minimum form</strong> has a <strong>dual</strong>, which is a maximization problem in standard maximum form. Write the matrix of the problem and transpose it to get the dual. The <strong>theorem of duality</strong> says that the minimum and the maximum are equal. Solve the dual with the simplex method, and read <span class="math notranslate nohighlight">\(y_1, y_2, \ldots\)</span> from the last row, under the slack columns. The dual solution gives the <strong>shadow cost</strong> of each requirement.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>How can a maximization problem answer a question about the lowest cost?</em> Use the words <strong>transpose</strong>, <strong>dual</strong> and <strong>last row</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> This section completes linear programming. Chapter 8 starts with sets and counting, and then uses them to measure chance.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 7.6 (The Simplex Method: Duality and Minimization).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="05-maximization-applications.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7.5 Maximization Applications</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch08/00-overview-module-7.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 8 · Sets and Probability</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-transpose-of-a-matrix">7.6.1 The transpose of a matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-dual-problem">7.6.2 The dual problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-theorem-of-duality">7.6.3 The theorem of duality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-a-minimization-problem">7.6.4 Solving a minimization problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shadow-costs">7.6.5 Shadow costs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.6.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.6.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-the-price-of-a-calorie">7.6.8 Explore real data: the price of a calorie</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.6.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.6.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
