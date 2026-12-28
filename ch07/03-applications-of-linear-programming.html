@@ -1,0 +1,1386 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.3 Applications of Linear Programming &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/03-applications-of-linear-programming';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 7 · The Simplex Method" href="00-overview-module-6.html" />
+    <link rel="prev" title="7.2 Linear Programming: The Graphical Method" href="02-the-graphical-method.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-5.html">Chapter 7 · Linear Programming</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.3 Applications of Linear Programming</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-story-to-a-model">7.3.1 From a story to a model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#business-space-and-money">7.3.2 Business: space and money</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#health-the-lowest-cost">7.3.3 Health: the lowest cost</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finance-the-lowest-risk">7.3.4 Finance: the lowest risk</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-answer-must-be-a-whole-number">7.3.5 When the answer must be a whole number</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.3.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.3.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-rice-and-beans">7.3.8 Explore real data: rice and beans</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.3.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="applications-of-linear-programming">
+<h1>7.3 Applications of Linear Programming<a class="headerlink" href="#applications-of-linear-programming" title="Link to this heading">#</a></h1>
+<p>What is the cheapest way to eat for a day? Suppose you have only rice and beans. Rice is the cheaper source of energy. Beans cost more, but they have far more fiber. Too much of either one costs extra, and the best plan is a mix. In this section you turn stories like this one into linear programming problems. Real prices and real food data are waiting in Section 7.3.8.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A plate with rice and black beans, eggs and plantain, next to a cup of coffee" src="../_images/pinto.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Gallo pinto, a Costa Rican breakfast of rice and black beans. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:CRI_07_2018_0120.jpg">Mariordo (Mario Roberto Durán Ortiz)</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.3.1 From a story to a model</p></li>
+<li><p>7.3.2 Business: space and money</p></li>
+<li><p>7.3.3 Health: the lowest cost</p></li>
+<li><p>7.3.4 Finance: the lowest risk</p></li>
+<li><p>7.3.5 When the answer must be a whole number</p></li>
+<li><p>7.3.6 Use Excel</p></li>
+<li><p>7.3.7 Use the TI-84 calculator</p></li>
+<li><p>7.3.8 Explore real data: rice and beans</p></li>
+<li><p>7.3.9 Exercises</p></li>
+<li><p>7.3.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>how a story gives an objective function and constraints;</p></li>
+<li><p>why “at most” problems are usually bounded and “at least” problems usually are not;</p></li>
+<li><p>that a model is a simplification, and what it leaves out matters.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>organize the facts in a summary chart;</p></li>
+<li><p>write and solve a complete model from business, health or finance;</p></li>
+<li><p>interpret the best corner in the words of the problem;</p></li>
+<li><p>decide what to do when the best corner is not a whole number;</p></li>
+<li><p>build the model in Excel and change its limits.</p></li>
+</ul>
+</div>
+<section id="from-a-story-to-a-model">
+<h2>7.3.1 From a story to a model<a class="headerlink" href="#from-a-story-to-a-model" title="Link to this heading">#</a></h2>
+<div class="admonition-method-7-3-1-building-the-model admonition">
+<p class="admonition-title">Method 7.3.1 (Building the model)</p>
+<ol class="arabic simple">
+<li><p><strong>Name the unknowns</strong>, with units. Ask: what can I choose?</p></li>
+<li><p><strong>Make a summary chart.</strong> Use one column for each unknown and one row for each limit.</p></li>
+<li><p><strong>Read each row</strong> as an inequality. Limits you cannot pass are <span class="math notranslate nohighlight">\(\le\)</span>. Requirements are <span class="math notranslate nohighlight">\(\ge\)</span>.</p></li>
+<li><p><strong>Write the objective function.</strong> Ask: what should be large, or small?</p></li>
+<li><p><strong>Add</strong> <span class="math notranslate nohighlight">\(x \ge 0\)</span> and <span class="math notranslate nohighlight">\(y \ge 0\)</span> if the amounts cannot be negative.</p></li>
+<li><p><strong>Solve</strong> with the graphical method, and answer in a sentence.</p></li>
+</ol>
+</div>
+<p>Some conditions compare the two unknowns. Write them in words first.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Words</p></th>
+<th class="head"><p>Inequality</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>There are at least twice as many <span class="math notranslate nohighlight">\(x\)</span> as <span class="math notranslate nohighlight">\(y\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x \ge 2y\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>There are no more <span class="math notranslate nohighlight">\(y\)</span> than <span class="math notranslate nohighlight">\(x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(y \le x\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>At least a third of the total is <span class="math notranslate nohighlight">\(x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x \ge \frac13(x + y)\)</span>, or <span class="math notranslate nohighlight">\(2x \ge y\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Quick Check 1.</strong> A mix must have at least 3 times as many pounds of peanuts, <span class="math notranslate nohighlight">\(p\)</span>, as cashews, <span class="math notranslate nohighlight">\(c\)</span>. Write the inequality.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(p \ge 3c\)</span>. Test it: 30 pounds of peanuts and 10 of cashews is just enough.</p>
+</div>
+</section>
+<section id="business-space-and-money">
+<h2>7.3.2 Business: space and money<a class="headerlink" href="#business-space-and-money" title="Link to this heading">#</a></h2>
+<p><strong>Example 7.3.1 (Planning a dinner).</strong> A club rents tables for a dinner. A round table costs $10 and needs 100 square feet. A long table costs $15 and needs 60 square feet. Each seats 8 people. The club has $300 for tables, and the room has 2,100 square feet for them. How many of each kind give the most seats?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> be the number of round tables and <span class="math notranslate nohighlight">\(y\)</span> the number of long tables.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Round, <span class="math notranslate nohighlight">\(x\)</span></p></th>
+<th class="head"><p>Long, <span class="math notranslate nohighlight">\(y\)</span></p></th>
+<th class="head"><p>Limit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Cost (dollars)</p></td>
+<td><p>10</p></td>
+<td><p>15</p></td>
+<td><p>300</p></td>
+</tr>
+<tr class="row-odd"><td><p>Space (square feet)</p></td>
+<td><p>100</p></td>
+<td><p>60</p></td>
+<td><p>2,100</p></td>
+</tr>
+<tr class="row-even"><td><p>Seats</p></td>
+<td><p>8</p></td>
+<td><p>8</p></td>
+<td><p>maximize</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 8x + 8y \\ \text{subject to} \quad 10x + 15y &amp;\le 300 \\ 100x + 60y &amp;\le 2100 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Solve for <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;\le -\frac23x + 20 \\[4pt] y &amp;\le -\frac53x + 35. \end{aligned}\end{split}\]</div>
+<p>The lines cross where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} -\frac23x + 20 &amp;= -\frac53x + 35, \\[4pt] x &amp;= 15, \\[4pt] y &amp;= 10. \end{aligned}\end{split}\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Corner point</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z = 8x + 8y\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, 0)\)</span></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((21, 0)\)</span></p></td>
+<td><p>168</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((15, 10)\)</span></p></td>
+<td><p><strong>200</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((0, 20)\)</span></p></td>
+<td><p>160</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The club should rent 15 round and 10 long tables. It can seat 200 people.</p>
+<p><em>Check:</em> the cost is <span class="math notranslate nohighlight">\(150 + 150 = \$300\)</span>, and the space is <span class="math notranslate nohighlight">\(1500 + 600 = 2100\)</span> square feet.</p>
+<p><img alt="Left, the feasible region for the dinner with corners (0, 0), (21, 0), (15, 10) and (0, 20). Right, the unbounded region for the shelter food with corners (0, 12), (6, 3) and (12, 0)" src="../_images/fig_7_7_business_health.png" /></p>
+<p><em>Figure 7.7. Left: Example 7.3.1, “at most” limits and a bounded region. Right: Example 7.3.2, “at least” requirements and an unbounded region.</em></p>
+</section>
+<section id="health-the-lowest-cost">
+<h2>7.3.3 Health: the lowest cost<a class="headerlink" href="#health-the-lowest-cost" title="Link to this heading">#</a></h2>
+<p><strong>Example 7.3.2 (Feeding a dog).</strong> An animal shelter mixes two foods for a large dog. The mix must have at least 240 grams of protein and at least 120 grams of fat a day. A cup of Food A has 30 grams of protein and 10 of fat, and costs $0.50. A cup of Food B has 20 grams of protein and 20 of fat, and costs $0.40. What mix costs the least?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> be the cups of Food A and <span class="math notranslate nohighlight">\(y\)</span> the cups of Food B.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Food A, <span class="math notranslate nohighlight">\(x\)</span></p></th>
+<th class="head"><p>Food B, <span class="math notranslate nohighlight">\(y\)</span></p></th>
+<th class="head"><p>Requirement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Protein (grams)</p></td>
+<td><p>30</p></td>
+<td><p>20</p></td>
+<td><p>at least 240</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fat (grams)</p></td>
+<td><p>10</p></td>
+<td><p>20</p></td>
+<td><p>at least 120</p></td>
+</tr>
+<tr class="row-even"><td><p>Cost (dollars)</p></td>
+<td><p>0.50</p></td>
+<td><p>0.40</p></td>
+<td><p>minimize</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 0.50x + 0.40y \\ \text{subject to} \quad 30x + 20y &amp;\ge 240 \\ 10x + 20y &amp;\ge 120 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Subtract the second boundary equation from the first: <span class="math notranslate nohighlight">\(20x = 120\)</span>, so <span class="math notranslate nohighlight">\(x = 6\)</span> and <span class="math notranslate nohighlight">\(y = 3\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Corner point</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z = 0.50x + 0.40y\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, 12)\)</span></p></td>
+<td><p>4.80</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((6, 3)\)</span></p></td>
+<td><p><strong>4.20</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((12, 0)\)</span></p></td>
+<td><p>6.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The region is unbounded, and both costs are positive, so there is a minimum (Property 7.2.5). The cheapest mix is 6 cups of Food A and 3 cups of Food B, for $4.20 a day. There is no maximum cost, because the shelter could always buy more food.</p>
+<p>The numbers in this example are made up for easy arithmetic.</p>
+</section>
+<section id="finance-the-lowest-risk">
+<h2>7.3.4 Finance: the lowest risk<a class="headerlink" href="#finance-the-lowest-risk" title="Link to this heading">#</a></h2>
+<p>The value of an investment goes up and down. One measure of how much is the <strong>standard deviation</strong> of its returns. A larger number means bigger swings, so people use it as a measure of <strong>risk</strong>. You do not need to calculate it here. The number is given.</p>
+<p><strong>Example 7.3.3.</strong> You have up to $12,000 to invest in two funds, and you want an expected return of at least $780 in a year. How should you divide the money to keep the total risk low?</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Bond fund</p></th>
+<th class="head"><p>Stock fund</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Expected return on $1,000</p></td>
+<td><p>$40</p></td>
+<td><p>$90</p></td>
+</tr>
+<tr class="row-odd"><td><p>Risk points on $1,000</p></td>
+<td><p>2</p></td>
+<td><p>6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> be the <em>thousands</em> of dollars in the bond fund and the stock fund.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 2x + 6y \\ \text{subject to} \quad x + y &amp;\le 12 \\ 40x + 90y &amp;\ge 780 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Put <span class="math notranslate nohighlight">\(x = 12 - y\)</span> in the return equation:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 480 - 40y + 90y &amp;= 780 \\ y &amp;= 6 \\ x &amp;= 6. \end{aligned}\end{split}\]</div>
+<p>The other corners are on the <span class="math notranslate nohighlight">\(y\)</span>-axis, at <span class="math notranslate nohighlight">\((0, 12)\)</span> and at <span class="math notranslate nohighlight">\((0, \frac{26}{3})\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Corner point</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z = 2x + 6y\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, \frac{26}{3})\)</span></p></td>
+<td><p>52</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((0, 12)\)</span></p></td>
+<td><p>72</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((6, 6)\)</span></p></td>
+<td><p><strong>48</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Put $6,000 in each fund. The bond fund is safer, but bonds alone would return only <span class="math notranslate nohighlight">\(40(12) = \$480\)</span>. You need some of the riskier fund to reach the goal.</p>
+<p><strong>Be careful with this model.</strong> Adding the risk of two investments treats them as if they always rise and fall together. Real funds often do not, and then the risk of a mix is less than the sum. The returns are assumed too, and nobody can promise them. This is a mathematics example and not investment advice.</p>
+<p><strong>Quick Check 2.</strong> In Example 7.3.3, which constraints does the best plan meet exactly, with nothing to spare?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>Both the budget and the return. The point <span class="math notranslate nohighlight">\((6, 6)\)</span> is on both boundary lines: <span class="math notranslate nohighlight">\(6 + 6 = 12\)</span> and <span class="math notranslate nohighlight">\(240 + 540 = 780\)</span>.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Mixing up rows and columns.</strong> Each inequality uses numbers with <em>one</em> unit. Do not add dollars to square feet.</p>
+<p><strong>Mixing units.</strong> If <span class="math notranslate nohighlight">\(x\)</span> is in thousands of dollars, then $12,000 is 12.</p>
+<p><strong>Turning “at least twice as many” around.</strong> Test with easy numbers. For <span class="math notranslate nohighlight">\(x \ge 2y\)</span>, 20 and 10 works.</p>
+<p><strong>Forgetting what the variables mean.</strong> “The answer is <span class="math notranslate nohighlight">\((15, 10)\)</span>” is not finished. Say 15 round tables and 10 long tables.</p>
+</div>
+</section>
+<section id="when-the-answer-must-be-a-whole-number">
+<h2>7.3.5 When the answer must be a whole number<a class="headerlink" href="#when-the-answer-must-be-a-whole-number" title="Link to this heading">#</a></h2>
+<p>You can use 2.5 pounds of clay, but you cannot make 2.5 tables. If the best corner is not a whole-number point, rounding can go wrong.</p>
+<p><strong>Example 7.3.4.</strong> A carpenter can take at most 7 jobs this month and can spend at most $4,200 on wood. A table uses $700 of wood and earns $800. A bench uses $400 of wood and earns $500. What jobs should the carpenter take?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> be tables and <span class="math notranslate nohighlight">\(y\)</span> benches. Work in hundreds of dollars:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{maximize} \quad z &amp;= 8x + 5y \\ \text{subject to} \quad x + y &amp;\le 7 \\ 7x + 4y &amp;\le 42 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The lines cross at <span class="math notranslate nohighlight">\(\left(\frac{14}{3}, \frac73\right)\)</span>, about 4.7 tables and 2.3 benches. There <span class="math notranslate nohighlight">\(z = 49\)</span>, or $4,900. The other corners give <span class="math notranslate nohighlight">\(z = 48\)</span> at <span class="math notranslate nohighlight">\((6, 0)\)</span>, <span class="math notranslate nohighlight">\(z = 35\)</span> at <span class="math notranslate nohighlight">\((0, 7)\)</span> and 0. So <span class="math notranslate nohighlight">\(z = 49\)</span> is the largest, but nobody orders 4.7 tables.</p>
+<p>Round to 5 tables and 2 benches? The wood costs <span class="math notranslate nohighlight">\(7(5) + 4(2) = 43\)</span> hundred dollars. That is more than 42, so the plan is <em>not feasible</em>. Now try whole-number points inside the region:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Plan</p></th>
+<th class="head"><p>Jobs</p></th>
+<th class="head"><p>Wood (hundreds)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((4, 3)\)</span></p></td>
+<td><p>7</p></td>
+<td><p>40</p></td>
+<td><p>47</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((5, 1)\)</span></p></td>
+<td><p>6</p></td>
+<td><p>39</p></td>
+<td><p>45</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((6, 0)\)</span></p></td>
+<td><p>6</p></td>
+<td><p>42</p></td>
+<td><p><strong>48</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The best whole-number plan is 6 tables and no benches, for $4,800. It is not one of the whole-number points around <span class="math notranslate nohighlight">\((4.7, 2.3)\)</span>. Excel Example 2 tests every plan to be sure.</p>
+<div class="admonition-property-7-3-2-whole-number-answers admonition">
+<p class="admonition-title">Property 7.3.2 (Whole-number answers)</p>
+<p>If the best corner has whole numbers, it is also the best whole-number answer. If it does not, the rounded point may not be feasible or may not be best. Test the whole-number points in the region.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>7.3.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=AND(test1,</span> <span class="pre">[test2],</span> <span class="pre">...)</span></code></p></td>
+<td><p>TRUE when every test is true</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IF(test,</span> <span class="pre">value_if_true,</span> <span class="pre">value_if_false)</span></code></p></td>
+<td><p>chooses one of two results</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INDEX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=INDEX(block,</span> <span class="pre">row,</span> <span class="pre">[column])</span></code></p></td>
+<td><p>one entry of a block</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MAX(range)</span></code></p></td>
+<td><p>the largest number</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MINVERSE(matrix)</span></code></p></td>
+<td><p>the inverse of a square matrix</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MMULT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MMULT(matrix1,</span> <span class="pre">matrix2)</span></code></p></td>
+<td><p>the matrix product; the columns of the first must match the rows of the second</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(range1,</span> <span class="pre">range2)</span></code></p></td>
+<td><p>multiplies matching cells, then adds; the ranges must have the same shape</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Build the dinner model).</strong> Type the summary chart of Example 7.3.1 in <code class="docutils literal notranslate"><span class="pre">A1:D4</span></code>, with the numbers in <code class="docutils literal notranslate"><span class="pre">B2:D4</span></code>: <code class="docutils literal notranslate"><span class="pre">10,</span> <span class="pre">15,</span> <span class="pre">300</span></code>, then <code class="docutils literal notranslate"><span class="pre">100,</span> <span class="pre">60,</span> <span class="pre">2100</span></code>, then <code class="docutils literal notranslate"><span class="pre">8,</span> <span class="pre">8</span></code>. Put a plan in <code class="docutils literal notranslate"><span class="pre">B6:C6</span></code>, such as <code class="docutils literal notranslate"><span class="pre">15</span></code> and <code class="docutils literal notranslate"><span class="pre">10</span></code>. Then type:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B2:C2,$B$6:$C$6)</span></code></p></td>
+<td><p>cost of the plan</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B3:C3,$B$6:$C$6)</span></code></p></td>
+<td><p>space of the plan</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B4:C4,$B$6:$C$6)</span></code></p></td>
+<td><p>seats</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">F2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IF(E2&lt;=D2,&quot;OK&quot;,&quot;Too</span> <span class="pre">much&quot;)</span></code></p></td>
+<td><p>fill down to <code class="docutils literal notranslate"><span class="pre">F3</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You should see 300, 2100 and 200. <code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code> multiplies matching cells and adds, just like a row times a column in Section 6.5. Try other plans in <code class="docutils literal notranslate"><span class="pre">B6:C6</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Per table	Round	Long	Limit	Used	Check
+Cost	10	15	300	=SUMPRODUCT(B2:C2,$B$6:$C$6)	=IF(E2&lt;=D2,"OK","Too much")
+Space	100	60	2100	=SUMPRODUCT(B3:C3,$B$6:$C$6)	=IF(E3&lt;=D3,"OK","Too much")
+Seats	8	8		=SUMPRODUCT(B4:C4,$B$6:$C$6)
+
+Plan	15	10
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Whole-number plans).</strong> For the carpenter, put 0 to 7 across <code class="docutils literal notranslate"><span class="pre">B1:I1</span></code> for tables and 7 down to 0 in <code class="docutils literal notranslate"><span class="pre">A2:A9</span></code> for benches. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type</p>
+<p><code class="docutils literal notranslate"><span class="pre">=IF(AND(B$1+$A2&lt;=7,7*B$1+4*$A2&lt;=42),8*B$1+5*$A2,&quot;&quot;)</span></code></p>
+<p>Fill right and down. <code class="docutils literal notranslate"><span class="pre">=MAX(B2:I9)</span></code> shows 48, in the cell for 6 tables and 0 benches.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>benches down, tables across	0	1	2	3	4	5	6	7
+7	=IF(AND(B$1+$A2&lt;=7,7*B$1+4*$A2&lt;=42),8*B$1+5*$A2,"")	=IF(AND(C$1+$A2&lt;=7,7*C$1+4*$A2&lt;=42),8*C$1+5*$A2,"")	=IF(AND(D$1+$A2&lt;=7,7*D$1+4*$A2&lt;=42),8*D$1+5*$A2,"")	=IF(AND(E$1+$A2&lt;=7,7*E$1+4*$A2&lt;=42),8*E$1+5*$A2,"")	=IF(AND(F$1+$A2&lt;=7,7*F$1+4*$A2&lt;=42),8*F$1+5*$A2,"")	=IF(AND(G$1+$A2&lt;=7,7*G$1+4*$A2&lt;=42),8*G$1+5*$A2,"")	=IF(AND(H$1+$A2&lt;=7,7*H$1+4*$A2&lt;=42),8*H$1+5*$A2,"")	=IF(AND(I$1+$A2&lt;=7,7*I$1+4*$A2&lt;=42),8*I$1+5*$A2,"")
+6	=IF(AND(B$1+$A3&lt;=7,7*B$1+4*$A3&lt;=42),8*B$1+5*$A3,"")	=IF(AND(C$1+$A3&lt;=7,7*C$1+4*$A3&lt;=42),8*C$1+5*$A3,"")	=IF(AND(D$1+$A3&lt;=7,7*D$1+4*$A3&lt;=42),8*D$1+5*$A3,"")	=IF(AND(E$1+$A3&lt;=7,7*E$1+4*$A3&lt;=42),8*E$1+5*$A3,"")	=IF(AND(F$1+$A3&lt;=7,7*F$1+4*$A3&lt;=42),8*F$1+5*$A3,"")	=IF(AND(G$1+$A3&lt;=7,7*G$1+4*$A3&lt;=42),8*G$1+5*$A3,"")	=IF(AND(H$1+$A3&lt;=7,7*H$1+4*$A3&lt;=42),8*H$1+5*$A3,"")	=IF(AND(I$1+$A3&lt;=7,7*I$1+4*$A3&lt;=42),8*I$1+5*$A3,"")
+5	=IF(AND(B$1+$A4&lt;=7,7*B$1+4*$A4&lt;=42),8*B$1+5*$A4,"")	=IF(AND(C$1+$A4&lt;=7,7*C$1+4*$A4&lt;=42),8*C$1+5*$A4,"")	=IF(AND(D$1+$A4&lt;=7,7*D$1+4*$A4&lt;=42),8*D$1+5*$A4,"")	=IF(AND(E$1+$A4&lt;=7,7*E$1+4*$A4&lt;=42),8*E$1+5*$A4,"")	=IF(AND(F$1+$A4&lt;=7,7*F$1+4*$A4&lt;=42),8*F$1+5*$A4,"")	=IF(AND(G$1+$A4&lt;=7,7*G$1+4*$A4&lt;=42),8*G$1+5*$A4,"")	=IF(AND(H$1+$A4&lt;=7,7*H$1+4*$A4&lt;=42),8*H$1+5*$A4,"")	=IF(AND(I$1+$A4&lt;=7,7*I$1+4*$A4&lt;=42),8*I$1+5*$A4,"")
+4	=IF(AND(B$1+$A5&lt;=7,7*B$1+4*$A5&lt;=42),8*B$1+5*$A5,"")	=IF(AND(C$1+$A5&lt;=7,7*C$1+4*$A5&lt;=42),8*C$1+5*$A5,"")	=IF(AND(D$1+$A5&lt;=7,7*D$1+4*$A5&lt;=42),8*D$1+5*$A5,"")	=IF(AND(E$1+$A5&lt;=7,7*E$1+4*$A5&lt;=42),8*E$1+5*$A5,"")	=IF(AND(F$1+$A5&lt;=7,7*F$1+4*$A5&lt;=42),8*F$1+5*$A5,"")	=IF(AND(G$1+$A5&lt;=7,7*G$1+4*$A5&lt;=42),8*G$1+5*$A5,"")	=IF(AND(H$1+$A5&lt;=7,7*H$1+4*$A5&lt;=42),8*H$1+5*$A5,"")	=IF(AND(I$1+$A5&lt;=7,7*I$1+4*$A5&lt;=42),8*I$1+5*$A5,"")
+3	=IF(AND(B$1+$A6&lt;=7,7*B$1+4*$A6&lt;=42),8*B$1+5*$A6,"")	=IF(AND(C$1+$A6&lt;=7,7*C$1+4*$A6&lt;=42),8*C$1+5*$A6,"")	=IF(AND(D$1+$A6&lt;=7,7*D$1+4*$A6&lt;=42),8*D$1+5*$A6,"")	=IF(AND(E$1+$A6&lt;=7,7*E$1+4*$A6&lt;=42),8*E$1+5*$A6,"")	=IF(AND(F$1+$A6&lt;=7,7*F$1+4*$A6&lt;=42),8*F$1+5*$A6,"")	=IF(AND(G$1+$A6&lt;=7,7*G$1+4*$A6&lt;=42),8*G$1+5*$A6,"")	=IF(AND(H$1+$A6&lt;=7,7*H$1+4*$A6&lt;=42),8*H$1+5*$A6,"")	=IF(AND(I$1+$A6&lt;=7,7*I$1+4*$A6&lt;=42),8*I$1+5*$A6,"")
+2	=IF(AND(B$1+$A7&lt;=7,7*B$1+4*$A7&lt;=42),8*B$1+5*$A7,"")	=IF(AND(C$1+$A7&lt;=7,7*C$1+4*$A7&lt;=42),8*C$1+5*$A7,"")	=IF(AND(D$1+$A7&lt;=7,7*D$1+4*$A7&lt;=42),8*D$1+5*$A7,"")	=IF(AND(E$1+$A7&lt;=7,7*E$1+4*$A7&lt;=42),8*E$1+5*$A7,"")	=IF(AND(F$1+$A7&lt;=7,7*F$1+4*$A7&lt;=42),8*F$1+5*$A7,"")	=IF(AND(G$1+$A7&lt;=7,7*G$1+4*$A7&lt;=42),8*G$1+5*$A7,"")	=IF(AND(H$1+$A7&lt;=7,7*H$1+4*$A7&lt;=42),8*H$1+5*$A7,"")	=IF(AND(I$1+$A7&lt;=7,7*I$1+4*$A7&lt;=42),8*I$1+5*$A7,"")
+1	=IF(AND(B$1+$A8&lt;=7,7*B$1+4*$A8&lt;=42),8*B$1+5*$A8,"")	=IF(AND(C$1+$A8&lt;=7,7*C$1+4*$A8&lt;=42),8*C$1+5*$A8,"")	=IF(AND(D$1+$A8&lt;=7,7*D$1+4*$A8&lt;=42),8*D$1+5*$A8,"")	=IF(AND(E$1+$A8&lt;=7,7*E$1+4*$A8&lt;=42),8*E$1+5*$A8,"")	=IF(AND(F$1+$A8&lt;=7,7*F$1+4*$A8&lt;=42),8*F$1+5*$A8,"")	=IF(AND(G$1+$A8&lt;=7,7*G$1+4*$A8&lt;=42),8*G$1+5*$A8,"")	=IF(AND(H$1+$A8&lt;=7,7*H$1+4*$A8&lt;=42),8*H$1+5*$A8,"")	=IF(AND(I$1+$A8&lt;=7,7*I$1+4*$A8&lt;=42),8*I$1+5*$A8,"")
+0	=IF(AND(B$1+$A9&lt;=7,7*B$1+4*$A9&lt;=42),8*B$1+5*$A9,"")	=IF(AND(C$1+$A9&lt;=7,7*C$1+4*$A9&lt;=42),8*C$1+5*$A9,"")	=IF(AND(D$1+$A9&lt;=7,7*D$1+4*$A9&lt;=42),8*D$1+5*$A9,"")	=IF(AND(E$1+$A9&lt;=7,7*E$1+4*$A9&lt;=42),8*E$1+5*$A9,"")	=IF(AND(F$1+$A9&lt;=7,7*F$1+4*$A9&lt;=42),8*F$1+5*$A9,"")	=IF(AND(G$1+$A9&lt;=7,7*G$1+4*$A9&lt;=42),8*G$1+5*$A9,"")	=IF(AND(H$1+$A9&lt;=7,7*H$1+4*$A9&lt;=42),8*H$1+5*$A9,"")	=IF(AND(I$1+$A9&lt;=7,7*I$1+4*$A9&lt;=42),8*I$1+5*$A9,"")
+
+Largest	=MAX(B2:I9)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (What is a bigger budget worth?).</strong> In the dinner model, the best corner is where both limits are used up. Let Excel find it. In <code class="docutils literal notranslate"><span class="pre">H2</span></code> type <code class="docutils literal notranslate"><span class="pre">=INDEX(MMULT(MINVERSE(B2:C3),D2:D3),1)</span></code> and in <code class="docutils literal notranslate"><span class="pre">H3</span></code> type <code class="docutils literal notranslate"><span class="pre">=INDEX(MMULT(MINVERSE(B2:C3),D2:D3),2)</span></code>. In <code class="docutils literal notranslate"><span class="pre">H4</span></code> type <code class="docutils literal notranslate"><span class="pre">=8*H2+8*H3</span></code>. You see 15, 10 and 200. Now change the budget in <code class="docutils literal notranslate"><span class="pre">D2</span></code> from 300 to 345. You should see 12, 15 and 216. So $45 more buys 16 more seats, about $2.81 for each seat.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Per table	Round	Long	Limit	Used	Check		Best corner
+Cost	10	15	300	=SUMPRODUCT(B2:C2,$B$6:$C$6)	=IF(E2&lt;=D2,"OK","Too much")		=INDEX(MMULT(MINVERSE(B2:C3),D2:D3),1)
+Space	100	60	2100	=SUMPRODUCT(B3:C3,$B$6:$C$6)	=IF(E3&lt;=D3,"OK","Too much")		=INDEX(MMULT(MINVERSE(B2:C3),D2:D3),2)
+Seats	8	8		=SUMPRODUCT(B4:C4,$B$6:$C$6)			=8*H2+8*H3
+
+Plan	15	10
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Solver).</strong> Use the model of Excel Example 1. Set Objective: <code class="docutils literal notranslate"><span class="pre">E4</span></code>, <strong>Max</strong>. By Changing: <code class="docutils literal notranslate"><span class="pre">B6:C6</span></code>. Constraints: <code class="docutils literal notranslate"><span class="pre">E2:E3</span> <span class="pre">&lt;=</span> <span class="pre">D2:D3</span></code>. Choose <strong>Simplex LP</strong> and Solve. To require whole numbers, add the constraint <code class="docutils literal notranslate"><span class="pre">B6:C6</span></code> <strong>int</strong>. This solves problems like the carpenter’s.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Per table	Round	Long	Limit	Used	Check
+Cost	10	15	300	=SUMPRODUCT(B2:C2,$B$6:$C$6)	=IF(E2&lt;=D2,"OK","Too much")
+Space	100	60	2100	=SUMPRODUCT(B3:C3,$B$6:$C$6)	=IF(E3&lt;=D3,"OK","Too much")
+Seats	8	8		=SUMPRODUCT(B4:C4,$B$6:$C$6)
+
+Plan	0	0
+</pre></div>
+</div>
+<p>The sheet is ready for Solver, and the plan starts at 0 and 0.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#VALUE!</span></code> from <code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code></p></td>
+<td><p>The two blocks have different sizes, or a cell has text</p></td>
+<td><p>Use blocks of the same shape, with numbers only</p></td>
+</tr>
+<tr class="row-odd"><td><p>The corner from <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code> breaks another constraint</p></td>
+<td><p>Those two lines do not meet at a corner of the region</p></td>
+<td><p>Draw the graph, and choose the lines that do</p></td>
+</tr>
+<tr class="row-even"><td><p>A negative amount in Excel Example 3</p></td>
+<td><p>The new limit moved the best corner to an axis</p></td>
+<td><p>Find the new corner on the graph</p></td>
+</tr>
+<tr class="row-odd"><td><p>Solver gives 4.67 tables</p></td>
+<td><p>Solver allows fractions</p></td>
+<td><p>Add the <strong>int</strong> constraint</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>7.3.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The hard part of an application is to write the constraints, and the calculator cannot do that. When you have them, it finds the corner and compares the values. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The corner as a system of equations).</strong> In Example 7.3.2, the protein and fat lines are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 30x + 20y &amp;= 240 \\ 10x + 20y &amp;= 120. \end{aligned}\end{split}\]</div>
+<p>You need the point where they meet, so solve the system with <code class="docutils literal notranslate"><span class="pre">rref(</span></code>, as in Section 6.2.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd> <kbd>▶</kbd> <kbd>1</kbd>. Type <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>enter</kbd> <code class="docutils literal notranslate"><span class="pre">3</span></code> <kbd>enter</kbd> and the numbers 30, 20, 240, 10, 20, 120. Press <kbd>2nd</kbd> <kbd>mode</kbd>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd>, move <kbd>▲</kbd> to <code class="docutils literal notranslate"><span class="pre">rref(</span></code> and press <kbd>enter</kbd>. Then <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>1</kbd> <kbd>)</kbd> <kbd>enter</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The corner is (6, 3)" src="../_images/73-rref.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The corner is <span class="math notranslate nohighlight">\((6, 3)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This way you do not have to solve for <span class="math notranslate nohighlight">\(y\)</span> or choose a window.</p>
+<p><strong>TI-84 Example 2 (The cost at each corner).</strong> The corners are <span class="math notranslate nohighlight">\((0, 12)\)</span>, <span class="math notranslate nohighlight">\((6, 3)\)</span> and <span class="math notranslate nohighlight">\((12, 0)\)</span>, and the cost is <span class="math notranslate nohighlight">\(z = 0.50x + 0.40y\)</span>. Type the corners in <code class="docutils literal notranslate"><span class="pre">L1</span></code> and <code class="docutils literal notranslate"><span class="pre">L2</span></code>. Move to the name <code class="docutils literal notranslate"><span class="pre">L3</span></code>, type <code class="docutils literal notranslate"><span class="pre">.5</span></code> <kbd>2nd</kbd> <kbd>1</kbd> <kbd>+</kbd> <code class="docutils literal notranslate"><span class="pre">.4</span></code> <kbd>2nd</kbd> <kbd>2</kbd>, and press <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The cheapest mix costs .20" src="../_images/73-list.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The cheapest mix costs $4.20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The smallest value is 4.2: 6 cups of Food A and 3 cups of Food B.</p>
+<p><strong>TI-84 Example 3 (Check a plan).</strong> Before you give an answer, test it in the story. For 6 cups of Food A and 3 of Food B, type</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">30*6+20*3</span></code> for the protein: 240 grams, exactly the requirement;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">10*6+20*3</span></code> for the fat: 120 grams, exactly the requirement.</p></li>
+</ul>
+<p>If the answer must be a whole number, test every whole-number point near the corner in this way (Section 7.3.5). Do not only round.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A corner with a negative number</p></td>
+<td><p>Two lines that do not meet in the region</p></td>
+<td><p>Use another pair of lines</p></td>
+</tr>
+<tr class="row-odd"><td><p>The lowest cost is 0</p></td>
+<td><p>You included <span class="math notranslate nohighlight">\((0, 0)\)</span>, which breaks the requirements</p></td>
+<td><p>List only points of the feasible region</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">L3</span></code> does not change when you change <code class="docutils literal notranslate"><span class="pre">L1</span></code></p></td>
+<td><p>The list keeps the old values</p></td>
+<td><p>Type the formula again</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> In Example 7.3.1, two boundary lines are <span class="math notranslate nohighlight">\(10x + 15y = 300\)</span> and <span class="math notranslate nohighlight">\(100x + 60y = 2100\)</span>. Find where they cross. How many seats is that, at 8 seats a table?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>The corner is <span class="math notranslate nohighlight">\((15, 10)\)</span>: 15 round tables and 10 long tables. That is <span class="math notranslate nohighlight">\(8(15 + 10) = 200\)</span> seats.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-rice-and-beans">
+<h2>7.3.8 Explore real data: rice and beans<a class="headerlink" href="#explore-real-data-rice-and-beans" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Dry white rice in a bowl" src="../_images/rice_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A small pile of dried black beans" src="../_images/beans_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>White rice</p></td>
+<td class="text-center"><p>Black beans</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Uncooked_ST25_rice_on_bamboo_surface.jpg">VinhNguyen.1257</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Black_Beans_2.JPG">Wilfredo Rodríguez (Wilfredor)</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+<!-- /photo -->
+<p>The Bureau of Labor Statistics reports average grocery prices. In November 2026, a pound of white rice cost $1.115 and a pound of dried beans cost $1.615. A pound is 453.6 grams. The nutrients come from the U.S. Department of Agriculture. This table is for 100 grams of dry food.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Enriched white rice, <span class="math notranslate nohighlight">\(x\)</span></p></th>
+<th class="head"><p>Black beans, <span class="math notranslate nohighlight">\(y\)</span></p></th>
+<th class="head"><p>One day</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Energy (calories)</p></td>
+<td><p>365</p></td>
+<td><p>341</p></td>
+<td><p>at least 2,000</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fiber (grams)</p></td>
+<td><p>1.3</p></td>
+<td><p>15.5</p></td>
+<td><p>at least 28</p></td>
+</tr>
+<tr class="row-even"><td><p>Protein (grams)</p></td>
+<td><p>7.13</p></td>
+<td><p>21.6</p></td>
+<td><p>at least 50</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cost (dollars)</p></td>
+<td><p>0.2458</p></td>
+<td><p>0.3560</p></td>
+<td><p>minimize</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Food and Drug Administration uses 28 grams of fiber and 50 grams of protein as daily values on food labels. We chose 2,000 calories as a round number for one day.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 0.2458x + 0.3560y \\ \text{subject to} \quad 365x + 341y &amp;\ge 2000 \\ 1.3x + 15.5y &amp;\ge 28 \\ 7.13x + 21.6y &amp;\ge 50 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><img alt="The feasible region for rice and beans. The energy line and the fiber line meet at the best corner, and the protein line stays below the region" src="../_images/fig_7_8_rice_beans.png" /></p>
+<p><em>Figure 7.8. The protein line never touches the feasible region.</em></p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/798cccd4aacbdfb9ea37ca88846397d2/section_7_3_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_7_3_data.xlsx</span></code></a>. On the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, energy, fiber and protein are in rows 2, 3 and 4, with rice in column B, beans in column C and the requirement in column D. The price per pound is in row 5.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">B6</span></code> type <code class="docutils literal notranslate"><span class="pre">=B5/4.536</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">C6</span></code>. This is the price of 100 grams.</p></li>
+<li><p>Find where the energy and fiber lines cross. Select <code class="docutils literal notranslate"><span class="pre">F2:F3</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(B2:C3),D2:D3)</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">F4</span></code> type <code class="docutils literal notranslate"><span class="pre">=B4*F2+C4*F3</span></code>. Is there enough protein?</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">F6</span></code> type <code class="docutils literal notranslate"><span class="pre">=B6*F2+C6*F3</span></code>. What does the day cost?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the price of 100 grams</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A6</span></code> in the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>price_dollars_per_100_g	=B5/4.536	=C5/4.536
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the best corner, its protein and its cost</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">F1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Rice, then beans
+=INDEX(MMULT(MINVERSE(B2:C3),D2:D3),1)
+=INDEX(MMULT(MINVERSE(B2:C3),D2:D3),2)
+=B4*F2+C4*F3
+=F2*B5/4.536+F3*C5/4.536
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">F2</span></code> and <code class="docutils literal notranslate"><span class="pre">F3</span></code> are hundreds of grams of rice and beans, <code class="docutils literal notranslate"><span class="pre">F4</span></code> is the protein in grams, and <code class="docutils literal notranslate"><span class="pre">F5</span></code> is the cost of the day in dollars. These formulas pick out one entry of the answer at a time, so they work in every version of Excel and you do not need <strong>Ctrl+Shift+Enter</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p>The lines cross at about <span class="math notranslate nohighlight">\(x = 4.11\)</span> and <span class="math notranslate nohighlight">\(y = 1.46\)</span>. That is 411 grams of dry rice and 146 grams of dry beans.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Corner point</p></th>
+<th class="head"><p>Cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, 5.87)\)</span>, beans only</p></td>
+<td><p>$2.09</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((4.11, 1.46)\)</span></p></td>
+<td><p><strong>$1.53</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((21.54, 0)\)</span>, rice only</p></td>
+<td><p>$5.29</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The mix has about 61 grams of protein, more than the 50 required. The protein constraint is always satisfied when the other two are, so it does not change the answer.</p>
+<p>Rice only is the most expensive plan, even though rice is cheaper. To get 28 grams of fiber you would need more than 2 kilograms of dry rice.</p>
+</div>
+<p><strong>What the model leaves out.</strong> A day of only rice and beans has almost no vitamin C, for example. Real diet models have many foods and many nutrients. They need the methods of Section 7.4 and a computer. This example is not nutrition advice.</p>
+<p><em>Data sources:</em> U.S. Bureau of Labor Statistics, Average Price Data, U.S. city average, November 2026, from FRED: <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000701312">rice</a> and <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000714233">dried beans, any type</a>. U.S. Department of Agriculture, FoodData Central, SR Legacy: <a class="reference external" href="https://fdc.nal.usda.gov/food-details/168877/nutrients">rice, white, long-grain, raw, enriched</a> and <a class="reference external" href="https://fdc.nal.usda.gov/food-details/173734/nutrients">black beans, raw</a>. U.S. Food and Drug Administration, <a class="reference external" href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels">Daily Value on the Nutrition and Supplement Facts Labels</a>. All accessed December 28, 2026. The bean price is an average of all dried beans, not only black beans.</p>
+</section>
+<section id="exercises">
+<h2>7.3.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write as an inequality: (a) A company makes at least as many chairs, <span class="math notranslate nohighlight">\(c\)</span>, as tables, <span class="math notranslate nohighlight">\(t\)</span>. (b) No more than half of the money, <span class="math notranslate nohighlight">\(x + y\)</span>, is in fund <span class="math notranslate nohighlight">\(x\)</span>.</p></li>
+<li><p>You want the lowest cost and all the constraints say “at least”. Do you expect a bounded or an unbounded region?</p></li>
+<li><p>The best corner is <span class="math notranslate nohighlight">\((3.5, 8)\)</span>, and <span class="math notranslate nohighlight">\(x\)</span> counts buses. What should you do next?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<p>For Exercises 4 to 6, define the unknowns, make a summary chart and write the model. Do not solve it.</p>
+<ol class="arabic simple" start="4">
+<li><p>A print shop makes small and large signs. A small sign takes 10 minutes to print and uses 2 square feet of vinyl. A large sign takes 15 minutes and uses 6 square feet. The shop has 480 minutes and 150 square feet. It earns $9 on a small sign and $20 on a large one.</p></li>
+<li><p>A hiker wants at least 800 calories and 24 grams of protein from nuts and dried fruit. An ounce of nuts has 170 calories, 6 grams of protein and costs $0.60. An ounce of fruit has 90 calories, 1 gram of protein and costs $0.40. The hiker wants the lowest cost.</p></li>
+<li><p>A farmer has 80 acres for corn and beans. There must be at least as many acres of beans as corn, and at least 20 acres of corn. The profit is $150 an acre for corn and $120 for beans.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="7">
+<li><p>A bookstore buys shelves. A wooden shelf costs $60, takes 8 square feet of floor and holds 200 books. A metal shelf costs $90, takes 6 square feet and holds 220 books. The store has $1,800 and 168 square feet. How many of each hold the most books?</p></li>
+<li><p>A school serves a lunch of soup and sandwiches. A cup of soup has 4 grams of protein and 3 grams of fiber and costs $0.60. A sandwich has 12 grams of protein and 3 grams of fiber and costs $1.50. A lunch needs at least 24 grams of protein and 12 grams of fiber. Find the lowest cost.</p></li>
+<li><p>Solve the farmer’s problem in Exercise 6.</p></li>
+<li><p>You have up to $9,000 for two funds. Fund A sells at $30 a share, returns $2 a share and has 5 risk points a share. Fund B sells at $45 a share, returns $4 a share and has 9 risk points a share. You want a return of at least $700. How many shares of each give the lowest total risk?</p></li>
+<li><p>A company cleans offices with a morning crew and an evening crew. A morning crew cleans 6 small offices and 2 large ones in a shift. An evening crew cleans 4 small and 4 large. There are at least 48 small and 32 large offices to clean. A morning shift costs $240 and an evening shift costs $280. How many shifts of each cost the least?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="12">
+<li><p><strong>Find the mistake.</strong> “There must be at least twice as many nurses, <span class="math notranslate nohighlight">\(n\)</span>, as doctors, <span class="math notranslate nohighlight">\(d\)</span>, so <span class="math notranslate nohighlight">\(2n \ge d\)</span>.”</p></li>
+<li><p>In Example 7.3.1, a donor offers the club a larger room with 2,400 square feet, but no more money. Does the best plan change? Explain with the graph.</p></li>
+<li><p><strong>True or false?</strong> If you double every number in the objective function, the best corner stays the same.</p></li>
+<li><p>In Section 7.3.8, the protein constraint did not matter. How could you change the protein requirement so that it does?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="16">
+<li><p><strong>Build the model.</strong> Set up Exercise 7 as in Excel Example 1. Check the cost, the space and the number of books of your answer.</p></li>
+<li><p><strong>Whole numbers.</strong> A shop makes at most 6 large items (<span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> together) and has 45 hours. Item X takes 9 hours and earns $8. Item Y takes 5 hours and earns $5. Find the best corner, then use a grid to find the best whole-number plan.</p></li>
+<li><p><strong>What is space worth?</strong> In Excel Example 3, set the budget back to 300 and change the room from 2,100 to 2,220 square feet. How many more seats are there? How many square feet does each extra seat take?</p></li>
+<li><p><strong>Real data.</strong> In the rice and beans model, change the fiber requirement to 20 grams, and then to 38 grams. How does the cost change?</p></li>
+<li><p><strong>Real data.</strong> Suppose the price of beans doubles. Which corner is best now? How high can the price of a pound of beans go before beans leave the best plan?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>In Example 7.3.2, the price of Food B changes to <span class="math notranslate nohighlight">\(c\)</span> dollars a cup. For which values of <span class="math notranslate nohighlight">\(c\)</span> is <span class="math notranslate nohighlight">\((6, 3)\)</span> still a cheapest mix?</p></li>
+<li><p>Write a linear programming problem from your own life, with two unknowns, two limits and a goal. Solve it.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) <span class="math notranslate nohighlight">\(c \ge t\)</span>. (b) <span class="math notranslate nohighlight">\(x \le \frac12(x + y)\)</span>, or <span class="math notranslate nohighlight">\(x \le y\)</span>.</p></li>
+<li><p>Unbounded. You can always buy more.</p></li>
+<li><p>Test the whole-number points in the region. Rounding may give a plan that is not feasible or not best.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>4.</strong> Let <span class="math notranslate nohighlight">\(x\)</span> be small signs and <span class="math notranslate nohighlight">\(y\)</span> large signs.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 9x + 20y \\ \text{subject to} \quad 10x + 15y &amp;\le 480 \\ 2x + 6y &amp;\le 150 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><strong>5.</strong> Let <span class="math notranslate nohighlight">\(x\)</span> be ounces of nuts and <span class="math notranslate nohighlight">\(y\)</span> ounces of fruit.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 0.60x + 0.40y \\ \text{subject to} \quad 170x + 90y &amp;\ge 800 \\ 6x + y &amp;\ge 24 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><strong>6.</strong> Let <span class="math notranslate nohighlight">\(x\)</span> be acres of corn and <span class="math notranslate nohighlight">\(y\)</span> acres of beans.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 150x + 120y \\ \text{subject to} \quad x + y &amp;\le 80 \\ y &amp;\ge x \\ x &amp;\ge 20. \end{aligned}\end{split}\]</div>
+<p>The last two conditions already make <span class="math notranslate nohighlight">\(y\)</span> positive.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>7.</strong> Let <span class="math notranslate nohighlight">\(x\)</span> be wooden and <span class="math notranslate nohighlight">\(y\)</span> metal shelves.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 200x + 220y \\ \text{subject to} \quad 60x + 90y &amp;\le 1800 \\ 8x + 6y &amp;\le 168 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The corners <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((21, 0)\)</span>, <span class="math notranslate nohighlight">\((12, 12)\)</span> and <span class="math notranslate nohighlight">\((0, 20)\)</span> give 0, 4200, 5040 and 4400. Buy 12 of each, for 5,040 books.</p>
+<p><strong>8.</strong> Let <span class="math notranslate nohighlight">\(x\)</span> be cups of soup and <span class="math notranslate nohighlight">\(y\)</span> sandwiches.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 0.60x + 1.50y \\ \text{subject to} \quad 4x + 12y &amp;\ge 24 \\ 3x + 3y &amp;\ge 12 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The corners <span class="math notranslate nohighlight">\((0, 4)\)</span>, <span class="math notranslate nohighlight">\((3, 1)\)</span> and <span class="math notranslate nohighlight">\((6, 0)\)</span> give 6.00, 3.30 and 3.60. Serve 3 cups of soup and 1 sandwich, for $3.30.</p>
+<p><strong>9.</strong> The corners are <span class="math notranslate nohighlight">\((20, 20)\)</span>, <span class="math notranslate nohighlight">\((20, 60)\)</span> and <span class="math notranslate nohighlight">\((40, 40)\)</span>. The profits are 5400, 10200 and 10800. Plant 40 acres of each, for $10,800.</p>
+<p><strong>10.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 5x + 9y \\ \text{subject to} \quad 30x + 45y &amp;\le 9000 \\ 2x + 4y &amp;\ge 700 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The lines cross at <span class="math notranslate nohighlight">\((150, 100)\)</span>. The corners <span class="math notranslate nohighlight">\((0, 175)\)</span>, <span class="math notranslate nohighlight">\((0, 200)\)</span> and <span class="math notranslate nohighlight">\((150, 100)\)</span> give 1575, 1800 and 1650. Buy 175 shares of Fund B and none of Fund A. The cost is <span class="math notranslate nohighlight">\(45(175) = \$7{,}875\)</span>, so you do not need all the money.</p>
+<p><strong>11.</strong> Let <span class="math notranslate nohighlight">\(x\)</span> be morning and <span class="math notranslate nohighlight">\(y\)</span> evening shifts.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 240x + 280y \\ \text{subject to} \quad 6x + 4y &amp;\ge 48 \\ 2x + 4y &amp;\ge 32 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The corners <span class="math notranslate nohighlight">\((0, 12)\)</span>, <span class="math notranslate nohighlight">\((4, 6)\)</span> and <span class="math notranslate nohighlight">\((16, 0)\)</span> give 3360, 2640 and 3840. Use 4 morning and 6 evening shifts, for $2,640.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>12.</strong> The nurses are the larger number: <span class="math notranslate nohighlight">\(n \ge 2d\)</span>. Test it with 20 nurses and 10 doctors.</p>
+<p><strong>13.</strong> Yes. The space line moves outward, and the corner slides along the cost line. The new corner solves</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 10x + 15y &amp;= 300 \\[4pt] 100x + 60y &amp;= 2400 \\[4pt] x &amp;= 20 \\[4pt] y &amp;= \frac{20}{3}. \end{aligned}\end{split}\]</div>
+<p>This is not a whole number, so the club must test whole-number plans.</p>
+<p><strong>14.</strong> True. Every value of <span class="math notranslate nohighlight">\(z\)</span> doubles, so the largest is still the largest.</p>
+<p><strong>15.</strong> Raise it. The best mix has about 61 grams of protein, so a requirement above that would cut off the corner.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>16.</strong> The cost is <span class="math notranslate nohighlight">\(720 + 1080 = 1800\)</span>, the space is <span class="math notranslate nohighlight">\(96 + 72 = 168\)</span>, and the plan holds 5,040 books.</p>
+<p><strong>17.</strong> The best corner is <span class="math notranslate nohighlight">\((3.75, 2.25)\)</span>, with <span class="math notranslate nohighlight">\(z = 41.25\)</span>. The best whole-number plan is 5 of Item X and none of Item Y, for $40. The rounded plan <span class="math notranslate nohighlight">\((4, 2)\)</span> takes 46 hours, which is too many.</p>
+<p><strong>18.</strong> The new corner is <span class="math notranslate nohighlight">\((17, 8\frac23)\)</span>, with about 205.3 seats, or <span class="math notranslate nohighlight">\(5\frac13\)</span> more than 200. That is 22.5 square feet for each extra seat. With whole tables the club can seat 200, so it does not gain a full table.</p>
+<p><strong>19.</strong> With 20 grams the best mix is about <span class="math notranslate nohighlight">\((4.64, 0.90)\)</span> and costs $1.46. With 38 grams it is about <span class="math notranslate nohighlight">\((3.46, 2.16)\)</span> and costs $1.62. More fiber means more beans and a higher cost.</p>
+<p><strong>20.</strong> The best corner is still <span class="math notranslate nohighlight">\((4.11, 1.46)\)</span>, and the cost rises to $2.05. Beans leave the plan only if rice alone is cheaper. That needs a bean price above about $13.29 a pound, because rice has so little fiber.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>21.</strong> At the corners the costs are <span class="math notranslate nohighlight">\(12c\)</span>, <span class="math notranslate nohighlight">\(3 + 3c\)</span> and 6. For <span class="math notranslate nohighlight">\((6, 3)\)</span> to be cheapest you need <span class="math notranslate nohighlight">\(3 + 3c \le 12c\)</span>, so <span class="math notranslate nohighlight">\(c \ge \frac13\)</span>, and <span class="math notranslate nohighlight">\(3 + 3c \le 6\)</span>, so <span class="math notranslate nohighlight">\(c \le 1\)</span>. The price can be from about $0.34 to $1.00.</p>
+<p><strong>22.</strong> Answers vary. Check that both limits are linear, that the units in each row match, and that you evaluated the goal at every corner.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.3.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>To solve an applied problem, <strong>name the unknowns</strong>, make a <strong>summary chart</strong>, write one inequality for each row, and write the objective function. Limits are usually “at most” and give a bounded region. Requirements are usually “at least” and give an unbounded region with a minimum cost. Answer in the words of the problem. If the answer must be a whole number, do not just round: test the whole-number points.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>How do you turn a story into a linear programming problem?</em> Use the words <strong>unknowns</strong>, <strong>constraints</strong> and <strong>objective function</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> A graph works for two unknowns. With three or more you need another way to move from corner to corner. Section 7.4 does it with a matrix and the row operations you know.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 7.3 (Applications of Linear Programming).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-the-graphical-method.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7.2 Linear Programming: The Graphical Method</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="00-overview-module-6.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 7 · The Simplex Method</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-story-to-a-model">7.3.1 From a story to a model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#business-space-and-money">7.3.2 Business: space and money</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#health-the-lowest-cost">7.3.3 Health: the lowest cost</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finance-the-lowest-risk">7.3.4 Finance: the lowest risk</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-answer-must-be-a-whole-number">7.3.5 When the answer must be a whole number</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.3.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.3.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-rice-and-beans">7.3.8 Explore real data: rice and beans</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.3.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

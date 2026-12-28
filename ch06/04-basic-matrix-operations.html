@@ -1,0 +1,1223 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.4 Basic Matrix Operations &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/04-basic-matrix-operations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.5 Matrix Products and Inverses" href="05-matrix-products-and-inverses.html" />
+    <link rel="prev" title="Chapter 6, continued · Matrices" href="00-overview-module-4.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-4.html">Chapter 6, continued · Matrices</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.4 Basic Matrix Operations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-size-of-a-matrix">6.4.1 The size of a matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#addition-and-subtraction">6.4.2 Addition and subtraction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplying-a-matrix-by-a-number">6.4.3 Multiplying a matrix by a number</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-and-matrix-equations">6.4.4 Properties and matrix equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.4.5 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.4.6 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-education-and-earnings">6.4.7 Explore real data: education and earnings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.4.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="basic-matrix-operations">
+<h1>6.4 Basic Matrix Operations<a class="headerlink" href="#basic-matrix-operations" title="Link to this heading">#</a></h1>
+<p>A government table lists the weekly earnings of men and women at five levels of education. It has 15 numbers for men and 15 for women. How large is the gap at each level? How much is each amount for a whole year? You could do 30 small calculations. If you treat each table as one object, a <strong>matrix</strong>, you need only one subtraction and one multiplication.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A large office with many desks and computers" src="../_images/office.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 20 </span><span class="caption-text">How do weekly earnings depend on education? Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Open_Plan_Office_of_Editors_in_Seznam_cz.jpg">Mojmir Churavy</a>, <a class="reference external" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.4.1 The size of a matrix</p></li>
+<li><p>6.4.2 Addition and subtraction</p></li>
+<li><p>6.4.3 Multiplying a matrix by a number</p></li>
+<li><p>6.4.4 Properties and matrix equations</p></li>
+<li><p>6.4.5 Use Excel</p></li>
+<li><p>6.4.6 Use the TI-84 calculator</p></li>
+<li><p>6.4.7 Explore real data: education and earnings</p></li>
+<li><p>6.4.8 Exercises</p></li>
+<li><p>6.4.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a matrix can hold any table of numbers, and not only a system of equations;</p></li>
+<li><p>why only matrices of the same size can be added or subtracted;</p></li>
+<li><p>what an entry of a sum, difference or multiple means in context.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>give the size of a matrix, name its type and find an entry by its row and column;</p></li>
+<li><p>add, subtract and multiply by a number;</p></li>
+<li><p>solve a simple matrix equation;</p></li>
+<li><p>do all of this in Excel with one formula.</p></li>
+</ul>
+</div>
+<section id="the-size-of-a-matrix">
+<h2>6.4.1 The size of a matrix<a class="headerlink" href="#the-size-of-a-matrix" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-4-1-size-entries-and-types admonition">
+<p class="admonition-title">Definition 6.4.1 (Size, entries and types)</p>
+<p>A matrix with <span class="math notranslate nohighlight">\(m\)</span> rows and <span class="math notranslate nohighlight">\(n\)</span> columns has <strong>size</strong> <span class="math notranslate nohighlight">\(m \times n\)</span>, read “<span class="math notranslate nohighlight">\(m\)</span> by <span class="math notranslate nohighlight">\(n\)</span>”. Rows always come first.</p>
+<p>The <strong>entry</strong> <span class="math notranslate nohighlight">\(a_{ij}\)</span> of a matrix <span class="math notranslate nohighlight">\(A\)</span> is in row <span class="math notranslate nohighlight">\(i\)</span> and column <span class="math notranslate nohighlight">\(j\)</span>.</p>
+<ul class="simple">
+<li><p>A <strong>row matrix</strong> has one row.</p></li>
+<li><p>A <strong>column matrix</strong> has one column.</p></li>
+<li><p>A <strong>square matrix</strong> has as many rows as columns.</p></li>
+</ul>
+<p>Two matrices are <strong>equal</strong> if they have the same size and every pair of matching entries is equal.</p>
+</div>
+<p><strong>Example 6.4.1.</strong> Give the size and type of each matrix.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 2 &amp; -1 &amp; 5 \\ 4 &amp; 0 &amp; 3 \end{bmatrix}, \qquad B = \begin{bmatrix} 6 &amp; 1 &amp; -2 &amp; 8 \end{bmatrix}, \qquad C = \begin{bmatrix} 7 \\ 0 \\ -4 \end{bmatrix}, \qquad D = \begin{bmatrix} 1 &amp; 9 \\ -3 &amp; 2 \end{bmatrix}\end{split}\]</div>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(2 \times 3\)</span> and has none of the special types. <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(1 \times 4\)</span>, a row matrix. <span class="math notranslate nohighlight">\(C\)</span> is <span class="math notranslate nohighlight">\(3 \times 1\)</span>, a column matrix. <span class="math notranslate nohighlight">\(D\)</span> is <span class="math notranslate nohighlight">\(2 \times 2\)</span>, a square matrix.</p>
+<p>In <span class="math notranslate nohighlight">\(A\)</span>, the entry in row 2, column 1 is <span class="math notranslate nohighlight">\(a_{21} = 4\)</span>, and <span class="math notranslate nohighlight">\(a_{13} = 5\)</span>.</p>
+<p><strong>Quick Check 1.</strong> What is the size of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \\ 5 &amp; 6 \end{bmatrix}?\end{split}\]</div>
+<p>What is <span class="math notranslate nohighlight">\(a_{32}\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p>It is <span class="math notranslate nohighlight">\(3 \times 2\)</span>. The entry in row 3, column 2 is 6.</p>
+</div>
+</section>
+<section id="addition-and-subtraction">
+<h2>6.4.2 Addition and subtraction<a class="headerlink" href="#addition-and-subtraction" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-4-2-sum-and-difference admonition">
+<p class="admonition-title">Definition 6.4.2 (Sum and difference)</p>
+<p>If <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> have the <em>same size</em>, then <span class="math notranslate nohighlight">\(A + B\)</span> is the matrix you get by adding matching entries, and <span class="math notranslate nohighlight">\(A - B\)</span> is the matrix you get by subtracting matching entries. If the sizes are different, <span class="math notranslate nohighlight">\(A + B\)</span> and <span class="math notranslate nohighlight">\(A - B\)</span> are not defined.</p>
+</div>
+<p><strong>Example 6.4.2 (Two weeks of sales).</strong> A café has two locations. The rows are Downtown and Campus. The columns are coffee, tea and juice.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}W_1 = \begin{bmatrix} 120 &amp; 45 &amp; 60 \\ 200 &amp; 80 &amp; 30 \end{bmatrix}, \qquad W_2 = \begin{bmatrix} 135 &amp; 50 &amp; 52 \\ 210 &amp; 70 &amp; 41 \end{bmatrix}\end{split}\]</div>
+<p>Find the total sales for the two weeks, and the change from week 1 to week 2.</p>
+<p><em>Solution.</em> Add matching entries for the total:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}W_1 + W_2 = \begin{bmatrix} 120 + 135 &amp; 45 + 50 &amp; 60 + 52 \\ 200 + 210 &amp; 80 + 70 &amp; 30 + 41 \end{bmatrix} = \begin{bmatrix} 255 &amp; 95 &amp; 112 \\ 410 &amp; 150 &amp; 71 \end{bmatrix}.\end{split}\]</div>
+<p>Subtract week 1 from week 2 for the change:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}W_2 - W_1 = \begin{bmatrix} 135 - 120 &amp; 50 - 45 &amp; 52 - 60 \\ 210 - 200 &amp; 70 - 80 &amp; 41 - 30 \end{bmatrix} = \begin{bmatrix} 15 &amp; 5 &amp; -8 \\ 10 &amp; -10 &amp; 11 \end{bmatrix}.\end{split}\]</div>
+<p>The entry in row 1, column 3 of the change is <span class="math notranslate nohighlight">\(-8\)</span>. Downtown sold 8 fewer juices in week 2.</p>
+<p>The size rule makes sense. In a sum, matching entries must describe the same thing, here the same location and the same drink. A <span class="math notranslate nohighlight">\(2 \times 3\)</span> table and a <span class="math notranslate nohighlight">\(3 \times 2\)</span> table have six entries each, but their entries do not match up.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Writing the columns first.</strong> A matrix with 2 rows and 3 columns is <span class="math notranslate nohighlight">\(2 \times 3\)</span>, not <span class="math notranslate nohighlight">\(3 \times 2\)</span>.</p>
+<p><strong>Adding different sizes.</strong> The sum is not defined, even if both matrices have the same number of entries.</p>
+<p><strong>Subtracting in the wrong order.</strong> The change from week 1 to week 2 is <span class="math notranslate nohighlight">\(W_2 - W_1\)</span>: new minus old.</p>
+<p><strong>Losing a sign.</strong> In a subtraction, <span class="math notranslate nohighlight">\(6 - (-2) = 8\)</span>.</p>
+</div>
+</section>
+<section id="multiplying-a-matrix-by-a-number">
+<h2>6.4.3 Multiplying a matrix by a number<a class="headerlink" href="#multiplying-a-matrix-by-a-number" title="Link to this heading">#</a></h2>
+<p>In matrix work a single number is called a <strong>scalar</strong>.</p>
+<div class="admonition-definition-6-4-3-scalar-multiple-negative-and-zero-matrix admonition">
+<p class="admonition-title">Definition 6.4.3 (Scalar multiple, negative and zero matrix)</p>
+<ul class="simple">
+<li><p>The <strong>scalar multiple</strong> <span class="math notranslate nohighlight">\(kA\)</span> is the matrix you get by multiplying <em>every</em> entry of <span class="math notranslate nohighlight">\(A\)</span> by <span class="math notranslate nohighlight">\(k\)</span>.</p></li>
+<li><p>The <strong>negative</strong> of <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(-A = (-1)A\)</span>. Every sign changes.</p></li>
+<li><p>A <strong>zero matrix</strong> <span class="math notranslate nohighlight">\(O\)</span> has every entry equal to 0.</p></li>
+</ul>
+</div>
+<p><strong>Example 6.4.3.</strong> Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 4 &amp; -1 \\ 0 &amp; 6 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 2 &amp; 3 \\ -5 &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<p>Find <span class="math notranslate nohighlight">\(3A\)</span>, <span class="math notranslate nohighlight">\(-B\)</span> and <span class="math notranslate nohighlight">\(2A - 3B\)</span>.</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}3A = \begin{bmatrix} 12 &amp; -3 \\ 0 &amp; 18 \end{bmatrix}, \qquad -B = \begin{bmatrix} -2 &amp; -3 \\ 5 &amp; -1 \end{bmatrix},\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}2A - 3B = \begin{bmatrix} 8 &amp; -2 \\ 0 &amp; 12 \end{bmatrix} - \begin{bmatrix} 6 &amp; 9 \\ -15 &amp; 3 \end{bmatrix} = \begin{bmatrix} 2 &amp; -11 \\ 15 &amp; 9 \end{bmatrix}.\end{split}\]</div>
+<p><strong>Example 6.4.4 (A forecast).</strong> The café expects every number in week 3 to be 10% higher than in week 2. The forecast is <span class="math notranslate nohighlight">\(1.1W_2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}1.1W_2 = \begin{bmatrix} 148.5 &amp; 55 &amp; 57.2 \\ 231 &amp; 77 &amp; 45.1 \end{bmatrix}.\end{split}\]</div>
+<p>The forecast for tea on campus is 77. A forecast can be a decimal, but the actual sales will be whole numbers.</p>
+<p><strong>Quick Check 2.</strong> Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M = \begin{bmatrix} 8 &amp; -2 \\ 0 &amp; 10 \end{bmatrix}.\end{split}\]</div>
+<p>Find <span class="math notranslate nohighlight">\(\frac12M\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac12M = \begin{bmatrix} 4 &amp; -1 \\ 0 &amp; 5 \end{bmatrix}.\end{split}\]</div>
+</div>
+</section>
+<section id="properties-and-matrix-equations">
+<h2>6.4.4 Properties and matrix equations<a class="headerlink" href="#properties-and-matrix-equations" title="Link to this heading">#</a></h2>
+<p>Matrix addition and scalar multiplication follow the rules you know from numbers, because they work one entry at a time.</p>
+<div class="admonition-properties-6-4-4 admonition">
+<p class="admonition-title">Properties 6.4.4</p>
+<p>Let <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(C\)</span> have the same size, let <span class="math notranslate nohighlight">\(O\)</span> be the zero matrix of that size, and let <span class="math notranslate nohighlight">\(k\)</span> be a number.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>In symbols</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Order does not matter</p></td>
+<td><p><span class="math notranslate nohighlight">\(A + B = B + A\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Grouping does not matter</p></td>
+<td><p><span class="math notranslate nohighlight">\((A + B) + C = A + (B + C)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Adding zero</p></td>
+<td><p><span class="math notranslate nohighlight">\(A + O = A\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Adding the negative</p></td>
+<td><p><span class="math notranslate nohighlight">\(A + (-A) = O\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Distributing a number</p></td>
+<td><p><span class="math notranslate nohighlight">\(k(A + B) = kA + kB\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>So you can solve a simple matrix equation the way you solve an ordinary equation.</p>
+<p><strong>Example 6.4.5 (Solve for a matrix).</strong> Find <span class="math notranslate nohighlight">\(X\)</span> if</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}2X + A = B, \quad A = \begin{bmatrix} 3 &amp; 1 \\ -2 &amp; 4 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 9 &amp; -5 \\ 6 &amp; 10 \end{bmatrix}.\end{split}\]</div>
+<p><em>Solution.</em> Subtract <span class="math notranslate nohighlight">\(A\)</span> from both sides, then multiply by <span class="math notranslate nohighlight">\(\frac12\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}2X = B - A = \begin{bmatrix} 6 &amp; -6 \\ 8 &amp; 6 \end{bmatrix}, \qquad X = \tfrac12(B - A) = \begin{bmatrix} 3 &amp; -3 \\ 4 &amp; 3 \end{bmatrix}.\end{split}\]</div>
+<p><em>Check:</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}2X + A = \begin{bmatrix} 6 &amp; -6 \\ 8 &amp; 6 \end{bmatrix} + \begin{bmatrix} 3 &amp; 1 \\ -2 &amp; 4 \end{bmatrix} = \begin{bmatrix} 9 &amp; -5 \\ 6 &amp; 10 \end{bmatrix}.\end{split}\]</div>
+<p>One operation is missing from this section: multiplying one matrix by another. It is <em>not</em> done entry by entry, and it has its own section, 6.5.</p>
+</section>
+<section id="use-excel">
+<h2>6.4.5 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MINVERSE(matrix)</span></code></p></td>
+<td><p>the inverse of a square matrix</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MMULT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MMULT(matrix1,</span> <span class="pre">matrix2)</span></code></p></td>
+<td><p>the matrix product; the columns of the first must match the rows of the second</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Add two tables, one cell at a time).</strong> Type <span class="math notranslate nohighlight">\(W_1\)</span> in <code class="docutils literal notranslate"><span class="pre">A1:C2</span></code> and <span class="math notranslate nohighlight">\(W_2\)</span> in <code class="docutils literal notranslate"><span class="pre">E1:G2</span></code>. In <code class="docutils literal notranslate"><span class="pre">A5</span></code> type <code class="docutils literal notranslate"><span class="pre">=A1+E1</span></code>. Fill right to <code class="docutils literal notranslate"><span class="pre">C5</span></code>, then down to row 6. You get the total from Example 6.4.2.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>120	45	60		135	50	52
+200	80	30		210	70	41
+
+
+=A1+E1	=B1+F1	=C1+G1
+=A2+E2	=B2+F2	=C2+G2
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Subtract with one formula).</strong> An <strong>array formula</strong> works on a whole block. Select <code class="docutils literal notranslate"><span class="pre">E5:G6</span></code>, type <code class="docutils literal notranslate"><span class="pre">=E1:G2-A1:C2</span></code>, and press <strong>Ctrl+Shift+Enter</strong>. In Microsoft 365 you can type it in <code class="docutils literal notranslate"><span class="pre">E5</span></code> and press Enter, and the result spills into the other cells. You get the change from Example 6.4.2.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>120	45	60		135	50	52
+200	80	30		210	70	41
+
+
+				=E1-A1	=F1-B1	=G1-C1
+				=E2-A2	=F2-B2	=G2-C2
+</pre></div>
+</div>
+<p>This block subtracts one pair of cells at a time, so it works in every version of Excel. The array formula <code class="docutils literal notranslate"><span class="pre">=E1:G2-A1:C2</span></code> gives the same six numbers.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Multiply by a number).</strong> Type <code class="docutils literal notranslate"><span class="pre">1.1</span></code> in <code class="docutils literal notranslate"><span class="pre">I1</span></code>. Select <code class="docutils literal notranslate"><span class="pre">A9:C10</span></code>, type <code class="docutils literal notranslate"><span class="pre">=I1*E1:G2</span></code> and enter it as an array formula. This is the forecast in Example 6.4.4. Change <code class="docutils literal notranslate"><span class="pre">I1</span></code> to <code class="docutils literal notranslate"><span class="pre">0.95</span></code> for a 5% drop.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>120	45	60		135	50	52		1.1
+200	80	30		210	70	41
+
+
+
+
+
+
+=$I$1*E1	=$I$1*F1	=$I$1*G1
+=$I$1*E2	=$I$1*F2	=$I$1*G2
+</pre></div>
+</div>
+<p>Change <code class="docutils literal notranslate"><span class="pre">I1</span></code> to <code class="docutils literal notranslate"><span class="pre">0.95</span></code> for a 5% drop.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Solve a matrix equation).</strong> Type <span class="math notranslate nohighlight">\(A\)</span> from Example 6.4.5 in <code class="docutils literal notranslate"><span class="pre">K1:L2</span></code> and <span class="math notranslate nohighlight">\(B\)</span> in <code class="docutils literal notranslate"><span class="pre">N1:O2</span></code>. Select <code class="docutils literal notranslate"><span class="pre">K5:L6</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=(N1:O2-K1:L2)/2</span></code> as an array formula. It shows <span class="math notranslate nohighlight">\(X\)</span>. To check, enter <code class="docutils literal notranslate"><span class="pre">=2*K5:L6+K1:L2</span></code> in another 2 by 2 block. It should show <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>3	1		9	-5
+-2	4		6	10
+
+
+=(D1-A1)/2	=(E1-B1)/2		=2*A5+A1	=2*B5+B1
+=(D2-A2)/2	=(E2-B2)/2		=2*A6+A2	=2*B6+B2
+</pre></div>
+</div>
+<p>In this block <span class="math notranslate nohighlight">\(A\)</span> is in <code class="docutils literal notranslate"><span class="pre">A1:B2</span></code> and <span class="math notranslate nohighlight">\(B\)</span> is in <code class="docutils literal notranslate"><span class="pre">D1:E2</span></code>, so that everything starts at <code class="docutils literal notranslate"><span class="pre">A1</span></code>. <span class="math notranslate nohighlight">\(X\)</span> is in <code class="docutils literal notranslate"><span class="pre">A5:B6</span></code>, and the check in <code class="docutils literal notranslate"><span class="pre">D5:E6</span></code> shows <span class="math notranslate nohighlight">\(B\)</span>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#N/A</span></code> in some cells</p></td>
+<td><p>The two blocks have different sizes, or you selected too many cells</p></td>
+<td><p>Make the sizes match</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#VALUE!</span></code></p></td>
+<td><p>A block includes a heading or other text</p></td>
+<td><p>Select only the numbers</p></td>
+</tr>
+<tr class="row-even"><td><p>Only one number appears</p></td>
+<td><p>Your version needs the array keys</p></td>
+<td><p>Select the whole block, then press <strong>Ctrl+Shift+Enter</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>“You can’t change part of an array”</p></td>
+<td><p>You are editing one cell of an array formula</p></td>
+<td><p>Select the whole result, then edit or delete it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#SPILL!</span></code></p></td>
+<td><p>Something is in the way of the result</p></td>
+<td><p>Clear the cells below and to the right</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>6.4.6 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>Enter each matrix once. Then you can add, subtract and multiply by a number on the home screen, almost as you write it. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (Add and subtract).</strong> Use the two weeks of café sales in Example 6.4.2.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> (<strong>MATRIX</strong>), <kbd>▶</kbd> <kbd>▶</kbd> for <strong>EDIT</strong>, and <kbd>1</kbd>. Type the size, <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>enter</kbd> <code class="docutils literal notranslate"><span class="pre">3</span></code> <kbd>enter</kbd>, and the six entries of <span class="math notranslate nohighlight">\(W_1\)</span> row by row, with <kbd>enter</kbd> after each.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd> <kbd>▶</kbd> <kbd>2</kbd> and enter <span class="math notranslate nohighlight">\(W_2\)</span> in <code class="docutils literal notranslate"><span class="pre">[B]</span></code>. Press <kbd>2nd</kbd> <kbd>mode</kbd> (<strong>QUIT</strong>).</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(W_1 + W_2\)</span> press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>1</kbd> <kbd>+</kbd> <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>2</kbd> <kbd>enter</kbd>. For <span class="math notranslate nohighlight">\(W_2 - W_1\)</span> change the order and use <kbd>-</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The total and the change" src="../_images/64-add.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The total and the change</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Do not type the letters.</strong> <code class="docutils literal notranslate"><span class="pre">[A]</span></code> from the <strong>MATRIX</strong> menu is one symbol. If you type <kbd>alpha</kbd> <kbd>math</kbd>, you get the ordinary number A.</p>
+<p><strong>TI-84 Example 2 (Multiply by a number).</strong> The forecast in Example 6.4.4 is <span class="math notranslate nohighlight">\(1.1W_2\)</span>. Press <code class="docutils literal notranslate"><span class="pre">1.1</span></code> <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>2</kbd> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The forecast for week 3" src="../_images/64-scalar.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The forecast for week 3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 3 (A matrix equation).</strong> In Example 6.4.5 you solved <span class="math notranslate nohighlight">\(2X + A = B\)</span> by hand and found <span class="math notranslate nohighlight">\(X = \frac12(B - A)\)</span>. Enter <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> from that example in <code class="docutils literal notranslate"><span class="pre">[A]</span></code> and <code class="docutils literal notranslate"><span class="pre">[B]</span></code>, and type the formula: <kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">1</span></code> <kbd>÷</kbd> <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>)</kbd> <kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">[B]</span></code> <kbd>-</kbd> <code class="docutils literal notranslate"><span class="pre">[A]</span></code> <kbd>)</kbd> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: X = (B - A)" src="../_images/64-eq.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(X = \frac12(B - A)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The algebra is yours. The calculator only computes the last line.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DIMENSION</span> <span class="pre">MISMATCH</span></code></p></td>
+<td><p>You added matrices of different sizes</p></td>
+<td><p>The sum does not exist</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">UNDEFINED</span></code></p></td>
+<td><p>That matrix has no entries yet</p></td>
+<td><p>Enter it in <strong>EDIT</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DATA</span> <span class="pre">TYPE</span></code></p></td>
+<td><p>You added a number to a matrix</p></td>
+<td><p>Only a multiple of a matrix makes sense, such as <code class="docutils literal notranslate"><span class="pre">3[A]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A single number and not a matrix</p></td>
+<td><p>You typed the letter A</p></td>
+<td><p>Choose <code class="docutils literal notranslate"><span class="pre">[A]</span></code> from the <strong>MATRIX</strong> menu</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: What a 2 by 3 matrix plus a 3 by 2 matrix gives" src="../_images/64-dim.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>What a 2 by 3 matrix plus a 3 by 2 matrix gives</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Try it.</strong> For</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 4 &amp; -1 \\ 0 &amp; 6 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 2 &amp; 3 \\ -5 &amp; 1 \end{bmatrix},\end{split}\]</div>
+<p>find <span class="math notranslate nohighlight">\(2A - 3B\)</span> (Example 6.4.3).</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>Type <code class="docutils literal notranslate"><span class="pre">2[A]-3[B]</span></code>. The answer is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 2 &amp; -11 \\ 15 &amp; 9 \end{bmatrix}.\end{split}\]</div>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-education-and-earnings">
+<h2>6.4.7 Explore real data: education and earnings<a class="headerlink" href="#explore-real-data-education-and-earnings" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="Graduates throw their caps in the air as jets fly over" src="../_images/caps.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 21 </span><span class="caption-text">Graduation at the U.S. Air Force Academy, June 1, 2023. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:U_S_Air_Force_Academy_Graduation_%282003241776%29.jpg">Emily Peacock, U.S. Air Force</a>, public domain.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>The U.S. Bureau of Labor Statistics reports the usual weekly earnings of full-time workers aged 25 and over. These matrices show the 2025 averages in dollars. The rows are: less than a high school diploma, high school graduate, some college or associate degree, bachelor’s degree only, and advanced degree. The columns are: first quartile (25% earn less), median (half earn less) and third quartile (75% earn less).</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M = \begin{bmatrix} 666 &amp; 813 &amp; 1105 \\ 796 &amp; 1078 &amp; 1524 \\ 900 &amp; 1240 &amp; 1778 \\ 1220 &amp; 1833 &amp; 2700 \\ 1538 &amp; 2298 &amp; 3447 \end{bmatrix}, \qquad W = \begin{bmatrix} 553 &amp; 675 &amp; 819 \\ 657 &amp; 824 &amp; 1081 \\ 739 &amp; 962 &amp; 1333 \\ 980 &amp; 1393 &amp; 1992 \\ 1228 &amp; 1737 &amp; 2486 \end{bmatrix}\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(M\)</span> is for men and <span class="math notranslate nohighlight">\(W\)</span> is for women. The gap is <span class="math notranslate nohighlight">\(M - W\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M - W = \begin{bmatrix} 113 &amp; 138 &amp; 286 \\ 139 &amp; 254 &amp; 443 \\ 161 &amp; 278 &amp; 445 \\ 240 &amp; 440 &amp; 708 \\ 310 &amp; 561 &amp; 961 \end{bmatrix}.\end{split}\]</div>
+<p>The entry in row 4, column 2 says that among workers with a bachelor’s degree, the median for men was $440 a week higher than the median for women.</p>
+<p>For a full year, multiply by 52. The entry of <span class="math notranslate nohighlight">\(52(M - W)\)</span> in the same place is <span class="math notranslate nohighlight">\(52 \times 440 = 22{,}880\)</span> dollars.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/9f125765a411e1cd25c1501830056df7/section_6_4_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_6_4_data.xlsx</span></code></a>. On the <code class="docutils literal notranslate"><span class="pre">Earnings</span></code> sheet, <span class="math notranslate nohighlight">\(M\)</span> is in <code class="docutils literal notranslate"><span class="pre">B2:D6</span></code> and <span class="math notranslate nohighlight">\(W\)</span> is in <code class="docutils literal notranslate"><span class="pre">E2:G6</span></code>.</p>
+<ol class="arabic simple">
+<li><p>In a blank 5 by 3 block, enter <code class="docutils literal notranslate"><span class="pre">=B2:D6-E2:G6</span></code>.</p></li>
+<li><p>In which row and column is the gap largest? In which is it smallest?</p></li>
+<li><p>In another block, enter <code class="docutils literal notranslate"><span class="pre">=52*E2:G6</span></code>. What is the yearly median for women with an advanced degree?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">I1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Earnings</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gap_q1	gap_median	gap_q3		women_year_q1	women_year_median	women_year_q3
+=B2-E2	=C2-F2	=D2-G2		=52*E2	=52*F2	=52*G2
+=B3-E3	=C3-F3	=D3-G3		=52*E3	=52*F3	=52*G3
+=B4-E4	=C4-F4	=D4-G4		=52*E4	=52*F4	=52*G4
+=B5-E5	=C5-F5	=D5-G5		=52*E5	=52*F5	=52*G5
+=B6-E6	=C6-F6	=D6-G6		=52*E6	=52*F6	=52*G6
+</pre></div>
+</div>
+<p>The gap is in <code class="docutils literal notranslate"><span class="pre">I2:K6</span></code>, and the yearly earnings of women are in <code class="docutils literal notranslate"><span class="pre">M2:O6</span></code>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p>The gap is largest for an advanced degree at the third quartile, $961 a week. It is smallest for less than a high school diploma at the first quartile, $113 a week. The yearly median for women with an advanced degree is <span class="math notranslate nohighlight">\(52 \times 1737 = 90{,}324\)</span> dollars.</p>
+</div>
+<p><strong>What the table does not say.</strong> The matrices describe the gap. They do not explain it. The workers in one row can differ in occupation, experience, hours and many other ways that the table does not show.</p>
+<p><em>Data source:</em> U.S. Bureau of Labor Statistics, <a class="reference external" href="https://www.bls.gov/news.release/wkyeng.t09.htm">Usual Weekly Earnings of Wage and Salary Workers, Table 9, 2025 annual averages</a>, accessed December 28, 2026.</p>
+</section>
+<section id="exercises">
+<h2>6.4.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Give the size and type: (a) <span class="math notranslate nohighlight">\(\begin{bmatrix} 3 &amp; 0 &amp; -1 \end{bmatrix}\)</span>, (b) <span class="math notranslate nohighlight">\(\begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span>, (c) <span class="math notranslate nohighlight">\(\begin{bmatrix} 5 \\ 9 \end{bmatrix}\)</span>.</p></li>
+<li><p>For</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 4 &amp; 7 \\ -3 &amp; 0 \end{bmatrix},\end{split}\]</div>
+<p>find <span class="math notranslate nohighlight">\(a_{12}\)</span> and <span class="math notranslate nohighlight">\(a_{21}\)</span>.</p>
+</li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(2 \times 3\)</span> and <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(3 \times 2\)</span>. Is <span class="math notranslate nohighlight">\(A + B\)</span> defined?</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(A - A\)</span>?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<p>Use</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} A &amp;= \begin{bmatrix} 2 &amp; -3 &amp; 1 \\ 0 &amp; 5 &amp; 4 \end{bmatrix} \\[4pt] B &amp;= \begin{bmatrix} 1 &amp; 6 &amp; -2 \\ 3 &amp; -1 &amp; 7 \end{bmatrix} \\[4pt] C &amp;= \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}. \end{aligned}\end{split}\]</div>
+<ol class="arabic" start="5">
+<li><p>Find <span class="math notranslate nohighlight">\(A + B\)</span> and <span class="math notranslate nohighlight">\(A - B\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(4A\)</span> and <span class="math notranslate nohighlight">\(-B\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(3A - 2B\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(A + C\)</span>, or explain why it is not defined.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(X\)</span> if <span class="math notranslate nohighlight">\(X + A = B\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(X\)</span> if <span class="math notranslate nohighlight">\(3X = A + 2B\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> if</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} x + 1 &amp; 3 \\ 0 &amp; 2y \end{bmatrix} = \begin{bmatrix} 6 &amp; 3 \\ 0 &amp; -8 \end{bmatrix}.\end{split}\]</div>
+</li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="12">
+<li><p>Two stores report the shirts they have in stock. The rows are the stores and the columns are small, medium and large:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}S = \begin{bmatrix} 14 &amp; 20 &amp; 9 \\ 8 &amp; 15 &amp; 12 \end{bmatrix}.\end{split}\]</div>
+<p>A delivery adds</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}D = \begin{bmatrix} 10 &amp; 10 &amp; 15 \\ 12 &amp; 10 &amp; 6 \end{bmatrix}.\end{split}\]</div>
+<p>(a) Find the stock after the delivery. (b) During the week they sell</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}T = \begin{bmatrix} 11 &amp; 18 &amp; 7 \\ 9 &amp; 20 &amp; 14 \end{bmatrix}.\end{split}\]</div>
+<p>Find what is left. (c) What does the entry in row 2, column 3 of your last answer mean?</p>
+</li>
+<li><p>A gym’s prices, in dollars, are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}P = \begin{bmatrix} 30 &amp; 80 \\ 40 &amp; 110 \end{bmatrix}.\end{split}\]</div>
+<p>The rows are students and adults. The columns are one month and three months. All prices rise by 5%. Write the new price matrix as a scalar multiple of <span class="math notranslate nohighlight">\(P\)</span>, and find it.</p>
+</li>
+<li><p>A student’s scores in two courses on three tests are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 82 &amp; 75 &amp; 90 \\ 68 &amp; 88 &amp; 79 \end{bmatrix}.\end{split}\]</div>
+<p>The teacher adds 4 points to every score. Write this as a matrix sum. Is it the same as multiplying by a number?</p>
+</li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="15">
+<li><p>Explain why <span class="math notranslate nohighlight">\(A + B = B + A\)</span> for matrices of the same size.</p></li>
+<li><p><strong>Find the mistake.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}2\begin{bmatrix} 1 &amp; 4 \\ 3 &amp; -2 \end{bmatrix} = \begin{bmatrix} 2 &amp; 8 \\ 3 &amp; -2 \end{bmatrix}.\end{split}\]</div>
+</li>
+<li><p><strong>True or false?</strong> If <span class="math notranslate nohighlight">\(A + B = A\)</span>, then <span class="math notranslate nohighlight">\(B\)</span> is a zero matrix.</p></li>
+<li><p>A classmate adds a matrix of prices to a matrix of quantities. Both are <span class="math notranslate nohighlight">\(2 \times 3\)</span>. The sum is defined. Is it useful?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="19">
+<li><p><strong>Check your work.</strong> Use array formulas to check Exercises 5, 6, 7 and 10.</p></li>
+<li><p><strong>One cell controls the forecast.</strong> For the gym in Exercise 13, put the percent increase in one cell. Write one formula, such as <code class="docutils literal notranslate"><span class="pre">=(1+F1)*A1:B2</span></code>, for the new prices. Then try 3%, 5% and 8%.</p></li>
+<li><p><strong>An average of tables.</strong> Type three weeks of café sales: <span class="math notranslate nohighlight">\(W_1\)</span>, <span class="math notranslate nohighlight">\(W_2\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}W_3 = \begin{bmatrix} 126 &amp; 58 &amp; 65 \\ 190 &amp; 90 &amp; 34 \end{bmatrix}.\end{split}\]</div>
+<p>Find the average week with one formula. What does the entry in row 2, column 1 mean?</p>
+</li>
+<li><p><strong>Real data: moving up a level.</strong> On the <code class="docutils literal notranslate"><span class="pre">Earnings</span></code> sheet, subtract each row from the row below it: in a blank 4 by 6 block enter <code class="docutils literal notranslate"><span class="pre">=B3:G6-B2:G5</span></code>. The fifth column of the result is the median for women. Which step up in education adds the most?</p></li>
+<li><p><strong>Real data: be careful with averages.</strong> Compute <span class="math notranslate nohighlight">\(\frac12(M + W)\)</span>. For high school graduates it gives a median of $951. The table gives $966 for all high school graduates together. Why are the two numbers different?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="24">
+<li><p>Find matrices <span class="math notranslate nohighlight">\(X\)</span> and <span class="math notranslate nohighlight">\(Y\)</span> if</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X + Y = \begin{bmatrix} 7 &amp; 2 \\ 1 &amp; 9 \end{bmatrix} \quad \text{and} \quad X - Y = \begin{bmatrix} 3 &amp; -4 \\ 5 &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<p>(<em>Hint:</em> add the two equations.)</p>
+</li>
+<li><p>A square matrix is <strong>symmetric</strong> if <span class="math notranslate nohighlight">\(a_{ij} = a_{ji}\)</span> for all <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>. Show that the sum of two symmetric <span class="math notranslate nohighlight">\(2 \times 2\)</span> matrices is symmetric.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) <span class="math notranslate nohighlight">\(1 \times 3\)</span>, a row matrix. (b) <span class="math notranslate nohighlight">\(2 \times 2\)</span>, a square matrix. (c) <span class="math notranslate nohighlight">\(2 \times 1\)</span>, a column matrix.</p></li>
+<li><p><span class="math notranslate nohighlight">\(a_{12} = 7\)</span> and <span class="math notranslate nohighlight">\(a_{21} = -3\)</span>.</p></li>
+<li><p>No. The sizes are different.</p></li>
+<li><p>The zero matrix of the same size as <span class="math notranslate nohighlight">\(A\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A + B = \begin{bmatrix} 3 &amp; 3 &amp; -1 \\ 3 &amp; 4 &amp; 11 \end{bmatrix} \quad \text{and} \quad A - B = \begin{bmatrix} 1 &amp; -9 &amp; 3 \\ -3 &amp; 6 &amp; -3 \end{bmatrix}.\end{split}\]</div>
+<p><strong>6.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}4A = \begin{bmatrix} 8 &amp; -12 &amp; 4 \\ 0 &amp; 20 &amp; 16 \end{bmatrix} \quad \text{and} \quad -B = \begin{bmatrix} -1 &amp; -6 &amp; 2 \\ -3 &amp; 1 &amp; -7 \end{bmatrix}.\end{split}\]</div>
+<p><strong>7.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}3A - 2B = \begin{bmatrix} 6 &amp; -9 &amp; 3 \\ 0 &amp; 15 &amp; 12 \end{bmatrix} - \begin{bmatrix} 2 &amp; 12 &amp; -4 \\ 6 &amp; -2 &amp; 14 \end{bmatrix} = \begin{bmatrix} 4 &amp; -21 &amp; 7 \\ -6 &amp; 17 &amp; -2 \end{bmatrix}.\end{split}\]</div>
+<p><strong>8.</strong> Not defined. <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(2 \times 3\)</span> and <span class="math notranslate nohighlight">\(C\)</span> is <span class="math notranslate nohighlight">\(2 \times 2\)</span>.</p>
+<p><strong>9.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = B - A = \begin{bmatrix} -1 &amp; 9 &amp; -3 \\ 3 &amp; -6 &amp; 3 \end{bmatrix}.\end{split}\]</div>
+<p><strong>10.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A + 2B = \begin{bmatrix} 4 &amp; 9 &amp; -3 \\ 6 &amp; 3 &amp; 18 \end{bmatrix},\end{split}\]</div>
+<p>so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = \frac13(A + 2B) = \begin{bmatrix} \frac{4}{3} &amp; 3 &amp; -1 \\[3pt] 2 &amp; 1 &amp; 6 \end{bmatrix}.\end{split}\]</div>
+<p><strong>11.</strong> Matching entries are equal: <span class="math notranslate nohighlight">\(x + 1 = 6\)</span> and <span class="math notranslate nohighlight">\(2y = -8\)</span>, so <span class="math notranslate nohighlight">\(x = 5\)</span> and <span class="math notranslate nohighlight">\(y = -4\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>12.</strong> (a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}S + D = \begin{bmatrix} 24 &amp; 30 &amp; 24 \\ 20 &amp; 25 &amp; 18 \end{bmatrix}.\end{split}\]</div>
+<p>(b)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}S + D - T = \begin{bmatrix} 13 &amp; 12 &amp; 17 \\ 11 &amp; 5 &amp; 4 \end{bmatrix}.\end{split}\]</div>
+<p>(c) The second store has 4 large shirts left.</p>
+<p><strong>13.</strong> The new prices are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}1.05P = \begin{bmatrix} 31.50 &amp; 84 \\ 42 &amp; 115.50 \end{bmatrix}.\end{split}\]</div>
+<p><strong>14.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 82 &amp; 75 &amp; 90 \\ 68 &amp; 88 &amp; 79 \end{bmatrix} + \begin{bmatrix} 4 &amp; 4 &amp; 4 \\ 4 &amp; 4 &amp; 4 \end{bmatrix} = \begin{bmatrix} 86 &amp; 79 &amp; 94 \\ 72 &amp; 92 &amp; 83 \end{bmatrix}.\end{split}\]</div>
+<p>It is not a scalar multiple. Adding 4 points changes every score by the same amount, and a scalar would change every score by the same percentage.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>15.</strong> Each entry of <span class="math notranslate nohighlight">\(A + B\)</span> is <span class="math notranslate nohighlight">\(a_{ij} + b_{ij}\)</span>, and each entry of <span class="math notranslate nohighlight">\(B + A\)</span> is <span class="math notranslate nohighlight">\(b_{ij} + a_{ij}\)</span>. These are ordinary numbers, so the order does not matter.</p>
+<p><strong>16.</strong> Only the first row was multiplied. <em>Every</em> entry must be multiplied by 2:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 2 &amp; 8 \\ 6 &amp; -4 \end{bmatrix}.\end{split}\]</div>
+<p>(Multiplying one row is a row operation on a system. It is a different idea.)</p>
+<p><strong>17.</strong> True. Subtract <span class="math notranslate nohighlight">\(A\)</span> from both sides: <span class="math notranslate nohighlight">\(B = A - A = O\)</span>.</p>
+<p><strong>18.</strong> No. A price plus a quantity has no meaning, because the units are different. The size rule is necessary, but the entries must also describe the same kind of thing.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>19.</strong> The blocks match the solutions above.</p>
+<p><strong>20.</strong> At 3% the prices are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 30.90 &amp; 82.40 \\ 41.20 &amp; 113.30 \end{bmatrix},\end{split}\]</div>
+<p>and at 8% they are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 32.40 &amp; 86.40 \\ 43.20 &amp; 118.80 \end{bmatrix}.\end{split}\]</div>
+<p>At 5% they match Exercise 13.</p>
+<p><strong>21.</strong> With the tables in three blocks, enter <code class="docutils literal notranslate"><span class="pre">=(A1:C2+E1:G2+I1:K2)/3</span></code>. The average is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 127 &amp; 51 &amp; 59 \\ 200 &amp; 80 &amp; 35 \end{bmatrix}.\end{split}\]</div>
+<p>The entry in row 2, column 1 says that Campus sold 200 coffees in an average week.</p>
+<p><strong>22.</strong> For the women’s median the steps are $149, $138, $431 and $344 a week. The largest is the step from some college or an associate degree to a bachelor’s degree.</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(\frac12(1078 + 824) = 951\)</span>. This gives men and women equal weight, but there were 16.4 million men and 9.7 million women in this group. Also, the median of a combined group is not in general the average of the two medians. Averaging the tables is a correct matrix operation, but it does not answer this question.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>24.</strong> Adding gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}2X = \begin{bmatrix} 10 &amp; -2 \\ 6 &amp; 10 \end{bmatrix},\end{split}\]</div>
+<p>so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = \begin{bmatrix} 5 &amp; -1 \\ 3 &amp; 5 \end{bmatrix}.\end{split}\]</div>
+<p>Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}Y = \begin{bmatrix} 7 &amp; 2 \\ 1 &amp; 9 \end{bmatrix} - X = \begin{bmatrix} 2 &amp; 3 \\ -2 &amp; 4 \end{bmatrix}.\end{split}\]</div>
+<p><strong>25.</strong> Let the off-diagonal entries of <span class="math notranslate nohighlight">\(A\)</span> be <span class="math notranslate nohighlight">\(a_{12} = a_{21}\)</span>, and of <span class="math notranslate nohighlight">\(B\)</span> be <span class="math notranslate nohighlight">\(b_{12} = b_{21}\)</span>. In <span class="math notranslate nohighlight">\(A + B\)</span>, the entry in row 1, column 2 is <span class="math notranslate nohighlight">\(a_{12} + b_{12}\)</span>, and the entry in row 2, column 1 is <span class="math notranslate nohighlight">\(a_{21} + b_{21}\)</span>. These are equal, so <span class="math notranslate nohighlight">\(A + B\)</span> is symmetric.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.4.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A matrix with <span class="math notranslate nohighlight">\(m\)</span> rows and <span class="math notranslate nohighlight">\(n\)</span> columns has <strong>size</strong> <span class="math notranslate nohighlight">\(m \times n\)</span>. Matrices of the <strong>same size</strong> are added and subtracted entry by entry. A <strong>scalar multiple</strong> <span class="math notranslate nohighlight">\(kA\)</span> multiplies every entry by <span class="math notranslate nohighlight">\(k\)</span>. The usual rules for adding numbers also hold for adding matrices, so simple matrix equations can be solved in the usual way. In context, always ask what the row, the column and the units of an entry are.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>Two tables both have six numbers. Why might you not be able to add them?</em> Use the words <strong>size</strong>, <strong>row</strong>, <strong>column</strong> and <strong>matching entries</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Section 6.5 you multiply two matrices and find the inverse of a matrix. That will explain the shortcut <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(...),...)</span></code> that you have been using.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 6.4 (Basic Matrix Operations).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview-module-4.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 6, continued · Matrices</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-matrix-products-and-inverses.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6.5 Matrix Products and Inverses</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-size-of-a-matrix">6.4.1 The size of a matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#addition-and-subtraction">6.4.2 Addition and subtraction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplying-a-matrix-by-a-number">6.4.3 Multiplying a matrix by a number</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-and-matrix-equations">6.4.4 Properties and matrix equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.4.5 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.4.6 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-education-and-earnings">6.4.7 Explore real data: education and earnings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.4.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

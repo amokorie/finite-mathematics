@@ -1,0 +1,1506 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.5 Maximization Applications &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/05-maximization-applications';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 8 · Sets and Probability" href="../ch08/00-overview-module-7.html" />
+    <link rel="prev" title="7.4 The Simplex Method: Maximization" href="04-the-simplex-method.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.5 Maximization Applications</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-story-to-a-tableau">7.5.1 From a story to a tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-slack-variables-say">7.5.2 What the slack variables say</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-final-tableau">7.5.3 Reading a final tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-one-more-unit-worth">7.5.4 What is one more unit worth?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-answer-must-be-a-whole-number">7.5.5 When the answer must be a whole number</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.5.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.5.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-protein-on-a-budget">7.5.8 Explore real data: protein on a budget</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.5.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.5.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="maximization-applications">
+<h1>7.5 Maximization Applications<a class="headerlink" href="#maximization-applications" title="Link to this heading">#</a></h1>
+<p>Nobody hands a manager a simplex tableau. They hand over a story: these are our products, these are our limits, what should we make? In this section you do the whole job. You turn the story into a tableau, pivot, and turn the numbers back into a decision. The tableau also answers a question that a manager will ask next: <em>what would one more hour be worth?</em></p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="Tables full of young plants in a greenhouse" src="../_images/greenhouse.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 29 </span><span class="caption-text">A greenhouse in Hawaii. Example 7.5.1 is the story of a campus greenhouse with limited tables and hours. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Starr-130304-1920-Sophora_chrysophylla-in_dibbles_nursery_view_with_Kim-Greenhouse_HNP-Maui_%2825088035822%29.jpg">Forest and Kim Starr</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.5.1 From a story to a tableau</p></li>
+<li><p>7.5.2 What the slack variables say</p></li>
+<li><p>7.5.3 Reading a final tableau</p></li>
+<li><p>7.5.4 What is one more unit worth?</p></li>
+<li><p>7.5.5 When the answer must be a whole number</p></li>
+<li><p>7.5.6 Use Excel</p></li>
+<li><p>7.5.7 Use the TI-84 calculator</p></li>
+<li><p>7.5.8 Explore real data: protein on a budget</p></li>
+<li><p>7.5.9 Exercises</p></li>
+<li><p>7.5.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>how each limited resource becomes a row of the tableau;</p></li>
+<li><p>what a zero slack and a positive slack mean in the story;</p></li>
+<li><p>why the final indicators measure the value of one more unit of a resource.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write a maximization problem from a description;</p></li>
+<li><p>solve it completely with the simplex method;</p></li>
+<li><p>explain every number in the final tableau with units;</p></li>
+<li><p>use Solver for a real problem with five variables.</p></li>
+</ul>
+</div>
+<section id="from-a-story-to-a-tableau">
+<h2>7.5.1 From a story to a tableau<a class="headerlink" href="#from-a-story-to-a-tableau" title="Link to this heading">#</a></h2>
+<div class="admonition-method-7-5-1-maximization-applications admonition">
+<p class="admonition-title">Method 7.5.1 (Maximization applications)</p>
+<ol class="arabic simple">
+<li><p><strong>Name the variables</strong>, with units: <span class="math notranslate nohighlight">\(x_1\)</span> = the number of …</p></li>
+<li><p><strong>Make a table.</strong> Give each product a column and each limited resource a row.</p></li>
+<li><p><strong>Write the objective function</strong> from the row for profit, and one <span class="math notranslate nohighlight">\(\le\)</span> constraint from each resource.</p></li>
+<li><p><strong>Write the initial tableau</strong>, with one slack variable for each resource.</p></li>
+<li><p><strong>Pivot</strong> until no indicator is negative.</p></li>
+<li><p><strong>Answer in a sentence</strong>: the plan, the maximum, and what is left over.</p></li>
+</ol>
+</div>
+<p><strong>We drop the <span class="math notranslate nohighlight">\(z\)</span> column.</strong> In Section 7.4 the <span class="math notranslate nohighlight">\(z\)</span> column was <span class="math notranslate nohighlight">\(0, \ldots, 0, 1\)</span> in every tableau. Pivoting never changes it, so from now on we do not write it. The number in the lower right corner is still <span class="math notranslate nohighlight">\(z\)</span>.</p>
+<p><strong>Example 7.5.1 (A campus greenhouse).</strong> A greenhouse has 60 tables and 120 hours of student work a week. It can grow three crops:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Tomatoes, <span class="math notranslate nohighlight">\(x_1\)</span></p></th>
+<th class="head"><p>Lettuce, <span class="math notranslate nohighlight">\(x_2\)</span></p></th>
+<th class="head"><p>Herbs, <span class="math notranslate nohighlight">\(x_3\)</span></p></th>
+<th class="head"><p>Available</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tables</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-odd"><td><p>Work (hours a week)</p></td>
+<td><p>3</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>120</p></td>
+</tr>
+<tr class="row-even"><td><p>Profit (dollars a week)</p></td>
+<td><p>90</p></td>
+<td><p>25</p></td>
+<td><p>50</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The variables are the numbers of tables. How should the greenhouse use its tables?</p>
+<p><em>Solution.</em> The problem is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 90x_1 + 25x_2 + 50x_3 \\ \text{subject to} \quad x_1 + x_2 + x_3 &amp;\le 60 \\ 3x_1 + x_2 + 2x_3 &amp;\le 120 \\ x_1 \ge 0, \quad x_2 \ge 0, \quad x_3 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Let <span class="math notranslate nohighlight">\(s_1\)</span> be the empty tables and <span class="math notranslate nohighlight">\(s_2\)</span> the unused hours. The most negative indicator is <span class="math notranslate nohighlight">\(-90\)</span>, and the smallest quotient is 40.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; \enclose{box}{1} &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 60 &amp; 60 \div 1 = 60 \\[6pt] R_2 &amp; \enclose{circle}{3} &amp; 1 &amp; 2 &amp; 0 &amp; 1 &amp; 120 &amp; 120 \div 3 = 40 \\[6pt] \hline R_3 &amp; \enclose{box}{-90} &amp; -25 &amp; -50 &amp; 0 &amp; 0 &amp; 0 &amp;  \end{array}\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{3}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{3}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} R_2: &amp; 3 &amp; 1 &amp; 2 &amp; 0 &amp; 1 &amp; 120 \\[3pt] \frac{1}{3}R_2: &amp; 1 &amp; \frac{1}{3} &amp; \frac{2}{3} &amp; 0 &amp; \frac{1}{3} &amp; 40 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -R_2: &amp; -1 &amp; -\frac{1}{3} &amp; -\frac{2}{3} &amp; 0 &amp; -\frac{1}{3} &amp; -40 \\[3pt] +\,R_1: &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 60 \\[3pt] \hline \text{new } R_1: &amp; 0 &amp; \frac{2}{3} &amp; \frac{1}{3} &amp; 1 &amp; -\frac{1}{3} &amp; 20 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(90R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((90R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} 90R_2: &amp; 90 &amp; 30 &amp; 60 &amp; 0 &amp; 30 &amp; 3600 \\[3pt] +\,R_3: &amp; -90 &amp; -25 &amp; -50 &amp; 0 &amp; 0 &amp; 0 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; 5 &amp; 10 &amp; 0 &amp; 30 &amp; 3600 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 0 &amp; \frac{2}{3} &amp; \frac{1}{3} &amp; 1 &amp; -\frac{1}{3} &amp; 20 \\[4pt] R_2 &amp; 1 &amp; \frac{1}{3} &amp; \frac{2}{3} &amp; 0 &amp; \frac{1}{3} &amp; 40 \\[4pt] \hline R_3 &amp; 0 &amp; 5 &amp; 10 &amp; 0 &amp; 30 &amp; 3600 \end{array}\end{split}\]</div>
+<p>No indicator is negative. The basic variables are <span class="math notranslate nohighlight">\(x_1 = 40\)</span> and <span class="math notranslate nohighlight">\(s_1 = 20\)</span>. Everything else is 0.</p>
+<p>The greenhouse should put tomatoes on 40 tables, and grow no lettuce or herbs. The profit is $3,600 a week.</p>
+</section>
+<section id="what-the-slack-variables-say">
+<h2>7.5.2 What the slack variables say<a class="headerlink" href="#what-the-slack-variables-say" title="Link to this heading">#</a></h2>
+<div class="admonition-property-7-5-2-slack-in-the-final-tableau admonition">
+<p class="admonition-title">Property 7.5.2 (Slack in the final tableau)</p>
+<ul class="simple">
+<li><p>If a slack variable is <strong>0</strong>, the resource is <strong>used completely</strong>.</p></li>
+<li><p>If a slack variable is <strong>positive</strong>, that amount of the resource is <strong>left over</strong>.</p></li>
+</ul>
+</div>
+<p>In Example 7.5.1, <span class="math notranslate nohighlight">\(s_1 = 20\)</span>, so 20 tables stay empty. Also <span class="math notranslate nohighlight">\(s_2 = 0\)</span>, so every hour of work is used. The greenhouse does not need more tables. It needs more hours.</p>
+<p>This looks strange, because empty tables earn nothing. Could the greenhouse add lettuce? Lettuce needs an hour of work for each table, and that hour would come from tomatoes. An hour on tomatoes earns <span class="math notranslate nohighlight">\(90 \div 3 = \$30\)</span>. An hour on lettuce earns only $25.</p>
+<p><strong>Example 7.5.2 (A print shop).</strong> A student print shop sells shirts and bags in batches.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Batch of shirts, <span class="math notranslate nohighlight">\(x_1\)</span></p></th>
+<th class="head"><p>Batch of bags, <span class="math notranslate nohighlight">\(x_2\)</span></p></th>
+<th class="head"><p>Available each week</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Printing (hours)</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>70</p></td>
+</tr>
+<tr class="row-odd"><td><p>Design (hours)</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-even"><td><p>Packing (hours)</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p>50</p></td>
+</tr>
+<tr class="row-odd"><td><p>Profit (dollars)</p></td>
+<td><p>80</p></td>
+<td><p>120</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Find the best plan and the hours left over.</p>
+<p><em>Solution.</em> Measure the profit in <em>tens of dollars</em>, so the objective function is <span class="math notranslate nohighlight">\(z = 8x_1 + 12x_2\)</span>. Smaller numbers are easier to pivot.</p>
+<p><em>Round 1.</em> The most negative indicator is <span class="math notranslate nohighlight">\(-12\)</span>. The smallest quotient is 15.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; 2 &amp; \enclose{box}{1} &amp; 1 &amp; 0 &amp; 0 &amp; 70 &amp; 70 \div 1 = 70 \\[6pt] R_2 &amp; 1 &amp; \enclose{circle}{2} &amp; 0 &amp; 1 &amp; 0 &amp; 30 &amp; 30 \div 2 = 15 \\[6pt] R_3 &amp; 2 &amp; \enclose{box}{2} &amp; 0 &amp; 0 &amp; 1 &amp; 50 &amp; 50 \div 2 = 25 \\[6pt] \hline R_4 &amp; -8 &amp; \enclose{box}{-12} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp;  \end{array}\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} R_2: &amp; 1 &amp; 2 &amp; 0 &amp; 1 &amp; 0 &amp; 30 \\[3pt] \frac{1}{2}R_2: &amp; \frac{1}{2} &amp; 1 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 15 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -R_2: &amp; -\frac{1}{2} &amp; -1 &amp; 0 &amp; -\frac{1}{2} &amp; 0 &amp; -15 \\[3pt] +\,R_1: &amp; 2 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 70 \\[3pt] \hline \text{new } R_1: &amp; \frac{3}{2} &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 0 &amp; 55 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-2R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-2R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -2R_2: &amp; -1 &amp; -2 &amp; 0 &amp; -1 &amp; 0 &amp; -30 \\[3pt] +\,R_3: &amp; 2 &amp; 2 &amp; 0 &amp; 0 &amp; 1 &amp; 50 \\[3pt] \hline \text{new } R_3: &amp; 1 &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \end{array}\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(12R_2 + R_4\)</span> replaces <span class="math notranslate nohighlight">\(R_4\)</span> <span class="math notranslate nohighlight">\((12R_2 + R_4 \to R_4)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} 12R_2: &amp; 6 &amp; 12 &amp; 0 &amp; 6 &amp; 0 &amp; 180 \\[3pt] +\,R_4: &amp; -8 &amp; -12 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\[3pt] \hline \text{new } R_4: &amp; -2 &amp; 0 &amp; 0 &amp; 6 &amp; 0 &amp; 180 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; \frac{3}{2} &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 0 &amp; 55 \\[4pt] R_2 &amp; \frac{1}{2} &amp; 1 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 15 \\[4pt] R_3 &amp; 1 &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \\[4pt] \hline R_4 &amp; -2 &amp; 0 &amp; 0 &amp; 6 &amp; 0 &amp; 180 \end{array}\end{split}\]</div>
+<p><em>Round 2.</em> The most negative indicator is <span class="math notranslate nohighlight">\(-2\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; \enclose{box}{\frac{3}{2}} &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 0 &amp; 55 &amp; 55 \div \frac{3}{2} = \frac{110}{3} \\[6pt] R_2 &amp; \enclose{box}{\frac{1}{2}} &amp; 1 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 15 &amp; 15 \div \frac{1}{2} = 30 \\[6pt] R_3 &amp; \enclose{circle}{1} &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 20 &amp; 20 \div 1 = 20 \\[6pt] \hline R_4 &amp; \enclose{box}{-2} &amp; 0 &amp; 0 &amp; 6 &amp; 0 &amp; 180 &amp;  \end{array}\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-\frac{3}{2}R_3 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{3}{2}R_3 + R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -\frac{3}{2}R_3: &amp; -\frac{3}{2} &amp; 0 &amp; 0 &amp; \frac{3}{2} &amp; -\frac{3}{2} &amp; -30 \\[3pt] +\,R_1: &amp; \frac{3}{2} &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 0 &amp; 55 \\[3pt] \hline \text{new } R_1: &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; -\frac{3}{2} &amp; 25 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-\frac{1}{2}R_3 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}R_3 + R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -\frac{1}{2}R_3: &amp; -\frac{1}{2} &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; -\frac{1}{2} &amp; -10 \\[3pt] +\,R_2: &amp; \frac{1}{2} &amp; 1 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 15 \\[3pt] \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 5 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(2R_3 + R_4\)</span> replaces <span class="math notranslate nohighlight">\(R_4\)</span> <span class="math notranslate nohighlight">\((2R_3 + R_4 \to R_4)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} 2R_3: &amp; 2 &amp; 0 &amp; 0 &amp; -2 &amp; 2 &amp; 40 \\ +\,R_4: &amp; -2 &amp; 0 &amp; 0 &amp; 6 &amp; 0 &amp; 180 \\ \hline \text{new } R_4: &amp; 0 &amp; 0 &amp; 0 &amp; 4 &amp; 2 &amp; 220 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; -\frac{3}{2} &amp; 25 \\[4pt] R_2 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 5 \\[4pt] R_3 &amp; 1 &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \\[4pt] \hline R_4 &amp; 0 &amp; 0 &amp; 0 &amp; 4 &amp; 2 &amp; 220 \end{array}\end{split}\]</div>
+<p>No indicator is negative. The solution is <span class="math notranslate nohighlight">\(x_1 = 20\)</span>, <span class="math notranslate nohighlight">\(x_2 = 5\)</span>, <span class="math notranslate nohighlight">\(s_1 = 25\)</span>, <span class="math notranslate nohighlight">\(s_2 = 0\)</span>, <span class="math notranslate nohighlight">\(s_3 = 0\)</span> and <span class="math notranslate nohighlight">\(z = 220\)</span>.</p>
+<p>The shop should make 20 batches of shirts and 5 batches of bags. The profit is 220 tens of dollars, which is $2,200. All the design and packing hours are used, and 25 hours of printing are left.</p>
+<p><em>Check:</em> printing <span class="math notranslate nohighlight">\(2(20) + 5 = 45\)</span>, which is 25 below 70. Design <span class="math notranslate nohighlight">\(20 + 2(5) = 30\)</span>. Packing <span class="math notranslate nohighlight">\(2(20) + 2(5) = 50\)</span>.</p>
+<p><strong>Quick Check 1.</strong> The shop can hire one more student. Should the student do printing, design or packing?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p>Design or packing. Printing already has 25 hours that nobody uses. Section 7.5.4 shows which of the two is worth more.</p>
+</div>
+</section>
+<section id="reading-a-final-tableau">
+<h2>7.5.3 Reading a final tableau<a class="headerlink" href="#reading-a-final-tableau" title="Link to this heading">#</a></h2>
+<p>Often a computer does the pivoting, and your job is to explain the result.</p>
+<p><strong>Example 7.5.3 (A coffee roaster).</strong> A roaster makes three blends, <span class="math notranslate nohighlight">\(x_1\)</span>, <span class="math notranslate nohighlight">\(x_2\)</span> and <span class="math notranslate nohighlight">\(x_3\)</span>, measured in batches. The limits are 64 hours of roasting (<span class="math notranslate nohighlight">\(s_1\)</span>), 52 pounds of a rare bean (<span class="math notranslate nohighlight">\(s_2\)</span>) and 124 hours of packing (<span class="math notranslate nohighlight">\(s_3\)</span>). The profit <span class="math notranslate nohighlight">\(z\)</span> is in tens of dollars. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; 0 &amp; -2 &amp; 1 &amp; 1 &amp; -1 &amp; 0 &amp; 12 \\[4pt] R_2 &amp; 1 &amp; 2 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 26 \\[4pt] R_3 &amp; 0 &amp; 3 &amp; 0 &amp; -1 &amp; \frac{1}{2} &amp; 1 &amp; 86 \\[4pt] \hline R_4 &amp; 0 &amp; 11 &amp; 0 &amp; 3 &amp; \frac{5}{2} &amp; 0 &amp; 322 \end{array}\end{split}\]</div>
+<p>What should the roaster do?</p>
+<p><em>Solution.</em> The columns of <span class="math notranslate nohighlight">\(x_1\)</span>, <span class="math notranslate nohighlight">\(x_3\)</span> and <span class="math notranslate nohighlight">\(s_3\)</span> have a single 1 and zeros, so these variables are basic. The variables <span class="math notranslate nohighlight">\(x_2\)</span>, <span class="math notranslate nohighlight">\(s_1\)</span> and <span class="math notranslate nohighlight">\(s_2\)</span> are nonbasic, so they are 0.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x_1\)</span></p></td>
+<td><p>26</p></td>
+<td><p>Make 26 batches of the first blend</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x_2\)</span></p></td>
+<td><p>0</p></td>
+<td><p>Do not make the second blend</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x_3\)</span></p></td>
+<td><p>12</p></td>
+<td><p>Make 12 batches of the third blend</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(s_1\)</span></p></td>
+<td><p>0</p></td>
+<td><p>All the roasting hours are used</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(s_2\)</span></p></td>
+<td><p>0</p></td>
+<td><p>All of the rare bean is used</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(s_3\)</span></p></td>
+<td><p>86</p></td>
+<td><p>86 packing hours are left</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(z\)</span></p></td>
+<td><p>322</p></td>
+<td><p>The profit is $3,220</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Quick Check 2.</strong> A final tableau has the last row <span class="math notranslate nohighlight">\(0, 4, 0, 7, 0, 510\)</span> under <span class="math notranslate nohighlight">\(x_1, x_2, x_3, s_1, s_2\)</span> and the constant. Which variables are certainly 0?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p><span class="math notranslate nohighlight">\(x_2\)</span> and <span class="math notranslate nohighlight">\(s_1\)</span>. Their indicators are not 0, so they are nonbasic. The maximum is 510.</p>
+</div>
+</section>
+<section id="what-is-one-more-unit-worth">
+<h2>7.5.4 What is one more unit worth?<a class="headerlink" href="#what-is-one-more-unit-worth" title="Link to this heading">#</a></h2>
+<p>The last row of the final tableau for the print shop says</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 4s_2 + 2s_3 + z &amp;= 220, \\ \text{so} \qquad z &amp;= 220 - 4s_2 - 2s_3. \end{aligned}\end{split}\]</div>
+<p>An unused hour of design would <em>lower</em> the profit by 4 tens of dollars. In the same way, one <em>more</em> hour of design raises it by 4 tens of dollars, or $40. One more hour of packing is worth $20. One more hour of printing is worth nothing, because printing hours are already left over.</p>
+<div class="admonition-property-7-5-3-value-of-one-more-unit admonition">
+<p class="admonition-title">Property 7.5.3 (Value of one more unit)</p>
+<p>In the final tableau, the indicator in a slack column is the amount that the maximum grows when that resource grows by one unit. This holds for <em>small</em> changes, as long as the same variables stay basic.</p>
+<p>This number is called the <strong>shadow price</strong> of the resource.</p>
+</div>
+<p><strong>Example 7.5.4.</strong> Another shop offers to do design work for $30 an hour. Should the print shop buy one hour?</p>
+<p><em>Solution.</em> Yes. One more hour of design adds $40 and costs $30, so the shop gains $10. <em>Check:</em> with 31 hours of design the best plan is <span class="math notranslate nohighlight">\(x_1 = 19\)</span> and <span class="math notranslate nohighlight">\(x_2 = 6\)</span>. The profit is <span class="math notranslate nohighlight">\(80(19) + 120(6) = \$2{,}240\)</span>, which is $40 more.</p>
+<p><strong>Quick Check 3.</strong> In Example 7.5.1, how much is one more hour of student work worth? How much is one more table worth?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p>An hour is worth $30, the indicator in the <span class="math notranslate nohighlight">\(s_2\)</span> column. A table is worth $0, because 20 tables are already empty.</p>
+</div>
+</section>
+<section id="when-the-answer-must-be-a-whole-number">
+<h2>7.5.5 When the answer must be a whole number<a class="headerlink" href="#when-the-answer-must-be-a-whole-number" title="Link to this heading">#</a></h2>
+<p>The simplex method can give a fraction, such as 4.5 trucks. Sometimes a fraction makes sense: 4.5 acres, or 4.5 batches a week on average. Sometimes it does not.</p>
+<p><strong>Example 7.5.5.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 5x_1 + 8x_2 \\ \text{subject to} \quad x_1 + 2x_2 &amp;\le 13 \\ 3x_1 + 2x_2 &amp;\le 22 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The answers must be whole numbers.</p>
+<p><em>Solution.</em> The simplex method gives <span class="math notranslate nohighlight">\(x_1 = 4.5\)</span>, <span class="math notranslate nohighlight">\(x_2 = 4.25\)</span> and <span class="math notranslate nohighlight">\(z = 56.5\)</span>. Compare some whole-number plans.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Plan</p></th>
+<th class="head"><p>Feasible?</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Round to <span class="math notranslate nohighlight">\((5, 4)\)</span></p></td>
+<td><p>No: <span class="math notranslate nohighlight">\(3(5) + 2(4) = 23\)</span></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Round down to <span class="math notranslate nohighlight">\((4, 4)\)</span></p></td>
+<td><p>Yes</p></td>
+<td><p>52</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((3, 5)\)</span></p></td>
+<td><p>Yes</p></td>
+<td><p><strong>55</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The best whole-number plan is <span class="math notranslate nohighlight">\((3, 5)\)</span>, not the rounded one. A test of every whole-number plan confirms it.</p>
+<p>Rounding <em>down</em> keeps the plan feasible when no coefficient in the constraints is negative. But it may not give the best plan. Solver can require whole numbers, as in Excel Example 4.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Mixing units.</strong> If the objective is in tens of dollars, the maximum is too. Change it back at the end.</p>
+<p><strong>Stopping at the numbers.</strong> “<span class="math notranslate nohighlight">\(x_1 = 20\)</span>, <span class="math notranslate nohighlight">\(s_1 = 25\)</span>” is not an answer for a manager. Say what to make and what is left over.</p>
+<p><strong>Reading the shadow price of a resource with slack.</strong> If some of the resource is left over, one more unit is worth nothing.</p>
+<p><strong>Using a shadow price for a large change.</strong> It holds only while the same variables stay basic.</p>
+<p><strong>Giving a constraint to the profit row.</strong> The profit row becomes the last row of the tableau, with the signs changed. It has no slack variable.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>7.5.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(range1,</span> <span class="pre">range2)</span></code></p></td>
+<td><p>multiplies matching cells, then adds; the ranges must have the same shape</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (A model sheet).</strong> A good sheet keeps the plan, the table and the slack together. In a new sheet enter the print shop:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>A</p></th>
+<th class="head"><p>B</p></th>
+<th class="head"><p>C</p></th>
+<th class="head"><p>D</p></th>
+<th class="head"><p>E</p></th>
+<th class="head"><p>F</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p></p></td>
+<td><p>Shirts</p></td>
+<td><p>Bags</p></td>
+<td><p>Used</p></td>
+<td><p>Available</p></td>
+<td><p>Left over</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Batches</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Profit</p></td>
+<td><p>80</p></td>
+<td><p>120</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Printing</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p></p></td>
+<td><p>70</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Design</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p></p></td>
+<td><p>30</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Packing</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p></p></td>
+<td><p>50</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">D3</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B3:C3,$B$2:$C$2)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">D6</span></code>. In <code class="docutils literal notranslate"><span class="pre">F4</span></code> type <code class="docutils literal notranslate"><span class="pre">=E4-D4</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">F6</span></code>. Type 20 in <code class="docutils literal notranslate"><span class="pre">B2</span></code> and 5 in <code class="docutils literal notranslate"><span class="pre">C2</span></code>. You should see 2200 in <code class="docutils literal notranslate"><span class="pre">D3</span></code>, and 25, 0 and 0 in column F.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Print shop	Shirts	Bags	Used	Available	Left over
+Batches	20	5
+Profit	80	120	=SUMPRODUCT(B3:C3,$B$2:$C$2)
+Printing	2	1	=SUMPRODUCT(B4:C4,$B$2:$C$2)	70	=E4-D4
+Design	1	2	=SUMPRODUCT(B5:C5,$B$2:$C$2)	30	=E5-D5
+Packing	2	2	=SUMPRODUCT(B6:C6,$B$2:$C$2)	50	=E6-D6
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Solver).</strong> Put 0 back in <code class="docutils literal notranslate"><span class="pre">B2</span></code> and <code class="docutils literal notranslate"><span class="pre">C2</span></code>. Open <strong>Data &gt; Solver</strong>. Set Objective <code class="docutils literal notranslate"><span class="pre">D3</span></code>, <strong>Max</strong>, By Changing Variable Cells <code class="docutils literal notranslate"><span class="pre">B2:C2</span></code>, with the constraint <code class="docutils literal notranslate"><span class="pre">D4:D6</span> <span class="pre">&lt;=</span> <span class="pre">E4:E6</span></code>. Check the non-negative box, choose <strong>Simplex LP</strong>, and click <strong>Solve</strong>. The sheet returns to 20, 5 and 2200.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Print shop	Shirts	Bags	Used	Available	Left over
+Batches	0	0
+Profit	80	120	=SUMPRODUCT(B3:C3,$B$2:$C$2)
+Printing	2	1	=SUMPRODUCT(B4:C4,$B$2:$C$2)	70	=E4-D4
+Design	1	2	=SUMPRODUCT(B5:C5,$B$2:$C$2)	30	=E5-D5
+Packing	2	2	=SUMPRODUCT(B6:C6,$B$2:$C$2)	50	=E6-D6
+</pre></div>
+</div>
+<p>The sheet is ready for Solver, with 0 and 0 in <code class="docutils literal notranslate"><span class="pre">B2:C2</span></code>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (One more hour).</strong> Change <code class="docutils literal notranslate"><span class="pre">E5</span></code> from 30 to 31 and run Solver again. <code class="docutils literal notranslate"><span class="pre">D3</span></code> becomes 2240. The difference is 40, the shadow price of an hour of design. Then put 30 back, change <code class="docutils literal notranslate"><span class="pre">E6</span></code> to 51, and solve. <code class="docutils literal notranslate"><span class="pre">D3</span></code> becomes 2220, so an hour of packing is worth $20.</p>
+<p>You can also ask Solver for this. When it finishes, choose <strong>Sensitivity</strong> in the <em>Reports</em> box before you click <strong>OK</strong>. The new sheet has a column named <em>Shadow Price</em>, with 0, 40 and 20.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Print shop	Shirts	Bags	Used	Available	Left over
+Batches	0	0
+Profit	80	120	=SUMPRODUCT(B3:C3,$B$2:$C$2)
+Printing	2	1	=SUMPRODUCT(B4:C4,$B$2:$C$2)	70	=E4-D4
+Design	1	2	=SUMPRODUCT(B5:C5,$B$2:$C$2)	31	=E5-D5
+Packing	2	2	=SUMPRODUCT(B6:C6,$B$2:$C$2)	50	=E6-D6
+</pre></div>
+</div>
+<p>This is the same sheet with 31 hours of design in <code class="docutils literal notranslate"><span class="pre">E5</span></code>. Run Solver again.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Whole numbers).</strong> Make a model sheet for Example 7.5.5 and solve it. You should see 4.5, 4.25 and 56.5. Now add one constraint: choose the two variable cells and pick <strong>int</strong> in place of <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>. Solve again. You should see 3, 5 and 55. If you do not, open <strong>Options</strong> in Solver and make sure that <strong>Ignore Integer Constraints</strong> is not checked, and set <strong>Integer Optimality (%)</strong> to 0. There is no Sensitivity report for a problem with whole numbers.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Example 7.5.5	x1	x2	Used	Available	Left over
+Amount	0	0
+Objective	5	8	=SUMPRODUCT(B3:C3,$B$2:$C$2)
+Constraint 1	1	2	=SUMPRODUCT(B4:C4,$B$2:$C$2)	13	=E4-D4
+Constraint 2	3	2	=SUMPRODUCT(B5:C5,$B$2:$C$2)	22	=E5-D5
+</pre></div>
+</div>
+<p>In Solver: objective <code class="docutils literal notranslate"><span class="pre">D3</span></code>, <strong>Max</strong>; change <code class="docutils literal notranslate"><span class="pre">B2:C2</span></code>; constraint <code class="docutils literal notranslate"><span class="pre">D4:D5</span> <span class="pre">&lt;=</span> <span class="pre">E4:E5</span></code>; <strong>Simplex LP</strong>. For the second run add <code class="docutils literal notranslate"><span class="pre">B2:C2</span></code> <strong>int</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Solver keeps all the zeros</p></td>
+<td><p>The objective cell has no formula, or <strong>Min</strong> is chosen</p></td>
+<td><p>Look at <code class="docutils literal notranslate"><span class="pre">D3</span></code>, and choose <strong>Max</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>More is used than is available</p></td>
+<td><p>A constraint is missing in Solver</p></td>
+<td><p>Check that all the rows are in <code class="docutils literal notranslate"><span class="pre">D4:D6</span> <span class="pre">&lt;=</span> <span class="pre">E4:E6</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#VALUE!</span></code> from <code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code></p></td>
+<td><p>The two ranges have different sizes</p></td>
+<td><p>Both must cover the same number of cells</p></td>
+</tr>
+<tr class="row-odd"><td><p>Only the first row is right after you fill down</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">$</span></code> signs are missing in <code class="docutils literal notranslate"><span class="pre">$B$2:$C$2</span></code></p></td>
+<td><p>Add them and fill again</p></td>
+</tr>
+<tr class="row-even"><td><p>The Sensitivity report says <em>Lagrange Multiplier</em></p></td>
+<td><p>Solver used GRG Nonlinear</p></td>
+<td><p>Choose <strong>Simplex LP</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>A plan with fractions after you chose <strong>int</strong></p></td>
+<td><p>Integer constraints are ignored in Options</p></td>
+<td><p>Uncheck <strong>Ignore Integer Constraints</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>7.5.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>Use the row commands of Section 7.4 to carry out the simplex method, and a matrix product to check the plan. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The print shop).</strong> Enter the initial tableau of Example 7.5.2 in <code class="docutils literal notranslate"><span class="pre">[B]</span></code>: 4 rows and 6 columns, without the <span class="math notranslate nohighlight">\(z\)</span> column. The last row is <span class="math notranslate nohighlight">\(-8, -12, 0, 0, 0, 0\)</span>.</p>
+<p><em>Round 1.</em> The pivot is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*row(1/2,[B],2)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(-1,Ans,2,1)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(-2,Ans,2,3)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(12,Ans,2,4)</span></code></p></li>
+</ol>
+<p><em>Round 2.</em> The pivot is the 1 in <span class="math notranslate nohighlight">\(R_3\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. It is already 1.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(-3/2,Ans,3,1)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(-1/2,Ans,3,2)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*row+(2,Ans,3,4)</span></code></p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The end of round 1" src="../_images/75-r1.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The end of round 2" src="../_images/75-r2.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The end of round 1</p></td>
+<td class="text-center"><p>The end of round 2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Compare the last tableau with Example 7.5.2. The columns are <span class="math notranslate nohighlight">\(x_1\)</span>, <span class="math notranslate nohighlight">\(x_2\)</span>, <span class="math notranslate nohighlight">\(s_1\)</span>, <span class="math notranslate nohighlight">\(s_2\)</span>, <span class="math notranslate nohighlight">\(s_3\)</span> and the constant. So <span class="math notranslate nohighlight">\(x_1 = 20\)</span>, <span class="math notranslate nohighlight">\(x_2 = 5\)</span>, <span class="math notranslate nohighlight">\(s_1 = 25\)</span>, and <span class="math notranslate nohighlight">\(z = 220\)</span> tens of dollars, or $2,200.</p>
+<p><strong>TI-84 Example 2 (How much of each resource does the plan use?).</strong> Put the hours for one batch in <code class="docutils literal notranslate"><span class="pre">[C]</span></code> (3 by 2) and the plan in <code class="docutils literal notranslate"><span class="pre">[D]</span></code> (2 by 1):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}\begin{bmatrix} 20 \\ 5 \end{bmatrix}\end{split}\]</div>
+<p>On the home screen, type <code class="docutils literal notranslate"><span class="pre">[C]*[D]</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Hours of printing, design and packing" src="../_images/75-use.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Hours of printing, design and packing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The shop has 70, 30 and 50 hours. The plan uses 45, 30 and 50. So 25 hours of printing are left, which is <span class="math notranslate nohighlight">\(s_1\)</span>. Design and packing are used completely, so <span class="math notranslate nohighlight">\(s_2 = s_3 = 0\)</span>. This check takes one line and finds most mistakes.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The plan uses more than the limit</p></td>
+<td><p>A pivot row was wrong</p></td>
+<td><p>Compare the quotients again</p></td>
+</tr>
+<tr class="row-odd"><td><p>Long decimals such as <code class="docutils literal notranslate"><span class="pre">.3333333333</span></code></p></td>
+<td><p>The entries are fractions</p></td>
+<td><p>Press <kbd>math</kbd> <kbd>1</kbd> <kbd>enter</kbd></p></td>
+</tr>
+<tr class="row-even"><td><p>The profit is 10 or 100 times too small</p></td>
+<td><p><span class="math notranslate nohighlight">\(z\)</span> is measured in tens or hundreds of dollars</p></td>
+<td><p>Read the first line of the solution again</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DIMENSION</span> <span class="pre">MISMATCH</span></code> in the check</p></td>
+<td><p>The plan was entered as a row</p></td>
+<td><p>Enter it as a column</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> In Example 7.5.4, one more hour of design is worth $40, because the shadow price is 4 tens of dollars. Test it: with 31 hours of design, the plan is <span class="math notranslate nohighlight">\(x_1 = 19\)</span> and <span class="math notranslate nohighlight">\(x_2 = 6\)</span>. Find the hours and the profit with the calculator.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>The product is 44, 31 and 50 hours, and all are within the limits. The profit is <span class="math notranslate nohighlight">\(80(19) + 120(6) = 2240\)</span> dollars, which is $40 more than $2,200.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-protein-on-a-budget">
+<h2>7.5.8 Explore real data: protein on a budget<a class="headerlink" href="#explore-real-data-protein-on-a-budget" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Raw chicken breast on a white plate" src="../_images/chicken_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="Six brown and white eggs in an open carton" src="../_images/eggs_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A small pile of dried black beans" src="../_images/beans_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Chicken breast</p></td>
+<td class="text-center"><p>Eggs</p></td>
+<td class="text-center"><p>Black beans</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg">kakyusei</a>, <a class="reference external" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg">Evan-Amos</a>, public domain; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Black_Beans_2.JPG">Wilfredo Rodríguez (Wilfredor)</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+<!-- /photo -->
+<p>Which foods give the most protein for a small budget? The prices are U.S. averages for November 2026, from the Bureau of Labor Statistics. The nutrients are from the U.S. Department of Agriculture. Each column is for 100 grams of the raw or dry food.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Chicken breast, <span class="math notranslate nohighlight">\(x_1\)</span></p></th>
+<th class="head"><p>Eggs, <span class="math notranslate nohighlight">\(x_2\)</span></p></th>
+<th class="head"><p>Whole milk, <span class="math notranslate nohighlight">\(x_3\)</span></p></th>
+<th class="head"><p>Cheddar, <span class="math notranslate nohighlight">\(x_4\)</span></p></th>
+<th class="head"><p>Black beans, <span class="math notranslate nohighlight">\(x_5\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Protein (grams)</p></td>
+<td><p>22.5</p></td>
+<td><p>12.6</p></td>
+<td><p>3.15</p></td>
+<td><p>22.9</p></td>
+<td><p>21.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cost (dollars)</p></td>
+<td><p>0.8865</p></td>
+<td><p>0.3835</p></td>
+<td><p>0.1072</p></td>
+<td><p>1.2749</p></td>
+<td><p>0.3560</p></td>
+</tr>
+<tr class="row-even"><td><p>Energy (calories)</p></td>
+<td><p>120</p></td>
+<td><p>143</p></td>
+<td><p>61</p></td>
+<td><p>403</p></td>
+<td><p>341</p></td>
+</tr>
+<tr class="row-odd"><td><p>Saturated fat (grams)</p></td>
+<td><p>0.563</p></td>
+<td><p>3.13</p></td>
+<td><p>1.86</p></td>
+<td><p>18.9</p></td>
+<td><p>0.366</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The limits for one day are $5, 2,000 calories and 20 grams of saturated fat. The Food and Drug Administration uses 20 grams as the daily value on food labels. The $5 and the 2,000 calories are our own choice.</p>
+<div class="math notranslate nohighlight">
+\[\text{Maximize} \quad z = 22.5x_1 + 12.6x_2 + 3.15x_3 + 22.9x_4 + 21.6x_5\]</div>
+<p>with one <span class="math notranslate nohighlight">\(\le\)</span> constraint for cost, one for energy and one for saturated fat.</p>
+<p><img alt="A scatter plot of five foods. Chicken breast has the most protein for 100 calories, and black beans have the most protein for one dollar. Eggs are second on both, but far behind" src="../_images/fig_7_10_protein.png" /></p>
+<p><em>Figure 7.10. Chicken is best for each calorie, and beans are best for each dollar.</em></p>
+<p><strong>Before you compute.</strong> Look at Figure 7.10. Which foods do you expect in the best plan?</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/5b5b5798a99634c58b37927d2cb780c2/section_7_5_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_7_5_data.xlsx</span></code></a>. On the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet the foods are in columns B to F. Protein is in row 2, cost in row 3, energy in row 4 and saturated fat in row 5. The limits are in column G.</p>
+<ol class="arabic simple">
+<li><p>Put 0 in <code class="docutils literal notranslate"><span class="pre">B7:F7</span></code>. These are the amounts, in hundreds of grams.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">I2</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B2:F2,$B$7:$F$7)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">I5</span></code>.</p></li>
+<li><p>Maximize <code class="docutils literal notranslate"><span class="pre">I2</span></code> with Solver by changing <code class="docutils literal notranslate"><span class="pre">B7:F7</span></code>, with <code class="docutils literal notranslate"><span class="pre">I3:I5</span> <span class="pre">&lt;=</span> <span class="pre">G3:G5</span></code> and <strong>Simplex LP</strong>.</p></li>
+<li><p>Which foods are in the plan? Which limits are reached?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the amounts, all starting at 0</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A7</span></code> in the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hundreds_of_grams	0	0	0	0	0
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the totals</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">H1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Total	Amount
+Protein	=SUMPRODUCT(B2:F2,$B$7:$F$7)
+Cost	=SUMPRODUCT(B3:F3,$B$7:$F$7)
+Energy	=SUMPRODUCT(B4:F4,$B$7:$F$7)
+Saturated fat	=SUMPRODUCT(B5:F5,$B$7:$F$7)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Chicken breast</p></td>
+<td><p>383 grams</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dry black beans</p></td>
+<td><p>452 grams</p></td>
+</tr>
+<tr class="row-even"><td><p>Eggs, milk and cheddar</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Protein</p></td>
+<td><p>184 grams</p></td>
+</tr>
+<tr class="row-even"><td><p>Money left over</p></td>
+<td><p>$0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Calories left over</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>Saturated fat left over</p></td>
+<td><p>16.2 grams</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The plan uses the two foods that Figure 7.10 suggests. Beans alone would use all the calories before the money. Chicken alone would use all the money before the calories. The mix uses both.</p>
+</div>
+<p><strong>Why only two foods?</strong> There are three constraints, so there are three basic variables in every tableau. One of them is the slack for saturated fat. That leaves two places for foods. A simplex solution never has more positive variables than constraints.</p>
+<p><strong>What the model leaves out.</strong> The plan maximizes one nutrient. It has no fruit and no vegetables other than beans, and nobody needs 184 grams of protein to reach the daily value of 50 grams. This is an example of a method, not nutrition advice.</p>
+<p><em>Data sources:</em> U.S. Bureau of Labor Statistics, Average Price Data, U.S. city average, November 2026, from FRED: <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000FF1101">chicken breast, boneless</a>, $4.021 a pound; <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000708111">eggs, Grade A, large</a>, $2.301 a dozen; <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000709112">milk, whole</a>, $4.187 a gallon; <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000710212">cheddar cheese</a>, $5.783 a pound; <a class="reference external" href="https://fred.stlouisfed.org/data/APU0000714233">dried beans, any type</a>, $1.615 a pound. U.S. Department of Agriculture, FoodData Central, SR Legacy: <a class="reference external" href="https://fdc.nal.usda.gov/food-details/171077/nutrients">chicken breast, raw</a>, <a class="reference external" href="https://fdc.nal.usda.gov/food-details/171287/nutrients">egg, whole, raw</a>, <a class="reference external" href="https://fdc.nal.usda.gov/food-details/171265/nutrients">milk, whole</a>, <a class="reference external" href="https://fdc.nal.usda.gov/food-details/173414/nutrients">cheddar cheese</a>, <a class="reference external" href="https://fdc.nal.usda.gov/food-details/173734/nutrients">black beans, raw</a>. U.S. Food and Drug Administration, <a class="reference external" href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels">Daily Value on the Nutrition and Supplement Facts Labels</a>. All accessed December 28, 2026.</p>
+<p><em>How we found the cost of 100 grams.</em> A pound is 453.6 grams. The Department of Agriculture lists 50 grams for a large egg without the shell and 244 grams for a cup of milk, so a dozen eggs is 600 grams and a gallon of milk (16 cups) is 3,904 grams.</p>
+</section>
+<section id="exercises">
+<h2>7.5.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>A bakery’s final tableau has <span class="math notranslate nohighlight">\(s_1 = 0\)</span> for flour and <span class="math notranslate nohighlight">\(s_2 = 12\)</span> for oven hours. What does each number mean?</p></li>
+<li><p>In Exercise 1, which resource should the bakery buy more of?</p></li>
+<li><p>The indicator in the <span class="math notranslate nohighlight">\(s_1\)</span> column of a final tableau is 7, and <span class="math notranslate nohighlight">\(z\)</span> is in dollars. What does the 7 mean?</p></li>
+<li><p>A problem has 6 products and 4 limited resources. How many slack variables are there? At most how many products can the simplex solution contain?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="5">
+<li><p>Write the initial tableau without the <span class="math notranslate nohighlight">\(z\)</span> column, and find the first pivot.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 6x_1 + 4x_2 + 4x_3 \\ \text{subject to} \quad 2x_1 + x_2 + 2x_3 &amp;\le 52 \\ 2x_1 + 2x_2 + 4x_3 &amp;\le 100 \\ \text{every variable} &amp;\ge 0. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Finish Exercise 5, and give every variable and every slack variable.</p></li>
+<li><p>This is a final tableau. Read the complete solution.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; -1 &amp; 10 \\[4pt] R_2 &amp; 0 &amp; 0 &amp; -\frac{1}{2} &amp; 1 &amp; 0 &amp; 15 \\[4pt] R_3 &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 0 &amp; 1 &amp; 25 \\[4pt] \hline R_4 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 3 &amp; 250 \end{array}\end{split}\]</div>
+</li>
+<li><p>In Exercise 7, how much does <span class="math notranslate nohighlight">\(z\)</span> change if the first constant in the problem grows by 1? What if the second one grows by 1?</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<p>Solve each problem with the simplex method. Say what to do, what the maximum is, and what is left over.</p>
+<ol class="arabic simple" start="9">
+<li><p>A club sells snack boxes and gift boxes. A snack box takes 2 minutes to pack and uses 2 feet of ribbon. A gift box takes 1 minute to pack and uses 2 feet of ribbon. The club has 60 minutes and 110 feet of ribbon. It earns $12 on a snack box and $8 on a gift box.</p></li>
+<li><p>A tutoring center offers private sessions and group sessions. A private session uses 2 hours of tutors and 2 room hours. A group session uses 2 hours of tutors and 1 room hour. Each private session needs 1 hour of planning, and each group session needs 4 hours. There are 40 hours of tutors, 30 room hours and 60 hours of planning. The center earns $12 on a private session and $10 on a group session.</p></li>
+<li><p>A candle maker sells three kinds of cases. A small case takes 3 hours of pouring and 2 hours of finishing. A medium case takes 4 hours of each, and 2 hours of boxing. A large case takes 1 hour of pouring, 2 of finishing and 2 of boxing. There are 124 hours for pouring, 52 for finishing and 46 for boxing. The profit is $40 on a small case, $50 on a medium case and $100 on a large case.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="12">
+<li><p><strong>Find the mistake.</strong> “In Example 7.5.2 there are 25 hours of printing left, so printing is our most valuable resource.”</p></li>
+<li><p><strong>True or false?</strong> If a product has the highest profit for each item, it is always in the best plan.</p></li>
+<li><p>In Example 7.5.1, one more hour of work is worth $30. Can the greenhouse earn <span class="math notranslate nohighlight">\(\$30 \times 1000\)</span> more by adding 1,000 hours? Explain.</p></li>
+<li><p>A manager wants to make at least one of every product. Is this problem in standard maximum form? Which constraint is the difficulty?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="16">
+<li><p><strong>Check your work.</strong> Make a model sheet for Exercise 10 and solve it. Do your slack values agree?</p></li>
+<li><p><strong>Shadow prices.</strong> For Exercise 9, use Solver three times to find the value of one more minute and of one more foot of ribbon.</p></li>
+<li><p><strong>How far does it go?</strong> In the print shop, solve with 30, 35, 40, 45, 50 and 55 hours of design. Make a table of the profit. When does an hour of design stop being worth $40?</p></li>
+<li><p><strong>Real data.</strong> In the protein problem, change the budget to $4, $6 and $8. How do the amounts of chicken and beans change?</p></li>
+<li><p><strong>Real data.</strong> How much more protein does one more dollar buy when the budget is $5? Compare it with one more 100 calories.</p></li>
+<li><p><strong>Real data.</strong> Remove beans from the problem: add the constraint <code class="docutils literal notranslate"><span class="pre">F7</span> <span class="pre">=</span> <span class="pre">0</span></code>. What is the best plan now, and how much protein is lost?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>In Exercise 9, by how much must the profit on a gift box grow before the club should pack only gift boxes?</p></li>
+<li><p>In the greenhouse, how high must the profit on a table of herbs be before herbs enter the best plan? Where is this number hidden in the final tableau?</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>All the flour is used, and 12 oven hours are left.</p></li>
+<li><p>Flour. Oven hours are already left over.</p></li>
+<li><p>One more unit of the first resource raises the maximum by $7, for small changes.</p></li>
+<li><p>There are 4 slack variables. The solution contains at most 4 products.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> The pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; \enclose{circle}{2} &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 52 &amp; 52 \div 2 = 26 \\[6pt] R_2 &amp; \enclose{box}{2} &amp; 2 &amp; 4 &amp; 0 &amp; 1 &amp; 100 &amp; 100 \div 2 = 50 \\[6pt] \hline R_3 &amp; \enclose{box}{-6} &amp; -4 &amp; -4 &amp; 0 &amp; 0 &amp; 0 &amp;  \end{array}\end{split}\]</div>
+<p><strong>6.</strong> After <span class="math notranslate nohighlight">\(\frac{1}{2}R_1 \to R_1, -2R_1 + R_2 \to R_2, 6R_1 + R_3 \to R_3\)</span> the tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; 1 &amp; \enclose{box}{\frac{1}{2}} &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; 26 &amp; 26 \div \frac{1}{2} = 52 \\[6pt] R_2 &amp; 0 &amp; \enclose{circle}{1} &amp; 2 &amp; -1 &amp; 1 &amp; 48 &amp; 48 \div 1 = 48 \\[6pt] \hline R_3 &amp; 0 &amp; \enclose{box}{-1} &amp; 2 &amp; 3 &amp; 0 &amp; 156 &amp;  \end{array}\end{split}\]</div>
+<p>The next pivot is the 1 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column. After <span class="math notranslate nohighlight">\(-\frac{1}{2}R_2 + R_1 \to R_1, R_2 + R_3 \to R_3\)</span> the final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 2 \\[4pt] R_2 &amp; 0 &amp; 1 &amp; 2 &amp; -1 &amp; 1 &amp; 48 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 4 &amp; 2 &amp; 1 &amp; 204 \end{array}\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(x_1 = 2\)</span>, <span class="math notranslate nohighlight">\(x_2 = 48\)</span>, <span class="math notranslate nohighlight">\(x_3 = 0\)</span>, <span class="math notranslate nohighlight">\(s_1 = 0\)</span>, <span class="math notranslate nohighlight">\(s_2 = 0\)</span>, and the maximum is 204.</p>
+<p><strong>7.</strong> <span class="math notranslate nohighlight">\(x_1 = 10\)</span>, <span class="math notranslate nohighlight">\(x_2 = 25\)</span>, <span class="math notranslate nohighlight">\(s_1 = 0\)</span>, <span class="math notranslate nohighlight">\(s_2 = 15\)</span>, <span class="math notranslate nohighlight">\(s_3 = 0\)</span>, and the maximum is 250.</p>
+<p><strong>8.</strong> The indicator in the <span class="math notranslate nohighlight">\(s_1\)</span> column is 1, so <span class="math notranslate nohighlight">\(z\)</span> grows by 1. The second resource has slack, so <span class="math notranslate nohighlight">\(z\)</span> does not change.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>9.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 12x_1 + 8x_2 \\ \text{subject to} \quad 2x_1 + x_2 &amp;\le 60 \\ 2x_1 + 2x_2 &amp;\le 110. \end{aligned}\end{split}\]</div>
+<p>The first pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The second is the 1 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 5 \\[4pt] R_2 &amp; 0 &amp; 1 &amp; -1 &amp; 1 &amp; 50 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 4 &amp; 2 &amp; 460 \end{array}\end{split}\]</div>
+<p>Pack 5 snack boxes and 50 gift boxes, for $460. No time and no ribbon are left.</p>
+<p><strong>10.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 12x_1 + 10x_2 \\ \text{subject to} \quad 2x_1 + 2x_2 &amp;\le 40 \\ 2x_1 + x_2 &amp;\le 30 \\ x_1 + 4x_2 &amp;\le 60. \end{aligned}\end{split}\]</div>
+<p>The first pivot is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The second is the 1 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 0 &amp; 10 \\[4pt] R_2 &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; 1 &amp; 0 &amp; 10 \\[4pt] R_3 &amp; 0 &amp; 0 &amp; -\frac{7}{2} &amp; 3 &amp; 1 &amp; 10 \\[4pt] \hline R_4 &amp; 0 &amp; 0 &amp; 4 &amp; 2 &amp; 0 &amp; 220 \end{array}\end{split}\]</div>
+<p>Offer 10 private and 10 group sessions, for $220. All the tutor and room hours are used, and 10 hours of planning are left.</p>
+<p><strong>11.</strong> Measure the profit in tens of dollars.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 4x_1 + 5x_2 + 10x_3 \\ \text{subject to} \quad 3x_1 + 4x_2 + x_3 &amp;\le 124 \\ 2x_1 + 4x_2 + 2x_3 &amp;\le 52 \\ 2x_2 + 2x_3 &amp;\le 46. \end{aligned}\end{split}\]</div>
+<p>The first pivot is the 2 in <span class="math notranslate nohighlight">\(R_3\)</span> and the <span class="math notranslate nohighlight">\(x_3\)</span> column. The second is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; s_3 &amp;  \\ \hline R_1 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; -\frac{3}{2} &amp; 1 &amp; 92 \\[4pt] R_2 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; -\frac{1}{2} &amp; 3 \\[4pt] R_3 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; \frac{1}{2} &amp; 23 \\[4pt] \hline R_4 &amp; 0 &amp; 9 &amp; 0 &amp; 0 &amp; 2 &amp; 3 &amp; 242 \end{array}\end{split}\]</div>
+<p>Make 3 small cases and 23 large cases, and no medium cases. The profit is $2,420. All the finishing and boxing hours are used, and 92 hours of pouring are left.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>12.</strong> It is the opposite. Leftover hours are worth nothing. Design is the most valuable, at $40 for one more hour.</p>
+<p><strong>13.</strong> False. In Section 7.4 corn earned more on an acre than soybeans, but it was not in the plan, because it used too much of the budget.</p>
+<p><strong>14.</strong> No. Only 20 tables are empty. Tomatoes take 3 hours for each table, so after 60 more hours all the tables are full. Then the basic variables change, and so does the shadow price.</p>
+<p><strong>15.</strong> No. “At least one” is <span class="math notranslate nohighlight">\(x_1 \ge 1\)</span>, a <span class="math notranslate nohighlight">\(\ge\)</span> constraint. Solver can still solve it.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>16.</strong> You should see 10, 10 and 220, with slacks 0, 0 and 10.</p>
+<p><strong>17.</strong> One more minute is worth $4, and one more foot of ribbon is worth $2. The profits are 464 and 462. The plans have fractions, so read them as weekly averages.</p>
+<p><strong>18.</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Design hours</p></th>
+<th class="head"><p>30</p></th>
+<th class="head"><p>35</p></th>
+<th class="head"><p>40</p></th>
+<th class="head"><p>45</p></th>
+<th class="head"><p>50</p></th>
+<th class="head"><p>55</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Profit</p></td>
+<td><p>$2,200</p></td>
+<td><p>$2,400</p></td>
+<td><p>$2,600</p></td>
+<td><p>$2,800</p></td>
+<td><p>$3,000</p></td>
+<td><p>$3,000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each hour is worth $40 up to 50 hours. After that, packing is the only limit, and more design hours are worth nothing.</p>
+<p><strong>19.</strong> Chicken and beans, in grams:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Budget</p></th>
+<th class="head"><p>Chicken</p></th>
+<th class="head"><p>Beans</p></th>
+<th class="head"><p>Protein</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>$4</p></td>
+<td><p>251</p></td>
+<td><p>498</p></td>
+<td><p>164</p></td>
+</tr>
+<tr class="row-odd"><td><p>$5</p></td>
+<td><p>383</p></td>
+<td><p>452</p></td>
+<td><p>184</p></td>
+</tr>
+<tr class="row-even"><td><p>$6</p></td>
+<td><p>514</p></td>
+<td><p>406</p></td>
+<td><p>203</p></td>
+</tr>
+<tr class="row-odd"><td><p>$8</p></td>
+<td><p>777</p></td>
+<td><p>313</p></td>
+<td><p>242</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With more money the plan moves from beans to chicken, which has more protein for each calorie.</p>
+<p><strong>20.</strong> One more dollar buys about 19.6 grams of protein. One hundred more calories add about 4.3 grams.</p>
+<p><strong>21.</strong> About 312 grams of chicken and 583 grams of eggs, with 144 grams of protein. That is 40 grams less than before. The money and the saturated fat are used completely, and about 792 calories are left.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>22.</strong> Let <span class="math notranslate nohighlight">\(c\)</span> be the profit on a gift box. At <span class="math notranslate nohighlight">\((5, 50)\)</span> the profit is <span class="math notranslate nohighlight">\(60 + 50c\)</span>. With only gift boxes the club can pack 55, because of the ribbon, and earns <span class="math notranslate nohighlight">\(55c\)</span>. The two are equal when <span class="math notranslate nohighlight">\(5c = 60\)</span>, so <span class="math notranslate nohighlight">\(c = 12\)</span>. The profit on a gift box must grow from $8 to more than $12.</p>
+<p><strong>23.</strong> A table of herbs takes 2 hours, and 2 hours of tomatoes earn $60. So herbs must earn more than $60, which is $10 more than now. The 10 is the indicator in the <span class="math notranslate nohighlight">\(x_3\)</span> column of the final tableau.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.5.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>To solve a maximization application, name the variables, put the story in a table, and build the tableau with one <strong>slack variable</strong> for each resource. The <span class="math notranslate nohighlight">\(z\)</span> column is not needed. Pivot until no indicator is negative. Then translate every number back: what to make, what the maximum is, and what is left over. A <strong>zero slack</strong> means that the resource is used completely. The indicator in a slack column is the <strong>shadow price</strong>: the value of one more unit, for small changes.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second report to the manager of the print shop. Say what to make, what the shop will earn, what is left over, and which hour is worth buying. Do not use the words <em>tableau</em> or <em>pivot</em>.</p>
+</div>
+<p><strong>Looking ahead.</strong> This section completes linear programming. Chapter 8 starts with sets and counting, and then uses them to measure chance.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 7.5 (Maximization Applications).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04-the-simplex-method.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7.4 The Simplex Method: Maximization</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch08/00-overview-module-7.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 8 · Sets and Probability</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-story-to-a-tableau">7.5.1 From a story to a tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-slack-variables-say">7.5.2 What the slack variables say</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-final-tableau">7.5.3 Reading a final tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-one-more-unit-worth">7.5.4 What is one more unit worth?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-answer-must-be-a-whole-number">7.5.5 When the answer must be a whole number</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.5.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.5.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-protein-on-a-budget">7.5.8 Explore real data: protein on a budget</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.5.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.5.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

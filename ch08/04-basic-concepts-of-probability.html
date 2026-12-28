@@ -1,0 +1,1271 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.4 Basic Concepts of Probability &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch08/04-basic-concepts-of-probability';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.5 Conditional Probability and Independent Events" href="05-conditional-probability-and-independent-events.html" />
+    <link rel="prev" title="8.3 Introduction to Probability" href="03-introduction-to-probability.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8.4 Basic Concepts of Probability</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-addition-rule">8.4.1 The addition rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disjoint-events">8.4.2 Disjoint events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-complement-rule">8.4.3 The complement rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#venn-diagrams-with-probabilities">8.4.4 Venn diagrams with probabilities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probabilities-from-a-contingency-table">8.4.5 Probabilities from a contingency table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#odds">8.4.6 Odds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.4.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.4.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-penguins">8.4.9 Explore real data: penguins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.4.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.4.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="basic-concepts-of-probability">
+<h1>8.4 Basic Concepts of Probability<a class="headerlink" href="#basic-concepts-of-probability" title="Link to this heading">#</a></h1>
+<p>What is the probability that a card is a heart <em>or</em> a king? That at least one of three smoke alarms works? That you <em>do not</em> get rain on any day of a trip? Counting every outcome can take a long time. In this section you will use rules that combine probabilities you already know. You will also learn to read odds, which is how games and sports often report a probability.</p>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="A hand holds the four kings from a deck of cards" src="../_images/kings_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A round white smoke alarm on a ceiling" src="../_images/smoke_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Is the card a heart <em>or</em> a king?</p></td>
+<td class="text-center"><p>Does at least one alarm work?</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:King_playing_cards.jpg">Enoch Lau</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Smoke_detector,_Russia_%2812%29.jpg">Georg Pik</a>, <a class="reference external" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>8.4.1 The addition rule</p></li>
+<li><p>8.4.2 Disjoint events</p></li>
+<li><p>8.4.3 The complement rule</p></li>
+<li><p>8.4.4 Venn diagrams with probabilities</p></li>
+<li><p>8.4.5 Probabilities from a contingency table</p></li>
+<li><p>8.4.6 Odds</p></li>
+<li><p>8.4.7 Use Excel</p></li>
+<li><p>8.4.8 Use the TI-84 calculator</p></li>
+<li><p>8.4.9 Explore real data: penguins</p></li>
+<li><p>8.4.10 Exercises</p></li>
+<li><p>8.4.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>why the overlap is subtracted when you find <span class="math notranslate nohighlight">\(P(E \cup F)\)</span>;</p></li>
+<li><p>why the complement is often the short way to “at least one”;</p></li>
+<li><p>how odds and probability say the same thing in two ways.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>use the addition rule, also for disjoint events;</p></li>
+<li><p>use the complement rule;</p></li>
+<li><p>find probabilities from a Venn diagram or a contingency table;</p></li>
+<li><p>change a probability to odds, and odds to a probability;</p></li>
+<li><p>find <em>and</em>, <em>or</em> and <em>not</em> probabilities in Excel.</p></li>
+</ul>
+</div>
+<section id="the-addition-rule">
+<h2>8.4.1 The addition rule<a class="headerlink" href="#the-addition-rule" title="Link to this heading">#</a></h2>
+<p>In Section 8.2 you counted with <span class="math notranslate nohighlight">\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\)</span>. Divide every term by <span class="math notranslate nohighlight">\(n(S)\)</span>, and you have a rule for probability.</p>
+<div class="admonition-theorem-8-4-1-addition-rule-for-probability admonition">
+<p class="admonition-title">Theorem 8.4.1 (Addition rule for probability)</p>
+<p>For any events <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> from a sample space <span class="math notranslate nohighlight">\(S\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[P(E \cup F) = P(E) + P(F) - P(E \cap F).\]</div>
+</div>
+<p>In words: the probability of <span class="math notranslate nohighlight">\(E\)</span> <em>or</em> <span class="math notranslate nohighlight">\(F\)</span> is the sum, minus the probability of both. In mathematics “or” includes both.</p>
+<p><strong>Example 8.4.1.</strong> Draw one card from a standard deck. Find the probability that it is a heart or a king.</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(H\)</span> be “a heart” and <span class="math notranslate nohighlight">\(K\)</span> be “a king”. One card, the king of hearts, is in both.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(H \cup K) &amp;= \frac{13}{52} + \frac{4}{52} - \frac{1}{52} \\[4pt] &amp;= \frac{16}{52} \\[4pt] &amp;= \frac{4}{13} \end{aligned}\end{split}\]</div>
+<p><strong>Example 8.4.2.</strong> Roll two dice. Find the probability that the sum is 8 or the dice are the same.</p>
+<p><em>Solution.</em> There are 36 outcomes. A sum of 8 has 5 of them, and doubles have 6. One outcome, <span class="math notranslate nohighlight">\((4, 4)\)</span>, is in both.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P &amp;= \frac{5}{36} + \frac{6}{36} - \frac{1}{36} \\[4pt] &amp;= \frac{10}{36} \\[4pt] &amp;= \frac{5}{18} \end{aligned}\end{split}\]</div>
+<p><strong>Quick Check 1.</strong> <span class="math notranslate nohighlight">\(P(E) = 0.5\)</span>, <span class="math notranslate nohighlight">\(P(F) = 0.4\)</span> and <span class="math notranslate nohighlight">\(P(E \cap F) = 0.2\)</span>. Find <span class="math notranslate nohighlight">\(P(E \cup F)\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(0.5 + 0.4 - 0.2 = 0.7\)</span></p>
+</div>
+</section>
+<section id="disjoint-events">
+<h2>8.4.2 Disjoint events<a class="headerlink" href="#disjoint-events" title="Link to this heading">#</a></h2>
+<div class="admonition-property-8-4-2-addition-rule-for-disjoint-events admonition">
+<p class="admonition-title">Property 8.4.2 (Addition rule for disjoint events)</p>
+<p>If <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are disjoint, then <span class="math notranslate nohighlight">\(P(E \cap F) = 0\)</span>, and</p>
+<div class="math notranslate nohighlight">
+\[P(E \cup F) = P(E) + P(F).\]</div>
+</div>
+<p>Disjoint events are also called <strong>mutually exclusive</strong>.</p>
+<p><strong>Example 8.4.3.</strong> Draw one card. Find the probability of a face card or an ace.</p>
+<p><em>Solution.</em> No card is both. So <span class="math notranslate nohighlight">\(\frac{12}{52} + \frac{4}{52} = \frac{16}{52} = \frac{4}{13}\)</span>.</p>
+<p>Before you add, always ask: <em>can both happen?</em> If yes, subtract the overlap.</p>
+</section>
+<section id="the-complement-rule">
+<h2>8.4.3 The complement rule<a class="headerlink" href="#the-complement-rule" title="Link to this heading">#</a></h2>
+<p>An event either happens or does not, so <span class="math notranslate nohighlight">\(P(E) + P(E') = 1\)</span>.</p>
+<div class="admonition-property-8-4-3-complement-rule admonition">
+<p class="admonition-title">Property 8.4.3 (Complement rule)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(E') &amp;= 1 - P(E) \\ \text{and} \qquad P(E) &amp;= 1 - P(E'). \end{aligned}\end{split}\]</div>
+</div>
+<p>Use this rule when the opposite event is easier to count. The words <strong>at least</strong> are a hint. The complement of “at least one” is “none”.</p>
+<p><strong>Example 8.4.4.</strong> Roll two dice. Find the probability that the sum is at least 4.</p>
+<p><em>Solution.</em> The long way is to count the sums 4, 5, …, 12. The short way is to count the sums <em>less than</em> 4. These are 2 and 3, with <span class="math notranslate nohighlight">\(1 + 2 = 3\)</span> outcomes.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(\text{at least } 4) &amp;= 1 - \frac{3}{36} \\[4pt] &amp;= \frac{33}{36} \\[4pt] &amp;= \frac{11}{12} \end{aligned}\end{split}\]</div>
+<p><strong>Example 8.4.5.</strong> Toss a coin five times. Find the probability of at least one head.</p>
+<p><em>Solution.</em> There are <span class="math notranslate nohighlight">\(2^5 = 32\)</span> equally likely outcomes. The complement is “no heads”, which is only <span class="math notranslate nohighlight">\(ttttt\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(\text{at least one head}) &amp;= 1 - \frac{1}{32} \\[4pt] &amp;= \frac{31}{32} \\[4pt] &amp;\approx 0.97 \end{aligned}\end{split}\]</div>
+<p><strong>Quick Check 2.</strong> The probability that a flight is late is 0.18. What is the probability that it is not late?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p><span class="math notranslate nohighlight">\(1 - 0.18 = 0.82\)</span></p>
+</div>
+</section>
+<section id="venn-diagrams-with-probabilities">
+<h2>8.4.4 Venn diagrams with probabilities<a class="headerlink" href="#venn-diagrams-with-probabilities" title="Link to this heading">#</a></h2>
+<p>You can write probabilities in the regions of a Venn diagram. Work as in Section 8.2, from the overlap outward. The regions now add to 1.</p>
+<p><strong>Example 8.4.6 (A campus app).</strong> The probability that a student uses the campus app for the bus is 0.45, for the library 0.35, and for both 0.20. Find the probability that a student uses it for (a) the bus or the library, (b) neither, (c) the bus but not the library, (d) exactly one of these.</p>
+<p><em>Solution.</em> The overlap is 0.20. Only bus is <span class="math notranslate nohighlight">\(0.45 - 0.20 = 0.25\)</span>, and only library is <span class="math notranslate nohighlight">\(0.35 - 0.20 = 0.15\)</span>. Outside is <span class="math notranslate nohighlight">\(1 - 0.60 = 0.40\)</span>.</p>
+<p><img alt="A Venn diagram with only bus 0.25, both 0.20, only library 0.15 and neither 0.40" src="../_images/fig_8_7_app.png" /></p>
+<p><em>Figure 8.7. The four regions add to 1.</em></p>
+<p>(a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(B \cup L) &amp;= 0.25 + 0.20 + 0.15 \\ &amp;= 0.60. \end{aligned}\end{split}\]</div>
+<p>The addition rule agrees: <span class="math notranslate nohighlight">\(0.45 + 0.35 - 0.20\)</span>.</p>
+<p>(b) <span class="math notranslate nohighlight">\(P((B \cup L)') = 1 - 0.60 = 0.40\)</span></p>
+<p>(c) <span class="math notranslate nohighlight">\(P(B \cap L') = 0.25\)</span></p>
+<p>(d) <span class="math notranslate nohighlight">\(0.25 + 0.15 = 0.40\)</span></p>
+</section>
+<section id="probabilities-from-a-contingency-table">
+<h2>8.4.5 Probabilities from a contingency table<a class="headerlink" href="#probabilities-from-a-contingency-table" title="Link to this heading">#</a></h2>
+<p><strong>Example 8.4.7.</strong> Choose one patient at random from the clinic in Section 8.2.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>In person, <span class="math notranslate nohighlight">\(I\)</span></p></th>
+<th class="head"><p>Video, <span class="math notranslate nohighlight">\(V\)</span></p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Under 40, <span class="math notranslate nohighlight">\(Y\)</span></p></td>
+<td><p>48</p></td>
+<td><p>42</p></td>
+<td><p>90</p></td>
+</tr>
+<tr class="row-odd"><td><p>40 and over, <span class="math notranslate nohighlight">\(Y'\)</span></p></td>
+<td><p>83</p></td>
+<td><p>27</p></td>
+<td><p>110</p></td>
+</tr>
+<tr class="row-even"><td><p>Total</p></td>
+<td><p>131</p></td>
+<td><p>69</p></td>
+<td><p>200</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Find (a) <span class="math notranslate nohighlight">\(P(V)\)</span>, (b) <span class="math notranslate nohighlight">\(P(Y \cap V)\)</span>, (c) <span class="math notranslate nohighlight">\(P(Y \cup V)\)</span>, (d) <span class="math notranslate nohighlight">\(P(Y')\)</span>.</p>
+<p><em>Solution.</em> Divide each count by the grand total, 200.</p>
+<p>(a) <span class="math notranslate nohighlight">\(\frac{69}{200} = 0.345\)</span> (b) <span class="math notranslate nohighlight">\(\frac{42}{200} = 0.21\)</span></p>
+<p>(c)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{90}{200} + \frac{69}{200} - \frac{42}{200} &amp;= \frac{117}{200} \\[4pt] &amp;= 0.585 \end{aligned}\end{split}\]</div>
+<p>(d) <span class="math notranslate nohighlight">\(1 - \frac{90}{200} = \frac{110}{200} = 0.55\)</span></p>
+<p><strong>Quick Check 3.</strong> For the same clinic, find <span class="math notranslate nohighlight">\(P(Y' \cup I)\)</span>. Use the complement.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p>The only patients who are not in <span class="math notranslate nohighlight">\(Y' \cup I\)</span> are those under 40 with a video visit. So <span class="math notranslate nohighlight">\(1 - 0.21 = 0.79\)</span>.</p>
+</div>
+</section>
+<section id="odds">
+<h2>8.4.6 Odds<a class="headerlink" href="#odds" title="Link to this heading">#</a></h2>
+<p>A probability compares <span class="math notranslate nohighlight">\(E\)</span> with <em>everything</em>. Odds compare <span class="math notranslate nohighlight">\(E\)</span> with <em>not</em> <span class="math notranslate nohighlight">\(E\)</span>.</p>
+<div class="admonition-definition-8-4-4-odds admonition">
+<p class="admonition-title">Definition 8.4.4 (Odds)</p>
+<p>The <strong>odds in favor</strong> of <span class="math notranslate nohighlight">\(E\)</span> are the ratio of <span class="math notranslate nohighlight">\(P(E)\)</span> to <span class="math notranslate nohighlight">\(P(E')\)</span>, written in lowest terms as “<span class="math notranslate nohighlight">\(m\)</span> to <span class="math notranslate nohighlight">\(n\)</span>”. The <strong>odds against</strong> <span class="math notranslate nohighlight">\(E\)</span> are “<span class="math notranslate nohighlight">\(n\)</span> to <span class="math notranslate nohighlight">\(m\)</span>”.</p>
+</div>
+<div class="admonition-property-8-4-5-from-odds-to-probability admonition">
+<p class="admonition-title">Property 8.4.5 (From odds to probability)</p>
+<p>If the odds in favor of <span class="math notranslate nohighlight">\(E\)</span> are <span class="math notranslate nohighlight">\(m\)</span> to <span class="math notranslate nohighlight">\(n\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[P(E) = \frac{m}{m+n} \qquad \text{and} \qquad P(E') = \frac{n}{m+n}.\]</div>
+</div>
+<p><strong>Example 8.4.8.</strong></p>
+<p>(a) The probability of rain is 0.3. Find the odds in favor of rain, and the odds against it.</p>
+<p>(b) The odds in favor of a team winning are 5 to 3. Find the probability that it wins.</p>
+<p>(c) The odds against a horse are 9 to 2. Find the probability that it wins.</p>
+<p><em>Solution.</em></p>
+<p>(a) <span class="math notranslate nohighlight">\(P(E) = 0.3\)</span> and <span class="math notranslate nohighlight">\(P(E') = 0.7\)</span>. The odds in favor are 3 to 7. The odds against are 7 to 3.</p>
+<p>(b) <span class="math notranslate nohighlight">\(m = 5\)</span> and <span class="math notranslate nohighlight">\(n = 3\)</span>, so <span class="math notranslate nohighlight">\(P = \frac{5}{8} = 0.625\)</span>.</p>
+<p>(c) Odds <em>against</em> are 9 to 2, so odds in favor are 2 to 9. Then <span class="math notranslate nohighlight">\(P = \frac{2}{11} \approx 0.18\)</span>.</p>
+<p>“3 to 7” is not the fraction <span class="math notranslate nohighlight">\(\frac37\)</span>. It says 3 chances for and 7 against, in 10.</p>
+<p><strong>Quick Check 4.</strong> Draw a card. What are the odds in favor of a diamond?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 4</p>
+<p><span class="math notranslate nohighlight">\(P = \frac14\)</span> and <span class="math notranslate nohighlight">\(P(\text{not}) = \frac34\)</span>, so the odds in favor are 1 to 3.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Adding probabilities when both events can happen.</strong> Subtract <span class="math notranslate nohighlight">\(P(E \cap F)\)</span>.</p>
+<p><strong>An answer larger than 1.</strong> This is a sign that an overlap was not subtracted.</p>
+<p><strong>The wrong complement.</strong> The complement of “at least 4” is “less than 4”, not “less than or equal to 4”. The complement of “at least one” is “none”, not “exactly one”.</p>
+<p><strong>Reading odds as a fraction.</strong> Odds of 5 to 3 give <span class="math notranslate nohighlight">\(\frac58\)</span>, not <span class="math notranslate nohighlight">\(\frac53\)</span> or <span class="math notranslate nohighlight">\(\frac35\)</span>.</p>
+<p><strong>Mixing “in favor” and “against”.</strong> Read the words first, then decide which number is <span class="math notranslate nohighlight">\(m\)</span>.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>8.4.7 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNT(range)</span></code></p></td>
+<td><p>how many cells in the range hold a number</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNTIF(range,</span> <span class="pre">criterion)</span></code></p></td>
+<td><p>how many cells in the range match; put words and comparisons in quotes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNTIFS(range1,</span> <span class="pre">criterion1,</span> <span class="pre">[range2,</span> <span class="pre">criterion2],</span> <span class="pre">...)</span></code></p></td>
+<td><p>how many rows match every criterion; the ranges must have the same length</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUM(range)</span></code></p></td>
+<td><p>adds the numbers in the range</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TEXT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=TEXT(number,</span> <span class="pre">format)</span></code></p></td>
+<td><p>shows a number in a format, such as <code class="docutils literal notranslate"><span class="pre">&quot;?/?&quot;</span></code> for a fraction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (The rules).</strong> In a new sheet type the labels <code class="docutils literal notranslate"><span class="pre">P(E)</span></code>, <code class="docutils literal notranslate"><span class="pre">P(F)</span></code>, <code class="docutils literal notranslate"><span class="pre">P(E</span> <span class="pre">and</span> <span class="pre">F)</span></code> in <code class="docutils literal notranslate"><span class="pre">A1:A3</span></code> and the numbers of Example 8.4.6, <code class="docutils literal notranslate"><span class="pre">0.45</span></code>, <code class="docutils literal notranslate"><span class="pre">0.35</span></code>, <code class="docutils literal notranslate"><span class="pre">0.2</span></code>, in <code class="docutils literal notranslate"><span class="pre">B1:B3</span></code>. Type the formulas:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B5</span></code>: <code class="docutils literal notranslate"><span class="pre">=B1+B2-B3</span></code>, which is <span class="math notranslate nohighlight">\(P(E \cup F)\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B6</span></code>: <code class="docutils literal notranslate"><span class="pre">=1-B5</span></code>, neither</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B7</span></code>: <code class="docutils literal notranslate"><span class="pre">=B1-B3</span></code>, only <span class="math notranslate nohighlight">\(E\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B8</span></code>: <code class="docutils literal notranslate"><span class="pre">=B1+B2-2*B3</span></code>, exactly one</p></li>
+</ul>
+<p>You should see 0.6, 0.4, 0.25 and 0.4.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>P(E)	0.45
+P(F)	0.35
+P(E and F)	0.2
+
+P(E or F)	=B1+B2-B3
+neither	=1-B5
+only E	=B1-B3
+exactly one	=B1+B2-2*B3
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (A probability table).</strong> In a new sheet type the four counts of Example 8.4.7 in <code class="docutils literal notranslate"><span class="pre">B2:C3</span></code>. In <code class="docutils literal notranslate"><span class="pre">B6</span></code> type <code class="docutils literal notranslate"><span class="pre">=B2/SUM($B$2:$C$3)</span></code>, fill right to <code class="docutils literal notranslate"><span class="pre">C6</span></code> and down to row 7. In <code class="docutils literal notranslate"><span class="pre">D6</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(B6:C6)</span></code> and fill down. In <code class="docutils literal notranslate"><span class="pre">B8</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(B6:B7)</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">D8</span></code>. You should see 0.21 in <code class="docutils literal notranslate"><span class="pre">C6</span></code>, 0.345 in <code class="docutils literal notranslate"><span class="pre">C8</span></code> and 1 in <code class="docutils literal notranslate"><span class="pre">D8</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Counts	In person	Video
+Under 40	48	42
+40 and over	83	27
+
+Probabilities	In person	Video	Total
+Under 40	=B2/SUM($B$2:$C$3)	=C2/SUM($B$2:$C$3)	=SUM(B6:C6)
+40 and over	=B3/SUM($B$2:$C$3)	=C3/SUM($B$2:$C$3)	=SUM(B7:C7)
+Total	=SUM(B6:B7)	=SUM(C6:C7)	=SUM(D6:D7)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Odds).</strong> In a new sheet type <code class="docutils literal notranslate"><span class="pre">5</span></code> in <code class="docutils literal notranslate"><span class="pre">A1</span></code> and <code class="docutils literal notranslate"><span class="pre">3</span></code> in <code class="docutils literal notranslate"><span class="pre">B1</span></code>. In <code class="docutils literal notranslate"><span class="pre">C1</span></code> type <code class="docutils literal notranslate"><span class="pre">=A1/(A1+B1)</span></code>. You should see 0.625. For the other direction, type <code class="docutils literal notranslate"><span class="pre">0.3</span></code> in <code class="docutils literal notranslate"><span class="pre">A3</span></code>. In <code class="docutils literal notranslate"><span class="pre">B3</span></code> type <code class="docutils literal notranslate"><span class="pre">=A3/(1-A3)</span></code>, and in <code class="docutils literal notranslate"><span class="pre">C3</span></code> type <code class="docutils literal notranslate"><span class="pre">=TEXT(A3/(1-A3),&quot;?/?&quot;)</span></code>. You should see 0.42857… and 3/7. Read 3/7 as “3 to 7”.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>5	3	=A1/(A1+B1)
+
+0.3	=A3/(1-A3)	=TEXT(A3/(1-A3),"?/?")
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (<em>And</em> and <em>or</em> in a list).</strong> Download <a class="reference download internal" download="" href="../_downloads/929ca96c39c29d36ab6ba415781742b2/section_8_4_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_8_4_data.xlsx</span></code></a> and open the <code class="docutils literal notranslate"><span class="pre">Penguins</span></code> sheet. Each of the 344 rows is one penguin, with its species in column A and its island in column B.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(P(\text{Adelie})\)</span>: in <code class="docutils literal notranslate"><span class="pre">H1</span></code> type <code class="docutils literal notranslate"><span class="pre">=COUNTIF(A2:A345,&quot;Adelie&quot;)/344</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P(\text{Dream})\)</span>: in <code class="docutils literal notranslate"><span class="pre">H2</span></code> type <code class="docutils literal notranslate"><span class="pre">=COUNTIF(B2:B345,&quot;Dream&quot;)/344</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P(\text{Adelie} \cap \text{Dream})\)</span>: in <code class="docutils literal notranslate"><span class="pre">H3</span></code> type <code class="docutils literal notranslate"><span class="pre">=COUNTIFS(A2:A345,&quot;Adelie&quot;,B2:B345,&quot;Dream&quot;)/344</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P(\text{Adelie} \cup \text{Dream})\)</span>: in <code class="docutils literal notranslate"><span class="pre">H4</span></code> type <code class="docutils literal notranslate"><span class="pre">=H1+H2-H3</span></code>.</p></li>
+</ol>
+<p>You should see about 0.4419, 0.3605, 0.1628 and 0.6395.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">H1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Penguins</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=COUNTIF(A2:A345,"Adelie")/344	P(Adelie)
+=COUNTIF(B2:B345,"Dream")/344	P(Dream)
+=COUNTIFS(A2:A345,"Adelie",B2:B345,"Dream")/344	P(Adelie and Dream)
+=H1+H2-H3	P(Adelie or Dream)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A probability larger than 1</p></td>
+<td><p>The overlap was not subtracted, or you see a count</p></td>
+<td><p>Check the formula, and divide by the total</p></td>
+</tr>
+<tr class="row-odd"><td><p>A negative “neither”</p></td>
+<td><p>The three numbers do not fit together</p></td>
+<td><p><span class="math notranslate nohighlight">\(P(E \cap F)\)</span> cannot be larger than <span class="math notranslate nohighlight">\(P(E)\)</span> or <span class="math notranslate nohighlight">\(P(F)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIF</span></code> gives 0</p></td>
+<td><p>The word is spelled in another way</p></td>
+<td><p>Copy the word from a cell</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> for “or” is too small</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> means <em>and</em></p></td>
+<td><p>Use the addition rule</p></td>
+</tr>
+<tr class="row-even"><td><p>The wrong odds from <code class="docutils literal notranslate"><span class="pre">TEXT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;?/?&quot;</span></code> allows only one digit in each place</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">&quot;???/???&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Odds shown as a date</p></td>
+<td><p>You typed <code class="docutils literal notranslate"><span class="pre">3/7</span></code></p></td>
+<td><p>Type the two numbers in two cells</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>8.4.8 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The rules of this section are short sums. The calculator is useful for exact fractions and for complements with <strong>Ans</strong>. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The addition rule and the complement).</strong> Use the campus app of Example 8.4.6.</p>
+<ol class="arabic simple">
+<li><p>The bus or the library: <code class="docutils literal notranslate"><span class="pre">.45+.35-.2</span></code> <kbd>enter</kbd>.</p></li>
+<li><p>Neither: <code class="docutils literal notranslate"><span class="pre">1-</span></code> <kbd>2nd</kbd> <kbd>(−)</kbd> <kbd>enter</kbd>. This is 1 minus the last answer.</p></li>
+<li><p>The bus but not the library: <code class="docutils literal notranslate"><span class="pre">.45-.2</span></code> <kbd>enter</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: 0.6, 0.4 and 0.25" src="../_images/84-app.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0.6, 0.4 and 0.25</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 2 (From a contingency table).</strong> For the clinic of Example 8.4.7, <span class="math notranslate nohighlight">\(P(Y \cup V)\)</span> is <code class="docutils literal notranslate"><span class="pre">90/200+69/200-42/200</span></code>. Press <kbd>math</kbd> <kbd>1</kbd> <kbd>enter</kbd> for the fraction.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The union, as a decimal and as a fraction" src="../_images/84-clinic.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The union, as a decimal and as a fraction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 3 (Odds).</strong> Odds of 5 to 3 in favor give <span class="math notranslate nohighlight">\(\frac{5}{5+3}\)</span>. Odds of 9 to 2 <em>against</em> give <span class="math notranslate nohighlight">\(\frac{2}{2+9}\)</span>. Type <code class="docutils literal notranslate"><span class="pre">5/(5+3)</span></code> and <code class="docutils literal notranslate"><span class="pre">2/(2+9)</span></code>, with the parentheses.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Example 8.4.8, parts (b) and (c)" src="../_images/84-odds.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Example 8.4.8, parts (b) and (c)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A union larger than 1</p></td>
+<td><p>The overlap was not subtracted</p></td>
+<td><p>Subtract <span class="math notranslate nohighlight">\(P(E \cap F)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4 in place of 0.625</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5/5+3</span></code> has no parentheses</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">5/(5+3)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A negative probability</p></td>
+<td><p>You subtracted from the wrong number</p></td>
+<td><p>The complement is <code class="docutils literal notranslate"><span class="pre">1-</span></code> the probability</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not the fraction in the book</p></td>
+<td><p>The book did not reduce it</p></td>
+<td><p>Compare the decimals</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Toss a coin 8 times. Find the probability of at least one head, as a fraction.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><code class="docutils literal notranslate"><span class="pre">1-(1/2)^8</span></code> is 0.99609375. With <code class="docutils literal notranslate"><span class="pre">▶Frac</span></code> this is <span class="math notranslate nohighlight">\(\frac{255}{256}\)</span>. Press <kbd>▶</kbd> after the exponent 8 if you continue the line.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-penguins">
+<h2>8.4.9 Explore real data: penguins<a class="headerlink" href="#explore-real-data-penguins" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="An Adélie penguin on ice: black head, white ring around the eye" src="../_images/adelie_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A Chinstrap penguin: white face with a thin black line under the chin" src="../_images/chinstrap_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A Gentoo penguin: white patch above the eye and an orange bill" src="../_images/gentoo_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Adelie</p></td>
+<td class="text-center"><p>Chinstrap</p></td>
+<td class="text-center"><p>Gentoo</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Hope_Bay-2016-Trinity_Peninsula%E2%80%93Ad%C3%A9lie_penguin_%28Pygoscelis_adeliae%29_02.jpg">Godot13</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:2019-03-03_Chinstrap_penguin_on_Barrientos_Island,_Antarctica.jpg">Gordon Leggett</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Brown_Bluff-2016-Tabarin_Peninsula%E2%80%93Gentoo_penguin_%28Pygoscelis_papua%29_03.jpg">Godot13</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<!-- /photo -->
+<p>Between 2007 and 2009, scientists measured 344 penguins on three islands near Palmer Station, Antarctica. There are three species: Adelie, Chinstrap and Gentoo.</p>
+<p><strong>Before you compute.</strong> Suppose that you choose one of these penguins at random. Is “Adelie” disjoint from “lives on Biscoe island”? How could you find out?</p>
+<p><strong>Try it.</strong> Use the <code class="docutils literal notranslate"><span class="pre">Penguins</span></code> sheet of <a class="reference download internal" download="" href="../_downloads/929ca96c39c29d36ab6ba415781742b2/section_8_4_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_8_4_data.xlsx</span></code></a>.</p>
+<ol class="arabic simple">
+<li><p>Make a contingency table of species (rows) and islands (columns) with <code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code>.</p></li>
+<li><p>Which pairs of species and island are disjoint in this data?</p></li>
+<li><p>Find the probability that the penguin is a Gentoo <em>or</em> lives on Biscoe. Do you need the addition rule?</p></li>
+<li><p>Find the odds in favor of “Adelie”.</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">K1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Penguins</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Species	Biscoe	Dream	Torgersen	Total
+Adelie	=COUNTIFS($A$2:$A$345,$K2,$B$2:$B$345,L$1)	=COUNTIFS($A$2:$A$345,$K2,$B$2:$B$345,M$1)	=COUNTIFS($A$2:$A$345,$K2,$B$2:$B$345,N$1)	=SUM(L2:N2)
+Chinstrap	=COUNTIFS($A$2:$A$345,$K3,$B$2:$B$345,L$1)	=COUNTIFS($A$2:$A$345,$K3,$B$2:$B$345,M$1)	=COUNTIFS($A$2:$A$345,$K3,$B$2:$B$345,N$1)	=SUM(L3:N3)
+Gentoo	=COUNTIFS($A$2:$A$345,$K4,$B$2:$B$345,L$1)	=COUNTIFS($A$2:$A$345,$K4,$B$2:$B$345,M$1)	=COUNTIFS($A$2:$A$345,$K4,$B$2:$B$345,N$1)	=SUM(L4:N4)
+Total	=SUM(L2:L4)	=SUM(M2:M4)	=SUM(N2:N4)	=SUM(L5:N5)
+
+P(Gentoo or Biscoe)	=(O4+L5-L4)/O5
+Odds in favor of Adelie	=O2&amp;" to "&amp;(O5-O2)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Biscoe</p></th>
+<th class="head"><p>Dream</p></th>
+<th class="head"><p>Torgersen</p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Adelie</p></td>
+<td><p>44</p></td>
+<td><p>56</p></td>
+<td><p>52</p></td>
+<td><p>152</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chinstrap</p></td>
+<td><p>0</p></td>
+<td><p>68</p></td>
+<td><p>0</p></td>
+<td><p>68</p></td>
+</tr>
+<tr class="row-even"><td><p>Gentoo</p></td>
+<td><p>124</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>124</p></td>
+</tr>
+<tr class="row-odd"><td><p>Total</p></td>
+<td><p>168</p></td>
+<td><p>124</p></td>
+<td><p>52</p></td>
+<td><p>344</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>Four pairs have a count of 0: Chinstrap with Biscoe and with Torgersen, and Gentoo with Dream and with Torgersen. Adelie and Biscoe are not disjoint.</p></li>
+<li><p>Every Gentoo lives on Biscoe, so Gentoo is a <em>subset</em> of Biscoe. The union is Biscoe: <span class="math notranslate nohighlight">\(\frac{168}{344} \approx 0.488\)</span>. The addition rule agrees: <span class="math notranslate nohighlight">\(\frac{124 + 168 - 124}{344}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(152\)</span> are Adelie and <span class="math notranslate nohighlight">\(192\)</span> are not. The odds in favor are 152 to 192, or 19 to 24.</p></li>
+</ul>
+</div>
+<p><strong>What the data leaves out.</strong> These are the penguins that the scientists studied, not all the penguins on the islands. The probabilities are for choosing one penguin <em>from this list</em>.</p>
+<p><em>Data source:</em> Horst AM, Hill AP, Gorman KB (2020), <a class="reference external" href="https://allisonhorst.github.io/palmerpenguins/">palmerpenguins: Palmer Archipelago (Antarctica) penguin data</a>, public domain (CC0). Original study: Gorman KB, Williams TD, Fraser WR (2014), <a class="reference external" href="https://doi.org/10.1371/journal.pone.0090081">PLoS ONE 9(3): e90081</a>. Accessed December 28, 2026.</p>
+</section>
+<section id="exercises">
+<h2>8.4.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(P(E) = 0.62\)</span>. Find <span class="math notranslate nohighlight">\(P(E')\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are disjoint, with <span class="math notranslate nohighlight">\(P(E) = 0.25\)</span> and <span class="math notranslate nohighlight">\(P(F) = 0.4\)</span>. Find <span class="math notranslate nohighlight">\(P(E \cup F)\)</span> and <span class="math notranslate nohighlight">\(P(E \cap F)\)</span>.</p></li>
+<li><p>The odds in favor of <span class="math notranslate nohighlight">\(E\)</span> are 1 to 4. Find <span class="math notranslate nohighlight">\(P(E)\)</span>.</p></li>
+<li><p>What is the complement of “at least 3 students passed”?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(P(E) = 0.55\)</span>, <span class="math notranslate nohighlight">\(P(F) = 0.3\)</span> and <span class="math notranslate nohighlight">\(P(E \cup F) = 0.7\)</span>. Find (a) <span class="math notranslate nohighlight">\(P(E \cap F)\)</span>, (b) <span class="math notranslate nohighlight">\(P(E \cap F')\)</span>, (c) <span class="math notranslate nohighlight">\(P((E \cup F)')\)</span>.</p></li>
+<li><p>Draw one card. Find the probability of (a) a club or a queen, (b) a red card or a face card, (c) a 2 or a 3, (d) neither a heart nor an ace.</p></li>
+<li><p>Roll two dice. Find the probability that (a) the sum is 7 or 11, (b) the sum is at least 5, (c) the sum is even or the dice are the same, (d) at least one die shows a 6.</p></li>
+<li><p>Find the odds in favor of <span class="math notranslate nohighlight">\(E\)</span> if (a) <span class="math notranslate nohighlight">\(P(E) = 0.8\)</span>, (b) <span class="math notranslate nohighlight">\(P(E) = \frac{5}{12}\)</span>, (c) <span class="math notranslate nohighlight">\(P(E') = 0.65\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(P(E)\)</span> if (a) the odds in favor are 7 to 5, (b) the odds against are 3 to 1.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="10">
+<li><p>In a town, 58% of homes have a dog or a cat, 38% have a dog and 29% have a cat. What percent have both? What percent have a dog but no cat?</p></li>
+<li><p>A store finds that 24% of online orders are returned because of size, 9% because of color, and 4% because of both. Find the probability that an order is returned for size or color, and for exactly one of these reasons.</p></li>
+<li><p>A company asked 250 workers how they travel to work and whether they arrive on time.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>On time</p></th>
+<th class="head"><p>Late</p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Car</p></td>
+<td><p>118</p></td>
+<td><p>32</p></td>
+<td><p>150</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bus</p></td>
+<td><p>61</p></td>
+<td><p>14</p></td>
+<td><p>75</p></td>
+</tr>
+<tr class="row-even"><td><p>Walk</p></td>
+<td><p>24</p></td>
+<td><p>1</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-odd"><td><p>Total</p></td>
+<td><p>203</p></td>
+<td><p>47</p></td>
+<td><p>250</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>One worker is chosen at random. Find the probability that the worker (a) is late, (b) is late and takes the bus, (c) is late or takes the bus, (d) does not come by car. (e) What are the odds against being late?</p>
+</li>
+<li><p>A box has 6 good bulbs and 2 bad ones. You take one bulb at random. What are the odds in favor of a good bulb? What are the odds against it?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="14">
+<li><p><strong>Find the mistake.</strong> “<span class="math notranslate nohighlight">\(P(\text{rain Saturday}) = 0.6\)</span> and <span class="math notranslate nohighlight">\(P(\text{rain Sunday}) = 0.5\)</span>, so the probability of rain on the weekend is 1.1.”</p></li>
+<li><p>In Exercise 14, what are the smallest and largest possible values of <span class="math notranslate nohighlight">\(P(\text{rain on both days})\)</span>?</p></li>
+<li><p><strong>True or false?</strong> If the odds in favor of <span class="math notranslate nohighlight">\(E\)</span> are greater than 1 to 1, then <span class="math notranslate nohighlight">\(P(E) &gt; \frac12\)</span>.</p></li>
+<li><p>Can two events with <span class="math notranslate nohighlight">\(P(E) = 0.7\)</span> and <span class="math notranslate nohighlight">\(P(F) = 0.4\)</span> be disjoint? Explain.</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="18">
+<li><p><strong>Check your work.</strong> Make the probability table of Exercise 12 with Excel Example 2, and check your answers.</p></li>
+<li><p><strong>Odds table.</strong> Put the probabilities 0.1, 0.2, …, 0.9 in column A, and the odds in favor in column B with <code class="docutils literal notranslate"><span class="pre">=A1/(1-A1)</span></code>. What happens to the odds when the probability gets close to 1?</p></li>
+<li><p><strong>Real data.</strong> The sex of some penguins is not known (column F is empty). Find the probability that a penguin’s sex is known. Use <code class="docutils literal notranslate"><span class="pre">COUNTBLANK</span></code> and the complement rule.</p></li>
+<li><p><strong>Real data.</strong> Find the probability that a penguin is female or a Chinstrap. Use all 344 penguins.</p></li>
+<li><p><strong>Real data.</strong> Body mass in grams is in column E. Find the probability that a penguin is heavier than 4,000 grams, with <code class="docutils literal notranslate"><span class="pre">=COUNTIF(E2:E345,&quot;&gt;4000&quot;)/COUNT(E2:E345)</span></code>. Why do we divide by <code class="docutils literal notranslate"><span class="pre">COUNT</span></code> and not by 344? Then find it for the Gentoo penguins alone. What do you notice?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="23">
+<li><p>Write an addition rule for <span class="math notranslate nohighlight">\(P(E \cup F \cup G)\)</span>. Use it to find the probability that a number from 1 to 60 is a multiple of 3, 4 or 5.</p></li>
+<li><p>How many dice must you roll so that the probability of at least one 6 is greater than <span class="math notranslate nohighlight">\(\frac12\)</span>?</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>0.38</p></li>
+<li><p>0.65 and 0</p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac15\)</span></p></li>
+<li><p>“At most 2 students passed”, or “fewer than 3”.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> (a) <span class="math notranslate nohighlight">\(0.55 + 0.3 - 0.7 = 0.15\)</span> (b) <span class="math notranslate nohighlight">\(0.55 - 0.15 = 0.4\)</span> (c) 0.3</p>
+<p><strong>6.</strong> (a) <span class="math notranslate nohighlight">\(\frac{13 + 4 - 1}{52} = \frac{4}{13}\)</span> (b) <span class="math notranslate nohighlight">\(\frac{26 + 12 - 6}{52} = \frac{32}{52} = \frac{8}{13}\)</span> (c) <span class="math notranslate nohighlight">\(\frac{8}{52} = \frac{2}{13}\)</span> (d) <span class="math notranslate nohighlight">\(1 - \frac{16}{52} = \frac{36}{52} = \frac{9}{13}\)</span></p>
+<p><strong>7.</strong> (a) <span class="math notranslate nohighlight">\(\frac{6 + 2}{36} = \frac29\)</span> (b) The sums 2, 3 and 4 have 6 outcomes: <span class="math notranslate nohighlight">\(1 - \frac{6}{36} = \frac56\)</span>. (c) Doubles always have an even sum, so the union is “even”: <span class="math notranslate nohighlight">\(\frac{18}{36} = \frac12\)</span>. (d) No 6 has <span class="math notranslate nohighlight">\(5 \times 5 = 25\)</span> outcomes: <span class="math notranslate nohighlight">\(1 - \frac{25}{36} = \frac{11}{36}\)</span>.</p>
+<p><strong>8.</strong> (a) 4 to 1 (b) 5 to 7 (c) <span class="math notranslate nohighlight">\(P(E) = 0.35\)</span>, so 7 to 13.</p>
+<p><strong>9.</strong> (a) <span class="math notranslate nohighlight">\(\frac{7}{12}\)</span> (b) <span class="math notranslate nohighlight">\(\frac14\)</span></p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>10.</strong> Both: <span class="math notranslate nohighlight">\(38 + 29 - 58 = 9\)</span>, so 9%. A dog but no cat: <span class="math notranslate nohighlight">\(38 - 9 = 29\)</span>, so 29%.</p>
+<p><strong>11.</strong> Size or color: <span class="math notranslate nohighlight">\(0.24 + 0.09 - 0.04 = 0.29\)</span>. Exactly one: <span class="math notranslate nohighlight">\(0.29 - 0.04 = 0.25\)</span>.</p>
+<p><strong>12.</strong> (a) <span class="math notranslate nohighlight">\(\frac{47}{250} = 0.188\)</span> (b) <span class="math notranslate nohighlight">\(\frac{14}{250} = 0.056\)</span> (c)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{47 + 75 - 14}{250} &amp;= \frac{108}{250} \\[4pt] &amp;= 0.432 \end{aligned}\end{split}\]</div>
+<p>(d) <span class="math notranslate nohighlight">\(1 - \frac{150}{250} = 0.4\)</span> (e) 203 to 47</p>
+<p><strong>13.</strong> In favor: 6 to 2, or 3 to 1. Against: 1 to 3.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>14.</strong> Rain can fall on both days. The probability of both must be subtracted. A probability is never larger than 1.</p>
+<p><strong>15.</strong> The union is at most 1, so the overlap is at least <span class="math notranslate nohighlight">\(1.1 - 1 = 0.1\)</span>. The overlap is at most 0.5, the smaller of the two.</p>
+<p><strong>16.</strong> True. If <span class="math notranslate nohighlight">\(m &gt; n\)</span>, then <span class="math notranslate nohighlight">\(\frac{m}{m+n}\)</span> is more than one half.</p>
+<p><strong>17.</strong> No. If they were disjoint, then <span class="math notranslate nohighlight">\(P(E \cup F) = 1.1\)</span>, which is impossible.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>18.</strong> The results agree with the solutions above.</p>
+<p><strong>19.</strong> They grow without limit: 1 for 0.5, 4 for 0.8, 9 for 0.9, and 99 for 0.99.</p>
+<p><strong>20.</strong> <code class="docutils literal notranslate"><span class="pre">=1-COUNTBLANK(F2:F345)/344</span></code> gives <span class="math notranslate nohighlight">\(1 - \frac{11}{344} \approx 0.968\)</span>.</p>
+<p><strong>21.</strong> 165 are female, 68 are Chinstraps, and 34 are both.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{165 + 68 - 34}{344} &amp;= \frac{199}{344} \\[4pt] &amp;\approx 0.578. \end{aligned}\end{split}\]</div>
+<p><strong>22.</strong> <span class="math notranslate nohighlight">\(\frac{172}{342} \approx 0.503\)</span>. Two penguins were not weighed, so only 342 have a mass. For the Gentoo penguins it is <span class="math notranslate nohighlight">\(\frac{122}{123} \approx 0.992\)</span>, which is much higher. Knowing the species changes the probability. This is the idea of Section 8.5.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(E \cup F \cup G) = {} &amp; P(E) + P(F) + P(G) \\ &amp; - P(E \cap F) - P(E \cap G) - P(F \cap G) \\ &amp; + P(E \cap F \cap G) \end{aligned}\end{split}\]</div>
+<p>From 1 to 60 there are 20 multiples of 3, 15 of 4 and 12 of 5. There are 5 of both 3 and 4, 4 of both 3 and 5, 3 of both 4 and 5, and 1 of all three. So</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{20 + 15 + 12 - 5 - 4 - 3 + 1}{60} &amp;= \frac{36}{60} \\[4pt] &amp;= \frac35. \end{aligned}\end{split}\]</div>
+<p><strong>24.</strong> With <span class="math notranslate nohighlight">\(n\)</span> dice, <span class="math notranslate nohighlight">\(P(\text{no 6}) = \left(\frac56\right)^n\)</span>. For <span class="math notranslate nohighlight">\(n = 3\)</span> the probability of at least one 6 is <span class="math notranslate nohighlight">\(1 - \frac{125}{216} \approx 0.42\)</span>. For <span class="math notranslate nohighlight">\(n = 4\)</span> it is <span class="math notranslate nohighlight">\(1 - \frac{625}{1296} \approx 0.52\)</span>. You need 4 dice.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>8.4.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>For <em>or</em>, add and subtract the overlap: <span class="math notranslate nohighlight">\(P(E \cup F) = P(E) + P(F) - P(E \cap F)\)</span>. For <strong>disjoint</strong> events the overlap is 0. For <em>not</em>, use the <strong>complement rule</strong> <span class="math notranslate nohighlight">\(P(E') = 1 - P(E)\)</span>, which is the short way to “at least one”. <strong>Odds in favor</strong> of <span class="math notranslate nohighlight">\(m\)</span> to <span class="math notranslate nohighlight">\(n\)</span> mean <span class="math notranslate nohighlight">\(P(E) = \frac{m}{m+n}\)</span>.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>What is the difference between a probability of <span class="math notranslate nohighlight">\(\frac14\)</span> and odds of 1 to 4?</em> Use the words <strong>total</strong>, <strong>for</strong> and <strong>against</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> The Gentoo penguins showed that information can change a probability. Section 8.5 gives this idea a name and a rule.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 8.4 (Basic Concepts of Probability).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch08"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-introduction-to-probability.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">8.3 Introduction to Probability</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-conditional-probability-and-independent-events.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">8.5 Conditional Probability and Independent Events</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-addition-rule">8.4.1 The addition rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disjoint-events">8.4.2 Disjoint events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-complement-rule">8.4.3 The complement rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#venn-diagrams-with-probabilities">8.4.4 Venn diagrams with probabilities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probabilities-from-a-contingency-table">8.4.5 Probabilities from a contingency table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#odds">8.4.6 Odds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.4.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.4.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-penguins">8.4.9 Explore real data: penguins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.4.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.4.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

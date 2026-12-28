@@ -1,0 +1,1250 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.3 Introduction to Probability &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch08/03-introduction-to-probability';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.4 Basic Concepts of Probability" href="04-basic-concepts-of-probability.html" />
+    <link rel="prev" title="8.2 Applications of Venn Diagrams and Contingency Tables" href="02-venn-diagrams-and-contingency-tables.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8.3 Introduction to Probability</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experiments-and-sample-spaces">8.3.1 Experiments and sample spaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#events">8.3.2 Events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equally-likely-outcomes">8.3.3 Equally likely outcomes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cards-and-dice">8.3.4 Cards and dice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-from-data">8.3.5 Probability from data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-distributions">8.3.6 Probability distributions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.3.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.3.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-how-long-does-a-job-search-last">8.3.9 Explore real data: how long does a job search last?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.3.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.3.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="introduction-to-probability">
+<h1>8.3 Introduction to Probability<a class="headerlink" href="#introduction-to-probability" title="Link to this heading">#</a></h1>
+<p>A weather app says 30%. A game says that you win 1 time in 5. A news story says that about 1 in 4 people who are looking for work lost or left a job, or started to look, less than five weeks ago. All of these are probabilities, but they do not come from the same place. Some come from <em>reasoning</em> about equal chances, and some come from <em>data</em>. In this section you learn both ways.</p>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="A red die and a green die on a table" src="../_images/dice_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A person with an umbrella waits at a wet street corner" src="../_images/rain_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Reasoning: equal chances</p></td>
+<td class="text-center"><p>Data: how often it rains</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:A_throw_of_two_dice_as_in_the_game_of_hazard_IMG_1705s.jpg">JonRichfield</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Umbrella_in_Wellington.jpg">Panamitsu</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>8.3.1 Experiments and sample spaces</p></li>
+<li><p>8.3.2 Events</p></li>
+<li><p>8.3.3 Equally likely outcomes</p></li>
+<li><p>8.3.4 Cards and dice</p></li>
+<li><p>8.3.5 Probability from data</p></li>
+<li><p>8.3.6 Probability distributions</p></li>
+<li><p>8.3.7 Use Excel</p></li>
+<li><p>8.3.8 Use the TI-84 calculator</p></li>
+<li><p>8.3.9 Explore real data: how long does a job search last?</p></li>
+<li><p>8.3.10 Exercises</p></li>
+<li><p>8.3.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that an event is a subset of a sample space;</p></li>
+<li><p>when <span class="math notranslate nohighlight">\(P(E) = \frac{n(E)}{n(S)}\)</span> may be used, and when it may not;</p></li>
+<li><p>how a theoretical probability differs from an empirical one.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write the sample space of an experiment with one or two stages;</p></li>
+<li><p>decide whether events are certain, impossible or disjoint;</p></li>
+<li><p>find probabilities with equally likely outcomes;</p></li>
+<li><p>estimate probabilities from a frequency table;</p></li>
+<li><p>simulate an experiment in Excel.</p></li>
+</ul>
+</div>
+<section id="experiments-and-sample-spaces">
+<h2>8.3.1 Experiments and sample spaces<a class="headerlink" href="#experiments-and-sample-spaces" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-8-3-1-experiment-sample-space admonition">
+<p class="admonition-title">Definition 8.3.1 (Experiment, sample space)</p>
+<p>A <strong>random experiment</strong> is an activity whose result cannot be known in advance. Each repetition is a <strong>trial</strong>. Each possible result is an <strong>outcome</strong>. The set of all outcomes is the <strong>sample space</strong>, <span class="math notranslate nohighlight">\(S\)</span>.</p>
+</div>
+<p><strong>Example 8.3.1.</strong> Write the sample space.</p>
+<p>(a) Roll a die once.</p>
+<p>(b) Toss a coin twice, and write the results in order.</p>
+<p>(c) Toss a coin twice, and count the heads.</p>
+<p><em>Solution.</em></p>
+<p>(a) <span class="math notranslate nohighlight">\(S = \{1, 2, 3, 4, 5, 6\}\)</span></p>
+<p>(b) <span class="math notranslate nohighlight">\(S = \{hh, ht, th, tt\}\)</span>. The first letter is the first toss, so <span class="math notranslate nohighlight">\(ht\)</span> and <span class="math notranslate nohighlight">\(th\)</span> are different.</p>
+<p>(c) <span class="math notranslate nohighlight">\(S = \{0, 1, 2\}\)</span></p>
+<p>The same coins can have different sample spaces. It depends on what you write down.</p>
+<p>For an experiment with stages, a tree or a table helps you to list everything. A coin and then a die give <span class="math notranslate nohighlight">\(2 \times 6 = 12\)</span> outcomes.</p>
+</section>
+<section id="events">
+<h2>8.3.2 Events<a class="headerlink" href="#events" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-8-3-2-event admonition">
+<p class="admonition-title">Definition 8.3.2 (Event)</p>
+<p>An <strong>event</strong> is a subset of the sample space. The event <em>happens</em> if the outcome is one of its elements.</p>
+<ul class="simple">
+<li><p>The event <span class="math notranslate nohighlight">\(S\)</span> is <strong>certain</strong>: it always happens.</p></li>
+<li><p>The event <span class="math notranslate nohighlight">\(\varnothing\)</span> is <strong>impossible</strong>: it never happens.</p></li>
+<li><p>Events <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are <strong>disjoint</strong> if they cannot both happen: <span class="math notranslate nohighlight">\(E \cap F = \varnothing\)</span>.</p></li>
+</ul>
+</div>
+<p>The words of Section 8.1 now describe events. <span class="math notranslate nohighlight">\(E \cap F\)</span> means that both happen, <span class="math notranslate nohighlight">\(E \cup F\)</span> means that at least one happens, and <span class="math notranslate nohighlight">\(E'\)</span> means that <span class="math notranslate nohighlight">\(E\)</span> does not happen.</p>
+<p><strong>Example 8.3.2.</strong> Roll a die. Let <span class="math notranslate nohighlight">\(E\)</span> be “at least 5”, <span class="math notranslate nohighlight">\(F\)</span> be “an odd number”, and <span class="math notranslate nohighlight">\(G\)</span> be “less than 3”.</p>
+<p>(a) Write each event as a set. (b) Which pairs are disjoint? (c) Describe <span class="math notranslate nohighlight">\(F'\)</span>.</p>
+<p><em>Solution.</em></p>
+<p>(a) <span class="math notranslate nohighlight">\(E = \{5, 6\}\)</span>, <span class="math notranslate nohighlight">\(F = \{1, 3, 5\}\)</span> and <span class="math notranslate nohighlight">\(G = \{1, 2\}\)</span>.</p>
+<p>(b) <span class="math notranslate nohighlight">\(E \cap G = \varnothing\)</span>, so <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(G\)</span> are disjoint. <span class="math notranslate nohighlight">\(E \cap F = \{5\}\)</span> and <span class="math notranslate nohighlight">\(F \cap G = \{1\}\)</span>, so the other pairs are not.</p>
+<p>(c) <span class="math notranslate nohighlight">\(F' = \{2, 4, 6\}\)</span>: an even number.</p>
+<p><strong>Quick Check 1.</strong> Toss a coin twice, with <span class="math notranslate nohighlight">\(S = \{hh, ht, th, tt\}\)</span>. Write the event “exactly one head” as a set.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(\{ht, th\}\)</span></p>
+</div>
+</section>
+<section id="equally-likely-outcomes">
+<h2>8.3.3 Equally likely outcomes<a class="headerlink" href="#equally-likely-outcomes" title="Link to this heading">#</a></h2>
+<div class="admonition-property-8-3-3-basic-probability-principle admonition">
+<p class="admonition-title">Property 8.3.3 (Basic probability principle)</p>
+<p>If all the outcomes in a finite sample space <span class="math notranslate nohighlight">\(S\)</span> are <strong>equally likely</strong>, then the probability of an event <span class="math notranslate nohighlight">\(E\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[P(E) = \frac{n(E)}{n(S)}.\]</div>
+</div>
+<p>This is a <strong>theoretical probability</strong>. It comes from reasoning, not from an experiment.</p>
+<p><strong>Example 8.3.3.</strong> With the die and the events of Example 8.3.2, find <span class="math notranslate nohighlight">\(P(E)\)</span>, <span class="math notranslate nohighlight">\(P(F)\)</span>, <span class="math notranslate nohighlight">\(P(\text{less than 10})\)</span> and <span class="math notranslate nohighlight">\(P(\text{a 9})\)</span>.</p>
+<p><em>Solution.</em> A fair die has 6 equally likely outcomes.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(E) &amp;= \frac{2}{6} = \frac13, \\[4pt] P(F) &amp;= \frac{3}{6} = \frac12, \\[4pt] P(\text{less than 10}) &amp;= \frac{6}{6} = 1, \\[4pt] P(\text{a 9}) &amp;= \frac{0}{6} = 0. \end{aligned}\end{split}\]</div>
+<div class="admonition-property-8-3-4-size-of-a-probability admonition">
+<p class="admonition-title">Property 8.3.4 (Size of a probability)</p>
+<p>For every event <span class="math notranslate nohighlight">\(E\)</span>, <span class="math notranslate nohighlight">\(0 \le P(E) \le 1\)</span>. Also <span class="math notranslate nohighlight">\(P(S) = 1\)</span> and <span class="math notranslate nohighlight">\(P(\varnothing) = 0\)</span>.</p>
+</div>
+<p>You can write a probability as a fraction, a decimal or a percent: <span class="math notranslate nohighlight">\(\frac14 = 0.25 = 25\%\)</span>.</p>
+<p><strong>When outcomes are not equally likely.</strong> Toss a coin twice and count heads. The sample space is <span class="math notranslate nohighlight">\(\{0, 1, 2\}\)</span>, but <span class="math notranslate nohighlight">\(P(1)\)</span> is not <span class="math notranslate nohighlight">\(\frac13\)</span>. Use the sample space <span class="math notranslate nohighlight">\(\{hh, ht, th, tt\}\)</span>, where the four outcomes <em>are</em> equally likely. Two of them have one head, so <span class="math notranslate nohighlight">\(P(1 \text{ head}) = \frac24 = \frac12\)</span>.</p>
+<p><strong>Quick Check 2.</strong> A bag has 5 red, 3 blue and 4 green marbles. You take one without looking. Find <span class="math notranslate nohighlight">\(P(\text{blue})\)</span> and <span class="math notranslate nohighlight">\(P(\text{not red})\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>There are 12 marbles. <span class="math notranslate nohighlight">\(P(\text{blue}) = \frac{3}{12} = \frac14\)</span> and <span class="math notranslate nohighlight">\(P(\text{not red}) = \frac{7}{12}\)</span>.</p>
+</div>
+</section>
+<section id="cards-and-dice">
+<h2>8.3.4 Cards and dice<a class="headerlink" href="#cards-and-dice" title="Link to this heading">#</a></h2>
+<p><strong>A standard deck</strong> has 52 cards in four suits of 13: spades and clubs (black), hearts and diamonds (red). Each suit has 2 to 10, a jack, a queen, a king and an ace. The jacks, queens and kings are the 12 <strong>face cards</strong>.</p>
+<p><strong>Example 8.3.4.</strong> Draw one card from a well-shuffled deck. Find the probability of (a) a queen, (b) a diamond, (c) a red face card, (d) a number card from 2 to 10.</p>
+<p><em>Solution.</em></p>
+<p>(a) <span class="math notranslate nohighlight">\(\frac{4}{52} = \frac{1}{13}\)</span> (b) <span class="math notranslate nohighlight">\(\frac{13}{52} = \frac14\)</span> (c) <span class="math notranslate nohighlight">\(\frac{6}{52} = \frac{3}{26}\)</span> (d) <span class="math notranslate nohighlight">\(\frac{9 \times 4}{52} = \frac{36}{52} = \frac{9}{13}\)</span></p>
+<p><strong>Two dice</strong> have <span class="math notranslate nohighlight">\(6 \times 6 = 36\)</span> equally likely outcomes. Figure 8.5 shows the sum for each one.</p>
+<p><img alt="A 6 by 6 grid of the sums of two dice. The sums of 7 are on a diagonal with 6 cells" src="../_images/fig_8_5_dice.png" /></p>
+<p><em>Figure 8.5. The sums of two dice. The 6 cells with a sum of 7 are dark, and the 3 cells with a sum of 10 are light green.</em></p>
+<p><strong>Example 8.3.5.</strong> Roll two dice. Find the probability that the sum is (a) 7, (b) 10, (c) at most 4, (d) 1.</p>
+<p><em>Solution.</em> Count cells in Figure 8.5.</p>
+<p>(a) <span class="math notranslate nohighlight">\(\frac{6}{36} = \frac16\)</span> (b) <span class="math notranslate nohighlight">\(\frac{3}{36} = \frac{1}{12}\)</span></p>
+<p>(c) The sums 2, 3 and 4 have <span class="math notranslate nohighlight">\(1 + 2 + 3 = 6\)</span> cells, so <span class="math notranslate nohighlight">\(\frac{6}{36} = \frac16\)</span>.</p>
+<p>(d) 0. The smallest sum is 2.</p>
+<p><strong>Quick Check 3.</strong> Roll two dice. Which is more likely: a sum of 8, or both dice the same?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p>Both dice the same. A sum of 8 has 5 cells: <span class="math notranslate nohighlight">\(\frac{5}{36}\)</span>. Doubles have 6 cells: <span class="math notranslate nohighlight">\(\frac{6}{36}\)</span>.</p>
+</div>
+</section>
+<section id="probability-from-data">
+<h2>8.3.5 Probability from data<a class="headerlink" href="#probability-from-data" title="Link to this heading">#</a></h2>
+<p>Will a new phone break in its first year? The two outcomes, “breaks” and “does not break”, are not equally likely. Counting outcomes does not help. We need data.</p>
+<div class="admonition-definition-8-3-5-empirical-probability admonition">
+<p class="admonition-title">Definition 8.3.5 (Empirical probability)</p>
+<p>If an experiment is repeated many times, the <strong>relative frequency</strong> of an event is</p>
+<div class="math notranslate nohighlight">
+\[P(E) \approx \frac{\text{number of times } E \text{ happened}}{\text{number of trials}}.\]</div>
+<p>A probability that is estimated in this way is called an <strong>empirical probability</strong>.</p>
+</div>
+<p><strong>Example 8.3.6.</strong> A store sold 2,500 phones of one model. In the first year, 85 broke. Estimate the probability that a phone of this model breaks in its first year. About how many of the next 600 phones will break?</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(P(\text{breaks}) \approx \frac{85}{2500} = 0.034\)</span>, or 3.4%. We expect about <span class="math notranslate nohighlight">\(600 \times 0.034 \approx 20\)</span>.</p>
+<p>The estimate gets better with more trials. Figure 8.6 shows a computer simulation of 2,000 tosses of a fair coin. At first the relative frequency of heads jumps up and down. Then it settles near 0.5.</p>
+<p><img alt="The relative frequency of heads in 2,000 simulated coin tosses, for three runs. The lines are far apart at first and close to 0.5 at the end" src="../_images/fig_8_6_long_run.png" /></p>
+<p><em>Figure 8.6. Three simulated runs. After 10 tosses the relative frequencies are 0.3, 0.3 and 0.8. After 2,000 tosses they are 0.502, 0.488 and 0.48.</em></p>
+</section>
+<section id="probability-distributions">
+<h2>8.3.6 Probability distributions<a class="headerlink" href="#probability-distributions" title="Link to this heading">#</a></h2>
+<div class="admonition-property-8-3-6-probability-distribution admonition">
+<p class="admonition-title">Property 8.3.6 (Probability distribution)</p>
+<p>A table that gives a probability to each outcome is a <strong>probability distribution</strong> if</p>
+<ol class="arabic simple">
+<li><p>every probability is between 0 and 1;</p></li>
+<li><p>the probabilities add to 1.</p></li>
+</ol>
+<p>To find <span class="math notranslate nohighlight">\(P(E)\)</span>, add the probabilities of the outcomes in <span class="math notranslate nohighlight">\(E\)</span>.</p>
+</div>
+<p><strong>Example 8.3.7.</strong> A café asked 400 customers how they pay.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Payment</p></th>
+<th class="head"><p>Customers</p></th>
+<th class="head"><p>Probability</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Card</p></td>
+<td><p>212</p></td>
+<td><p>0.53</p></td>
+</tr>
+<tr class="row-odd"><td><p>Phone</p></td>
+<td><p>124</p></td>
+<td><p>0.31</p></td>
+</tr>
+<tr class="row-even"><td><p>Cash</p></td>
+<td><p>64</p></td>
+<td><p>0.16</p></td>
+</tr>
+<tr class="row-odd"><td><p>Total</p></td>
+<td><p>400</p></td>
+<td><p>1.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Estimate the probability that a customer does not use cash.</p>
+<p><em>Solution.</em> Add the outcomes: <span class="math notranslate nohighlight">\(0.53 + 0.31 = 0.84\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using <span class="math notranslate nohighlight">\(\frac{n(E)}{n(S)}\)</span> when outcomes are not equally likely.</strong> “It will rain or not, so the probability is <span class="math notranslate nohighlight">\(\frac12\)</span>” is wrong.</p>
+<p><strong>Giving a probability larger than 1 or less than 0.</strong> Check your counts.</p>
+<p><strong>Leaving out outcomes.</strong> <span class="math notranslate nohighlight">\(ht\)</span> and <span class="math notranslate nohighlight">\(th\)</span> are different. A sum of 3 with two dice can be <span class="math notranslate nohighlight">\(1 + 2\)</span> or <span class="math notranslate nohighlight">\(2 + 1\)</span>.</p>
+<p><strong>Trusting a small number of trials.</strong> Four heads in five tosses does not mean that the coin is unfair.</p>
+<p><strong>Thinking that a result is “due”.</strong> A fair coin has no memory. After five heads, the next toss is still <span class="math notranslate nohighlight">\(\frac12\)</span>.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>8.3.7 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNTIF(range,</span> <span class="pre">criterion)</span></code></p></td>
+<td><p>how many cells in the range match; put words and comparisons in quotes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MOD(number,</span> <span class="pre">divisor)</span></code></p></td>
+<td><p>the remainder after dividing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RANDBETWEEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=RANDBETWEEN(bottom,</span> <span class="pre">top)</span></code></p></td>
+<td><p>a random whole number from <code class="docutils literal notranslate"><span class="pre">bottom</span></code> to <code class="docutils literal notranslate"><span class="pre">top</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ROW</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=ROW()</span></code></p></td>
+<td><p>the row number of the cell</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUM(range)</span></code></p></td>
+<td><p>adds the numbers in the range</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(range1,</span> <span class="pre">range2)</span></code></p></td>
+<td><p>multiplies matching cells, then adds; the ranges must have the same shape</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (All the sums of two dice).</strong> In a new sheet type 1 to 6 across <code class="docutils literal notranslate"><span class="pre">B1:G1</span></code> and 1 to 6 down <code class="docutils literal notranslate"><span class="pre">A2:A7</span></code>. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=$A2+B$1</span></code>, fill right to <code class="docutils literal notranslate"><span class="pre">G2</span></code> and then down to row 7. This is Figure 8.5.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">I2:I12</span></code> type 2 to 12. In <code class="docutils literal notranslate"><span class="pre">J2</span></code> type <code class="docutils literal notranslate"><span class="pre">=COUNTIF($B$2:$G$7,I2)/36</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">J12</span></code>. In <code class="docutils literal notranslate"><span class="pre">J13</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(J2:J12)</span></code>. You should see about 0.1667 for a sum of 7, and 1 in <code class="docutils literal notranslate"><span class="pre">J13</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Sum of two dice	1	2	3	4	5	6		Sum	Probability
+1	=$A2+B$1	=$A2+C$1	=$A2+D$1	=$A2+E$1	=$A2+F$1	=$A2+G$1		2	=COUNTIF($B$2:$G$7,I2)/36
+2	=$A3+B$1	=$A3+C$1	=$A3+D$1	=$A3+E$1	=$A3+F$1	=$A3+G$1		3	=COUNTIF($B$2:$G$7,I3)/36
+3	=$A4+B$1	=$A4+C$1	=$A4+D$1	=$A4+E$1	=$A4+F$1	=$A4+G$1		4	=COUNTIF($B$2:$G$7,I4)/36
+4	=$A5+B$1	=$A5+C$1	=$A5+D$1	=$A5+E$1	=$A5+F$1	=$A5+G$1		5	=COUNTIF($B$2:$G$7,I5)/36
+5	=$A6+B$1	=$A6+C$1	=$A6+D$1	=$A6+E$1	=$A6+F$1	=$A6+G$1		6	=COUNTIF($B$2:$G$7,I6)/36
+6	=$A7+B$1	=$A7+C$1	=$A7+D$1	=$A7+E$1	=$A7+F$1	=$A7+G$1		7	=COUNTIF($B$2:$G$7,I7)/36
+								8	=COUNTIF($B$2:$G$7,I8)/36
+								9	=COUNTIF($B$2:$G$7,I9)/36
+								10	=COUNTIF($B$2:$G$7,I10)/36
+								11	=COUNTIF($B$2:$G$7,I11)/36
+								12	=COUNTIF($B$2:$G$7,I12)/36
+									=SUM(J2:J12)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Roll a die 1,000 times).</strong> In a new sheet type <code class="docutils literal notranslate"><span class="pre">=RANDBETWEEN(1,6)</span></code> in <code class="docutils literal notranslate"><span class="pre">A1</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">A1000</span></code>. In <code class="docutils literal notranslate"><span class="pre">C1:C6</span></code> type 1 to 6. In <code class="docutils literal notranslate"><span class="pre">D1</span></code> type <code class="docutils literal notranslate"><span class="pre">=COUNTIF($A$1:$A$1000,C1)/1000</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">D6</span></code>.</p>
+<p>Every relative frequency should be near <span class="math notranslate nohighlight">\(\frac16 \approx 0.167\)</span>, but not exactly. Press <strong>F9</strong> to roll again. Your numbers will be different from ours, and different each time.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">C1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	=COUNTIF($A$1:$A$1000,C1)/1000
+2	=COUNTIF($A$1:$A$1000,C2)/1000
+3	=COUNTIF($A$1:$A$1000,C3)/1000
+4	=COUNTIF($A$1:$A$1000,C4)/1000
+5	=COUNTIF($A$1:$A$1000,C5)/1000
+6	=COUNTIF($A$1:$A$1000,C6)/1000
+Total	=SUM(D1:D6)
+</pre></div>
+</div>
+<p>Then fill <code class="docutils literal notranslate"><span class="pre">A1:A1000</span></code>: type <code class="docutils literal notranslate"><span class="pre">A1:A1000</span></code> in the <strong>Name Box</strong> (the small box to the left of the formula bar) and press Enter. Click in the formula bar, paste the formula below, and press <strong>Ctrl+Enter</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=RANDBETWEEN(1,6)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (From counts to probabilities).</strong> In a new sheet type the payments of Example 8.3.7 in <code class="docutils literal notranslate"><span class="pre">A2:A4</span></code> and the counts 212, 124 and 64 in <code class="docutils literal notranslate"><span class="pre">B2:B4</span></code>. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=B2/SUM($B$2:$B$4)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">C4</span></code>. In <code class="docutils literal notranslate"><span class="pre">C5</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(C2:C4)</span></code>. You should see 0.53, 0.31, 0.16 and 1.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Payment	Customers	Probability
+Card	212	=B2/SUM($B$2:$B$4)
+Phone	124	=B3/SUM($B$2:$B$4)
+Cash	64	=B4/SUM($B$2:$B$4)
+Total		=SUM(C2:C4)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (The long run).</strong> In a new sheet type 1 to 500 in <code class="docutils literal notranslate"><span class="pre">A2:A501</span></code>. (Type 1 and 2, select both, and fill down.) In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=RANDBETWEEN(0,1)</span></code>, where 1 means heads. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM($B$2:B2)/A2</span></code>. Select <code class="docutils literal notranslate"><span class="pre">B2:C2</span></code> and fill down to row 501. Select column A and column C, and choose <strong>Insert &gt; Scatter &gt; Scatter with Straight Lines</strong>. Your graph should look like one line in Figure 8.6.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Toss	Heads = 1	Relative frequency
+1
+</pre></div>
+</div>
+<p>Then fill <code class="docutils literal notranslate"><span class="pre">A2:A501</span></code>: type <code class="docutils literal notranslate"><span class="pre">A2:A501</span></code> in the <strong>Name Box</strong> (the small box to the left of the formula bar) and press Enter. Click in the formula bar, paste the formula below, and press <strong>Ctrl+Enter</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=ROW()-1
+</pre></div>
+</div>
+<p>Then fill <code class="docutils literal notranslate"><span class="pre">B2:B501</span></code>: type <code class="docutils literal notranslate"><span class="pre">B2:B501</span></code> in the <strong>Name Box</strong> (the small box to the left of the formula bar) and press Enter. Click in the formula bar, paste the formula below, and press <strong>Ctrl+Enter</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=RANDBETWEEN(0,1)
+</pre></div>
+</div>
+<p>Then fill <code class="docutils literal notranslate"><span class="pre">C2:C501</span></code>: type <code class="docutils literal notranslate"><span class="pre">C2:C501</span></code> in the <strong>Name Box</strong> (the small box to the left of the formula bar) and press Enter. Click in the formula bar, paste the formula below, and press <strong>Ctrl+Enter</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=SUM($B$2:B2)/A2
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The numbers change all the time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RANDBETWEEN</span></code> rolls again after every change</p></td>
+<td><p>To keep one run: copy, then <strong>Paste Special &gt; Values</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#DIV/0!</span></code> when you fill down</p></td>
+<td><p>The total moved to empty cells</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">$</span></code> signs: <code class="docutils literal notranslate"><span class="pre">$B$2:$B$4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Probabilities that add to more than 1</p></td>
+<td><p>A total row is inside the sum</p></td>
+<td><p>Sum only the categories</p></td>
+</tr>
+<tr class="row-odd"><td><p>The same sum in every row of the grid</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">$</span></code> signs in <code class="docutils literal notranslate"><span class="pre">$A2+B$1</span></code> are wrong</p></td>
+<td><p>Lock the column of A and the row of 1</p></td>
+</tr>
+<tr class="row-even"><td><p>The running frequency is always 0 or 1</p></td>
+<td><p>The sum does not start at row 2 every time</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">$B$2:B2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A date in place of a fraction</p></td>
+<td><p>Excel read <code class="docutils literal notranslate"><span class="pre">1/6</span></code> as January 6</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">=1/6</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>8.3.8 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The calculator writes a probability as a fraction, a decimal, or a whole table, and it can roll dice. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (Fractions in lowest terms).</strong> For a sum of 7 with two dice, type <code class="docutils literal notranslate"><span class="pre">6/36</span></code> <kbd>enter</kbd>. Then press <kbd>math</kbd> <kbd>1</kbd> <kbd>enter</kbd> for <code class="docutils literal notranslate"><span class="pre">▶Frac</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: {6}{36} = , then two results from Section 8.4" src="../_images/83-frac.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(\frac{6}{36} = \frac16\)</span>, then two results from Section 8.4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You will need the same command in Sections 8.4 and 8.5. The other lines are <span class="math notranslate nohighlight">\(\frac{13}{52} + \frac{4}{52} - \frac{1}{52} = \frac{4}{13}\)</span> (Example 8.4.1) and <span class="math notranslate nohighlight">\(1 - \left(\frac12\right)^5 = \frac{31}{32}\)</span> (Example 8.4.5).</p>
+<p><strong>TI-84 Example 2 (A probability distribution).</strong> Use the café of Example 8.3.7.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>stat</kbd> <kbd>1</kbd> and type the counts 212, 124 and 64 in <code class="docutils literal notranslate"><span class="pre">L1</span></code>.</p></li>
+<li><p>Move to the name <code class="docutils literal notranslate"><span class="pre">L2</span></code> at the top of the second column. Type <kbd>2nd</kbd> <kbd>1</kbd> <kbd>÷</kbd>, then <code class="docutils literal notranslate"><span class="pre">sum(</span></code>: press <kbd>2nd</kbd> <kbd>stat</kbd>, <kbd>▶</kbd> twice, and <kbd>5</kbd>. Type <kbd>2nd</kbd> <kbd>1</kbd> <kbd>)</kbd> and press <kbd>enter</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Divide each count by the total" src="../_images/83-form.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The probabilities are 0.53, 0.31 and 0.16" src="../_images/83-dist.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Divide each count by the total</p></td>
+<td class="text-center"><p>The probabilities are 0.53, 0.31 and 0.16</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To check that they add to 1, type <code class="docutils literal notranslate"><span class="pre">sum(L2)</span></code> on the home screen. Not cash is <code class="docutils literal notranslate"><span class="pre">.53+.31</span></code>, or 0.84.</p>
+<p><strong>TI-84 Example 3 (Roll two dice).</strong> Press <kbd>math</kbd>, move <kbd>▶</kbd> to <strong>PROB</strong>, and press <kbd>5</kbd> for <code class="docutils literal notranslate"><span class="pre">randInt(</span></code>. Fill in <code class="docutils literal notranslate"><span class="pre">lower:1</span></code>, <code class="docutils literal notranslate"><span class="pre">upper:6</span></code> and <code class="docutils literal notranslate"><span class="pre">n:10</span></code>, choose <strong>Paste</strong>, and press <kbd>enter</kbd>. Each <kbd>enter</kbd> after that gives 10 new rolls.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The settings, with the cursor on Paste" src="../_images/83-rand.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Ten rolls of a die. Yours will be different" src="../_images/83-rolls.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The settings, with the cursor on <strong>Paste</strong></p></td>
+<td class="text-center"><p>Ten rolls of a die. Yours will be different</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For the sum of two dice, type <code class="docutils literal notranslate"><span class="pre">randInt(1,6,10)+randInt(1,6,10)</span></code>. Ten rolls are too few to estimate a probability. Use many more, as in Figure 8.6.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A probability larger than 1</p></td>
+<td><p>The fraction is upside down</p></td>
+<td><p>The event goes on top, the total below</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">▶Frac</span></code> leaves a decimal</p></td>
+<td><p>The number was rounded before</p></td>
+<td><p>Type the fraction again, not the decimal</p></td>
+</tr>
+<tr class="row-even"><td><p>Everybody has the same “random” numbers</p></td>
+<td><p>New calculators start in the same place</p></td>
+<td><p>Type a number of your own, <kbd>sto→</kbd>, <code class="docutils literal notranslate"><span class="pre">rand</span></code>: <kbd>math</kbd>, <kbd>▶</kbd> to <strong>PROB</strong>, <kbd>1</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">INVALID</span> <span class="pre">DIMENSION</span></code> or a mismatch</p></td>
+<td><p>A list has an empty or extra entry</p></td>
+<td><p>Clear the list: move to its name, <kbd>clear</kbd>, <kbd>enter</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> In Example 8.3.6, 85 of 2,500 phones broke. Find the probability, and use <strong>Ans</strong> to estimate how many of 600 phones will break.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The two lines of the answer" src="../_images/83-phones.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The two lines of the answer</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><code class="docutils literal notranslate"><span class="pre">85/2500</span></code> is 0.034. Then <code class="docutils literal notranslate"><span class="pre">600*Ans</span></code> is 20.4, or about 20 phones.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-how-long-does-a-job-search-last">
+<h2>8.3.9 Explore real data: how long does a job search last?<a class="headerlink" href="#explore-real-data-how-long-does-a-job-search-last" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="An old photo of a job booth at a career fair" src="../_images/jobs.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 34 </span><span class="caption-text">A job booth at a career fair in Seattle, around 1965. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:City_of_Seattle_job_booth_at_career_fair,_circa_1965.jpg">Seattle Municipal Archives</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>In November 2026, about 6.4 million people in the United States were unemployed: they had no job and were looking for one. The Bureau of Labor Statistics asks how long each person has been looking.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Weeks unemployed</p></th>
+<th class="head"><p>People (thousands)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Less than 5</p></td>
+<td><p>1,718</p></td>
+</tr>
+<tr class="row-odd"><td><p>5 to 14</p></td>
+<td><p>1,764</p></td>
+</tr>
+<tr class="row-even"><td><p>15 to 26</p></td>
+<td><p>1,089</p></td>
+</tr>
+<tr class="row-odd"><td><p>27 or more</p></td>
+<td><p>1,876</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Choose one unemployed person at random. What are the chances?</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/b3093376d0c2e7b626325b6853c13a7b/section_8_3_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_8_3_data.xlsx</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Weeks</span></code> sheet has the four counts in <code class="docutils literal notranslate"><span class="pre">B2:B5</span></code>.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=B2/SUM($B$2:$B$5)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">C5</span></code>. Check that the sum is 1.</p></li>
+<li><p>Estimate the probability that the person has been looking for less than 5 weeks.</p></li>
+<li><p>Estimate the probability that the person has been looking for 15 weeks or more.</p></li>
+<li><p>Is this a theoretical or an empirical probability? Could you find it by counting the four categories?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">F1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Weeks</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>probability	category
+=B2/SUM($B$2:$B$5)	=A2
+=B3/SUM($B$2:$B$5)	=A3
+=B4/SUM($B$2:$B$5)	=A4
+=B5/SUM($B$2:$B$5)	=A5
+=SUM(F2:F5)	total
+=F4+F5	15 weeks or more
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Weeks unemployed</p></th>
+<th class="head"><p>Probability</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Less than 5</p></td>
+<td><p>0.2665</p></td>
+</tr>
+<tr class="row-odd"><td><p>5 to 14</p></td>
+<td><p>0.2736</p></td>
+</tr>
+<tr class="row-even"><td><p>15 to 26</p></td>
+<td><p>0.1689</p></td>
+</tr>
+<tr class="row-odd"><td><p>27 or more</p></td>
+<td><p>0.2910</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The probability of less than 5 weeks is about 26.6%. The probability of 15 weeks or more is about 46.0%.</p>
+<p>These are empirical. There are four categories, but they are not equally likely, so <span class="math notranslate nohighlight">\(\frac14\)</span> would be a guess and not an answer.</p>
+</div>
+<p><strong>What the data leaves out.</strong> These people are still looking, so the table does not show how long their search will last in the end. The counts are estimates from a sample survey.</p>
+<p><em>Data source:</em> U.S. Bureau of Labor Statistics, Current Population Survey, November 2026, not seasonally adjusted, from FRED: <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03008396">less than 5 weeks</a>, <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03008756">5 to 14 weeks</a>, <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03008516">15 weeks and over</a> and <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03008636">27 weeks and over</a>. Accessed December 28, 2026. We found 15 to 26 weeks by subtraction: <span class="math notranslate nohighlight">\(2{,}965 - 1{,}876 = 1{,}089\)</span>.</p>
+</section>
+<section id="exercises">
+<h2>8.3.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write the sample space: a family has two children, and you write boy (<span class="math notranslate nohighlight">\(b\)</span>) or girl (<span class="math notranslate nohighlight">\(g\)</span>) in order of age.</p></li>
+<li><p>A die is rolled. Is “a number less than 7” certain, impossible, or neither?</p></li>
+<li><p>Which of these cannot be a probability? <span class="math notranslate nohighlight">\(0.03\)</span>, <span class="math notranslate nohighlight">\(\frac54\)</span>, <span class="math notranslate nohighlight">\(0\)</span>, <span class="math notranslate nohighlight">\(-0.2\)</span>, <span class="math notranslate nohighlight">\(100\%\)</span></p></li>
+<li><p>In 250 trials an event happened 40 times. Estimate its probability.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>A spinner has 8 equal parts, numbered 1 to 8. Find the probability of (a) a 3, (b) a number greater than 5, (c) a prime number, (d) a number less than 1.</p></li>
+<li><p>Draw one card from a standard deck. Find the probability of (a) an ace, (b) a black card, (c) a club that is a face card, (d) a card that is not a heart.</p></li>
+<li><p>Roll two dice. Find the probability that the sum is (a) 9, (b) even, (c) at least 11, (d) less than 6.</p></li>
+<li><p>Toss a coin three times. Write the sample space. Find the probability of exactly two heads, and of at least one tail.</p></li>
+<li><p>With the die and the events <span class="math notranslate nohighlight">\(E = \{2, 3, 5\}\)</span> and <span class="math notranslate nohighlight">\(F = \{4, 6\}\)</span>: are <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> disjoint? Find <span class="math notranslate nohighlight">\(P(E)\)</span>, <span class="math notranslate nohighlight">\(P(F)\)</span> and <span class="math notranslate nohighlight">\(P(E \cup F)\)</span>.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="10">
+<li><p>A company has 48 employees in sales, 27 in design and 15 in support. One is chosen at random for a prize. Find the probability that the person is (a) in design, (b) not in sales.</p></li>
+<li><p>An airline checked 1,250 bags. Of these, 1,232 arrived on time, 15 were late, and 3 were lost. Estimate the probability that a bag is (a) lost, (b) not on time. In 10,000 bags, how many would you expect to be lost?</p></li>
+<li><p>A teacher’s grades: 12 A, 18 B, 14 C, 4 D and 2 F. Make a probability distribution. What is the probability that a student has at least a C?</p></li>
+<li><p>A password is one digit (0 to 9) and then one letter (a to z). How many outcomes are there? If someone guesses once at random, what is the probability of a correct guess?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="14">
+<li><p><strong>Find the mistake.</strong> “When I roll two dice, the sum can be 2, 3, …, 12. That is 11 outcomes, so the probability of a 7 is <span class="math notranslate nohighlight">\(\frac{1}{11}\)</span>.”</p></li>
+<li><p><strong>True or false?</strong> If <span class="math notranslate nohighlight">\(P(E) = 0.5\)</span>, then <span class="math notranslate nohighlight">\(E\)</span> happens in exactly 50 of 100 trials.</p></li>
+<li><p>Say whether each probability is theoretical or empirical: (a) the chance of drawing a king, (b) the chance that a new battery lasts 3 years, (c) the chance that a baseball player gets a hit.</p></li>
+<li><p>A friend tossed a coin 10 times and got 8 heads. Another tossed one 1,000 times and got 800 heads. Which coin would you suspect, and why?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="18">
+<li><p><strong>Check your work.</strong> Use the grid of Excel Example 1 for Exercise 7. For part (b) use <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT((MOD(B2:G7,2)=0)*1)/36</span></code>.</p></li>
+<li><p><strong>Products of two dice.</strong> Change the grid to products: <code class="docutils literal notranslate"><span class="pre">=$A2*B$1</span></code>. Which product is the most likely? What is the probability that the product is odd?</p></li>
+<li><p><strong>Simulate two dice.</strong> In <code class="docutils literal notranslate"><span class="pre">A1</span></code> type <code class="docutils literal notranslate"><span class="pre">=RANDBETWEEN(1,6)+RANDBETWEEN(1,6)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">A1000</span></code>. Estimate the probability of a 7, and compare it with <span class="math notranslate nohighlight">\(\frac16\)</span>. Press F9 ten times. What are the smallest and the largest estimates?</p></li>
+<li><p><strong>More trials.</strong> Do Exercise 20 again with 5,000 rows. Do the estimates change less when you press F9?</p></li>
+<li><p><strong>Real data.</strong> The <code class="docutils literal notranslate"><span class="pre">Weeks</span></code> sheet also has the counts for October 2026 in column E. Make the distribution for October. In which month was the probability of “less than 5 weeks” larger?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="23">
+<li><p>Three dice are rolled. How many outcomes are there? Find the probability that all three show the same number, and the probability that the sum is 4.</p></li>
+<li><p>A die is not fair: a 6 is twice as likely as each of the other numbers, which are equally likely. Find the probability of each number.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\{bb, bg, gb, gg\}\)</span></p></li>
+<li><p>Certain.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac54\)</span> and <span class="math notranslate nohighlight">\(-0.2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{40}{250} = 0.16\)</span></p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> (a) <span class="math notranslate nohighlight">\(\frac18\)</span> (b) <span class="math notranslate nohighlight">\(\frac38\)</span> (c) The primes are 2, 3, 5 and 7: <span class="math notranslate nohighlight">\(\frac48 = \frac12\)</span>. (d) 0</p>
+<p><strong>6.</strong> (a) <span class="math notranslate nohighlight">\(\frac{4}{52} = \frac{1}{13}\)</span> (b) <span class="math notranslate nohighlight">\(\frac{26}{52} = \frac12\)</span> (c) <span class="math notranslate nohighlight">\(\frac{3}{52}\)</span> (d) <span class="math notranslate nohighlight">\(\frac{39}{52} = \frac34\)</span></p>
+<p><strong>7.</strong> (a) <span class="math notranslate nohighlight">\(\frac{4}{36} = \frac19\)</span> (b) <span class="math notranslate nohighlight">\(\frac{18}{36} = \frac12\)</span> (c) <span class="math notranslate nohighlight">\(\frac{3}{36} = \frac{1}{12}\)</span> (d) <span class="math notranslate nohighlight">\(\frac{10}{36} = \frac{5}{18}\)</span></p>
+<p><strong>8.</strong></p>
+<div class="math notranslate nohighlight">
+\[S = \{hhh, hht, hth, htt, thh, tht, tth, ttt\}.\]</div>
+<p>Exactly two heads: <span class="math notranslate nohighlight">\(\frac38\)</span>. At least one tail: <span class="math notranslate nohighlight">\(\frac78\)</span>, because only <span class="math notranslate nohighlight">\(hhh\)</span> has none.</p>
+<p><strong>9.</strong> Yes. <span class="math notranslate nohighlight">\(P(E) = \frac12\)</span>, <span class="math notranslate nohighlight">\(P(F) = \frac13\)</span> and <span class="math notranslate nohighlight">\(P(E \cup F) = \frac56\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>10.</strong> There are 90 employees. (a) <span class="math notranslate nohighlight">\(\frac{27}{90} = 0.3\)</span> (b) <span class="math notranslate nohighlight">\(\frac{42}{90} \approx 0.467\)</span></p>
+<p><strong>11.</strong> (a) <span class="math notranslate nohighlight">\(\frac{3}{1250} = 0.0024\)</span> (b) <span class="math notranslate nohighlight">\(\frac{18}{1250} = 0.0144\)</span>. We expect about 24 lost bags in 10,000.</p>
+<p><strong>12.</strong> There are 50 students: A 0.24, B 0.36, C 0.28, D 0.08, F 0.04. At least a C: <span class="math notranslate nohighlight">\(0.24 + 0.36 + 0.28 = 0.88\)</span>.</p>
+<p><strong>13.</strong> <span class="math notranslate nohighlight">\(10 \times 26 = 260\)</span> outcomes. The probability is <span class="math notranslate nohighlight">\(\frac{1}{260} \approx 0.004\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>14.</strong> The 11 sums are not equally likely. Use the 36 pairs: <span class="math notranslate nohighlight">\(\frac{6}{36} = \frac16\)</span>.</p>
+<p><strong>15.</strong> False. It happens in <em>about</em> half of a large number of trials.</p>
+<p><strong>16.</strong> (a) Theoretical. (b) Empirical. (c) Empirical.</p>
+<p><strong>17.</strong> The second coin. Both have 80% heads, but with a fair coin the relative frequency after 1,000 tosses is almost always close to 0.5. After 10 tosses, 8 heads is not very rare.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>18.</strong> The results agree with the solutions above.</p>
+<p><strong>19.</strong> The products 6 and 12 are the most likely, with 4 cells each: <span class="math notranslate nohighlight">\(\frac{4}{36} = \frac19\)</span>. The product is odd only when both dice are odd: <span class="math notranslate nohighlight">\(\frac{9}{36} = \frac14\)</span>.</p>
+<p><strong>20.</strong> Your numbers will vary. Most estimates are between 0.14 and 0.19.</p>
+<p><strong>21.</strong> Yes. Most estimates are now between 0.156 and 0.177. More trials give a better estimate.</p>
+<p><strong>22.</strong> October: 1,990, 1,612, 1,192 and 1,930, for a total of 6,724 thousand. The probability of less than 5 weeks was 29.6% in October and 26.6% in November, so it was larger in October.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(6^3 = 216\)</span> outcomes. All the same: <span class="math notranslate nohighlight">\(\frac{6}{216} = \frac{1}{36}\)</span>. A sum of 4 needs a 2 and two 1s, in 3 orders: <span class="math notranslate nohighlight">\(\frac{3}{216} = \frac{1}{72}\)</span>.</p>
+<p><strong>24.</strong> Let each other number have probability <span class="math notranslate nohighlight">\(p\)</span>. Then <span class="math notranslate nohighlight">\(5p + 2p = 1\)</span>, so <span class="math notranslate nohighlight">\(p = \frac17\)</span>. The 6 has probability <span class="math notranslate nohighlight">\(\frac27\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>8.3.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A <strong>sample space</strong> is the set of all outcomes, and an <strong>event</strong> is a subset of it. When the outcomes are <strong>equally likely</strong>, <span class="math notranslate nohighlight">\(P(E) = \frac{n(E)}{n(S)}\)</span>. When they are not, use the <strong>relative frequency</strong> from data. A theoretical probability comes from reasoning. An empirical probability comes from trials, and it gets better with more of them. Every probability is between 0 and 1, and the probabilities in a distribution add to 1.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>Why is “it happens or it does not, so 50%” wrong?</em> Use the words <strong>equally likely</strong> and <strong>relative frequency</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Section 8.4 you combine events with <em>or</em> and <em>not</em>, and you meet the language of odds.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 8.3 (Introduction to Probability).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch08"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-venn-diagrams-and-contingency-tables.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">8.2 Applications of Venn Diagrams and Contingency Tables</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04-basic-concepts-of-probability.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">8.4 Basic Concepts of Probability</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experiments-and-sample-spaces">8.3.1 Experiments and sample spaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#events">8.3.2 Events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equally-likely-outcomes">8.3.3 Equally likely outcomes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cards-and-dice">8.3.4 Cards and dice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-from-data">8.3.5 Probability from data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-distributions">8.3.6 Probability distributions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.3.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.3.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-how-long-does-a-job-search-last">8.3.9 Explore real data: how long does a job search last?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.3.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.3.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

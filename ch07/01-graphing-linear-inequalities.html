@@ -1,0 +1,1293 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.1 Graphing Linear Inequalities in Two Variables &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/01-graphing-linear-inequalities';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7.2 Linear Programming: The Graphical Method" href="02-the-graphical-method.html" />
+    <link rel="prev" title="Chapter 7 · Linear Programming" href="00-overview-module-5.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-5.html">Chapter 7 · Linear Programming</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.1 Graphing Linear Inequalities in Two Variables</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#half-planes">7.1.1 Half-planes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graphing-by-solving-for-y">7.1.2 Graphing by solving for <span class="math notranslate nohighlight">\(y\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-with-a-test-point">7.1.3 Checking with a test point</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-and-horizontal-lines">7.1.4 Vertical and horizontal lines</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#systems-of-inequalities-and-the-feasible-region">7.1.5 Systems of inequalities and the feasible region</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-words-to-inequalities">7.1.6 From words to inequalities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.1.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.1.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-lending-to-the-government">7.1.9 Explore real data: lending to the government</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.1.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.1.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="graphing-linear-inequalities-in-two-variables">
+<h1>7.1 Graphing Linear Inequalities in Two Variables<a class="headerlink" href="#graphing-linear-inequalities-in-two-variables" title="Link to this heading">#</a></h1>
+<p>You tutor for $18 an hour and work in a café for $12 an hour. You can work at most 20 hours a week, and you need to earn at least $270. How should you split your time? There is not just one answer. Ten hours at each job works, and so do 6 hours of tutoring and 14 at the café. “At most” and “at least” describe a whole <em>set</em> of choices. In this section you learn to draw that set.</p>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="A tutor points at a math worksheet while a student writes" src="../_images/tutor_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A café worker carries a tray with four cups of coffee" src="../_images/waiter_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Tutoring, $18 an hour</p></td>
+<td class="text-center"><p>Café work, $12 an hour</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Tutoring_Math.jpg">Preply.com Images</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Serving_coffee_in_a_cafe_during_the_morning_hours_with_a_waiter_carrying_a_tray_of_drinks_for_customers.jpg">Shixart1985</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.1.1 Half-planes</p></li>
+<li><p>7.1.2 Graphing by solving for <span class="math notranslate nohighlight">\(y\)</span></p></li>
+<li><p>7.1.3 Checking with a test point</p></li>
+<li><p>7.1.4 Vertical and horizontal lines</p></li>
+<li><p>7.1.5 Systems of inequalities and the feasible region</p></li>
+<li><p>7.1.6 From words to inequalities</p></li>
+<li><p>7.1.7 Use Excel</p></li>
+<li><p>7.1.8 Use the TI-84 calculator</p></li>
+<li><p>7.1.9 Explore real data: lending to the government</p></li>
+<li><p>7.1.10 Exercises</p></li>
+<li><p>7.1.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that the solutions of a linear inequality in two variables fill a half-plane;</p></li>
+<li><p>that the feasible region of a system is the set of points that satisfy every inequality;</p></li>
+<li><p>that a feasible region can be bounded, unbounded or empty.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>choose a solid or a dashed boundary line and shade the correct side;</p></li>
+<li><p>check your shading with a test point;</p></li>
+<li><p>graph the feasible region of a system and name its corner points;</p></li>
+<li><p>translate limits such as “at most” and “at least” into inequalities;</p></li>
+<li><p>test many points at once in Excel.</p></li>
+</ul>
+</div>
+<section id="half-planes">
+<h2>7.1.1 Half-planes<a class="headerlink" href="#half-planes" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-7-1-1-linear-inequality-and-half-plane admonition">
+<p class="admonition-title">Definition 7.1.1 (Linear inequality and half-plane)</p>
+<p>A <strong>linear inequality</strong> in <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> can be written as <span class="math notranslate nohighlight">\(ax + by \le c\)</span>, where <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are not both 0. The symbol can also be <span class="math notranslate nohighlight">\(\ge\)</span>, <span class="math notranslate nohighlight">\(&lt;\)</span> or <span class="math notranslate nohighlight">\(&gt;\)</span>.</p>
+<p>A <strong>solution</strong> is a pair <span class="math notranslate nohighlight">\((x, y)\)</span> that makes the inequality true.</p>
+<p>The line <span class="math notranslate nohighlight">\(ax + by = c\)</span> is the <strong>boundary line</strong>. It cuts the plane into two <strong>half-planes</strong>. The solutions fill one of them.</p>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Boundary line</p></th>
+<th class="head"><p>Are points on the line solutions?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\le\)</span> or <span class="math notranslate nohighlight">\(\ge\)</span></p></td>
+<td><p>solid</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(&lt;\)</span> or <span class="math notranslate nohighlight">\(&gt;\)</span></p></td>
+<td><p>dashed</p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 7.1.1.</strong> Which of these points are solutions of <span class="math notranslate nohighlight">\(3x + 2y \le 12\)</span>: <span class="math notranslate nohighlight">\((1, 2)\)</span>, <span class="math notranslate nohighlight">\((2, 3)\)</span>, <span class="math notranslate nohighlight">\((4, 1)\)</span>?</p>
+<p><em>Solution.</em> Substitute each point in <span class="math notranslate nohighlight">\(3x + 2y\)</span>.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\((1, 2)\)</span>: <span class="math notranslate nohighlight">\(3 + 4 = 7\)</span>, and <span class="math notranslate nohighlight">\(7 \le 12\)</span> is true. It is a solution.</p></li>
+<li><p><span class="math notranslate nohighlight">\((2, 3)\)</span>: <span class="math notranslate nohighlight">\(6 + 6 = 12\)</span>, and <span class="math notranslate nohighlight">\(12 \le 12\)</span> is true. It is a solution on the boundary line.</p></li>
+<li><p><span class="math notranslate nohighlight">\((4, 1)\)</span>: <span class="math notranslate nohighlight">\(12 + 2 = 14\)</span>, and <span class="math notranslate nohighlight">\(14 \le 12\)</span> is false. It is not a solution.</p></li>
+</ul>
+</section>
+<section id="graphing-by-solving-for-y">
+<h2>7.1.2 Graphing by solving for <span class="math notranslate nohighlight">\(y\)</span><a class="headerlink" href="#graphing-by-solving-for-y" title="Link to this heading">#</a></h2>
+<div class="admonition-method-7-1-2-graphing-a-linear-inequality admonition">
+<p class="admonition-title">Method 7.1.2 (Graphing a linear inequality)</p>
+<ol class="arabic simple">
+<li><p><strong>Solve for <span class="math notranslate nohighlight">\(y\)</span>.</strong> Reverse the symbol if you multiply or divide by a negative number.</p></li>
+<li><p><strong>Draw the boundary line</strong> <span class="math notranslate nohighlight">\(y = mx + b\)</span>. Start at <span class="math notranslate nohighlight">\(b\)</span> on the <span class="math notranslate nohighlight">\(y\)</span>-axis and use the slope to find a second point. Draw it solid for <span class="math notranslate nohighlight">\(\le\)</span> or <span class="math notranslate nohighlight">\(\ge\)</span>, and dashed for <span class="math notranslate nohighlight">\(&lt;\)</span> or <span class="math notranslate nohighlight">\(&gt;\)</span>.</p></li>
+<li><p><strong>Shade.</strong> For <span class="math notranslate nohighlight">\(y \ge mx + b\)</span> or <span class="math notranslate nohighlight">\(y &gt; mx + b\)</span>, shade <em>above</em> the line. For <span class="math notranslate nohighlight">\(y \le mx + b\)</span> or <span class="math notranslate nohighlight">\(y &lt; mx + b\)</span>, shade <em>below</em> it.</p></li>
+</ol>
+</div>
+<p><strong>Example 7.1.2.</strong> Graph <span class="math notranslate nohighlight">\(3x + 2y \le 12\)</span>.</p>
+<p><em>Solution.</em> Solve for <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[2y \le -3x + 12, \qquad y \le -\frac32x + 6.\]</div>
+<p>The line starts at <span class="math notranslate nohighlight">\((0, 6)\)</span>. The slope is <span class="math notranslate nohighlight">\(-\frac32\)</span>, so go right 2 and down 3 to reach <span class="math notranslate nohighlight">\((2, 3)\)</span>. The symbol is <span class="math notranslate nohighlight">\(\le\)</span>, so the line is solid and you shade below it.</p>
+<p><strong>Example 7.1.3 (Reverse the symbol).</strong> Graph <span class="math notranslate nohighlight">\(2x - 3y &lt; 6\)</span>.</p>
+<p><em>Solution.</em> Solve for <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[-3y &lt; -2x + 6, \qquad y &gt; \frac23x - 2.\]</div>
+<p>Dividing by <span class="math notranslate nohighlight">\(-3\)</span> turned <span class="math notranslate nohighlight">\(&lt;\)</span> into <span class="math notranslate nohighlight">\(&gt;\)</span>. The line goes through <span class="math notranslate nohighlight">\((0, -2)\)</span> and <span class="math notranslate nohighlight">\((3, 0)\)</span>. It is dashed, and you shade above it.</p>
+<p><img alt="Left, the half-plane below the solid line 3x plus 2y equals 12. Right, the half-plane above the dashed line 2x minus 3y equals 6" src="../_images/fig_7_1_half_planes.png" /></p>
+<p><em>Figure 7.1. Left: Example 7.1.2, a solid line shaded below. Right: Example 7.1.3, a dashed line shaded above.</em></p>
+<p><strong>Quick Check 1.</strong> Solve <span class="math notranslate nohighlight">\(x - 4y \ge 8\)</span> for <span class="math notranslate nohighlight">\(y\)</span>. Is the line solid or dashed? Do you shade above or below?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(-4y \ge -x + 8\)</span>, so <span class="math notranslate nohighlight">\(y \le \frac14x - 2\)</span>. The line is solid. Shade below.</p>
+</div>
+</section>
+<section id="checking-with-a-test-point">
+<h2>7.1.3 Checking with a test point<a class="headerlink" href="#checking-with-a-test-point" title="Link to this heading">#</a></h2>
+<p>All the points on one side of the line behave the same way. So one <strong>test point</strong> that is not on the line tells you which side to shade. The easiest is <span class="math notranslate nohighlight">\((0, 0)\)</span>, if the line does not go through it.</p>
+<ul class="simple">
+<li><p>In Example 7.1.2, test <span class="math notranslate nohighlight">\((0, 0)\)</span>: <span class="math notranslate nohighlight">\(0 \le 12\)</span> is true. Shade the side with <span class="math notranslate nohighlight">\((0, 0)\)</span>.</p></li>
+<li><p>In Example 7.1.3, test <span class="math notranslate nohighlight">\((0, 0)\)</span>: <span class="math notranslate nohighlight">\(0 &lt; 6\)</span> is true. Shade the side with <span class="math notranslate nohighlight">\((0, 0)\)</span>.</p></li>
+</ul>
+<p>Both agree with Figure 7.1.</p>
+<p><strong>Example 7.1.4.</strong> Graph <span class="math notranslate nohighlight">\(x \le 2y\)</span>.</p>
+<p><em>Solution.</em> The boundary <span class="math notranslate nohighlight">\(x = 2y\)</span>, or <span class="math notranslate nohighlight">\(y = \frac12x\)</span>, goes through <span class="math notranslate nohighlight">\((0, 0)\)</span>. Use another point, such as <span class="math notranslate nohighlight">\((4, 0)\)</span>: <span class="math notranslate nohighlight">\(4 \le 0\)</span> is false. Shade the side that does <em>not</em> contain <span class="math notranslate nohighlight">\((4, 0)\)</span>, which is above the line. Solving for <span class="math notranslate nohighlight">\(y\)</span> gives <span class="math notranslate nohighlight">\(y \ge \frac12x\)</span>, the same result.</p>
+</section>
+<section id="vertical-and-horizontal-lines">
+<h2>7.1.4 Vertical and horizontal lines<a class="headerlink" href="#vertical-and-horizontal-lines" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(x \ge 2\)</span> is the vertical line <span class="math notranslate nohighlight">\(x = 2\)</span> and everything to its <strong>right</strong>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(y &lt; 3\)</span> is everything <strong>below</strong> the dashed horizontal line <span class="math notranslate nohighlight">\(y = 3\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x \ge 0\)</span> and <span class="math notranslate nohighlight">\(y \ge 0\)</span> together give the first quadrant with its edges. You need them whenever <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> count things that cannot be negative.</p></li>
+</ul>
+</section>
+<section id="systems-of-inequalities-and-the-feasible-region">
+<h2>7.1.5 Systems of inequalities and the feasible region<a class="headerlink" href="#systems-of-inequalities-and-the-feasible-region" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-7-1-3-feasible-region admonition">
+<p class="admonition-title">Definition 7.1.3 (Feasible region)</p>
+<p>The <strong>feasible region</strong> of a system of inequalities is the set of points that satisfy <em>every</em> inequality. On a graph it is the overlap of the half-planes.</p>
+<p>A <strong>corner point</strong> is a point of the feasible region where two boundary lines cross.</p>
+<p>A region is <strong>bounded</strong> if it is enclosed on all sides. It is <strong>unbounded</strong> if it goes on forever in some direction. It is <strong>empty</strong> if no point satisfies every inequality.</p>
+</div>
+<p><strong>Example 7.1.5 (Bounded).</strong> Graph the feasible region of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x + y &amp;\le 8 \\ x + 2y &amp;\le 10 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> Solve for <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;\le -2x + 8 \\[4pt] y &amp;\le -\frac12x + 5. \end{aligned}\end{split}\]</div>
+<p>Shade below both lines, in the first quadrant. The two lines cross where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} -2x + 8 &amp;= -\frac12x + 5, \\[4pt] 3 &amp;= \frac32x, \\[4pt] x &amp;= 2, \\[4pt] y &amp;= 4. \end{aligned}\end{split}\]</div>
+<p>The region has four corner points: <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((4, 0)\)</span>, <span class="math notranslate nohighlight">\((2, 4)\)</span> and <span class="math notranslate nohighlight">\((0, 5)\)</span>. It is bounded.</p>
+<p>Notice that <span class="math notranslate nohighlight">\((0, 8)\)</span> is also a place where two boundary lines cross, <span class="math notranslate nohighlight">\(2x + y = 8\)</span> and <span class="math notranslate nohighlight">\(x = 0\)</span>. It is not a corner point, because <span class="math notranslate nohighlight">\(0 + 2(8) = 16\)</span> is more than 10.</p>
+<p><strong>Example 7.1.6 (Unbounded).</strong> Graph the feasible region of <span class="math notranslate nohighlight">\(x + y \ge 4\)</span>, <span class="math notranslate nohighlight">\(x \ge 1\)</span> and <span class="math notranslate nohighlight">\(y \ge 0\)</span>.</p>
+<p><em>Solution.</em> Shade above <span class="math notranslate nohighlight">\(y = -x + 4\)</span>, to the right of <span class="math notranslate nohighlight">\(x = 1\)</span> and above the <span class="math notranslate nohighlight">\(x\)</span>-axis. The corner points are <span class="math notranslate nohighlight">\((1, 3)\)</span> and <span class="math notranslate nohighlight">\((4, 0)\)</span>. The region goes on forever up and to the right, so it is unbounded.</p>
+<p><strong>Example 7.1.7 (Empty).</strong> The system <span class="math notranslate nohighlight">\(x + y \le 3\)</span> and <span class="math notranslate nohighlight">\(x + y \ge 5\)</span> has no solutions. No two numbers have a sum that is at most 3 and also at least 5. The feasible region is empty.</p>
+<p><img alt="A bounded region with four corner points, an unbounded region with two corner points, and two half-planes that do not overlap" src="../_images/fig_7_2_regions.png" /></p>
+<p><em>Figure 7.2. Examples 7.1.5, 7.1.6 and 7.1.7.</em></p>
+<p><strong>Quick Check 2.</strong> Is <span class="math notranslate nohighlight">\((3, 3)\)</span> in the feasible region of Example 7.1.5?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>No. <span class="math notranslate nohighlight">\(3 + 2(3) = 9 \le 10\)</span> is true, but <span class="math notranslate nohighlight">\(2(3) + 3 = 9 \le 8\)</span> is false. A point must satisfy <em>every</em> inequality.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Forgetting to reverse the symbol.</strong> <span class="math notranslate nohighlight">\(-3y &lt; -2x + 6\)</span> becomes <span class="math notranslate nohighlight">\(y &gt; \frac23x - 2\)</span>.</p>
+<p><strong>Shading below because the symbol is <span class="math notranslate nohighlight">\(\le\)</span>.</strong> That rule works only after you solve for <span class="math notranslate nohighlight">\(y\)</span>. For <span class="math notranslate nohighlight">\(x - 4y \le 8\)</span> you shade above.</p>
+<p><strong>Testing a point on the line.</strong> It tells you nothing about the two sides.</p>
+<p><strong>Using “or” when you need “and”.</strong> A feasible point satisfies all of the inequalities, not just one.</p>
+</div>
+</section>
+<section id="from-words-to-inequalities">
+<h2>7.1.6 From words to inequalities<a class="headerlink" href="#from-words-to-inequalities" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Words</p></th>
+<th class="head"><p>Symbol</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>at most, no more than, a maximum of, up to</p></td>
+<td><p><span class="math notranslate nohighlight">\(\le\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>at least, no less than, a minimum of</p></td>
+<td><p><span class="math notranslate nohighlight">\(\ge\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>less than, under</p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt;\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>more than, over</p></td>
+<td><p><span class="math notranslate nohighlight">\(&gt;\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 7.1.8 (Two jobs).</strong> Return to the opening question. Tutoring pays $18 an hour and the café pays $12. You can work at most 20 hours, and you need at least $270. Write the system and graph the feasible region.</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> be the hours of tutoring and <span class="math notranslate nohighlight">\(y\)</span> the hours at the café.</p>
+<ul class="simple">
+<li><p>Time: <span class="math notranslate nohighlight">\(x + y \le 20\)</span>.</p></li>
+<li><p>Pay: <span class="math notranslate nohighlight">\(18x + 12y \ge 270\)</span>.</p></li>
+<li><p>Hours cannot be negative: <span class="math notranslate nohighlight">\(x \ge 0\)</span> and <span class="math notranslate nohighlight">\(y \ge 0\)</span>.</p></li>
+</ul>
+<p>Solve for <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;\le -x + 20 \\[4pt] y &amp;\ge -\frac32x + \frac{45}{2}. \end{aligned}\end{split}\]</div>
+<p>The lines cross where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} -x + 20 &amp;= -\frac32x + \frac{45}{2}, \\[4pt] \frac12x &amp;= \frac52, \\[4pt] x &amp;= 5, \\[4pt] y &amp;= 15. \end{aligned}\end{split}\]</div>
+<p><img alt="The feasible region for the two jobs is a triangle with corner points (15, 0), (20, 0) and (5, 15)" src="../_images/fig_7_3_jobs.png" /></p>
+<p><em>Figure 7.3. Every point of the triangle is a week that works.</em></p>
+<p>The region is a triangle with corner points <span class="math notranslate nohighlight">\((5, 15)\)</span>, <span class="math notranslate nohighlight">\((15, 0)\)</span> and <span class="math notranslate nohighlight">\((20, 0)\)</span>. The corners have a meaning:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\((5, 15)\)</span> is the least tutoring that works. It uses all 20 hours and earns exactly $270.</p></li>
+<li><p><span class="math notranslate nohighlight">\((15, 0)\)</span> is the shortest week, with 15 hours of tutoring only.</p></li>
+<li><p><span class="math notranslate nohighlight">\((20, 0)\)</span> earns the most, $360.</p></li>
+</ul>
+<p>You will need at least 5 hours of tutoring. The café alone pays only <span class="math notranslate nohighlight">\(12(20) = \$240\)</span>.</p>
+</section>
+<section id="use-excel">
+<h2>7.1.7 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=AND(test1,</span> <span class="pre">[test2],</span> <span class="pre">...)</span></code></p></td>
+<td><p>TRUE when every test is true</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IF(test,</span> <span class="pre">value_if_true,</span> <span class="pre">value_if_false)</span></code></p></td>
+<td><p>chooses one of two results</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUM(range)</span></code></p></td>
+<td><p>adds the numbers in the range</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Test a list of points).</strong> For the two jobs, type the headings <code class="docutils literal notranslate"><span class="pre">Tutoring</span></code>, <code class="docutils literal notranslate"><span class="pre">Cafe</span></code>, <code class="docutils literal notranslate"><span class="pre">Hours</span></code>, <code class="docutils literal notranslate"><span class="pre">Pay</span></code> and <code class="docutils literal notranslate"><span class="pre">Works?</span></code> in row 1. In columns A and B type the points <code class="docutils literal notranslate"><span class="pre">10,</span> <span class="pre">10</span></code>, then <code class="docutils literal notranslate"><span class="pre">4,</span> <span class="pre">16</span></code>, then <code class="docutils literal notranslate"><span class="pre">5,</span> <span class="pre">15</span></code>, then <code class="docutils literal notranslate"><span class="pre">16,</span> <span class="pre">6</span></code>. In row 2 type these formulas and fill down.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=A2+B2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=18*A2+12*B2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IF(AND(C2&lt;=20,D2&gt;=270,A2&gt;=0,B2&gt;=0),&quot;Yes&quot;,&quot;No&quot;)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You should see <code class="docutils literal notranslate"><span class="pre">Yes</span></code>, <code class="docutils literal notranslate"><span class="pre">No</span></code>, <code class="docutils literal notranslate"><span class="pre">Yes</span></code>, <code class="docutils literal notranslate"><span class="pre">No</span></code>. The second week pays only $264, and the last one takes 22 hours. In Excel, type <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> for <span class="math notranslate nohighlight">\(\le\)</span> and <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> for <span class="math notranslate nohighlight">\(\ge\)</span>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Tutoring	Cafe	Hours	Pay	Works?
+10	10	=A2+B2	=18*A2+12*B2	=IF(AND(C2&lt;=20,D2&gt;=270,A2&gt;=0,B2&gt;=0),"Yes","No")
+4	16	=A3+B3	=18*A3+12*B3	=IF(AND(C3&lt;=20,D3&gt;=270,A3&gt;=0,B3&gt;=0),"Yes","No")
+5	15	=A4+B4	=18*A4+12*B4	=IF(AND(C4&lt;=20,D4&gt;=270,A4&gt;=0,B4&gt;=0),"Yes","No")
+16	6	=A5+B5	=18*A5+12*B5	=IF(AND(C5&lt;=20,D5&gt;=270,A5&gt;=0,B5&gt;=0),"Yes","No")
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Draw the boundary lines).</strong> In a new sheet put 0, 5, 10, 15, 20 in <code class="docutils literal notranslate"><span class="pre">A2:A6</span></code>. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=20-A2</span></code> and in <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=22.5-1.5*A2</span></code>. Fill down. Select <code class="docutils literal notranslate"><span class="pre">A1:C6</span></code> and choose <strong>Insert &gt; Scatter with Straight Lines</strong>. The lines cross at <span class="math notranslate nohighlight">\((5, 15)\)</span>. Excel draws the lines, and you decide which side to shade.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	y = 20 - x	y = 22.5 - 1.5x
+0	=20-A2	=22.5-1.5*A2
+5	=20-A3	=22.5-1.5*A3
+10	=20-A4	=22.5-1.5*A4
+15	=20-A5	=22.5-1.5*A5
+20	=20-A6	=22.5-1.5*A6
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Let Excel shade the region).</strong> In a new sheet put 0, 1, 2, up to 20 across <code class="docutils literal notranslate"><span class="pre">B1:V1</span></code>. These are the values of <span class="math notranslate nohighlight">\(x\)</span>. Put 20, 19, 18, down to 0 in <code class="docutils literal notranslate"><span class="pre">A2:A22</span></code>. These are the values of <span class="math notranslate nohighlight">\(y\)</span>, with the largest at the top, as on a graph. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type</p>
+<p><code class="docutils literal notranslate"><span class="pre">=IF(AND(B$1+$A2&lt;=20,18*B$1+12*$A2&gt;=270),1,0)</span></code></p>
+<p>Fill right to <code class="docutils literal notranslate"><span class="pre">V2</span></code>, then down to row 22. Select <code class="docutils literal notranslate"><span class="pre">B2:V22</span></code> and choose <strong>Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Equal To</strong>, and type <code class="docutils literal notranslate"><span class="pre">1</span></code>. The triangle of Figure 7.3 appears. Type <code class="docutils literal notranslate"><span class="pre">=SUM(B2:V22)</span></code> in a blank cell. It shows 51, the number of whole-hour weeks that work.</p>
+<!-- paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>y down, x across	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16	17	18	19	20
+20
+19
+18																							Weeks that work	=SUM(B2:V22)
+17
+16
+15
+14
+13
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0
+</pre></div>
+</div>
+<p>Then fill <code class="docutils literal notranslate"><span class="pre">B2:V22</span></code>: type <code class="docutils literal notranslate"><span class="pre">B2:V22</span></code> in the <strong>Name Box</strong> (the small box to the left of the formula bar) and press Enter. Click in the formula bar, paste the formula below, and press <strong>Ctrl+Enter</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=IF(AND(B$1+$A2&lt;=20,18*B$1+12*$A2&gt;=270),1,0)
+</pre></div>
+</div>
+<p>Select <code class="docutils literal notranslate"><span class="pre">B2:V22</span></code> and choose <strong>Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Equal To</strong>, and type <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Change a limit).</strong> Put the limits in cells: 20 in <code class="docutils literal notranslate"><span class="pre">X1</span></code> and 270 in <code class="docutils literal notranslate"><span class="pre">X2</span></code>. Change the formula in <code class="docutils literal notranslate"><span class="pre">B2</span></code> to</p>
+<p><code class="docutils literal notranslate"><span class="pre">=IF(AND(B$1+$A2&lt;=$X$1,18*B$1+12*$A2&gt;=$X$2),1,0)</span></code></p>
+<p>Fill right and down again. Now type 300 in <code class="docutils literal notranslate"><span class="pre">X2</span></code> and watch the region get smaller. Type 400 and it disappears.</p>
+<!-- paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>y down, x across	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16	17	18	19	20		20
+20																							270
+19
+18																							Weeks that work	=SUM(B2:V22)
+17
+16
+15
+14
+13
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0
+</pre></div>
+</div>
+<p>Then fill <code class="docutils literal notranslate"><span class="pre">B2:V22</span></code>: type <code class="docutils literal notranslate"><span class="pre">B2:V22</span></code> in the <strong>Name Box</strong> (the small box to the left of the formula bar) and press Enter. Click in the formula bar, paste the formula below, and press <strong>Ctrl+Enter</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=IF(AND(B$1+$A2&lt;=$X$1,18*B$1+12*$A2&gt;=$X$2),1,0)
+</pre></div>
+</div>
+<p>Now change the limits in <code class="docutils literal notranslate"><span class="pre">X1</span></code> and <code class="docutils literal notranslate"><span class="pre">X2</span></code>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Every cell in the grid shows 0 or every cell shows 1</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">$</span></code> signs are missing or in the wrong place</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">B$1</span></code> for the row of <span class="math notranslate nohighlight">\(x\)</span>-values and <code class="docutils literal notranslate"><span class="pre">$A2</span></code> for the column of <span class="math notranslate nohighlight">\(y\)</span>-values</p></td>
+</tr>
+<tr class="row-odd"><td><p>The region is upside down</p></td>
+<td><p>The <span class="math notranslate nohighlight">\(y\)</span>-values go down the page from 0</p></td>
+<td><p>Put the largest <span class="math notranslate nohighlight">\(y\)</span>-value at the top</p></td>
+</tr>
+<tr class="row-even"><td><p>A formula appears as text</p></td>
+<td><p>There is a space or an apostrophe before <code class="docutils literal notranslate"><span class="pre">=</span></code></p></td>
+<td><p>Delete it and press Enter</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#NAME?</span></code></p></td>
+<td><p>You typed <code class="docutils literal notranslate"><span class="pre">≤</span></code> or misspelled <code class="docutils literal notranslate"><span class="pre">AND</span></code></p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> as two symbols</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>7.1.8 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>A TI-84 Plus CE can shade one side of a line. You still solve for <span class="math notranslate nohighlight">\(y\)</span> and decide which side to shade. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (A feasible region).</strong> In Example 7.1.5 the inequalities are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x + y &amp;\le 8 \\ x + 2y &amp;\le 10 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Solve for <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;\le -2x + 8 \\[4pt] y &amp;\le -\frac12x + 5. \end{aligned}\end{split}\]</div>
+<ol class="arabic simple">
+<li><p>Press <kbd>y=</kbd>. Type <code class="docutils literal notranslate"><span class="pre">-2X+8</span></code> in <code class="docutils literal notranslate"><span class="pre">Y1</span></code> and <code class="docutils literal notranslate"><span class="pre">-X/2+5</span></code> in <code class="docutils literal notranslate"><span class="pre">Y2</span></code>. Use <kbd>(−)</kbd> for the first sign.</p></li>
+<li><p>Move to the left of <code class="docutils literal notranslate"><span class="pre">Y1</span></code> with <kbd>◀</kbd> until the box with the color and the line is marked. Press <kbd>enter</kbd>.</p></li>
+<li><p>Press <kbd>▼</kbd> to go to <strong>Line</strong>. Press <kbd>▶</kbd> until you see the triangle <em>below</em> the line, ◣. For <span class="math notranslate nohighlight">\(\ge\)</span> choose the triangle <em>above</em> the line, ◥. Press <kbd>▼</kbd> for <strong>OK</strong> and <kbd>enter</kbd>.</p></li>
+<li><p>Do the same for <code class="docutils literal notranslate"><span class="pre">Y2</span></code>.</p></li>
+<li><p>Press <kbd>window</kbd> and use <span class="math notranslate nohighlight">\(x\)</span> from 0 to 10 and <span class="math notranslate nohighlight">\(y\)</span> from 0 to 10. When <code class="docutils literal notranslate"><span class="pre">Xmin</span></code> and <code class="docutils literal notranslate"><span class="pre">Ymin</span></code> are 0, you see only the part with <span class="math notranslate nohighlight">\(x \ge 0\)</span> and <span class="math notranslate nohighlight">\(y \ge 0\)</span>. Press <kbd>graph</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Step 3: shade below the line" src="../_images/71-line.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Both lines have the style &quot;below&quot;" src="../_images/71-styles.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The feasible region has both colors" src="../_images/71-region.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Step 3: shade below the line</p></td>
+<td class="text-center"><p>Both lines have the style “below”</p></td>
+<td class="text-center"><p>The feasible region has both colors</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The feasible region is the part that is shaded <em>twice</em>. On your paper, shade only this part.</p>
+<p><strong>TI-84 Example 2 (A corner point).</strong> Press <kbd>2nd</kbd> <kbd>trace</kbd> <kbd>5</kbd> for <code class="docutils literal notranslate"><span class="pre">intersect</span></code>, and <kbd>enter</kbd> three times.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The lines cross at (2, 4)" src="../_images/71-corner.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The lines cross at <span class="math notranslate nohighlight">\((2, 4)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The other corners are on the axes: <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((4, 0)\)</span> and <span class="math notranslate nohighlight">\((0, 5)\)</span>.</p>
+<p><strong>TI-84 Example 3 (One “below” and one “above”).</strong> For the two jobs of Example 7.1.8, type <code class="docutils literal notranslate"><span class="pre">-X+20</span></code> in <code class="docutils literal notranslate"><span class="pre">Y1</span></code> with the style ◣, and <code class="docutils literal notranslate"><span class="pre">-3X/2+22.5</span></code> in <code class="docutils literal notranslate"><span class="pre">Y2</span></code> with the style ◥. Use <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> from 0 to 25.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Shaded twice: the weeks that work" src="../_images/71-jobs.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The corner (5, 15)" src="../_images/71-jobs2.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Shaded twice: the weeks that work</p></td>
+<td class="text-center"><p>The corner <span class="math notranslate nohighlight">\((5, 15)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The wrong side is shaded</p></td>
+<td><p>The symbol was not reversed when you divided by a negative number</p></td>
+<td><p>Test <span class="math notranslate nohighlight">\((0, 0)\)</span> in the original inequality</p></td>
+</tr>
+<tr class="row-odd"><td><p>A solid line for <span class="math notranslate nohighlight">\(&lt;\)</span> or <span class="math notranslate nohighlight">\(&gt;\)</span></p></td>
+<td><p>The calculator does not draw this difference</p></td>
+<td><p>Draw a dashed line on your paper</p></td>
+</tr>
+<tr class="row-even"><td><p>You cannot type <span class="math notranslate nohighlight">\(x \le 3\)</span></p></td>
+<td><p>It is not a function of <span class="math notranslate nohighlight">\(x\)</span></p></td>
+<td><p>Draw the vertical line by hand</p></td>
+</tr>
+<tr class="row-odd"><td><p>Everything is shaded</p></td>
+<td><p>The window is too small</p></td>
+<td><p>Use the intercepts to choose <code class="docutils literal notranslate"><span class="pre">Xmax</span></code> and <code class="docutils literal notranslate"><span class="pre">Ymax</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Graph the region</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;\le 6 \\ x + 3y &amp;\le 12 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Where do the two lines cross?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>Type <code class="docutils literal notranslate"><span class="pre">-X+6</span></code> and <code class="docutils literal notranslate"><span class="pre">-X/3+4</span></code>, both with the style ◣. The lines cross at <span class="math notranslate nohighlight">\((3, 3)\)</span>.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-lending-to-the-government">
+<h2>7.1.9 Explore real data: lending to the government<a class="headerlink" href="#explore-real-data-lending-to-the-government" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A sample 100 dollar U.S. war savings bond" src="../_images/bond.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 24 </span><span class="caption-text">A sample U.S. savings bond from the 1940s. Its buyer lends money to the government. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:United_States_Savings_Bond_-_DPLA_-_46af9c0dbdc84b210f124bed0cc036c1.jpg">author not listed</a>, public domain.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>When you buy a U.S. Treasury security, you lend money to the government, and it pays you interest. On December 24, 2026, the Treasury listed these yearly rates:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Time</p></th>
+<th class="head"><p>3 months</p></th>
+<th class="head"><p>1 year</p></th>
+<th class="head"><p>5 years</p></th>
+<th class="head"><p>10 years</p></th>
+<th class="head"><p>20 years</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rate</p></td>
+<td><p>4.46%</p></td>
+<td><p>4.77%</p></td>
+<td><p>4.86%</p></td>
+<td><p>5.04%</p></td>
+<td><p>5.46%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Suppose you have up to $50,000. You put <span class="math notranslate nohighlight">\(x\)</span> dollars in a 1-year security and <span class="math notranslate nohighlight">\(y\)</span> dollars in a 20-year bond, and you want at least $2,600 in interest in the first year. If we use the listed rates as simple yearly interest, the system is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;\le 50000 \\ 0.0477x + 0.0546y &amp;\ge 2600 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/6b9718c0391b0add3caa615ff7df7ea7/section_7_1_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_7_1_data.xlsx</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Plans</span></code> sheet has seven ways to split the money, with <span class="math notranslate nohighlight">\(x\)</span> in column A and <span class="math notranslate nohighlight">\(y\)</span> in column B. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=A2+B2</span></code>. In <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=0.0477*A2+0.0546*B2</span></code>. In <code class="docutils literal notranslate"><span class="pre">E2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(AND(C2&lt;=50000,D2&gt;=2600),&quot;Yes&quot;,&quot;No&quot;)</span></code>. Fill down. Which plans work, and what do they have in common?</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">C1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Plans</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>total	interest	works
+=A2+B2	=0.0477*A2+0.0546*B2	=IF(AND(C2&lt;=50000,D2&gt;=2600),"Yes","No")
+=A3+B3	=0.0477*A3+0.0546*B3	=IF(AND(C3&lt;=50000,D3&gt;=2600),"Yes","No")
+=A4+B4	=0.0477*A4+0.0546*B4	=IF(AND(C4&lt;=50000,D4&gt;=2600),"Yes","No")
+=A5+B5	=0.0477*A5+0.0546*B5	=IF(AND(C5&lt;=50000,D5&gt;=2600),"Yes","No")
+=A6+B6	=0.0477*A6+0.0546*B6	=IF(AND(C6&lt;=50000,D6&gt;=2600),"Yes","No")
+=A7+B7	=0.0477*A7+0.0546*B7	=IF(AND(C7&lt;=50000,D7&gt;=2600),"Yes","No")
+=A8+B8	=0.0477*A8+0.0546*B8	=IF(AND(C8&lt;=50000,D8&gt;=2600),"Yes","No")
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p>Only the plans with $35,000, $40,000 and $50,000 in the 20-year bond work. They all put most of the money in the bond with the higher rate.</p>
+<p>The boundary lines cross at about <span class="math notranslate nohighlight">\(x = 18{,}841\)</span> and <span class="math notranslate nohighlight">\(y = 31{,}159\)</span>. So if you invest all $50,000, at least $31,159 must go in the 20-year bond.</p>
+<p>A goal of $2,800 is impossible. The most you can earn is <span class="math notranslate nohighlight">\(0.0546(50000) = \$2{,}730\)</span>, so the feasible region is empty.</p>
+</div>
+<p>A higher rate has a price. Your money is promised for 20 years, and if you sell the bond early you may get less than you paid. This example shows the mathematics and is not investment advice.</p>
+<p><em>Data source:</em> U.S. Department of the Treasury, <a class="reference external" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;amp;field_tdr_date_value_month=202612">Daily Treasury Par Yield Curve Rates</a>, rates for December 24, 2026, accessed December 28, 2026. The plans and the goal are our own.</p>
+</section>
+<section id="exercises">
+<h2>7.1.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Is <span class="math notranslate nohighlight">\((2, 5)\)</span> a solution of (a) <span class="math notranslate nohighlight">\(x + y &lt; 7\)</span>, (b) <span class="math notranslate nohighlight">\(x + y \le 7\)</span>, (c) <span class="math notranslate nohighlight">\(4x - y \ge 2\)</span>?</p></li>
+<li><p>Is the boundary line solid or dashed? (a) <span class="math notranslate nohighlight">\(y &gt; 3x - 1\)</span>, (b) <span class="math notranslate nohighlight">\(2x + 5y \le 10\)</span>, (c) <span class="math notranslate nohighlight">\(x \ge 4\)</span></p></li>
+<li><p>Write with a symbol: “at least 12 people”, “no more than 30 minutes”, “under $50”.</p></li>
+<li><p>Can a feasible region have no points at all?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="5">
+<li><p>Solve for <span class="math notranslate nohighlight">\(y\)</span>, and say whether you shade above or below: (a) <span class="math notranslate nohighlight">\(4x + 2y \le 10\)</span>, (b) <span class="math notranslate nohighlight">\(3x - y &lt; 5\)</span>, (c) <span class="math notranslate nohighlight">\(x - 2y \ge 6\)</span>.</p></li>
+<li><p>Graph (a) <span class="math notranslate nohighlight">\(x + 2y \le 8\)</span>, (b) <span class="math notranslate nohighlight">\(5x - 2y &gt; 10\)</span>, (c) <span class="math notranslate nohighlight">\(y \ge 3x\)</span>.</p></li>
+<li><p>Graph the region <span class="math notranslate nohighlight">\(x \ge 2\)</span> and <span class="math notranslate nohighlight">\(y &lt; 4\)</span>. Is it bounded?</p></li>
+<li><p>Graph the feasible region of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;\le 7 \\ x + 3y &amp;\le 15 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Find the corner points.</p>
+</li>
+<li><p>Graph the feasible region of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 3x + y &amp;\ge 9 \\ x + 2y &amp;\ge 8 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Find the corner points. Is it bounded?</p>
+</li>
+<li><p>Graph the feasible region of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;\le x + 2 \\ y &amp;\ge x - 1 \\ x &amp;\le 4 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Find the corner points.</p>
+</li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="11">
+<li><p>A baker makes <span class="math notranslate nohighlight">\(x\)</span> loaves and <span class="math notranslate nohighlight">\(y\)</span> dozen rolls. A loaf uses 3 cups of flour and a dozen rolls uses 4 cups. There are 48 cups of flour, and the oven holds at most 14 items (loaves or dozens) in a day. Write the system. Find the corner points of the feasible region.</p></li>
+<li><p>A phone plan allows at most 40 gigabytes a month. A video hour uses 3 gigabytes and a music hour uses 0.1 gigabytes. You want at least 10 hours of video. Let <span class="math notranslate nohighlight">\(x\)</span> be video hours and <span class="math notranslate nohighlight">\(y\)</span> music hours. Write the system. Is 12 hours of video and 50 hours of music possible?</p></li>
+<li><p>A team sells adult tickets for $8 and student tickets for $5. The gym holds 300 people, and the team needs at least $1,800. Write the system. Find the point where the two boundary lines cross, and explain what it means.</p></li>
+<li><p>Write a system of inequalities whose feasible region is the rectangle with corner points <span class="math notranslate nohighlight">\((1, 2)\)</span>, <span class="math notranslate nohighlight">\((6, 2)\)</span>, <span class="math notranslate nohighlight">\((6, 5)\)</span> and <span class="math notranslate nohighlight">\((1, 5)\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="15">
+<li><p><strong>Find the mistake.</strong> “<span class="math notranslate nohighlight">\(-2y \le 6x - 8\)</span>, so <span class="math notranslate nohighlight">\(y \le -3x + 4\)</span>.”</p></li>
+<li><p><strong>True or false?</strong> If a point satisfies most of the inequalities in a system, it is in the feasible region.</p></li>
+<li><p>Two boundary lines cross at a point. Must that point be a corner point of the feasible region? Explain with an example.</p></li>
+<li><p>Why does one test point tell you about <em>all</em> the points on its side of the line?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="19">
+<li><p><strong>Check your work.</strong> Use an <code class="docutils literal notranslate"><span class="pre">IF(AND(...))</span></code> formula to test the points <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((3, 4)\)</span>, <span class="math notranslate nohighlight">\((5, 2)\)</span> and <span class="math notranslate nohighlight">\((6, 3)\)</span> in the system of Exercise 8.</p></li>
+<li><p><strong>Shade it.</strong> Make a grid as in Excel Example 3 for Exercise 11. How many whole-number plans can the baker choose?</p></li>
+<li><p><strong>Move a line.</strong> In Excel Example 4, what is the largest pay goal, in steps of $10, that still has at least one week that works?</p></li>
+<li><p><strong>Real data.</strong> On the <code class="docutils literal notranslate"><span class="pre">Rates</span></code> sheet, replace the 1-year security with the 10-year one. For a goal of $2,600 with all $50,000 invested, what is the least amount in the 20-year bond now? Why is it smaller?</p></li>
+<li><p><strong>Draw the lines.</strong> Use a scatter chart to graph the two boundary lines of Exercise 13. Check where they cross.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="24">
+<li><p>Find a system of inequalities whose feasible region is the triangle with corner points <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((6, 0)\)</span> and <span class="math notranslate nohighlight">\((2, 4)\)</span>.</p></li>
+<li><p>For which values of <span class="math notranslate nohighlight">\(k\)</span> is the feasible region of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;\le 10 \\ x &amp;\ge 4 \\ y &amp;\ge k \end{aligned}\end{split}\]</div>
+<p>empty? For which value is it a single point?</p>
+</li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) No, <span class="math notranslate nohighlight">\(7 &lt; 7\)</span> is false. (b) Yes. (c) Yes, <span class="math notranslate nohighlight">\(8 - 5 = 3 \ge 2\)</span>.</p></li>
+<li><p>(a) Dashed. (b) Solid. (c) Solid.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n \ge 12\)</span>, <span class="math notranslate nohighlight">\(t \le 30\)</span>, <span class="math notranslate nohighlight">\(c &lt; 50\)</span>.</p></li>
+<li><p>Yes. Then it is empty.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> (a) <span class="math notranslate nohighlight">\(y \le -2x + 5\)</span>, below. (b) <span class="math notranslate nohighlight">\(y &gt; 3x - 5\)</span>, above. (c) <span class="math notranslate nohighlight">\(y \le \frac12x - 3\)</span>, below.</p>
+<p><strong>6.</strong> (a) <span class="math notranslate nohighlight">\(y \le -\frac12x + 4\)</span>: a solid line through <span class="math notranslate nohighlight">\((0, 4)\)</span> and <span class="math notranslate nohighlight">\((8, 0)\)</span>, shaded below. (b) <span class="math notranslate nohighlight">\(y &lt; \frac52x - 5\)</span>: a dashed line through <span class="math notranslate nohighlight">\((0, -5)\)</span> and <span class="math notranslate nohighlight">\((2, 0)\)</span>, shaded below. (c) A solid line through <span class="math notranslate nohighlight">\((0, 0)\)</span> and <span class="math notranslate nohighlight">\((1, 3)\)</span>, shaded above.</p>
+<p><strong>7.</strong> Everything to the right of <span class="math notranslate nohighlight">\(x = 2\)</span> (solid) and below <span class="math notranslate nohighlight">\(y = 4\)</span> (dashed). It is unbounded.</p>
+<p><strong>8.</strong> The lines cross at <span class="math notranslate nohighlight">\((3, 4)\)</span>. The corner points are <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((7, 0)\)</span>, <span class="math notranslate nohighlight">\((3, 4)\)</span> and <span class="math notranslate nohighlight">\((0, 5)\)</span>.</p>
+<p><strong>9.</strong> The lines cross at <span class="math notranslate nohighlight">\((2, 3)\)</span>. The corner points are <span class="math notranslate nohighlight">\((0, 9)\)</span>, <span class="math notranslate nohighlight">\((2, 3)\)</span> and <span class="math notranslate nohighlight">\((8, 0)\)</span>. The region is unbounded.</p>
+<p><strong>10.</strong> The corner points are <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((1, 0)\)</span>, <span class="math notranslate nohighlight">\((4, 3)\)</span>, <span class="math notranslate nohighlight">\((4, 6)\)</span> and <span class="math notranslate nohighlight">\((0, 2)\)</span>.</p>
+</div>
+<p><img alt="The feasible regions for Exercises 8, 9 and 10, with their corner points" src="../_images/fig_7_4_answers.png" /></p>
+<p><em>Figure 7.4. Regions for Exercises 8, 9 and 10.</em></p>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>11.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 3x + 4y &amp;\le 48 \\ x + y &amp;\le 14 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The lines cross at <span class="math notranslate nohighlight">\((8, 6)\)</span>. The corner points are <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((14, 0)\)</span>, <span class="math notranslate nohighlight">\((8, 6)\)</span> and <span class="math notranslate nohighlight">\((0, 12)\)</span>.</p>
+<p><strong>12.</strong> <span class="math notranslate nohighlight">\(3x + 0.1y \le 40\)</span>, <span class="math notranslate nohighlight">\(x \ge 10\)</span>, <span class="math notranslate nohighlight">\(y \ge 0\)</span>. No: <span class="math notranslate nohighlight">\(3(12) + 0.1(50) = 41\)</span>, and 41 is more than 40. The plan goes over the limit by 1 gigabyte.</p>
+<p><strong>13.</strong> Let <span class="math notranslate nohighlight">\(x\)</span> be adult and <span class="math notranslate nohighlight">\(y\)</span> student tickets.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;\le 300 \\ 8x + 5y &amp;\ge 1800 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The lines cross at <span class="math notranslate nohighlight">\((100, 200)\)</span>. If the gym is full, the team needs at least 100 adults.</p>
+<p><strong>14.</strong> <span class="math notranslate nohighlight">\(x \ge 1\)</span>, <span class="math notranslate nohighlight">\(x \le 6\)</span>, <span class="math notranslate nohighlight">\(y \ge 2\)</span>, <span class="math notranslate nohighlight">\(y \le 5\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>15.</strong> Dividing by <span class="math notranslate nohighlight">\(-2\)</span> reverses the symbol: <span class="math notranslate nohighlight">\(y \ge -3x + 4\)</span>.</p>
+<p><strong>16.</strong> False. It must satisfy <em>all</em> of them.</p>
+<p><strong>17.</strong> No. In Example 7.1.5 the lines <span class="math notranslate nohighlight">\(2x + y = 8\)</span> and <span class="math notranslate nohighlight">\(x = 0\)</span> cross at <span class="math notranslate nohighlight">\((0, 8)\)</span>, but that point breaks <span class="math notranslate nohighlight">\(x + 2y \le 10\)</span>.</p>
+<p><strong>18.</strong> On the boundary line, <span class="math notranslate nohighlight">\(ax + by\)</span> equals <span class="math notranslate nohighlight">\(c\)</span>. To change from less than <span class="math notranslate nohighlight">\(c\)</span> to more than <span class="math notranslate nohighlight">\(c\)</span>, you must cross the line. If you stay on one side, you never cross it.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>19.</strong> Yes, Yes, Yes, No. For <span class="math notranslate nohighlight">\((6, 3)\)</span>, <span class="math notranslate nohighlight">\(6 + 3 = 9\)</span> is more than 7. A formula is <code class="docutils literal notranslate"><span class="pre">=IF(AND(A2+B2&lt;=7,A2+3*B2&lt;=15,A2&gt;=0,B2&gt;=0),&quot;Yes&quot;,&quot;No&quot;)</span></code>.</p>
+<p><strong>20.</strong> With <span class="math notranslate nohighlight">\(x\)</span> from 0 to 16 and <span class="math notranslate nohighlight">\(y\)</span> from 0 to 14, the formula <code class="docutils literal notranslate"><span class="pre">=IF(AND(3*B$1+4*$A2&lt;=48,B$1+$A2&lt;=14),1,0)</span></code> gives 108 plans, counting the plan with nothing baked.</p>
+<p><strong>21.</strong> $360. The most you can earn is 20 hours of tutoring at $18.</p>
+<p><strong>22.</strong> Now <span class="math notranslate nohighlight">\(0.0504x + 0.0546y \ge 2600\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;= 50000 \\ 0.0042y &amp;= 80 \\ y &amp;\approx \$19{,}048. \end{aligned}\end{split}\]</div>
+<p>It is smaller because the 10-year rate is closer to the rate you need, which is <span class="math notranslate nohighlight">\(2600/50000 = 5.2\%\)</span>.</p>
+<p><strong>23.</strong> The lines <span class="math notranslate nohighlight">\(y = 300 - x\)</span> and <span class="math notranslate nohighlight">\(y = 360 - 1.6x\)</span> cross at <span class="math notranslate nohighlight">\((100, 200)\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>24.</strong> The sides are on <span class="math notranslate nohighlight">\(y = 0\)</span>, on <span class="math notranslate nohighlight">\(y = 2x\)</span> through <span class="math notranslate nohighlight">\((0, 0)\)</span> and <span class="math notranslate nohighlight">\((2, 4)\)</span>, and on <span class="math notranslate nohighlight">\(x + y = 6\)</span> through <span class="math notranslate nohighlight">\((6, 0)\)</span> and <span class="math notranslate nohighlight">\((2, 4)\)</span>. The system is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;\le 2x \\ x + y &amp;\le 6 \\ y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Test <span class="math notranslate nohighlight">\((2, 1)\)</span>: all three are true.</p>
+<p><strong>25.</strong> With <span class="math notranslate nohighlight">\(x \ge 4\)</span>, the first inequality gives <span class="math notranslate nohighlight">\(y \le 10 - x \le 6\)</span>. The region is empty when <span class="math notranslate nohighlight">\(k &gt; 6\)</span>. When <span class="math notranslate nohighlight">\(k = 6\)</span> it is the single point <span class="math notranslate nohighlight">\((4, 6)\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.1.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The solutions of a <strong>linear inequality</strong> fill a <strong>half-plane</strong>. Solve for <span class="math notranslate nohighlight">\(y\)</span>, draw the <strong>boundary line</strong> solid for <span class="math notranslate nohighlight">\(\le\)</span> and <span class="math notranslate nohighlight">\(\ge\)</span> or dashed for <span class="math notranslate nohighlight">\(&lt;\)</span> and <span class="math notranslate nohighlight">\(&gt;\)</span>, and shade above or below. Check with a <strong>test point</strong>. The <strong>feasible region</strong> of a system is where all the half-planes overlap. It can be bounded, unbounded or empty, and its <strong>corner points</strong> are where boundary lines cross.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>How do you know which side of a line to shade, and how can you check?</em> Use the words <strong>boundary line</strong>, <strong>test point</strong> and <strong>feasible region</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> A feasible region shows what is <em>possible</em>. In Section 7.2 you find what is <em>best</em>, and you will see why the corner points matter so much.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 7.1 (Graphing Linear Inequalities in Two Variables).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview-module-5.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 7 · Linear Programming</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-the-graphical-method.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7.2 Linear Programming: The Graphical Method</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#half-planes">7.1.1 Half-planes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graphing-by-solving-for-y">7.1.2 Graphing by solving for <span class="math notranslate nohighlight">\(y\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-with-a-test-point">7.1.3 Checking with a test point</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-and-horizontal-lines">7.1.4 Vertical and horizontal lines</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#systems-of-inequalities-and-the-feasible-region">7.1.5 Systems of inequalities and the feasible region</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-words-to-inequalities">7.1.6 From words to inequalities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.1.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.1.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-lending-to-the-government">7.1.9 Explore real data: lending to the government</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.1.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.1.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

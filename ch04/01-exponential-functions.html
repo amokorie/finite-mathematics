@@ -1,0 +1,1699 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.1 Exponential Functions &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/01-exponential-functions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.2 Applications of Exponential Functions" href="02-applications-of-exponential-functions.html" />
+    <link rel="prev" title="Chapter 4 · Exponential and Logarithmic Functions" href="00-overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.1 Exponential Functions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laws-of-exponents">4.1.1 Laws of exponents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-versus-multiplying">4.1.2 Adding versus multiplying</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-an-exponential-function-is">4.1.3 What an exponential function is</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graphs-growth-and-decay">4.1.4 Graphs: growth and decay</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shifts-and-reflections">4.1.5 Shifts and reflections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-number-e">4.1.6 The number <span class="math notranslate nohighlight">\(e\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-an-exponential-model">4.1.7 Using an exponential model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">4.1.8 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">4.1.9 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-texas">4.1.10 Explore real data: Texas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.1.11 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Laws of Exponents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.1.12 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="exponential-functions">
+<h1>4.1 Exponential Functions<a class="headerlink" href="#exponential-functions" title="Link to this heading">#</a></h1>
+<p>In 1910 the census counted about 3.9 million people in Texas. In 2020 it counted about 29.1 million. The state did not add the same number of people each decade: it added about 0.77 million in the 1910s and about 4.00 million in the 2010s. What stayed roughly steady was the <em>percentage</em>: over the whole period, growth averaged about 20% per decade. Change by a steady percentage is what an <strong>exponential function</strong> describes. To work with these functions you need the laws of exponents, so this section begins there.</p>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="Tall buildings of downtown Houston behind a green park and a freeway bridge" src="../_images/houston.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 1 </span><span class="caption-text">Houston, Texas, one of the places behind the state’s growth. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Downtown_Houston_and_Buffalo_Bayou.jpg">Astronautilus</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.1.1 Laws of exponents</p></li>
+<li><p>4.1.2 Adding versus multiplying</p></li>
+<li><p>4.1.3 What an exponential function is</p></li>
+<li><p>4.1.4 Graphs: growth and decay</p></li>
+<li><p>4.1.5 Shifts and reflections</p></li>
+<li><p>4.1.6 The number <span class="math notranslate nohighlight">\(e\)</span></p></li>
+<li><p>4.1.7 Using an exponential model</p></li>
+<li><p>4.1.8 Use Excel</p></li>
+<li><p>4.1.9 Use the TI-84 calculator</p></li>
+<li><p>4.1.10 Explore real data: Texas</p></li>
+<li><p>4.1.11 Exercises</p></li>
+<li><p>4.1.12 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a negative exponent means a reciprocal and a fractional exponent means a root;</p></li>
+<li><p>that a linear function <em>adds</em> the same amount in each step, while an exponential function <em>multiplies</em> by the same factor;</p></li>
+<li><p>why the base decides whether a graph shows growth or decay;</p></li>
+<li><p>why the graph of <span class="math notranslate nohighlight">\(y = a^x\)</span> gets close to the <span class="math notranslate nohighlight">\(x\)</span>-axis but never touches it;</p></li>
+<li><p>that <span class="math notranslate nohighlight">\(e\)</span> is a number, about 2.718, and <span class="math notranslate nohighlight">\(e^x\)</span> is an ordinary exponential function.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>use the laws of exponents to simplify an expression and to write it in other forms;</p></li>
+<li><p>tell an exponential function from a linear or power function;</p></li>
+<li><p>evaluate and graph <span class="math notranslate nohighlight">\(f(x) = a^x\)</span>, and state its domain, range, <span class="math notranslate nohighlight">\(y\)</span>-intercept and asymptote;</p></li>
+<li><p>describe how shifts and reflections change the graph;</p></li>
+<li><p>evaluate an exponential model and explain what the answer means in context.</p></li>
+</ul>
+</div>
+<section id="laws-of-exponents">
+<h2>4.1.1 Laws of exponents<a class="headerlink" href="#laws-of-exponents" title="Link to this heading">#</a></h2>
+<p>You know that <span class="math notranslate nohighlight">\(2^3 = 2 \cdot 2 \cdot 2\)</span>. What should <span class="math notranslate nohighlight">\(2^0\)</span>, <span class="math notranslate nohighlight">\(2^{-3}\)</span> or <span class="math notranslate nohighlight">\(2^{1/2}\)</span> mean? Follow the pattern: each time the exponent goes down by 1, the value is divided by 2.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Power</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2^2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2^1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2^0\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2^{-1}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2^{-2}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2^{-3}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Value</p></td>
+<td><p><span class="math notranslate nohighlight">\(8\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac12\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac14\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac18\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So <span class="math notranslate nohighlight">\(2^0\)</span> must be 1, and negative exponents must give reciprocals. Fractions work in the same spirit. Since <span class="math notranslate nohighlight">\(2^{1/2} \cdot 2^{1/2}\)</span> should be <span class="math notranslate nohighlight">\(2^1 = 2\)</span>, the number <span class="math notranslate nohighlight">\(2^{1/2}\)</span> must be <span class="math notranslate nohighlight">\(\sqrt2\)</span>.</p>
+<div class="admonition-definition-4-1-1-zero-negative-and-fractional-exponents admonition">
+<p class="admonition-title">Definition 4.1.1 (Zero, negative and fractional exponents)</p>
+<p>Let <span class="math notranslate nohighlight">\(a &gt; 0\)</span>, and let <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span> be positive whole numbers.</p>
+<ul class="simple">
+<li><p><strong>Zero:</strong> <span class="math notranslate nohighlight">\(a^0 = 1\)</span>.</p></li>
+<li><p><strong>Negative exponent, a reciprocal:</strong> <span class="math notranslate nohighlight">\(a^{-n} = \dfrac{1}{a^n}\)</span>.</p></li>
+<li><p><strong>Unit fraction, a root:</strong> <span class="math notranslate nohighlight">\(a^{1/n} = \sqrt[n]{a}\)</span>.</p></li>
+<li><p><strong>Any fraction, a root and a power:</strong> <span class="math notranslate nohighlight">\(a^{m/n} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m\)</span>.</p></li>
+</ul>
+</div>
+<p>In <span class="math notranslate nohighlight">\(a^{m/n}\)</span> the denominator gives the root and the numerator gives the power.</p>
+<div class="admonition-properties-4-1-2-laws-of-exponents admonition">
+<p class="admonition-title">Properties 4.1.2 (Laws of exponents)</p>
+<p>For <span class="math notranslate nohighlight">\(a &gt; 0\)</span>, <span class="math notranslate nohighlight">\(b &gt; 0\)</span> and any real numbers <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Law</p></th>
+<th class="head"><p>In symbols</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Product</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^m \cdot a^n = a^{m+n}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2^3 \cdot 2^4 = 2^7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Quotient</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{a^m}{a^n} = a^{m-n}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{5^6}{5^2} = 5^4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Power of a power</p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(a^m\right)^n = a^{mn}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(3^2\right)^4 = 3^8\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Power of a product</p></td>
+<td><p><span class="math notranslate nohighlight">\((ab)^n = a^n b^n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((2x)^3 = 8x^3\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Power of a quotient</p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(\dfrac{x}{3}\right)^2 = \dfrac{x^2}{9}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative power of a fraction</p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(\dfrac{2}{3}\right)^{-2} = \left(\dfrac{3}{2}\right)^2\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>One number, many forms.</strong> You will often need to change one form into another. In this table, <span class="math notranslate nohighlight">\(x &gt; 0\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>With an exponent</p></th>
+<th class="head"><p>As a reciprocal or a root</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x^{-3}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{1}{x^3}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(5x^{-2}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{5}{x^2}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x^{1/2}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sqrt{x}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x^{1/3}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sqrt[3]{x}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x^{2/3}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sqrt[3]{x^2}\)</span> or <span class="math notranslate nohighlight">\(\left(\sqrt[3]{x}\right)^2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x^{-1/2}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{1}{\sqrt{x}}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x^{3/2}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sqrt{x^3}\)</span> or <span class="math notranslate nohighlight">\(x\sqrt{x}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 4.1.1 (Evaluate without a calculator).</strong></p>
+<ul>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 27^{2/3} &amp;= \left(\sqrt[3]{27}\right)^2 \\ &amp;= 3^2 \\ &amp;= 9. \end{aligned}\end{split}\]</div>
+<p>Take the root first, to keep the numbers small.</p>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 16^{-3/4} &amp;= \dfrac{1}{16^{3/4}} \\[4pt] &amp;= \dfrac{1}{\left(\sqrt[4]{16}\right)^3} \\[4pt] &amp;= \dfrac{1}{2^3} \\[4pt] &amp;= \dfrac18. \end{aligned}\end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \left(\dfrac49\right)^{-3/2} &amp;= \left(\dfrac94\right)^{3/2} \\[4pt] &amp;= \left(\dfrac32\right)^3 \\[4pt] &amp;= \dfrac{27}{8}. \end{aligned}\end{split}\]</div>
+</li>
+</ul>
+<p><strong>Example 4.1.2 (Simplify).</strong> Write each answer with positive exponents. All variables are positive.</p>
+<ul>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \dfrac{x^5 \cdot x^{-2}}{x^4} &amp;= \dfrac{x^3}{x^4} \\[4pt] &amp;= x^{-1} \\[4pt] &amp;= \dfrac1x. \end{aligned}\end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \left(2x^3y^{-1}\right)^2 &amp;= 2^2 x^6 y^{-2} \\[4pt] &amp;= \dfrac{4x^6}{y^2}. \end{aligned}\end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \sqrt{x} \cdot \sqrt[3]{x} &amp;= x^{1/2} \cdot x^{1/3} \\ &amp;= x^{5/6} \\ &amp;= \sqrt[6]{x^5}. \end{aligned}\end{split}\]</div>
+</li>
+</ul>
+<p><strong>Example 4.1.3 (Write as a single power of <span class="math notranslate nohighlight">\(x\)</span>).</strong></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\sqrt{x^3} = x^{3/2}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\dfrac{1}{\sqrt[3]{x^2}} = \dfrac{1}{x^{2/3}} = x^{-2/3}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\dfrac{x^2}{\sqrt{x}} = x^{2 - 1/2} = x^{3/2}\)</span>.</p></li>
+</ul>
+<p><strong>Example 4.1.4 (Rewrite an exponential function).</strong> The same laws work when the variable is in the exponent.</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(8^x = \left(2^3\right)^x = 2^{3x}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\left(\dfrac12\right)^x = \left(2^{-1}\right)^x = 2^{-x}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(3^{x+2} = 3^x \cdot 3^2 = 9 \cdot 3^x\)</span>.</p></li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} (1.06)^{t/12} &amp;= \left(1.06^{1/12}\right)^t \\ &amp;\approx (1.00487)^t. \end{aligned}\end{split}\]</div>
+<p>Growth of 6% per year is growth of about 0.487% per month.</p>
+</li>
+</ul>
+<p><strong>Quick Check 1.</strong> Evaluate (a) <span class="math notranslate nohighlight">\(4^{-2}\)</span>, (b) <span class="math notranslate nohighlight">\(25^{3/2}\)</span>, (c) <span class="math notranslate nohighlight">\(\dfrac{7^5}{7^5}\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p>(a) <span class="math notranslate nohighlight">\(\frac{1}{4^2} = \frac{1}{16}\)</span>. (b) <span class="math notranslate nohighlight">\(\left(\sqrt{25}\right)^3 = 125\)</span>. (c) <span class="math notranslate nohighlight">\(7^{5-5} = 7^0 = 1\)</span>.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Multiplying the bases.</strong> <span class="math notranslate nohighlight">\(2^3 \cdot 2^4 = 2^7\)</span>, not <span class="math notranslate nohighlight">\(4^7\)</span>. The base stays the same and the exponents are added.</p>
+<p><strong>Adding exponents in a sum.</strong> <span class="math notranslate nohighlight">\(2^3 + 2^4 = 8 + 16 = 24\)</span>, not <span class="math notranslate nohighlight">\(2^7 = 128\)</span>. There is no law for <span class="math notranslate nohighlight">\(a^m + a^n\)</span>.</p>
+<p><strong>Splitting a power of a sum.</strong> <span class="math notranslate nohighlight">\((x + 3)^2\)</span> is <span class="math notranslate nohighlight">\(x^2 + 6x + 9\)</span>, not <span class="math notranslate nohighlight">\(x^2 + 9\)</span>. In the same way, <span class="math notranslate nohighlight">\(\sqrt{9 + 16} = 5\)</span>, not <span class="math notranslate nohighlight">\(3 + 4\)</span>.</p>
+<p><strong>Moving too much to the denominator.</strong> In <span class="math notranslate nohighlight">\(5x^{-2}\)</span> the exponent belongs only to <span class="math notranslate nohighlight">\(x\)</span>, so the result is <span class="math notranslate nohighlight">\(\dfrac{5}{x^2}\)</span>, not <span class="math notranslate nohighlight">\(\dfrac{1}{5x^2}\)</span>.</p>
+<p><strong>Multiplying by the exponent.</strong> <span class="math notranslate nohighlight">\(8^{2/3}\)</span> is <span class="math notranslate nohighlight">\(\left(\sqrt[3]{8}\right)^2 = 4\)</span>, not <span class="math notranslate nohighlight">\(8 \cdot \frac23\)</span>.</p>
+</div>
+</section>
+<section id="adding-versus-multiplying">
+<h2>4.1.2 Adding versus multiplying<a class="headerlink" href="#adding-versus-multiplying" title="Link to this heading">#</a></h2>
+<p>Suppose $1,000 is put into each of two accounts.</p>
+<ul class="simple">
+<li><p>Account A <strong>adds $40</strong> every year. After <span class="math notranslate nohighlight">\(t\)</span> years it holds <span class="math notranslate nohighlight">\(1000 + 40t\)</span> dollars.</p></li>
+<li><p>Account B <strong>grows by 4%</strong> every year, so each year it is multiplied by <span class="math notranslate nohighlight">\(1.04\)</span>. After <span class="math notranslate nohighlight">\(t\)</span> years it holds <span class="math notranslate nohighlight">\(1000(1.04)^t\)</span> dollars.</p></li>
+</ul>
+<p>After one year both hold $1,040. After ten years, Account A holds $1,400.00 and Account B holds $1,480.24. Account A is linear. Account B is exponential, because the variable <span class="math notranslate nohighlight">\(t\)</span> is in the exponent.</p>
+</section>
+<section id="what-an-exponential-function-is">
+<h2>4.1.3 What an exponential function is<a class="headerlink" href="#what-an-exponential-function-is" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-4-1-3-exponential-function admonition">
+<p class="admonition-title">Definition 4.1.3 (Exponential function)</p>
+<p>An <strong>exponential function</strong> with base <span class="math notranslate nohighlight">\(a\)</span> is a function of the form</p>
+<div class="math notranslate nohighlight">
+\[f(x) = a^x, \qquad a &gt; 0,\ a \neq 1.\]</div>
+<p>The base <span class="math notranslate nohighlight">\(a\)</span> is a constant and the variable <span class="math notranslate nohighlight">\(x\)</span> is in the exponent. More generally, <span class="math notranslate nohighlight">\(f(x) = c \cdot a^x\)</span> starts at the value <span class="math notranslate nohighlight">\(c\)</span> when <span class="math notranslate nohighlight">\(x = 0\)</span>.</p>
+</div>
+<p><strong>Why these limits on <span class="math notranslate nohighlight">\(a\)</span>?</strong> If <span class="math notranslate nohighlight">\(a = 1\)</span>, then <span class="math notranslate nohighlight">\(1^x = 1\)</span> for every <span class="math notranslate nohighlight">\(x\)</span> and the graph is just a horizontal line. If <span class="math notranslate nohighlight">\(a\)</span> were negative, a power such as <span class="math notranslate nohighlight">\(a^{1/2}\)</span> would not be a real number.</p>
+<p><strong>Example 4.1.5 (Which are exponential?)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(f(x) = 5^x\)</span></p></td>
+<td><p>Exponential</p></td>
+<td><p>Constant base, variable exponent</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(g(x) = x^5\)</span></p></td>
+<td><p>Power (polynomial)</p></td>
+<td><p>Variable base, constant exponent</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(h(x) = 5x\)</span></p></td>
+<td><p>Linear</p></td>
+<td><p><span class="math notranslate nohighlight">\(x\)</span> is multiplied by a constant</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(k(x) = 120(0.9)^x\)</span></p></td>
+<td><p>Exponential</p></td>
+<td><p>Starts at 120 and is multiplied by 0.9 each step</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 4.1.6 (Evaluating).</strong> The laws of exponents give exact values.</p>
+<ul class="simple">
+<li><p>If <span class="math notranslate nohighlight">\(f(x) = 5^x\)</span>, then <span class="math notranslate nohighlight">\(f(-2) = \dfrac{1}{5^2} = \dfrac{1}{25} = 0.04\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(g(x) = \left(\dfrac23\right)^x\)</span>, then <span class="math notranslate nohighlight">\(g(-2) = \left(\dfrac32\right)^2 = \dfrac94 = 2.25\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(h(x) = 2^x\)</span>, then <span class="math notranslate nohighlight">\(h\left(\dfrac12\right) = \sqrt2 \approx 1.4142\)</span>.</p></li>
+</ul>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Treating <span class="math notranslate nohighlight">\(2^x\)</span> and <span class="math notranslate nohighlight">\(x^2\)</span> as the same thing.</strong> They agree at <span class="math notranslate nohighlight">\(x = 2\)</span> and <span class="math notranslate nohighlight">\(x = 4\)</span>, then separate quickly. At <span class="math notranslate nohighlight">\(x = 10\)</span>, <span class="math notranslate nohighlight">\(x^2 = 100\)</span> but <span class="math notranslate nohighlight">\(2^x = 1024\)</span>. At <span class="math notranslate nohighlight">\(x = 20\)</span>, <span class="math notranslate nohighlight">\(x^2 = 400\)</span> but <span class="math notranslate nohighlight">\(2^x = 1{,}048{,}576\)</span>.</p>
+<p><strong>Multiplying before using the exponent.</strong> In <span class="math notranslate nohighlight">\(3 \cdot 2^x\)</span> the exponent belongs only to the 2. When <span class="math notranslate nohighlight">\(x = 4\)</span>, the value is <span class="math notranslate nohighlight">\(3 \cdot 16 = 48\)</span>, not <span class="math notranslate nohighlight">\(6^4\)</span>.</p>
+<p><strong>Thinking a negative exponent makes a negative number.</strong> <span class="math notranslate nohighlight">\(5^{-2}\)</span> is <span class="math notranslate nohighlight">\(0.04\)</span>, which is positive.</p>
+</div>
+</section>
+<section id="graphs-growth-and-decay">
+<h2>4.1.4 Graphs: growth and decay<a class="headerlink" href="#graphs-growth-and-decay" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.1.7 (Growth).</strong> Make a table for <span class="math notranslate nohighlight">\(f(x) = 2^x\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(x\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(-3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(-2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(-1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(3\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(2^x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac18\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac14\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac12\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(8\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each step to the right doubles the height. Each step to the left halves it, so the heights shrink toward 0 but never reach it.</p>
+<p><strong>Example 4.1.8 (Decay).</strong> Now try <span class="math notranslate nohighlight">\(g(x) = \left(\frac12\right)^x\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(x\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(-3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(-2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(-1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(3\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\left(\frac12\right)^x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(8\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac12\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac14\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac18\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The same heights appear in the opposite order. This is because <span class="math notranslate nohighlight">\(\left(\frac12\right)^x = 2^{-x}\)</span>, so <span class="math notranslate nohighlight">\(g\)</span> is the mirror image of <span class="math notranslate nohighlight">\(f\)</span> across the <span class="math notranslate nohighlight">\(y\)</span>-axis.</p>
+<p><img alt="Four exponential graphs: growth with bases 2 and 3, and decay with bases one half and one third" src="../_images/fig_4_1_growth_decay.png" /></p>
+<p><em>Figure 4.1. Left: with a base greater than 1, a larger base climbs faster to the right. Right: with a base between 0 and 1, a smaller base falls faster to the right. All four graphs pass through (0, 1).</em></p>
+<div class="admonition-properties-4-1-4-the-graph-of-f-x-a-x admonition">
+<p class="admonition-title">Properties 4.1.4 (The graph of <span class="math notranslate nohighlight">\(f(x) = a^x\)</span>)</p>
+<p>For every base <span class="math notranslate nohighlight">\(a &gt; 0\)</span> with <span class="math notranslate nohighlight">\(a \neq 1\)</span>:</p>
+<ol class="arabic simple">
+<li><p>The <strong>domain</strong> is all real numbers, <span class="math notranslate nohighlight">\((-\infty, \infty)\)</span>.</p></li>
+<li><p>The <strong>range</strong> is all positive numbers, <span class="math notranslate nohighlight">\((0, \infty)\)</span>. The graph is always above the <span class="math notranslate nohighlight">\(x\)</span>-axis.</p></li>
+<li><p>The <strong><span class="math notranslate nohighlight">\(y\)</span>-intercept</strong> is <span class="math notranslate nohighlight">\((0, 1)\)</span>, because <span class="math notranslate nohighlight">\(a^0 = 1\)</span>. There is no <span class="math notranslate nohighlight">\(x\)</span>-intercept.</p></li>
+<li><p>The <span class="math notranslate nohighlight">\(x\)</span>-axis, <span class="math notranslate nohighlight">\(y = 0\)</span>, is a <strong>horizontal asymptote</strong>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(a &gt; 1\)</span> the graph rises from left to right (<strong>exponential growth</strong>). If <span class="math notranslate nohighlight">\(0 &lt; a &lt; 1\)</span> it falls from left to right (<strong>exponential decay</strong>).</p></li>
+</ol>
+</div>
+<p>For growth, the graph approaches the asymptote on the <em>left</em>. For decay, it approaches the asymptote on the <em>right</em>.</p>
+<p><strong>Quick Check 2.</strong> Without a calculator, decide whether each function shows growth or decay: (a) <span class="math notranslate nohighlight">\(y = 1.07^x\)</span>, (b) <span class="math notranslate nohighlight">\(y = 0.6^x\)</span>, (c) <span class="math notranslate nohighlight">\(y = 3^{-x}\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>(a) Growth, since <span class="math notranslate nohighlight">\(1.07 &gt; 1\)</span>. (b) Decay, since <span class="math notranslate nohighlight">\(0 &lt; 0.6 &lt; 1\)</span>. (c) Decay: <span class="math notranslate nohighlight">\(3^{-x} = \left(\frac13\right)^x\)</span>, and the base <span class="math notranslate nohighlight">\(\frac13\)</span> is between 0 and 1.</p>
+</div>
+</section>
+<section id="shifts-and-reflections">
+<h2>4.1.5 Shifts and reflections<a class="headerlink" href="#shifts-and-reflections" title="Link to this heading">#</a></h2>
+<p>Once you know the graph of <span class="math notranslate nohighlight">\(y = a^x\)</span>, you can find related graphs by moving or flipping it. In this table, <span class="math notranslate nohighlight">\(c\)</span> is a positive number.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>New function</p></th>
+<th class="head"><p>What happens to <span class="math notranslate nohighlight">\(y = a^x\)</span></p></th>
+<th class="head"><p>Asymptote</p></th>
+<th class="head"><p>Range</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(y = a^{x-c}\)</span></p></td>
+<td><p>Shifts <strong>right</strong> <span class="math notranslate nohighlight">\(c\)</span> units</p></td>
+<td><p><span class="math notranslate nohighlight">\(y = 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((0, \infty)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(y = a^{x+c}\)</span></p></td>
+<td><p>Shifts <strong>left</strong> <span class="math notranslate nohighlight">\(c\)</span> units</p></td>
+<td><p><span class="math notranslate nohighlight">\(y = 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((0, \infty)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(y = a^x + c\)</span></p></td>
+<td><p>Shifts <strong>up</strong> <span class="math notranslate nohighlight">\(c\)</span> units</p></td>
+<td><p><span class="math notranslate nohighlight">\(y = c\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((c, \infty)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(y = a^x - c\)</span></p></td>
+<td><p>Shifts <strong>down</strong> <span class="math notranslate nohighlight">\(c\)</span> units</p></td>
+<td><p><span class="math notranslate nohighlight">\(y = -c\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((-c, \infty)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(y = -a^x\)</span></p></td>
+<td><p>Reflects across the <strong><span class="math notranslate nohighlight">\(x\)</span>-axis</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(y = 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((-\infty, 0)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(y = a^{-x}\)</span></p></td>
+<td><p>Reflects across the <strong><span class="math notranslate nohighlight">\(y\)</span>-axis</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(y = 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((0, \infty)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="Shifts and reflections of y equals 2 to the x" src="../_images/fig_4_2_shifts.png" /></p>
+<p><em>Figure 4.2. Shifts (left) and reflections (right) of <span class="math notranslate nohighlight">\(y = 2^x\)</span>. The dotted line is the asymptote <span class="math notranslate nohighlight">\(y = 2\)</span> of the graph that was shifted up.</em></p>
+<p><strong>Example 4.1.9.</strong> Describe the graph of <span class="math notranslate nohighlight">\(y = 2^x + 2\)</span>, and give its asymptote, range and <span class="math notranslate nohighlight">\(y\)</span>-intercept.</p>
+<p><em>Solution.</em> The graph of <span class="math notranslate nohighlight">\(y = 2^x\)</span> moves up 2 units. The asymptote moves with it, from <span class="math notranslate nohighlight">\(y = 0\)</span> to <span class="math notranslate nohighlight">\(y = 2\)</span>. The range is <span class="math notranslate nohighlight">\((2, \infty)\)</span>. At <span class="math notranslate nohighlight">\(x = 0\)</span> the height is <span class="math notranslate nohighlight">\(2^0 + 2 = 3\)</span>, so the <span class="math notranslate nohighlight">\(y\)</span>-intercept is <span class="math notranslate nohighlight">\((0, 3)\)</span>.</p>
+<p><strong>Example 4.1.10 (A bell shape).</strong> In <span class="math notranslate nohighlight">\(y = 2^{-x^2}\)</span> the exponent is never positive, so the largest height is <span class="math notranslate nohighlight">\(2^0 = 1\)</span>, at <span class="math notranslate nohighlight">\(x = 0\)</span>. The graph falls toward 0 on <em>both</em> sides, and its range is <span class="math notranslate nohighlight">\(0 &lt; y \le 1\)</span>. The bell curve used in statistics has this same shape.</p>
+<p><strong>Quick Check 3.</strong> What are the asymptote and range of <span class="math notranslate nohighlight">\(y = 5^x - 4\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p>The graph of <span class="math notranslate nohighlight">\(y = 5^x\)</span> moves down 4 units, so the asymptote is <span class="math notranslate nohighlight">\(y = -4\)</span> and the range is <span class="math notranslate nohighlight">\((-4, \infty)\)</span>.</p>
+</div>
+</section>
+<section id="the-number-e">
+<h2>4.1.6 The number <span class="math notranslate nohighlight">\(e\)</span><a class="headerlink" href="#the-number-e" title="Link to this heading">#</a></h2>
+<p>Look at what happens to <span class="math notranslate nohighlight">\(\left(1 + \frac1n\right)^n\)</span> as <span class="math notranslate nohighlight">\(n\)</span> grows.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(n\)</span></p></th>
+<th class="head"><p>1</p></th>
+<th class="head"><p>10</p></th>
+<th class="head"><p>100</p></th>
+<th class="head"><p>1,000</p></th>
+<th class="head"><p>10,000</p></th>
+<th class="head"><p>1,000,000</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\left(1 + \frac1n\right)^n\)</span></p></td>
+<td><p>2</p></td>
+<td><p>2.59374</p></td>
+<td><p>2.70481</p></td>
+<td><p>2.71692</p></td>
+<td><p>2.71815</p></td>
+<td><p>2.71828</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The values settle toward one particular number.</p>
+<div class="admonition-definition-4-1-5-the-number-e admonition">
+<p class="admonition-title">Definition 4.1.5 (The number <span class="math notranslate nohighlight">\(e\)</span>)</p>
+<p>The number <span class="math notranslate nohighlight">\(e \approx 2.71828\)</span> is the value that <span class="math notranslate nohighlight">\(\left(1 + \frac1n\right)^n\)</span> approaches as <span class="math notranslate nohighlight">\(n\)</span> gets larger and larger. It is irrational, so its decimal never ends or repeats. The function <span class="math notranslate nohighlight">\(f(x) = e^x\)</span> is called the <strong>natural exponential function</strong>.</p>
+</div>
+<p>Since <span class="math notranslate nohighlight">\(e &gt; 1\)</span>, the graph of <span class="math notranslate nohighlight">\(y = e^x\)</span> shows growth, and it lies between <span class="math notranslate nohighlight">\(y = 2^x\)</span> and <span class="math notranslate nohighlight">\(y = 3^x\)</span> for <span class="math notranslate nohighlight">\(x &gt; 0\)</span>. For a positive constant <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(e^{kx}\)</span> shows growth and <span class="math notranslate nohighlight">\(e^{-kx}\)</span> shows decay.</p>
+<p><strong>Example 4.1.11.</strong> With a calculator or Excel, <span class="math notranslate nohighlight">\(e^2 \approx 7.3891\)</span>, <span class="math notranslate nohighlight">\(e^{-1} \approx 0.3679\)</span> and <span class="math notranslate nohighlight">\(e^{0.5} \approx 1.6487\)</span>.</p>
+<p>You will see where <span class="math notranslate nohighlight">\(e\)</span> comes from in finance in Section 5.2, when interest is compounded more and more often.</p>
+</section>
+<section id="using-an-exponential-model">
+<h2>4.1.7 Using an exponential model<a class="headerlink" href="#using-an-exponential-model" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.1.12 (A car loses value).</strong> A car bought for $28,000 loses 15% of its value each year.</p>
+<p>(a) Write a model. Losing 15% means keeping 85%, so the value is multiplied by <span class="math notranslate nohighlight">\(0.85\)</span> each year:</p>
+<div class="math notranslate nohighlight">
+\[V(t) = 28{,}000(0.85)^t.\]</div>
+<p>(b) What is it worth after 5 years?</p>
+<div class="math notranslate nohighlight">
+\[V(5) = 28{,}000(0.85)^5 \approx \$12{,}423.75.\]</div>
+<p>(c) Does the model ever reach $0? No. The graph has the <span class="math notranslate nohighlight">\(t\)</span>-axis as an asymptote. A real car can be scrapped, so the model is useful only for a limited time.</p>
+<p><strong>Example 4.1.13 (Caffeine).</strong> Suppose a drink gives a person 200 mg of caffeine, and the amount left after <span class="math notranslate nohighlight">\(t\)</span> hours is <span class="math notranslate nohighlight">\(C(t) = 200e^{-0.139t}\)</span>. (This is an illustration, not medical advice.)</p>
+<ul>
+<li><p>After 5 hours:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} C(5) &amp;= 200e^{-0.139(5)} \\ &amp;\approx 99.8 \end{aligned}\end{split}\]</div>
+<p>mg, about half of the starting amount.</p>
+</li>
+<li><p>After 12 hours:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} C(12) &amp;= 200e^{-0.139(12)} \\ &amp;\approx 37.7 \end{aligned}\end{split}\]</div>
+<p>mg.</p>
+</li>
+</ul>
+<p>When does the amount fall to 50 mg? We need <span class="math notranslate nohighlight">\(200e^{-0.139t} = 50\)</span>, with the unknown in the exponent. For now, try values: <span class="math notranslate nohighlight">\(C(9) \approx 57.2\)</span> and <span class="math notranslate nohighlight">\(C(10) \approx 49.8\)</span>. The amount reaches 50 mg just before 10 hours. Section 4.4 shows how to solve this exactly with logarithms.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using the percentage lost as the base.</strong> A 15% loss has base <span class="math notranslate nohighlight">\(1 - 0.15 = 0.85\)</span>, not <span class="math notranslate nohighlight">\(0.15\)</span>. A 15% gain has base <span class="math notranslate nohighlight">\(1.15\)</span>.</p>
+<p><strong>Losing track of the units of <span class="math notranslate nohighlight">\(t\)</span>.</strong> Before you substitute, ask what <span class="math notranslate nohighlight">\(t = 0\)</span> means and whether <span class="math notranslate nohighlight">\(t\)</span> counts hours, years or decades.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>4.1.8 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EXP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=EXP(number)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(e\)</span> raised to the power <code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SQRT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SQRT(number)</span></code></p></td>
+<td><p>the square root</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>Excel can do the arithmetic and draw the graph, so you can focus on what the function is telling you. Every formula starts with an equals sign, <code class="docutils literal notranslate"><span class="pre">^</span></code> raises to a power, and <code class="docutils literal notranslate"><span class="pre">EXP(x)</span></code> means <span class="math notranslate nohighlight">\(e^x\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>To compute</p></th>
+<th class="head"><p>Type in a cell</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(2^{10}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2^10</span></code></p></td>
+<td><p>1024</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(28{,}000(0.85)^5\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=28000*0.85^5</span></code></p></td>
+<td><p>12423.75 (rounded)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\left(\frac23\right)^{-2}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=(2/3)^(-2)</span></code></p></td>
+<td><p>2.25</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(27^{2/3}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=27^(2/3)</span></code></p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\sqrt[5]{40} = 40^{1/5}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=40^(1/5)</span></code></p></td>
+<td><p>2.0913 (rounded)</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\sqrt{40}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SQRT(40)</span></code> or <code class="docutils literal notranslate"><span class="pre">=40^(1/2)</span></code></p></td>
+<td><p>6.3246 (rounded)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(e^{2}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=EXP(2)</span></code></p></td>
+<td><p>7.3891 (rounded)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the seven calculations in the table</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+2^10	=2^10
+28000(0.85)^5	=28000*0.85^5
+(2/3)^(-2)	=(2/3)^(-2)
+27^(2/3)	=27^(2/3)
+fifth root of 40	=40^(1/5)
+square root of 40	=SQRT(40)
+e^2	=EXP(2)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>Excel has a function for square roots only. For any other root, use a fractional exponent, and put the fraction in parentheses.</p>
+<p><strong>Excel Example 1 (Table and graph of <span class="math notranslate nohighlight">\(y = 2^x\)</span>).</strong></p>
+<ol class="arabic simple">
+<li><p>Type <code class="docutils literal notranslate"><span class="pre">x</span></code> in <code class="docutils literal notranslate"><span class="pre">A1</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> in <code class="docutils literal notranslate"><span class="pre">B1</span></code>. In <code class="docutils literal notranslate"><span class="pre">A2</span></code> to <code class="docutils literal notranslate"><span class="pre">A8</span></code>, type <span class="math notranslate nohighlight">\(-3, -2, -1, 0, 1, 2, 3\)</span>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=2^A2</span></code> and press Enter.</p></li>
+<li><p><strong>Fill down:</strong> click <code class="docutils literal notranslate"><span class="pre">B2</span></code>, then double-click the small square at its bottom right corner. Excel copies the formula to <code class="docutils literal notranslate"><span class="pre">B8</span></code> and changes <code class="docutils literal notranslate"><span class="pre">A2</span></code> to <code class="docutils literal notranslate"><span class="pre">A3</span></code>, <code class="docutils literal notranslate"><span class="pre">A4</span></code> and so on.</p></li>
+<li><p><strong>Graph:</strong> select <code class="docutils literal notranslate"><span class="pre">A1:B8</span></code> and choose <strong>Insert &gt; Scatter &gt; Scatter with Smooth Lines and Markers</strong>.</p></li>
+</ol>
+<p>Your sheet should match this table, and your chart should match the left side of Figure 4.3.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Row</p></th>
+<th class="head"><p>A: <code class="docutils literal notranslate"><span class="pre">x</span></code></p></th>
+<th class="head"><p>B: <code class="docutils literal notranslate"><span class="pre">y</span></code></p></th>
+<th class="head"><p>Formula in column B</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(-3\)</span></p></td>
+<td><p>0.125</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2^A2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(-2\)</span></p></td>
+<td><p>0.25</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2^A3</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(-1\)</span></p></td>
+<td><p>0.5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2^A4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2^A5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2^A6</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2^A7</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(3\)</span></p></td>
+<td><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2^A8</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>What to notice:</em> each number in column B is twice the one above it.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	y
+-3	=2^A2
+-2	=2^A3
+-1	=2^A4
+0	=2^A5
+1	=2^A6
+2	=2^A7
+3	=2^A8
+</pre></div>
+</div>
+<p>To draw the graph, select <code class="docutils literal notranslate"><span class="pre">A1:B8</span></code> and choose <strong>Insert &gt; Scatter &gt; Scatter with Smooth Lines</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (See a shift and a reflection).</strong> Keep the same sheet. Type <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">2^x</span> <span class="pre">+</span> <span class="pre">3</span></code> in <code class="docutils literal notranslate"><span class="pre">C1</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">2^(-x)</span></code> in <code class="docutils literal notranslate"><span class="pre">D1</span></code>. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=2^A2+3</span></code>, and in <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=2^(-A2)</span></code>. Select <code class="docutils literal notranslate"><span class="pre">C2:D2</span></code>, fill down, then select <code class="docutils literal notranslate"><span class="pre">A1:D8</span></code> and insert a scatter chart with smooth lines.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	y	y = 2^x + 3	y = 2^(-x)
+-3	=2^A2	=2^A2+3	=2^(-A2)
+-2	=2^A3	=2^A3+3	=2^(-A3)
+-1	=2^A4	=2^A4+3	=2^(-A4)
+0	=2^A5	=2^A5+3	=2^(-A5)
+1	=2^A6	=2^A6+3	=2^(-A6)
+2	=2^A7	=2^A7+3	=2^(-A7)
+3	=2^A8	=2^A8+3	=2^(-A8)
+</pre></div>
+</div>
+<p>To draw the graph, select <code class="docutils literal notranslate"><span class="pre">A1:D8</span></code> and choose <strong>Insert &gt; Scatter &gt; Scatter with Smooth Lines</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<p><img alt="Charts of the first two Excel examples" src="../_images/fig_4_3_excel.png" /></p>
+<p><em>Figure 4.3. Left: the chart from Excel Example 1. Right: the chart from Excel Example 2.</em></p>
+<p><em>What to notice:</em> the graph of <span class="math notranslate nohighlight">\(2^x + 3\)</span> is the first graph moved up 3 units, and it levels off at 3 instead of 0. The graph of <span class="math notranslate nohighlight">\(2^{-x}\)</span> is the first graph reflected across the <span class="math notranslate nohighlight">\(y\)</span>-axis.</p>
+<p><strong>Excel Example 3 (One cell controls the base).</strong> On a new sheet, put <span class="math notranslate nohighlight">\(x\)</span> from <span class="math notranslate nohighlight">\(-3\)</span> to <span class="math notranslate nohighlight">\(3\)</span> in <code class="docutils literal notranslate"><span class="pre">A2:A8</span></code> and type <code class="docutils literal notranslate"><span class="pre">2</span></code> in <code class="docutils literal notranslate"><span class="pre">E1</span></code>. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=$E$1^A2</span></code>, fill down, and graph columns A and B. The dollar signs <strong>lock</strong> the reference, so every row uses <code class="docutils literal notranslate"><span class="pre">E1</span></code>. Now change only <code class="docutils literal notranslate"><span class="pre">E1</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value in <code class="docutils literal notranslate"><span class="pre">E1</span></code></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(y\)</span> at <span class="math notranslate nohighlight">\(x = -3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(y\)</span> at <span class="math notranslate nohighlight">\(x = 0\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(y\)</span> at <span class="math notranslate nohighlight">\(x = 3\)</span></p></th>
+<th class="head"><p>Graph</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>0.125</p></td>
+<td><p>1</p></td>
+<td><p>8</p></td>
+<td><p>Growth</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.2</p></td>
+<td><p>0.579</p></td>
+<td><p>1</p></td>
+<td><p>1.728</p></td>
+<td><p>Slower growth</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>Horizontal line, not exponential</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.5</p></td>
+<td><p>8</p></td>
+<td><p>1</p></td>
+<td><p>0.125</p></td>
+<td><p>Decay</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>What to notice:</em> the height at <span class="math notranslate nohighlight">\(x = 0\)</span> never changes, because <span class="math notranslate nohighlight">\(a^0 = 1\)</span>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	y		base	2
+-3	=$E$1^A2
+-2	=$E$1^A3
+-1	=$E$1^A4
+0	=$E$1^A5
+1	=$E$1^A6
+2	=$E$1^A7
+3	=$E$1^A8
+</pre></div>
+</div>
+<p>Now change only the number in <code class="docutils literal notranslate"><span class="pre">E1</span></code>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Use a model to answer a question).</strong> When does the car from Example 4.1.12 first fall below $10,000? Put <span class="math notranslate nohighlight">\(t = 0, 1, \ldots, 10\)</span> in column A, type <code class="docutils literal notranslate"><span class="pre">=28000*0.85^A2</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code> and fill down.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(t\)</span> (years)</p></th>
+<th class="head"><p>5</p></th>
+<th class="head"><p>6</p></th>
+<th class="head"><p>7</p></th>
+<th class="head"><p>8</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Value</p></td>
+<td><p>$12,423.75</p></td>
+<td><p>$10,560.19</p></td>
+<td><p>$8,976.16</p></td>
+<td><p>$7,629.73</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The value is still above $10,000 after 6 years and is below it after 7 years.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t (years)	Value
+0	=28000*0.85^A2
+1	=28000*0.85^A3
+2	=28000*0.85^A4
+3	=28000*0.85^A5
+4	=28000*0.85^A6
+5	=28000*0.85^A7
+6	=28000*0.85^A8
+7	=28000*0.85^A9
+8	=28000*0.85^A10
+9	=28000*0.85^A11
+10	=28000*0.85^A12
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">=-2^2</span></code> gives 4</p></td>
+<td><p>Excel applies the negative sign before the power</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">=-(2^2)</span></code>, which gives <span class="math notranslate nohighlight">\(-4\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">=27^2/3</span></code> gives 243</p></td>
+<td><p>Excel squares 27 first and then divides by 3</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">=27^(2/3)</span></code>, which gives 9</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">=2/3^2</span></code> gives 0.222</p></td>
+<td><p>The power applies only to the 3</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">=(2/3)^2</span></code>, which gives 0.444</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#####</span></code></p></td>
+<td><p>The column is too narrow</p></td>
+<td><p>Widen the column</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#NAME?</span></code></p></td>
+<td><p>A misspelled function, or typing <code class="docutils literal notranslate"><span class="pre">e^2</span></code></p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">=EXP(2)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1.05E+06</span></code></p></td>
+<td><p>Scientific notation for about 1,050,000</p></td>
+<td><p>Change the cell format to Number</p></td>
+</tr>
+<tr class="row-even"><td><p>The formula itself appears</p></td>
+<td><p>The equals sign is missing</p></td>
+<td><p>Begin with <code class="docutils literal notranslate"><span class="pre">=</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Every row gives a wrong value after filling down</p></td>
+<td><p>A reference moved that should be locked</p></td>
+<td><p>Lock it with dollar signs, as in <code class="docutils literal notranslate"><span class="pre">$E$1</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>4.1.9 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>You may use a TI-84 calculator in this course, also on the tests. If you do not own one, use the free online calculator at <a class="reference external" href="https://ti84.io/">ti84.io</a>. It has the same keys and the same menus. (It is an independent website, not a Texas Instruments product.)</p>
+<p>Keys are shown like this: <kbd>2nd</kbd> <kbd>mode</kbd>. The blue word above a key needs <kbd>2nd</kbd> first, so <kbd>2nd</kbd> <kbd>mode</kbd> is <strong>QUIT</strong>. It takes you back to the home screen from any menu. <kbd>clear</kbd> erases a line.</p>
+<p><strong>TI-84 Example 1 (Powers and <span class="math notranslate nohighlight">\(e\)</span>).</strong> Compute <span class="math notranslate nohighlight">\(25^{3/2}\)</span>, then <span class="math notranslate nohighlight">\(e^2\)</span>, <span class="math notranslate nohighlight">\(e^{-1}\)</span> and <span class="math notranslate nohighlight">\(e^{0.5}\)</span> from Example 4.1.11.</p>
+<ul class="simple">
+<li><p>For <span class="math notranslate nohighlight">\(25^{3/2}\)</span> press <code class="docutils literal notranslate"><span class="pre">25</span></code> <kbd>^</kbd> <kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">3</span></code> <kbd>÷</kbd> <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>)</kbd> <kbd>▶</kbd> <kbd>enter</kbd>. The <kbd>^</kbd> key raises the cursor, and <kbd>▶</kbd> brings it down again.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(e^2\)</span> press <kbd>2nd</kbd> <kbd>ln</kbd> <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>▶</kbd> <kbd>enter</kbd>. For <span class="math notranslate nohighlight">\(e^{-1}\)</span> use the <kbd>(−)</kbd> key: <kbd>2nd</kbd> <kbd>ln</kbd> <kbd>(−)</kbd> <code class="docutils literal notranslate"><span class="pre">1</span></code> <kbd>▶</kbd> <kbd>enter</kbd>.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: First 25^{3/2} = 125. Then a mistake: the exponent is only 3" src="../_images/41-power.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: e^2, e^{-1} and e^{0.5}" src="../_images/41-e.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>First <span class="math notranslate nohighlight">\(25^{3/2} = 125\)</span>. Then a mistake: the exponent is only 3</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(e^2\)</span>, <span class="math notranslate nohighlight">\(e^{-1}\)</span> and <span class="math notranslate nohighlight">\(e^{0.5}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the second line of the first screen, the cursor came down too early. The calculator found <span class="math notranslate nohighlight">\(25^3 \div 2 = 7812.5\)</span>. Keep the whole exponent raised.</p>
+<p><strong>TI-84 Example 2 (Growth and decay on one graph).</strong> Graph <span class="math notranslate nohighlight">\(f(x) = 2^x\)</span> and <span class="math notranslate nohighlight">\(g(x) = \left(\frac12\right)^x\)</span> from Examples 4.1.7 and 4.1.8.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>y=</kbd>. For <code class="docutils literal notranslate"><span class="pre">Y1</span></code> type <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>^</kbd> <kbd>X,T,θ,n</kbd> and press <kbd>▼</kbd>. (Press <kbd>▼</kbd> twice if the cursor stops beside <code class="docutils literal notranslate"><span class="pre">Y1</span></code>.)</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">Y2</span></code> type <kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">1</span></code> <kbd>÷</kbd> <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>)</kbd> <kbd>^</kbd> <kbd>X,T,θ,n</kbd>.</p></li>
+<li><p>Press <kbd>zoom</kbd> <kbd>6</kbd> (<strong>ZStandard</strong>) to draw both graphs with <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> from <span class="math notranslate nohighlight">\(-10\)</span> to 10.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>graph</kbd> (<strong>TABLE</strong>) for a table of values. Use <kbd>▲</kbd> and <kbd>▼</kbd> to see more rows.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The two functions" src="../_images/41-y.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Blue: 2^x. Red: ()^x" src="../_images/41-graph.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The table" src="../_images/41-table.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The two functions</p></td>
+<td class="text-center"><p>Blue: <span class="math notranslate nohighlight">\(2^x\)</span>. Red: <span class="math notranslate nohighlight">\(\left(\frac12\right)^x\)</span></p></td>
+<td class="text-center"><p>The table</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both graphs pass through <span class="math notranslate nohighlight">\((0, 1)\)</span>, and the <span class="math notranslate nohighlight">\(x\)</span>-axis is their asymptote. The red graph only <em>looks</em> as if it touches the axis. The table shows that the values are small but never 0: <code class="docutils literal notranslate"><span class="pre">9.8E-4</span></code> means <span class="math notranslate nohighlight">\(9.8 \times 10^{-4} = 0.00098\)</span>.</p>
+<p><strong>TI-84 Example 3 (When do 50 mg of caffeine remain?).</strong> In Example 4.1.13, <span class="math notranslate nohighlight">\(C(t) = 200e^{-0.139t}\)</span>. Find the time with a table.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>y=</kbd> and <kbd>clear</kbd> the old functions. For <code class="docutils literal notranslate"><span class="pre">Y1</span></code> type <code class="docutils literal notranslate"><span class="pre">200</span></code> <kbd>2nd</kbd> <kbd>ln</kbd> <kbd>(−)</kbd> <code class="docutils literal notranslate"><span class="pre">.139</span></code> <kbd>X,T,θ,n</kbd>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>window</kbd> (<strong>TBLSET</strong>). Set <code class="docutils literal notranslate"><span class="pre">TblStart=9.5</span></code> and <code class="docutils literal notranslate"><span class="pre">ΔTbl=.1</span></code>, the step of the table.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>graph</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The function" src="../_images/41-caf.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The table setup, before you change it" src="../_images/41-tblset.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The table from 9.5 in steps of 0.1" src="../_images/41-caftable.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The function</p></td>
+<td class="text-center"><p>The table setup, before you change it</p></td>
+<td class="text-center"><p>The table from 9.5 in steps of 0.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The amount passes 50 mg between <span class="math notranslate nohighlight">\(t = 9.9\)</span> and <span class="math notranslate nohighlight">\(t = 10\)</span> hours. In Section 4.4 you will find the exact time with logarithms.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">SYNTAX</span></code></p></td>
+<td><p>The minus key was used for a negative number</p></td>
+<td><p>Use <kbd>(−)</kbd> for a negative number and <kbd>-</kbd> to subtract</p></td>
+</tr>
+<tr class="row-odd"><td><p>The answer is much too large</p></td>
+<td><p>Part of the exponent was typed on the line</p></td>
+<td><p>Keep typing before you press <kbd>▶</kbd></p></td>
+</tr>
+<tr class="row-even"><td><p>An empty graph</p></td>
+<td><p>The curve is outside the window</p></td>
+<td><p>Look at the table, then change <kbd>window</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">INVALID</span> <span class="pre">DIMENSION</span></code> when you graph</p></td>
+<td><p>A statistics plot is still on</p></td>
+<td><p>Press <kbd>2nd</kbd> <kbd>y=</kbd> <kbd>4</kbd> <kbd>enter</kbd> (<strong>PlotsOff</strong>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> With the calculator, find (a) <span class="math notranslate nohighlight">\(32^{3/5}\)</span>, (b) <span class="math notranslate nohighlight">\(e^{1.5}\)</span> to four decimal places, and (c) the value after 6 years of the car in Example 4.1.12, <span class="math notranslate nohighlight">\(28000(0.85)^6\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>(a) 8, (b) about 4.4817, (c) about $10,560.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-texas">
+<h2>4.1.10 Explore real data: Texas<a class="headerlink" href="#explore-real-data-texas" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id3">
+<img alt="A domed stone courthouse with columns and trees in front" src="../_images/courthouse.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">The Harris County Courthouse of 1910 in Houston. The model starts in the same year. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Harris_County_Courthouse_of_1910_Houston_%28HDR%29.jpg">Ed Uthman</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>Return to the question that opened this section. If <span class="math notranslate nohighlight">\(t\)</span> is the number of <em>decades</em> since 1910, a model that starts at 3.9 million people and grows 20% per decade is</p>
+<div class="math notranslate nohighlight">
+\[P(t) = 3.9(1.2)^t \quad \text{(millions of people)}.\]</div>
+<p>For 2020, <span class="math notranslate nohighlight">\(t = 11\)</span> and <span class="math notranslate nohighlight">\(P(11) \approx 28.98\)</span> million. The census counted 29.15 million.</p>
+<p><img alt="Texas population with a growth model" src="../_images/fig_4_4_data.png" /></p>
+<p><em>Figure 4.4. Census counts (dots) and the exponential model (curve).</em></p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/5ee9607731f9bcfdc2b57e692589e2f6/section_4_1_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_4_1_data.xlsx</span></code></a> and open the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet. The years are in column A and the populations in column B.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">C1</span></code> type <code class="docutils literal notranslate"><span class="pre">t</span></code>. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=(A2-1910)/10</span></code> and fill down.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">D1</span></code> type <code class="docutils literal notranslate"><span class="pre">Model</span></code>. In <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=3900000*1.2^C2</span></code> and fill down. The last row should show about 28,977,000.</p></li>
+<li><p>Look down columns B and D. In which decades is the model close, and in which is it not?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">C1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t	Model
+=(A2-1910)/10	=3900000*1.2^C2
+=(A3-1910)/10	=3900000*1.2^C3
+=(A4-1910)/10	=3900000*1.2^C4
+=(A5-1910)/10	=3900000*1.2^C5
+=(A6-1910)/10	=3900000*1.2^C6
+=(A7-1910)/10	=3900000*1.2^C7
+=(A8-1910)/10	=3900000*1.2^C8
+=(A9-1910)/10	=3900000*1.2^C9
+=(A10-1910)/10	=3900000*1.2^C10
+=(A11-1910)/10	=3900000*1.2^C11
+=(A12-1910)/10	=3900000*1.2^C12
+=(A13-1910)/10	=3900000*1.2^C13
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>A caution about prediction.</strong> For 2030, <span class="math notranslate nohighlight">\(t = 12\)</span> and <span class="math notranslate nohighlight">\(P(12) \approx 34.77\)</span> million. That number is only as good as the assumption that growth stays at 20% per decade.</p>
+<p><em>Data source:</em> U.S. Census Bureau, <a class="reference external" href="https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html">Historical Population Change Data (1910–2020)</a>, accessed December 27, 2026. The model is our own.</p>
+</section>
+<section id="exercises">
+<h2>4.1.11 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Classify each function as linear, power or exponential: (a) <span class="math notranslate nohighlight">\(y = 7x\)</span>, (b) <span class="math notranslate nohighlight">\(y = 7^x\)</span>, (c) <span class="math notranslate nohighlight">\(y = x^7\)</span>.</p></li>
+<li><p>What point do all graphs <span class="math notranslate nohighlight">\(y = a^x\)</span> share?</p></li>
+<li><p>Growth or decay? (a) <span class="math notranslate nohighlight">\(y = 0.98^x\)</span>, (b) <span class="math notranslate nohighlight">\(y = \left(\frac54\right)^x\)</span>, (c) <span class="math notranslate nohighlight">\(y = e^{-2x}\)</span>.</p></li>
+<li><p>True or false: the graph of <span class="math notranslate nohighlight">\(y = 4^x\)</span> crosses the <span class="math notranslate nohighlight">\(x\)</span>-axis.</p></li>
+</ol>
+</section>
+<section id="id1">
+<h3>Laws of Exponents<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>All variables are positive.</p>
+<ol class="arabic simple" start="5">
+<li><p>Evaluate without a calculator: (a) <span class="math notranslate nohighlight">\(3^{-3}\)</span>, (b) <span class="math notranslate nohighlight">\(64^{1/3}\)</span>, (c) <span class="math notranslate nohighlight">\(32^{3/5}\)</span>, (d) <span class="math notranslate nohighlight">\(81^{-1/2}\)</span>, (e) <span class="math notranslate nohighlight">\(\left(\frac{8}{27}\right)^{-2/3}\)</span>.</p></li>
+<li><p>Simplify, and write each answer with positive exponents: (a) <span class="math notranslate nohighlight">\(x^7 \cdot x^{-3}\)</span>, (b) <span class="math notranslate nohighlight">\(\dfrac{y^2}{y^6}\)</span>, (c) <span class="math notranslate nohighlight">\(\left(3a^2b^{-1}\right)^3\)</span>, (d) <span class="math notranslate nohighlight">\(\left(\dfrac{x^{-2}}{4}\right)^{-1}\)</span>, (e) <span class="math notranslate nohighlight">\(\left(x^{1/2} \cdot x^{1/4}\right)^4\)</span>.</p></li>
+<li><p>Write as a single power of <span class="math notranslate nohighlight">\(x\)</span>: (a) <span class="math notranslate nohighlight">\(\dfrac{1}{x^4}\)</span>, (b) <span class="math notranslate nohighlight">\(\sqrt[4]{x^3}\)</span>, (c) <span class="math notranslate nohighlight">\(\dfrac{1}{\sqrt{x}}\)</span>, (d) <span class="math notranslate nohighlight">\(x\sqrt[3]{x}\)</span>.</p></li>
+<li><p>Write with a root or a reciprocal, and no negative or fractional exponents: (a) <span class="math notranslate nohighlight">\(x^{-5}\)</span>, (b) <span class="math notranslate nohighlight">\(7x^{-1/2}\)</span>, (c) <span class="math notranslate nohighlight">\(x^{4/3}\)</span>.</p></li>
+<li><p>Write each function with base 2: (a) <span class="math notranslate nohighlight">\(4^x\)</span>, (b) <span class="math notranslate nohighlight">\(\left(\frac{1}{16}\right)^x\)</span>, (c) <span class="math notranslate nohighlight">\(2 \cdot 8^x\)</span>, (d) <span class="math notranslate nohighlight">\(\left(\sqrt2\right)^x\)</span>.</p></li>
+<li><p><strong>Find the mistake</strong> in each line, and correct it: (a) <span class="math notranslate nohighlight">\(5^2 \cdot 5^3 = 25^5\)</span>, (b) <span class="math notranslate nohighlight">\(2x^{-3} = \dfrac{1}{2x^3}\)</span>, (c) <span class="math notranslate nohighlight">\(\sqrt{x^2 + 25} = x + 5\)</span>, (d) <span class="math notranslate nohighlight">\(\left(x^3\right)^2 = x^5\)</span>.</p></li>
+<li><p><strong>Check in Excel.</strong> Use Excel to check every part of Exercise 5. Then test <span class="math notranslate nohighlight">\(a^m \cdot a^n = a^{m+n}\)</span>: type a positive number in <code class="docutils literal notranslate"><span class="pre">A2</span></code> and any two numbers in <code class="docutils literal notranslate"><span class="pre">B2</span></code> and <code class="docutils literal notranslate"><span class="pre">C2</span></code>, and compare <code class="docutils literal notranslate"><span class="pre">=A2^B2*A2^C2</span></code> with <code class="docutils literal notranslate"><span class="pre">=A2^(B2+C2)</span></code>.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="12">
+<li><p>For <span class="math notranslate nohighlight">\(f(x) = 4^x\)</span>, find <span class="math notranslate nohighlight">\(f(0)\)</span>, <span class="math notranslate nohighlight">\(f\left(\frac32\right)\)</span> and <span class="math notranslate nohighlight">\(f\left(-\frac12\right)\)</span> without a calculator.</p></li>
+<li><p>Make a table for <span class="math notranslate nohighlight">\(y = 3^x\)</span> with <span class="math notranslate nohighlight">\(x = -2, -1, 0, 1, 2\)</span>, and sketch the graph.</p></li>
+<li><p>Use a calculator or Excel to find <span class="math notranslate nohighlight">\(e^{1.5}\)</span> and <span class="math notranslate nohighlight">\(e^{-0.3}\)</span> to four decimal places.</p></li>
+<li><p>State the asymptote, range and <span class="math notranslate nohighlight">\(y\)</span>-intercept of <span class="math notranslate nohighlight">\(y = 3^x - 1\)</span>.</p></li>
+<li><p>Describe how each graph is related to <span class="math notranslate nohighlight">\(y = 2^x\)</span>: (a) <span class="math notranslate nohighlight">\(y = 2^{x+4}\)</span>, (b) <span class="math notranslate nohighlight">\(y = -2^x\)</span>, (c) <span class="math notranslate nohighlight">\(y = 2^x + 5\)</span>.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>A $1,200 laptop loses 30% of its value each year. Write a model and find its value after 3 years.</p></li>
+<li><p>A message is sent to 5 people. Each day, the number of people who receive it triples. Write a model for the number who receive it on day <span class="math notranslate nohighlight">\(t\)</span>, with <span class="math notranslate nohighlight">\(t = 0\)</span> for the first day, and find the number on day 6.</p></li>
+<li><p>A sheet of paper is 0.1 mm thick. If you could fold it in half 10 times, how thick would the stack be in meters? What about 20 folds?</p></li>
+<li><p>Use the Texas model <span class="math notranslate nohighlight">\(P(t) = 3.9(1.2)^t\)</span> to estimate the 1990 population. Compare it with the census count of 16,986,510.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>If <span class="math notranslate nohighlight">\(f(x) = a^x\)</span> and <span class="math notranslate nohighlight">\(f(3) = 27\)</span>, find <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(f(-2)\)</span>.</p></li>
+<li><p>Find the function <span class="math notranslate nohighlight">\(f(x) = a^x\)</span> whose graph passes through (a) <span class="math notranslate nohighlight">\((2, 49)\)</span>, (b) <span class="math notranslate nohighlight">\((-1, 4)\)</span>.</p></li>
+<li><p><strong>Valid or invalid?</strong> A student writes: “The value drops 50% each year, so after two years it has dropped 100% and the value is zero.” What is wrong?</p></li>
+<li><p><strong>True or false?</strong> For every real number <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(3^x &gt; 2^x\)</span>. Explain, or give a counterexample.</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<p>Exercises 25 to 31 start from a blank sheet. Exercises 32 and 33 use the data file <a class="reference download internal" download="" href="../_downloads/5ee9607731f9bcfdc2b57e692589e2f6/section_4_1_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_4_1_data.xlsx</span></code></a>.</p>
+<ol class="arabic simple" start="25">
+<li><p><strong>Compare bases.</strong> Put <span class="math notranslate nohighlight">\(x = -3, -2, \ldots, 3\)</span> in column A, starting in <code class="docutils literal notranslate"><span class="pre">A2</span></code>. Compute <span class="math notranslate nohighlight">\(1.5^x\)</span>, <span class="math notranslate nohighlight">\(2^x\)</span> and <span class="math notranslate nohighlight">\(3^x\)</span> in columns B, C and D, and graph all three on one scatter chart.</p>
+<ul class="simple">
+<li><p>(a) Which graph is highest at <span class="math notranslate nohighlight">\(x = 2\)</span>? Which is highest at <span class="math notranslate nohighlight">\(x = -2\)</span>?</p></li>
+<li><p>(b) What point do all three graphs share, and why?</p></li>
+</ul>
+</li>
+<li><p><strong>Two cells control the graph.</strong> Type <code class="docutils literal notranslate"><span class="pre">2</span></code> in <code class="docutils literal notranslate"><span class="pre">E1</span></code> and <code class="docutils literal notranslate"><span class="pre">1</span></code> in <code class="docutils literal notranslate"><span class="pre">E2</span></code>. With <span class="math notranslate nohighlight">\(x\)</span> from <span class="math notranslate nohighlight">\(-3\)</span> to <span class="math notranslate nohighlight">\(3\)</span> in column A, type <code class="docutils literal notranslate"><span class="pre">=$E$2*$E$1^A2</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code>, fill down and graph. This is <span class="math notranslate nohighlight">\(y = c \cdot a^x\)</span> with <span class="math notranslate nohighlight">\(a\)</span> in <code class="docutils literal notranslate"><span class="pre">E1</span></code> and <span class="math notranslate nohighlight">\(c\)</span> in <code class="docutils literal notranslate"><span class="pre">E2</span></code>. Change <code class="docutils literal notranslate"><span class="pre">E2</span></code> to <code class="docutils literal notranslate"><span class="pre">3</span></code>, then to <code class="docutils literal notranslate"><span class="pre">0.5</span></code>. What does <span class="math notranslate nohighlight">\(c\)</span> tell you about the graph? Now set <code class="docutils literal notranslate"><span class="pre">E2</span></code> back to <code class="docutils literal notranslate"><span class="pre">1</span></code> and find a value of <code class="docutils literal notranslate"><span class="pre">E1</span></code> that makes the graph fall slowly.</p></li>
+<li><p><strong>See the asymptote.</strong> Put <span class="math notranslate nohighlight">\(x = 0, -2, -4, -6, -8, -10\)</span> in column A. Compute <span class="math notranslate nohighlight">\(2^x\)</span> in column B and <span class="math notranslate nohighlight">\(2^x + 3\)</span> in column C. What number does each column approach? Write the equation of each asymptote.</p></li>
+<li><p><strong>Two salary offers.</strong> Both jobs start at $40,000. Job A adds $2,000 every year. Job B adds 4% every year.</p>
+<ul class="simple">
+<li><p>(a) Write a formula for each salary after <span class="math notranslate nohighlight">\(t\)</span> years, and tabulate both for <span class="math notranslate nohighlight">\(t = 0\)</span> to <span class="math notranslate nohighlight">\(15\)</span>.</p></li>
+<li><p>(b) Which job pays more after 5 years? After how many years does Job B first pay more?</p></li>
+</ul>
+</li>
+<li><p><strong>When is it worth less than $200?</strong> Use the laptop model <span class="math notranslate nohighlight">\(V(t) = 1200(0.7)^t\)</span>. Make a table for <span class="math notranslate nohighlight">\(t = 0\)</span> to <span class="math notranslate nohighlight">\(8\)</span> and find the first whole year in which the value is below $200.</p></li>
+<li><p><strong>Watch <span class="math notranslate nohighlight">\(e\)</span> appear.</strong> Put <span class="math notranslate nohighlight">\(n = 1, 10, 100, 1000, 10000, 100000\)</span> in column A. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=(1+1/A2)^A2</span></code>, and in <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=EXP(1)-B2</span></code>. Fill both down. What happens to column C, and what does that tell you?</p></li>
+<li><p><strong>Find the mistake.</strong> To compute <span class="math notranslate nohighlight">\(y = 2^{-x^2}\)</span> at <span class="math notranslate nohighlight">\(x = 3\)</span>, a student types <code class="docutils literal notranslate"><span class="pre">3</span></code> in <code class="docutils literal notranslate"><span class="pre">A2</span></code> and <code class="docutils literal notranslate"><span class="pre">=2^-A2^2</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code>. Excel shows <code class="docutils literal notranslate"><span class="pre">0.015625</span></code>. Work out <span class="math notranslate nohighlight">\(2^{-9}\)</span> to see that this is wrong. What did Excel do, and how can the formula be fixed?</p></li>
+<li><p><strong>Find the base from data.</strong> Open the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet. In <code class="docutils literal notranslate"><span class="pre">C3</span></code> type <code class="docutils literal notranslate"><span class="pre">=B3/B2</span></code> and fill down to row 13.</p>
+<ul class="simple">
+<li><p>(a) What does each number in column C mean?</p></li>
+<li><p>(b) Which decade had the largest growth factor, and which had the smallest?</p></li>
+<li><p>(c) Why is <span class="math notranslate nohighlight">\(1.2\)</span> a sensible base for the Texas model?</p></li>
+</ul>
+</li>
+<li><p><strong>Test a model.</strong> Open the <code class="docutils literal notranslate"><span class="pre">Delaware</span></code> sheet. A model for Delaware’s population is <span class="math notranslate nohighlight">\(D(t) = 200{,}000(1.155)^t\)</span>, with <span class="math notranslate nohighlight">\(t\)</span> in decades since 1910.</p>
+<ul class="simple">
+<li><p>(a) What does the model give for 2020? The census counted 989,948.</p></li>
+<li><p>(b) What does it give for 1960? The census counted 446,292.</p></li>
+<li><p>(c) In one or two sentences, say whether you would trust this model for 2030, and why.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="34">
+<li><p>Use tables of values to compare <span class="math notranslate nohighlight">\(y = 2^x\)</span> and <span class="math notranslate nohighlight">\(y = x^2\)</span> for <span class="math notranslate nohighlight">\(x\)</span> from <span class="math notranslate nohighlight">\(-2\)</span> to <span class="math notranslate nohighlight">\(5\)</span>. How many times do the graphs cross? Give the exact crossings you can find, and trap the other one between two values of <span class="math notranslate nohighlight">\(x\)</span> that are 0.1 apart.</p></li>
+<li><p>According to the Texas model, about when did the population reach 20 million? Is the answer reasonable, given census counts of 16.99 million in 1990 and 20.85 million in 2000?</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) Linear. (b) Exponential. (c) Power.</p></li>
+<li><p><span class="math notranslate nohighlight">\((0, 1)\)</span>, because <span class="math notranslate nohighlight">\(a^0 = 1\)</span>.</p></li>
+<li><p>(a) Decay. (b) Growth. (c) Decay.</p></li>
+<li><p>False. <span class="math notranslate nohighlight">\(4^x\)</span> is always positive, so the graph stays above the <span class="math notranslate nohighlight">\(x\)</span>-axis.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Laws of Exponents</p>
+<p><strong>5.</strong> (a) <span class="math notranslate nohighlight">\(\frac{1}{27}\)</span>. (b) <span class="math notranslate nohighlight">\(\sqrt[3]{64} = 4\)</span>. (c) <span class="math notranslate nohighlight">\(\left(\sqrt[5]{32}\right)^3 = 2^3 = 8\)</span>. (d) <span class="math notranslate nohighlight">\(\frac{1}{\sqrt{81}} = \frac19\)</span>. (e) <span class="math notranslate nohighlight">\(\left(\frac{27}{8}\right)^{2/3} = \left(\frac32\right)^2 = \frac94\)</span>.</p>
+<p><strong>6.</strong> (a) <span class="math notranslate nohighlight">\(x^4\)</span>. (b) <span class="math notranslate nohighlight">\(y^{-4} = \frac{1}{y^4}\)</span>. (c) <span class="math notranslate nohighlight">\(27a^6b^{-3} = \frac{27a^6}{b^3}\)</span>. (d) <span class="math notranslate nohighlight">\(\frac{4}{x^{-2}} = 4x^2\)</span>. (e) <span class="math notranslate nohighlight">\(\left(x^{3/4}\right)^4 = x^3\)</span>.</p>
+<p><strong>7.</strong> (a) <span class="math notranslate nohighlight">\(x^{-4}\)</span>. (b) <span class="math notranslate nohighlight">\(x^{3/4}\)</span>. (c) <span class="math notranslate nohighlight">\(x^{-1/2}\)</span>. (d) <span class="math notranslate nohighlight">\(x^{1 + 1/3} = x^{4/3}\)</span>.</p>
+<p><strong>8.</strong> (a) <span class="math notranslate nohighlight">\(\frac{1}{x^5}\)</span>. (b) <span class="math notranslate nohighlight">\(\frac{7}{\sqrt{x}}\)</span>. (c) <span class="math notranslate nohighlight">\(\sqrt[3]{x^4}\)</span>, or <span class="math notranslate nohighlight">\(x\sqrt[3]{x}\)</span>.</p>
+<p><strong>9.</strong> (a) <span class="math notranslate nohighlight">\(2^{2x}\)</span>. (b) <span class="math notranslate nohighlight">\(2^{-4x}\)</span>. (c) <span class="math notranslate nohighlight">\(2^1 \cdot 2^{3x} = 2^{3x+1}\)</span>. (d) <span class="math notranslate nohighlight">\(2^{x/2}\)</span>.</p>
+<p><strong>10.</strong> (a) Keep the base: <span class="math notranslate nohighlight">\(5^2 \cdot 5^3 = 5^5\)</span>. (b) The exponent belongs only to <span class="math notranslate nohighlight">\(x\)</span>: <span class="math notranslate nohighlight">\(\frac{2}{x^3}\)</span>. (c) A root of a sum does not split. At <span class="math notranslate nohighlight">\(x = 12\)</span>, <span class="math notranslate nohighlight">\(\sqrt{144 + 25} = 13\)</span>, but <span class="math notranslate nohighlight">\(12 + 5 = 17\)</span>. (d) Multiply the exponents: <span class="math notranslate nohighlight">\(x^6\)</span>.</p>
+<p><strong>11.</strong> Type <code class="docutils literal notranslate"><span class="pre">=3^(-3)</span></code>, <code class="docutils literal notranslate"><span class="pre">=64^(1/3)</span></code>, <code class="docutils literal notranslate"><span class="pre">=32^(3/5)</span></code>, <code class="docutils literal notranslate"><span class="pre">=81^(-1/2)</span></code> and <code class="docutils literal notranslate"><span class="pre">=(8/27)^(-2/3)</span></code>. The results are about 0.0370, 4, 8, 0.1111 and 2.25. In the second part the two cells agree for every choice, apart from rounding in the last decimal places.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>12.</strong> <span class="math notranslate nohighlight">\(f(0) = 1\)</span>. <span class="math notranslate nohighlight">\(f\left(\frac32\right) = (\sqrt4)^3 = 8\)</span>. <span class="math notranslate nohighlight">\(f\left(-\frac12\right) = \frac{1}{\sqrt4} = \frac12\)</span>.</p>
+<p><strong>13.</strong> The heights are <span class="math notranslate nohighlight">\(\frac19, \frac13, 1, 3, 9\)</span>. The graph rises to the right and approaches the <span class="math notranslate nohighlight">\(x\)</span>-axis on the left.</p>
+<p><strong>14.</strong> <span class="math notranslate nohighlight">\(e^{1.5} \approx 4.4817\)</span> and <span class="math notranslate nohighlight">\(e^{-0.3} \approx 0.7408\)</span>.</p>
+<p><strong>15.</strong> Asymptote <span class="math notranslate nohighlight">\(y = -1\)</span>, range <span class="math notranslate nohighlight">\((-1, \infty)\)</span>, and <span class="math notranslate nohighlight">\(y\)</span>-intercept <span class="math notranslate nohighlight">\((0, 0)\)</span>, because <span class="math notranslate nohighlight">\(3^0 - 1 = 0\)</span>.</p>
+<p><strong>16.</strong> (a) Shifted left 4 units. (b) Reflected across the <span class="math notranslate nohighlight">\(x\)</span>-axis. (c) Shifted up 5 units.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>17.</strong> <span class="math notranslate nohighlight">\(V(t) = 1200(0.7)^t\)</span>, so <span class="math notranslate nohighlight">\(V(3) = \$411.60\)</span>.</p>
+<p><strong>18.</strong> <span class="math notranslate nohighlight">\(N(t) = 5 \cdot 3^t\)</span>, so <span class="math notranslate nohighlight">\(N(6) = 5 \cdot 729 = 3645\)</span> people.</p>
+<p><strong>19.</strong> Ten folds: <span class="math notranslate nohighlight">\(0.1 \cdot 2^{10} = 102.4\)</span> mm, or <span class="math notranslate nohighlight">\(0.1024\)</span> m. Twenty folds: <span class="math notranslate nohighlight">\(0.1 \cdot 2^{20} = 104{,}857.6\)</span> mm, or about <span class="math notranslate nohighlight">\(104.9\)</span> m.</p>
+<p><strong>20.</strong> For 1990, <span class="math notranslate nohighlight">\(t = 8\)</span> and <span class="math notranslate nohighlight">\(P(8) \approx 16.77\)</span> million. The count was about 16.99 million, so the model is about 1.3% low.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>21.</strong> <span class="math notranslate nohighlight">\(a^3 = 27\)</span> gives <span class="math notranslate nohighlight">\(a = 3\)</span>, so <span class="math notranslate nohighlight">\(f(-2) = 3^{-2} = \frac19\)</span>.</p>
+<p><strong>22.</strong> (a) <span class="math notranslate nohighlight">\(a^2 = 49\)</span> and <span class="math notranslate nohighlight">\(a &gt; 0\)</span>, so <span class="math notranslate nohighlight">\(f(x) = 7^x\)</span>. (b)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} a^{-1} &amp;= 4 \\[4pt] a &amp;= \frac14 \\[4pt] f(x) &amp;= \left(\frac14\right)^x. \end{aligned}\end{split}\]</div>
+<p><strong>23.</strong> Invalid. The second 50% is taken from what is <em>left</em>, not from the original value. After two years, <span class="math notranslate nohighlight">\((0.5)^2 = 0.25\)</span>, so 25% of the value remains.</p>
+<p><strong>24.</strong> False. At <span class="math notranslate nohighlight">\(x = 0\)</span> both equal 1. At <span class="math notranslate nohighlight">\(x = -1\)</span>, <span class="math notranslate nohighlight">\(3^{-1} = \frac13\)</span> is less than <span class="math notranslate nohighlight">\(2^{-1} = \frac12\)</span>. The statement is true only for <span class="math notranslate nohighlight">\(x &gt; 0\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>25.</strong> In row 2, type <code class="docutils literal notranslate"><span class="pre">=1.5^A2</span></code>, <code class="docutils literal notranslate"><span class="pre">=2^A2</span></code> and <code class="docutils literal notranslate"><span class="pre">=3^A2</span></code>, then fill down. (a) At <span class="math notranslate nohighlight">\(x = 2\)</span> the heights are 2.25, 4 and 9, so <span class="math notranslate nohighlight">\(3^x\)</span> is highest. At <span class="math notranslate nohighlight">\(x = -2\)</span> they are about 0.444, 0.25 and 0.111, so <span class="math notranslate nohighlight">\(1.5^x\)</span> is highest. (b) <span class="math notranslate nohighlight">\((0, 1)\)</span>, because any nonzero base to the power 0 equals 1.</p>
+<p><strong>26.</strong> The number <span class="math notranslate nohighlight">\(c\)</span> is the height at <span class="math notranslate nohighlight">\(x = 0\)</span>, so the <span class="math notranslate nohighlight">\(y\)</span>-intercept is <span class="math notranslate nohighlight">\((0, c)\)</span>: 3 in the first case and 0.5 in the second. Multiplying by <span class="math notranslate nohighlight">\(c\)</span> multiplies every height by <span class="math notranslate nohighlight">\(c\)</span>. Any base a little less than 1, such as 0.9, makes the graph fall slowly.</p>
+<p><strong>27.</strong> Column B approaches 0 and column C approaches 3. At <span class="math notranslate nohighlight">\(x = -10\)</span> they are about 0.00098 and 3.00098. The asymptotes are <span class="math notranslate nohighlight">\(y = 0\)</span> and <span class="math notranslate nohighlight">\(y = 3\)</span>.</p>
+<p><strong>28.</strong> (a) <span class="math notranslate nohighlight">\(A(t) = 40{,}000 + 2000t\)</span> and <span class="math notranslate nohighlight">\(B(t) = 40{,}000(1.04)^t\)</span>. In Excel: <code class="docutils literal notranslate"><span class="pre">=40000+2000*A2</span></code> and <code class="docutils literal notranslate"><span class="pre">=40000*1.04^A2</span></code>. (b) After 5 years Job A pays more: $50,000 against about $48,666. Job B first pays more after 12 years: about $64,041 against $64,000.</p>
+<p><strong>29.</strong> With <code class="docutils literal notranslate"><span class="pre">=1200*0.7^A2</span></code>, the value is about $201.68 after 5 years and about $141.18 after 6 years. The first whole year is year 6.</p>
+<p><strong>30.</strong> The numbers in column C shrink toward 0: about 0.718, 0.125, 0.0135, 0.00136, 0.000136 and 0.0000136. So <span class="math notranslate nohighlight">\(\left(1 + \frac1n\right)^n\)</span> gets as close to <span class="math notranslate nohighlight">\(e\)</span> as you like when <span class="math notranslate nohighlight">\(n\)</span> is large.</p>
+<p><strong>31.</strong> The answer should be <span class="math notranslate nohighlight">\(2^{-9} = \frac{1}{512} \approx 0.00195\)</span>. Excel works from left to right through repeated powers, so it computed <span class="math notranslate nohighlight">\((2^{-3})^2 = 2^{-6} = 0.015625\)</span>. Type <code class="docutils literal notranslate"><span class="pre">=2^(-(A2^2))</span></code> instead.</p>
+<p><strong>32.</strong> (a) Each number is the population divided by the population ten years earlier. For example, 1.197 means growth of about 19.7% in that decade. (b) The largest is about 1.271, for 1970 to 1980. The smallest is about 1.101, for 1930 to 1940. (c) The factors are scattered around 1.2, and their average is about 1.20.</p>
+<p><strong>33.</strong> With <code class="docutils literal notranslate"><span class="pre">=200000*1.155^((A2-1910)/10)</span></code>: (a) About 976,000, which is about 1.4% below the count. (b) About 411,000, which is about 7.9% below the count. (c) Answers vary. A good answer says that the model assumes growth stays at 15.5% per decade, and that nothing guarantees this.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>34.</strong> Three times: exactly at <span class="math notranslate nohighlight">\((2, 4)\)</span> and <span class="math notranslate nohighlight">\((4, 16)\)</span>, and once between <span class="math notranslate nohighlight">\(x = -0.8\)</span> and <span class="math notranslate nohighlight">\(x = -0.7\)</span>. At <span class="math notranslate nohighlight">\(x = -0.8\)</span>, <span class="math notranslate nohighlight">\(2^x \approx 0.574\)</span> is less than <span class="math notranslate nohighlight">\(x^2 = 0.64\)</span>. At <span class="math notranslate nohighlight">\(x = -0.7\)</span>, <span class="math notranslate nohighlight">\(2^x \approx 0.616\)</span> is greater than <span class="math notranslate nohighlight">\(x^2 = 0.49\)</span>.</p>
+<p><strong>35.</strong> <span class="math notranslate nohighlight">\(P(8) \approx 16.77\)</span> and <span class="math notranslate nohighlight">\(P(9) \approx 20.12\)</span>, so the model reaches 20 million just before <span class="math notranslate nohighlight">\(t = 9\)</span>, which is the year 2000. This is reasonable: the count passed 20 million between 1990 and 2000.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.1.12 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The <strong>laws of exponents</strong> let you combine powers of the same base. A negative exponent is a reciprocal, <span class="math notranslate nohighlight">\(a^{-n} = \frac{1}{a^n}\)</span>, and a fractional exponent is a root, <span class="math notranslate nohighlight">\(a^{m/n} = \sqrt[n]{a^m}\)</span>. An <strong>exponential function</strong> has a constant base and a variable exponent: <span class="math notranslate nohighlight">\(f(x) = a^x\)</span> with <span class="math notranslate nohighlight">\(a &gt; 0\)</span> and <span class="math notranslate nohighlight">\(a \neq 1\)</span>. A base greater than 1 gives <strong>growth</strong>, and a base between 0 and 1 gives <strong>decay</strong>. Every graph <span class="math notranslate nohighlight">\(y = a^x\)</span> has domain <span class="math notranslate nohighlight">\((-\infty, \infty)\)</span>, range <span class="math notranslate nohighlight">\((0, \infty)\)</span>, <span class="math notranslate nohighlight">\(y\)</span>-intercept <span class="math notranslate nohighlight">\((0, 1)\)</span> and the <span class="math notranslate nohighlight">\(x\)</span>-axis as an asymptote. Shifts and reflections move the graph, and vertical shifts move the asymptote too. The number <span class="math notranslate nohighlight">\(e \approx 2.71828\)</span> is the base of the natural exponential function. A quantity that changes by a steady percentage has a model <span class="math notranslate nohighlight">\(c \cdot a^t\)</span>, where <span class="math notranslate nohighlight">\(c\)</span> is the starting value and <span class="math notranslate nohighlight">\(a\)</span> is 1 plus or minus the percentage written as a decimal.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>Why does a value that loses 15% every year never reach zero in the model, and why might a real car’s value still do so?</em> Use the words <strong>base</strong>, <strong>decay</strong> and <strong>asymptote</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> Here the models were given to you. In Section 4.2 you will build them from data.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 4.1 (Exponential Functions).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 4 · Exponential and Logarithmic Functions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-applications-of-exponential-functions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4.2 Applications of Exponential Functions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laws-of-exponents">4.1.1 Laws of exponents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-versus-multiplying">4.1.2 Adding versus multiplying</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-an-exponential-function-is">4.1.3 What an exponential function is</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graphs-growth-and-decay">4.1.4 Graphs: growth and decay</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shifts-and-reflections">4.1.5 Shifts and reflections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-number-e">4.1.6 The number <span class="math notranslate nohighlight">\(e\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-an-exponential-model">4.1.7 Using an exponential model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">4.1.8 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">4.1.9 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-texas">4.1.10 Explore real data: Texas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.1.11 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Laws of Exponents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.1.12 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

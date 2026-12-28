@@ -1,0 +1,1409 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.5 Matrix Products and Inverses &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/05-matrix-products-and-inverses';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 7 · Linear Programming" href="../ch07/00-overview-module-5.html" />
+    <link rel="prev" title="6.4 Basic Matrix Operations" href="04-basic-matrix-operations.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-4.html">Chapter 6, continued · Matrices</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.5 Matrix Products and Inverses</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#row-times-column">6.5.1 Row times column</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-product-of-two-matrices">6.5.2 The product of two matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-identity-matrix">6.5.3 The identity matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-inverse-of-a-matrix">6.5.4 The inverse of a matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-a-system-with-an-inverse">6.5.5 Solving a system with an inverse</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-input-output-model">6.5.6 An input-output model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.5.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.5.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-two-breakfasts">6.5.9 Explore real data: two breakfasts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.5.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.5.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="matrix-products-and-inverses">
+<h1>6.5 Matrix Products and Inverses<a class="headerlink" href="#matrix-products-and-inverses" title="Link to this heading">#</a></h1>
+<p>A café knows how many coffees, teas and juices each location sold, and it knows the price of each drink. How much money did each location take in? You would multiply each number sold by its price and add. <strong>Matrix multiplication</strong> does exactly that for a whole table at once. Its reverse, the <strong>inverse</strong> of a matrix, solves systems of equations in one step.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="The counter of a coffee shop, with menu boards on the wall" src="../_images/cafe.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 22 </span><span class="caption-text">A café in Charlotte, North Carolina. Drinks sold times prices gives the money taken in. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Two_men_at_coffee_shop_counter_%28Unsplash%29.jpg">Jazmin Quaynor</a>, <a class="reference external" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.5.1 Row times column</p></li>
+<li><p>6.5.2 The product of two matrices</p></li>
+<li><p>6.5.3 The identity matrix</p></li>
+<li><p>6.5.4 The inverse of a matrix</p></li>
+<li><p>6.5.5 Solving a system with an inverse</p></li>
+<li><p>6.5.6 An input-output model</p></li>
+<li><p>6.5.7 Use Excel</p></li>
+<li><p>6.5.8 Use the TI-84 calculator</p></li>
+<li><p>6.5.9 Explore real data: two breakfasts</p></li>
+<li><p>6.5.10 Exercises</p></li>
+<li><p>6.5.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>why the number of columns of the first matrix must match the number of rows of the second;</p></li>
+<li><p>that <span class="math notranslate nohighlight">\(AB\)</span> and <span class="math notranslate nohighlight">\(BA\)</span> are usually different;</p></li>
+<li><p>that an inverse undoes a multiplication, and that some matrices have no inverse.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>decide whether a product exists and give its size;</p></li>
+<li><p>multiply matrices by hand and explain an entry of the product in context;</p></li>
+<li><p>find an inverse with row operations, showing the computation;</p></li>
+<li><p>solve a system with an inverse;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">MMULT</span></code> and <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code> in Excel.</p></li>
+</ul>
+</div>
+<section id="row-times-column">
+<h2>6.5.1 Row times column<a class="headerlink" href="#row-times-column" title="Link to this heading">#</a></h2>
+<p>Everything in this section is built from one step. Multiply matching entries of a row and a column, then add.</p>
+<p><strong>Example 6.5.1.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 2 &amp; -1 &amp; 3 \end{bmatrix}\begin{bmatrix} 4 \\ 0 \\ 5 \end{bmatrix} = 2(4) + (-1)(0) + 3(5) = 23.\end{split}\]</div>
+<p>The row and the column must have the same number of entries.</p>
+<p><strong>Example 6.5.2 (Money taken in).</strong> On Monday a café sold 120 coffees, 45 teas and 60 juices. The prices are $3.50, $2.50 and $4.00. The money taken in is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 120 &amp; 45 &amp; 60 \end{bmatrix}\begin{bmatrix} 3.50 \\ 2.50 \\ 4.00 \end{bmatrix} = 120(3.50) + 45(2.50) + 60(4.00) = 772.5,\end{split}\]</div>
+<p>or $772.50.</p>
+</section>
+<section id="the-product-of-two-matrices">
+<h2>6.5.2 The product of two matrices<a class="headerlink" href="#the-product-of-two-matrices" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-5-1-matrix-product admonition">
+<p class="admonition-title">Definition 6.5.1 (Matrix product)</p>
+<p>Let <span class="math notranslate nohighlight">\(A\)</span> be <span class="math notranslate nohighlight">\(m \times n\)</span> and <span class="math notranslate nohighlight">\(B\)</span> be <span class="math notranslate nohighlight">\(n \times p\)</span>. The product <span class="math notranslate nohighlight">\(AB\)</span> is the <span class="math notranslate nohighlight">\(m \times p\)</span> matrix whose entry in row <span class="math notranslate nohighlight">\(i\)</span>, column <span class="math notranslate nohighlight">\(j\)</span> is <strong>row <span class="math notranslate nohighlight">\(i\)</span> of <span class="math notranslate nohighlight">\(A\)</span> times column <span class="math notranslate nohighlight">\(j\)</span> of <span class="math notranslate nohighlight">\(B\)</span></strong>.</p>
+<p>If the number of columns of <span class="math notranslate nohighlight">\(A\)</span> is not equal to the number of rows of <span class="math notranslate nohighlight">\(B\)</span>, then <span class="math notranslate nohighlight">\(AB\)</span> is not defined.</p>
+</div>
+<p>Write the two sizes side by side. The inside numbers must match, and the outside numbers give the size of the product:</p>
+<div class="math notranslate nohighlight">
+\[\underset{2 \times 3}{A} \;\cdot\; \underset{3 \times 4}{B} \;=\; \underset{2 \times 4}{AB}\]</div>
+<p><strong>Example 6.5.3.</strong> Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; -1 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 4 &amp; 0 &amp; 2 \\ 1 &amp; 5 &amp; -3 \end{bmatrix}.\end{split}\]</div>
+<p>Find <span class="math notranslate nohighlight">\(AB\)</span> and <span class="math notranslate nohighlight">\(BA\)</span>, if they exist.</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(2 \times 2\)</span> and <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(2 \times 3\)</span>. The inside numbers match, so <span class="math notranslate nohighlight">\(AB\)</span> exists and is <span class="math notranslate nohighlight">\(2 \times 3\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}AB = \begin{bmatrix} 1(4) + 2(1) &amp; 1(0) + 2(5) &amp; 1(2) + 2(-3) \\ 3(4) + (-1)(1) &amp; 3(0) + (-1)(5) &amp; 3(2) + (-1)(-3) \end{bmatrix} = \begin{bmatrix} 6 &amp; 10 &amp; -4 \\ 11 &amp; -5 &amp; 9 \end{bmatrix}.\end{split}\]</div>
+<p>For <span class="math notranslate nohighlight">\(BA\)</span> the sizes are <span class="math notranslate nohighlight">\(2 \times 3\)</span> and <span class="math notranslate nohighlight">\(2 \times 2\)</span>. The inside numbers are 3 and 2, so <span class="math notranslate nohighlight">\(BA\)</span> does not exist.</p>
+<p><strong>Example 6.5.4 (Order matters).</strong> Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}C = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix} \quad \text{and} \quad D = \begin{bmatrix} 3 &amp; 0 \\ 1 &amp; 2 \end{bmatrix}.\end{split}\]</div>
+<p>Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}CD = \begin{bmatrix} 5 &amp; 4 \\ 1 &amp; 2 \end{bmatrix}, \qquad DC = \begin{bmatrix} 3 &amp; 6 \\ 1 &amp; 4 \end{bmatrix}.\end{split}\]</div>
+<p>Both products exist and have the same size, but they are different. With numbers, <span class="math notranslate nohighlight">\(ab = ba\)</span>. With matrices, <span class="math notranslate nohighlight">\(AB\)</span> and <span class="math notranslate nohighlight">\(BA\)</span> are usually not equal.</p>
+<p><strong>Example 6.5.5 (Two locations, two price lists).</strong> The rows of <span class="math notranslate nohighlight">\(S\)</span> are the café’s Downtown and Campus locations, and its columns are coffee, tea and juice. The rows of <span class="math notranslate nohighlight">\(P\)</span> are the drinks, and its columns are the old price and the new price in dollars.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}S = \begin{bmatrix} 120 &amp; 45 &amp; 60 \\ 200 &amp; 80 &amp; 30 \end{bmatrix}, \qquad P = \begin{bmatrix} 3.50 &amp; 3.80 \\ 2.50 &amp; 2.70 \\ 4.00 &amp; 4.50 \end{bmatrix}, \qquad SP = \begin{bmatrix} 772.50 &amp; 847.50 \\ 1020.00 &amp; 1111.00 \end{bmatrix}\end{split}\]</div>
+<p>The entry in row 2, column 1 of <span class="math notranslate nohighlight">\(SP\)</span> is <span class="math notranslate nohighlight">\(200(3.50) + 80(2.50) + 30(4.00) = 1020\)</span>. The Campus location took in $1,020 at the old prices. The labels show why the product makes sense: (location by drink) times (drink by price list) gives (location by price list). The shared label, drink, disappears.</p>
+<p><strong>Quick Check 1.</strong> <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(3 \times 2\)</span> and <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(2 \times 5\)</span>. Which of <span class="math notranslate nohighlight">\(AB\)</span> and <span class="math notranslate nohighlight">\(BA\)</span> exist, and what is the size?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(AB\)</span> exists and is <span class="math notranslate nohighlight">\(3 \times 5\)</span>. <span class="math notranslate nohighlight">\(BA\)</span> does not exist, because 5 and 3 do not match.</p>
+</div>
+<div class="admonition-properties-6-5-2 admonition">
+<p class="admonition-title">Properties 6.5.2</p>
+<p>When the products exist:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>In symbols</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Grouping does not matter</p></td>
+<td><p><span class="math notranslate nohighlight">\((AB)C = A(BC)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Distributing</p></td>
+<td><p><span class="math notranslate nohighlight">\(A(B + C) = AB + AC\)</span> and <span class="math notranslate nohighlight">\((B + C)A = BA + CA\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Order matters</p></td>
+<td><p><span class="math notranslate nohighlight">\(AB\)</span> and <span class="math notranslate nohighlight">\(BA\)</span> are usually not equal</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Multiplying matching entries.</strong> Addition works entry by entry. Multiplication does not. Use row times column.</p>
+<p><strong>Switching the order.</strong> <span class="math notranslate nohighlight">\(AB\)</span> and <span class="math notranslate nohighlight">\(BA\)</span> can be different, and one of them may not exist.</p>
+<p><strong>Matching the wrong numbers.</strong> Check the <em>inside</em> numbers of the sizes: columns of the first, rows of the second.</p>
+<p><strong>Forgetting to add.</strong> Each entry of the product is one number, the <em>sum</em> of the small products.</p>
+</div>
+</section>
+<section id="the-identity-matrix">
+<h2>6.5.3 The identity matrix<a class="headerlink" href="#the-identity-matrix" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-5-3-identity-matrix admonition">
+<p class="admonition-title">Definition 6.5.3 (Identity matrix)</p>
+<p>The <strong>identity matrix</strong> <span class="math notranslate nohighlight">\(I\)</span> is a square matrix with 1s on the diagonal from upper left to lower right, and 0s everywhere else:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}I_2 = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}, \qquad I_3 = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<p>For every square matrix <span class="math notranslate nohighlight">\(A\)</span> of the same size, <span class="math notranslate nohighlight">\(AI = A\)</span> and <span class="math notranslate nohighlight">\(IA = A\)</span>.</p>
+</div>
+<p><span class="math notranslate nohighlight">\(I\)</span> plays the part of the number 1.</p>
+</section>
+<section id="the-inverse-of-a-matrix">
+<h2>6.5.4 The inverse of a matrix<a class="headerlink" href="#the-inverse-of-a-matrix" title="Link to this heading">#</a></h2>
+<p>The number 5 has the reciprocal <span class="math notranslate nohighlight">\(\frac15\)</span>, because <span class="math notranslate nohighlight">\(5 \cdot \frac15 = 1\)</span>. Some square matrices have a partner that works the same way.</p>
+<div class="admonition-definition-6-5-4-inverse admonition">
+<p class="admonition-title">Definition 6.5.4 (Inverse)</p>
+<p>The <strong>inverse</strong> of a square matrix <span class="math notranslate nohighlight">\(A\)</span> is a matrix <span class="math notranslate nohighlight">\(A^{-1}\)</span> of the same size with</p>
+<div class="math notranslate nohighlight">
+\[AA^{-1} = I \quad \text{and} \quad A^{-1}A = I.\]</div>
+<p>A square matrix that has no inverse is called <strong>singular</strong>.</p>
+</div>
+<p>The symbol <span class="math notranslate nohighlight">\(A^{-1}\)</span> is read “<span class="math notranslate nohighlight">\(A\)</span> inverse”. It does <em>not</em> mean <span class="math notranslate nohighlight">\(\frac1A\)</span>. There is no division of matrices.</p>
+<p><strong>Example 6.5.6 (Check an inverse).</strong> Show that</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 3 &amp; -5 \\ -1 &amp; 2 \end{bmatrix}\end{split}\]</div>
+<p>is the inverse of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 2 &amp; 5 \\ 1 &amp; 3 \end{bmatrix}.\end{split}\]</div>
+<p><em>Solution.</em> Multiply in both orders:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 2 &amp; 5 \\ 1 &amp; 3 \end{bmatrix}\begin{bmatrix} 3 &amp; -5 \\ -1 &amp; 2 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}, \qquad \begin{bmatrix} 3 &amp; -5 \\ -1 &amp; 2 \end{bmatrix}\begin{bmatrix} 2 &amp; 5 \\ 1 &amp; 3 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<div class="admonition-method-6-5-5-finding-an-inverse admonition">
+<p class="admonition-title">Method 6.5.5 (Finding an inverse)</p>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(A\)</span> and the identity matrix side by side: <span class="math notranslate nohighlight">\([A \;|\; I]\)</span>.</p></li>
+<li><p>Use row operations to turn the left half into <span class="math notranslate nohighlight">\(I\)</span>, as in the Gauss-Jordan method.</p></li>
+<li><p>When the left half is <span class="math notranslate nohighlight">\(I\)</span>, the right half is <span class="math notranslate nohighlight">\(A^{-1}\)</span>: <span class="math notranslate nohighlight">\([I \;|\; A^{-1}]\)</span>.</p></li>
+</ol>
+<p>If a row of zeros appears in the <em>left</em> half, <span class="math notranslate nohighlight">\(A\)</span> is singular.</p>
+</div>
+<p><strong>Example 6.5.7 (A 2 by 2 inverse).</strong> Find the inverse of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 2 &amp; 6 \\ 1 &amp; 4 \end{bmatrix}.\end{split}\]</div>
+<p><em>Solution.</em> Start with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rr|rr} \enclose{circle}{2} &amp; 6 &amp; 1 &amp; 0 \\[6pt] \enclose{box}{1} &amp; 4 &amp; 0 &amp; 1 \end{array}\right].\end{split}\]</div>
+<p>As in Section 6.2, circle the number that must be 1, and box the numbers that must become 0.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} R_1: &amp; 2 &amp; 6 &amp; 1 &amp; 0 \\[3pt] \frac{1}{2}R_1: &amp; 1 &amp; 3 &amp; \frac{1}{2} &amp; 0 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} \enclose{circle}{\mathbf{1}} &amp; \mathbf{3} &amp; \mathbf{\frac{1}{2}} &amp; \mathbf{0} \\[6pt] \enclose{box}{1} &amp; 4 &amp; 0 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} -R_1: &amp; -1 &amp; -3 &amp; -\frac{1}{2} &amp; 0 \\[3pt] +\,R_2: &amp; 1 &amp; 4 &amp; 0 &amp; 1 \\[3pt] \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} 1 &amp; \enclose{box}{3} &amp; \frac{1}{2} &amp; 0 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{-\frac{1}{2}} &amp; \mathbf{1} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-3R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-3R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} -3R_2: &amp; 0 &amp; -3 &amp; \frac{3}{2} &amp; -3 \\[3pt] +\,R_1: &amp; 1 &amp; 3 &amp; \frac{1}{2} &amp; 0 \\[3pt] \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 2 &amp; -3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{2} &amp; \mathbf{-3} \\[3pt] 0 &amp; 1 &amp; -\frac{1}{2} &amp; 1 \end{array}\right]\end{split}\]</div>
+<p>The left half is <span class="math notranslate nohighlight">\(I\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A^{-1} = \begin{bmatrix} 2 &amp; -3 \\[3pt] -\frac{1}{2} &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<p><em>Check:</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 2 &amp; 6 \\ 1 &amp; 4 \end{bmatrix}\begin{bmatrix} 2 &amp; -3 \\[3pt] -\frac{1}{2} &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<p><strong>Example 6.5.8 (A 3 by 3 inverse).</strong> Find the inverse of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 2 &amp; 1 &amp; 3 \\ 1 &amp; 1 &amp; 2 \end{bmatrix}.\end{split}\]</div>
+<p><em>Solution.</em> Start with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|rrr} \enclose{circle}{1} &amp; 0 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\[6pt] \enclose{box}{2} &amp; 1 &amp; 3 &amp; 0 &amp; 1 &amp; 0 \\[6pt] \enclose{box}{1} &amp; 1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \end{array}\right].\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} -2R_1: &amp; -2 &amp; 0 &amp; -4 &amp; -2 &amp; 0 &amp; 0 \\ +\,R_2: &amp; 2 &amp; 1 &amp; 3 &amp; 0 &amp; 1 &amp; 0 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; -1 &amp; -2 &amp; 1 &amp; 0 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} \enclose{circle}{1} &amp; 0 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{-1} &amp; \mathbf{-2} &amp; \mathbf{1} &amp; \mathbf{0} \\[6pt] \enclose{box}{1} &amp; 1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} -R_1: &amp; -1 &amp; 0 &amp; -2 &amp; -1 &amp; 0 &amp; 0 \\ +\,R_3: &amp; 1 &amp; 1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \\ \hline \text{new } R_3: &amp; 0 &amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} 1 &amp; 0 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; -1 &amp; -2 &amp; 1 &amp; 0 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{1}} &amp; \mathbf{0} &amp; \mathbf{-1} &amp; \mathbf{0} &amp; \mathbf{1} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} -R_2: &amp; 0 &amp; -1 &amp; 1 &amp; 2 &amp; -1 &amp; 0 \\ +\,R_3: &amp; 0 &amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 1 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} 1 &amp; 0 &amp; \enclose{box}{2} &amp; 1 &amp; 0 &amp; 0 \\[6pt] 0 &amp; 1 &amp; \enclose{box}{-1} &amp; -2 &amp; 1 &amp; 0 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{1} &amp; \mathbf{-1} &amp; \mathbf{1} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(R_3 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((R_3 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 1 \\ +\,R_2: &amp; 0 &amp; 1 &amp; -1 &amp; -2 &amp; 1 &amp; 0 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} 1 &amp; 0 &amp; \enclose{box}{2} &amp; 1 &amp; 0 &amp; 0 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{-1} &amp; \mathbf{0} &amp; \mathbf{1} \\[6pt] 0 &amp; 0 &amp; \enclose{circle}{1} &amp; 1 &amp; -1 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(-2R_3 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-2R_3 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} -2R_3: &amp; 0 &amp; 0 &amp; -2 &amp; -2 &amp; 2 &amp; -2 \\ +\,R_1: &amp; 1 &amp; 0 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 0 &amp; -1 &amp; 2 &amp; -2 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{-1} &amp; \mathbf{2} &amp; \mathbf{-2} \\ 0 &amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p>So</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A^{-1} = \begin{bmatrix} -1 &amp; 2 &amp; -2 \\ -1 &amp; 0 &amp; 1 \\ 1 &amp; -1 &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<p><strong>Example 6.5.9 (No inverse).</strong> Try to find the inverse of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 2 &amp; -4 \\ -3 &amp; 6 \end{bmatrix}.\end{split}\]</div>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rr|rr} \enclose{circle}{2} &amp; -4 &amp; 1 &amp; 0 \\[6pt] \enclose{box}{-3} &amp; 6 &amp; 0 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} R_1: &amp; 2 &amp; -4 &amp; 1 &amp; 0 \\[3pt] \frac{1}{2}R_1: &amp; 1 &amp; -2 &amp; \frac{1}{2} &amp; 0 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} \enclose{circle}{\mathbf{1}} &amp; \mathbf{-2} &amp; \mathbf{\frac{1}{2}} &amp; \mathbf{0} \\[6pt] \enclose{box}{-3} &amp; 6 &amp; 0 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(3R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((3R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} 3R_1: &amp; 3 &amp; -6 &amp; \frac{3}{2} &amp; 0 \\[3pt] +\,R_2: &amp; -3 &amp; 6 &amp; 0 &amp; 1 \\[3pt] \hline \text{new } R_2: &amp; 0 &amp; 0 &amp; \frac{3}{2} &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} 1 &amp; -2 &amp; \frac{1}{2} &amp; 0 \\[3pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{\frac{3}{2}} &amp; \mathbf{1} \end{array}\right]\end{split}\]</div>
+<p>The left half of row 2 is all zeros, so it can never become the row <span class="math notranslate nohighlight">\([0 \;\; 1]\)</span>. The matrix is singular. You could have seen this at the start: row 2 is <span class="math notranslate nohighlight">\(-\frac32\)</span> times row 1.</p>
+<p>For <span class="math notranslate nohighlight">\(2 \times 2\)</span> matrices there is a shortcut, which you can prove in Challenge 25.</p>
+<div class="admonition-property-6-5-6-the-2-by-2-shortcut admonition">
+<p class="admonition-title">Property 6.5.6 (The 2 by 2 shortcut)</p>
+<p>If</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} \quad \text{and} \quad ad - bc \ne 0,\end{split}\]</div>
+<p>then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}.\end{split}\]</div>
+<p>If <span class="math notranslate nohighlight">\(ad - bc = 0\)</span>, then <span class="math notranslate nohighlight">\(A\)</span> has no inverse.</p>
+</div>
+<p><strong>Quick Check 2.</strong> Does</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 6 &amp; 4 \\ 3 &amp; 2 \end{bmatrix}\end{split}\]</div>
+<p>have an inverse?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>No. <span class="math notranslate nohighlight">\(ad - bc = 6(2) - 4(3) = 0\)</span>.</p>
+</div>
+</section>
+<section id="solving-a-system-with-an-inverse">
+<h2>6.5.5 Solving a system with an inverse<a class="headerlink" href="#solving-a-system-with-an-inverse" title="Link to this heading">#</a></h2>
+<p>Any system can be written as one matrix equation, <span class="math notranslate nohighlight">\(AX = B\)</span>. Here <span class="math notranslate nohighlight">\(A\)</span> holds the coefficients, <span class="math notranslate nohighlight">\(X\)</span> is the column of unknowns, and <span class="math notranslate nohighlight">\(B\)</span> is the column of constants. For example,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + 2z &amp;= 7 \\ 2x + y + 3z &amp;= 13 \\ x + y + 2z &amp;= 8 \end{aligned} \qquad \text{is} \qquad \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 2 &amp; 1 &amp; 3 \\ 1 &amp; 1 &amp; 2 \end{bmatrix}\begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 7 \\ 13 \\ 8 \end{bmatrix}.\end{split}\]</div>
+<p>Multiply both sides by <span class="math notranslate nohighlight">\(A^{-1}\)</span> on the <em>left</em>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} A^{-1}AX &amp;= A^{-1}B, \\ IX &amp;= A^{-1}B, \\ X &amp;= A^{-1}B. \end{aligned}\end{split}\]</div>
+<div class="admonition-property-6-5-7-solution-by-inverse admonition">
+<p class="admonition-title">Property 6.5.7 (Solution by inverse)</p>
+<p>If <span class="math notranslate nohighlight">\(A\)</span> has an inverse, the system <span class="math notranslate nohighlight">\(AX = B\)</span> has exactly one solution, <span class="math notranslate nohighlight">\(X = A^{-1}B\)</span>.</p>
+</div>
+<p>This is the shortcut you used in Sections 6.2 and 6.3. The formula <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(A),B)</span></code> is <span class="math notranslate nohighlight">\(A^{-1}B\)</span>.</p>
+<p><strong>Example 6.5.10.</strong> Solve the system above.</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(A\)</span> is the matrix of Example 6.5.8, so its inverse is known:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = A^{-1}B = \begin{bmatrix} -1 &amp; 2 &amp; -2 \\ -1 &amp; 0 &amp; 1 \\ 1 &amp; -1 &amp; 1 \end{bmatrix}\begin{bmatrix} 7 \\ 13 \\ 8 \end{bmatrix} = \begin{bmatrix} 3 \\ 1 \\ 2 \end{bmatrix}.\end{split}\]</div>
+<p>The solution is <span class="math notranslate nohighlight">\(x = 3\)</span>, <span class="math notranslate nohighlight">\(y = 1\)</span> and <span class="math notranslate nohighlight">\(z = 2\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(3 + 4 = 7\)</span>, <span class="math notranslate nohighlight">\(6 + 1 + 6 = 13\)</span> and <span class="math notranslate nohighlight">\(3 + 1 + 4 = 8\)</span>.</p>
+<p>Finding an inverse takes more work than solving one system by Gauss-Jordan. It pays off when you must solve many systems with the <em>same</em> coefficients and different constants.</p>
+</section>
+<section id="an-input-output-model">
+<h2>6.5.6 An input-output model<a class="headerlink" href="#an-input-output-model" title="Link to this heading">#</a></h2>
+<p>Industries use each other’s products. A power company needs machines, and a factory needs power. Suppose a small economy has two industries, energy and goods.</p>
+<ul class="simple">
+<li><p>To make $1 of energy takes $0.20 of energy and $0.30 of goods.</p></li>
+<li><p>To make $1 of goods takes $0.10 of energy and $0.40 of goods.</p></li>
+</ul>
+<p>Put this in a matrix with one column for each industry that is <em>producing</em>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 0.2 &amp; 0.1 \\ 0.3 &amp; 0.4 \end{bmatrix}\end{split}\]</div>
+<p>If <span class="math notranslate nohighlight">\(X\)</span> is the column of total outputs, then <span class="math notranslate nohighlight">\(AX\)</span> is what the industries use up themselves. What is left for everyone else is the <strong>final demand</strong> <span class="math notranslate nohighlight">\(D\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} X - AX &amp;= D, \\ (I - A)X &amp;= D, \\ X &amp;= (I - A)^{-1}D. \end{aligned}\end{split}\]</div>
+<p><strong>Example 6.5.11.</strong> Customers want $90 million of energy and $180 million of goods. How much must each industry produce?</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}I - A = \begin{bmatrix} 0.8 &amp; -0.1 \\ -0.3 &amp; 0.6 \end{bmatrix}, \qquad ad - bc = 0.8(0.6) - (-0.1)(-0.3) = 0.45,\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = \frac{1}{0.45}\begin{bmatrix} 0.6 &amp; 0.1 \\ 0.3 &amp; 0.8 \end{bmatrix}\begin{bmatrix} 90 \\ 180 \end{bmatrix} = \frac{1}{0.45}\begin{bmatrix} 72 \\ 171 \end{bmatrix} = \begin{bmatrix} 160 \\ 380 \end{bmatrix}.\end{split}\]</div>
+<p>The economy must produce $160 million of energy and $380 million of goods.</p>
+<p><em>Check:</em> the industries use <span class="math notranslate nohighlight">\(0.2(160) + 0.1(380) = 70\)</span> of energy, and <span class="math notranslate nohighlight">\(160 - 70 = 90\)</span>. They use <span class="math notranslate nohighlight">\(0.3(160) + 0.4(380) = 200\)</span> of goods, and <span class="math notranslate nohighlight">\(380 - 200 = 180\)</span>.</p>
+<p>The numbers in this example are made up to keep the arithmetic short. Economists use the same equation with tables for real economies.</p>
+</section>
+<section id="use-excel">
+<h2>6.5.7 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INDEX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=INDEX(block,</span> <span class="pre">row,</span> <span class="pre">[column])</span></code></p></td>
+<td><p>one entry of a block</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MINVERSE(matrix)</span></code></p></td>
+<td><p>the inverse of a square matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MMULT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MMULT(matrix1,</span> <span class="pre">matrix2)</span></code></p></td>
+<td><p>the matrix product; the columns of the first must match the rows of the second</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MUNIT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MUNIT(size)</span></code></p></td>
+<td><p>the identity matrix</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>Every formula here is an array formula. Select the whole block for the answer, type the formula, and press <strong>Ctrl+Shift+Enter</strong>. In Microsoft 365, type it in one cell and press Enter.</p>
+<p><strong>Excel Example 1 (A product).</strong> Type <span class="math notranslate nohighlight">\(S\)</span> from Example 6.5.5 in <code class="docutils literal notranslate"><span class="pre">A1:C2</span></code> and <span class="math notranslate nohighlight">\(P\)</span> in <code class="docutils literal notranslate"><span class="pre">E1:F3</span></code>. The product is <span class="math notranslate nohighlight">\(2 \times 2\)</span>, so select <code class="docutils literal notranslate"><span class="pre">H1:I2</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=MMULT(A1:C2,E1:F3)</span></code>. You should see 772.5, 847.5, 1020 and 1111.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>120	45	60		3.5	3.8		=INDEX(MMULT($A$1:$C$2,$E$1:$F$3),1,1)	=INDEX(MMULT($A$1:$C$2,$E$1:$F$3),1,2)
+200	80	30		2.5	2.7		=INDEX(MMULT($A$1:$C$2,$E$1:$F$3),2,1)	=INDEX(MMULT($A$1:$C$2,$E$1:$F$3),2,2)
+				4	4.5
+</pre></div>
+</div>
+<p>These formulas pick out one entry of the answer at a time, so they work in every version of Excel and you do not need <strong>Ctrl+Shift+Enter</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (An inverse, and a check).</strong> Type the matrix of Example 6.5.8 in <code class="docutils literal notranslate"><span class="pre">A5:C7</span></code>. Select <code class="docutils literal notranslate"><span class="pre">E5:G7</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=MINVERSE(A5:C7)</span></code>. To check it, select <code class="docutils literal notranslate"><span class="pre">I5:K7</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=MMULT(A5:C7,E5:G7)</span></code>. You should see the identity matrix. Tiny numbers such as <code class="docutils literal notranslate"><span class="pre">2.2E-16</span></code> are rounding, so read them as 0.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	0	2		=INDEX(MINVERSE($A$1:$C$3),1,1)	=INDEX(MINVERSE($A$1:$C$3),1,2)	=INDEX(MINVERSE($A$1:$C$3),1,3)		=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),1,1)	=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),1,2)	=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),1,3)
+2	1	3		=INDEX(MINVERSE($A$1:$C$3),2,1)	=INDEX(MINVERSE($A$1:$C$3),2,2)	=INDEX(MINVERSE($A$1:$C$3),2,3)		=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),2,1)	=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),2,2)	=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),2,3)
+1	1	2		=INDEX(MINVERSE($A$1:$C$3),3,1)	=INDEX(MINVERSE($A$1:$C$3),3,2)	=INDEX(MINVERSE($A$1:$C$3),3,3)		=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),3,1)	=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),3,2)	=INDEX(MMULT($A$1:$C$3,$E$1:$G$3),3,3)
+</pre></div>
+</div>
+<p>In this block the matrix is in <code class="docutils literal notranslate"><span class="pre">A1:C3</span></code>, its inverse is in <code class="docutils literal notranslate"><span class="pre">E1:G3</span></code>, and the check is in <code class="docutils literal notranslate"><span class="pre">I1:K3</span></code>. These formulas pick out one entry of the answer at a time, so they work in every version of Excel and you do not need <strong>Ctrl+Shift+Enter</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Many right-hand sides).</strong> Put 7, 13, 8 in <code class="docutils literal notranslate"><span class="pre">M5:M7</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=MMULT(E5:G7,M5:M7)</span></code> in <code class="docutils literal notranslate"><span class="pre">O5:O7</span></code>. You get 3, 1 and 2. Now change the constants. The new solution appears at once, because the inverse has not changed.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	0	2		=INDEX(MINVERSE($A$1:$C$3),1,1)	=INDEX(MINVERSE($A$1:$C$3),1,2)	=INDEX(MINVERSE($A$1:$C$3),1,3)		7		=INDEX(MMULT($E$1:$G$3,$I$1:$I$3),1,1)
+2	1	3		=INDEX(MINVERSE($A$1:$C$3),2,1)	=INDEX(MINVERSE($A$1:$C$3),2,2)	=INDEX(MINVERSE($A$1:$C$3),2,3)		13		=INDEX(MMULT($E$1:$G$3,$I$1:$I$3),2,1)
+1	1	2		=INDEX(MINVERSE($A$1:$C$3),3,1)	=INDEX(MINVERSE($A$1:$C$3),3,2)	=INDEX(MINVERSE($A$1:$C$3),3,3)		8		=INDEX(MMULT($E$1:$G$3,$I$1:$I$3),3,1)
+</pre></div>
+</div>
+<p>In this block the constants are in <code class="docutils literal notranslate"><span class="pre">I1:I3</span></code> and the solution is in <code class="docutils literal notranslate"><span class="pre">K1:K3</span></code>. Change the constants and watch column K.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (The input-output model).</strong> Type <span class="math notranslate nohighlight">\(A\)</span> from Example 6.5.11 in <code class="docutils literal notranslate"><span class="pre">A10:B11</span></code> and the demand <code class="docutils literal notranslate"><span class="pre">90</span></code>, <code class="docutils literal notranslate"><span class="pre">180</span></code> in <code class="docutils literal notranslate"><span class="pre">D10:D11</span></code>. Select <code class="docutils literal notranslate"><span class="pre">F10:F11</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(MUNIT(2)-A10:B11),D10:D11)</span></code>. <code class="docutils literal notranslate"><span class="pre">MUNIT(2)</span></code> is the <span class="math notranslate nohighlight">\(2 \times 2\)</span> identity matrix. You should see 160 and 380. What happens if the demand for energy rises to 100?</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.2	0.1		90		=INDEX(MMULT(MINVERSE($A$4:$B$5),$D$1:$D$2),1,1)
+0.3	0.4		180		=INDEX(MMULT(MINVERSE($A$4:$B$5),$D$1:$D$2),2,1)
+
+=1-A1	=0-B1
+=0-A2	=1-B2
+</pre></div>
+</div>
+<p>In this block <span class="math notranslate nohighlight">\(A\)</span> is in <code class="docutils literal notranslate"><span class="pre">A1:B2</span></code>, <span class="math notranslate nohighlight">\(I - A\)</span> is in <code class="docutils literal notranslate"><span class="pre">A4:B5</span></code>, the demand is in <code class="docutils literal notranslate"><span class="pre">D1:D2</span></code> and the answer is in <code class="docutils literal notranslate"><span class="pre">F1:F2</span></code>. Change <code class="docutils literal notranslate"><span class="pre">D1</span></code> to <code class="docutils literal notranslate"><span class="pre">100</span></code> to answer the last question.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#VALUE!</span></code> from <code class="docutils literal notranslate"><span class="pre">MMULT</span></code></p></td>
+<td><p>The inside sizes do not match, or a cell is empty</p></td>
+<td><p>Check columns of the first block against rows of the second, and type 0 in empty cells</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#NUM!</span></code> from <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p>The matrix is singular</p></td>
+<td><p>There is no inverse. Use row operations</p></td>
+</tr>
+<tr class="row-even"><td><p>Very large numbers from <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p>A singular matrix, hidden by rounding</p></td>
+<td><p>Look for a row that is a multiple of another, or a sum of others</p></td>
+</tr>
+<tr class="row-odd"><td><p>The product of <em>matching</em> entries</p></td>
+<td><p>You typed <code class="docutils literal notranslate"><span class="pre">=A1:C2*E1:G2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*</span></code> multiplies entry by entry. Use <code class="docutils literal notranslate"><span class="pre">MMULT</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#N/A</span></code> around the answer</p></td>
+<td><p>You selected too many cells</p></td>
+<td><p>Select a block with the size of the product</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>6.5.8 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The calculator multiplies matrices with <kbd>×</kbd> and finds an inverse with the <kbd>x<sup>−1</sup></kbd> key. Section 6.4 shows how to enter a matrix. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (A product).</strong> For Example 6.5.5, enter <span class="math notranslate nohighlight">\(S\)</span> (2 by 3) in <code class="docutils literal notranslate"><span class="pre">[A]</span></code> and <span class="math notranslate nohighlight">\(P\)</span> (3 by 2) in <code class="docutils literal notranslate"><span class="pre">[B]</span></code>. On the home screen press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>1</kbd> <kbd>×</kbd> <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>2</kbd> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The money taken in: locations by price lists" src="../_images/65-prod.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: A 2 by 3 matrix times a 2 by 2 matrix does not exist" src="../_images/65-dim.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The money taken in: locations by price lists</p></td>
+<td class="text-center"><p>A 2 by 3 matrix times a 2 by 2 matrix does not exist</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The second screen shows what happens when the inside numbers do not match.</p>
+<p><strong>TI-84 Example 2 (An inverse).</strong> Enter the matrix of Example 6.5.7 in <code class="docutils literal notranslate"><span class="pre">[C]</span></code>. Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>3</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>enter</kbd>. Use the <kbd>x<sup>−1</sup></kbd> key, not <code class="docutils literal notranslate"><span class="pre">^-1</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The inverse in Example 6.5.7" src="../_images/65-inv2.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Example 6.5.8" src="../_images/65-inv3.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The check: AA^{-1} = I" src="../_images/65-check.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The inverse in Example 6.5.7</p></td>
+<td class="text-center"><p>Example 6.5.8</p></td>
+<td class="text-center"><p>The check: <span class="math notranslate nohighlight">\(AA^{-1} = I\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If you see long decimals, press <kbd>math</kbd> <kbd>1</kbd> <kbd>enter</kbd> for <code class="docutils literal notranslate"><span class="pre">▶Frac</span></code>. To check an inverse, multiply it by the matrix. In the last screen, <strong>Ans</strong> (<kbd>2nd</kbd> <kbd>(−)</kbd>) is the inverse that was just computed.</p>
+<p><strong>TI-84 Example 3 (No inverse).</strong> Try the matrix of Example 6.5.9.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: This matrix has no inverse" src="../_images/65-sing.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>This matrix has no inverse</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Singular</strong> means that there is no inverse. By hand, <span class="math notranslate nohighlight">\(ad - bc = 2(6) - (-4)(-3) = 0\)</span> says the same.</p>
+<p><strong>TI-84 Example 4 (The input-output model).</strong> In Example 6.5.11, <span class="math notranslate nohighlight">\(X = (I - A)^{-1}D\)</span>. Enter <span class="math notranslate nohighlight">\(A\)</span> in <code class="docutils literal notranslate"><span class="pre">[F]</span></code> and <span class="math notranslate nohighlight">\(D\)</span> (2 by 1) in <code class="docutils literal notranslate"><span class="pre">[G]</span></code>. The identity matrix is <code class="docutils literal notranslate"><span class="pre">identity(2)</span></code>: press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd> <kbd>5</kbd>, then <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>)</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: 60 million of energy and 80 million of goods" src="../_images/65-io.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>$160 million of energy and $380 million of goods</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To solve any system <span class="math notranslate nohighlight">\(AX = B\)</span> with an inverse, type <code class="docutils literal notranslate"><span class="pre">[A]⁻¹[B]</span></code>, in this order.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DIMENSION</span> <span class="pre">MISMATCH</span></code></p></td>
+<td><p>The inside numbers of the product are different</p></td>
+<td><p>Check the sizes and the order</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">SINGULAR</span> <span class="pre">MATRIX</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(ad - bc = 0\)</span>, so there is no inverse</p></td>
+<td><p>Solve the system with <code class="docutils literal notranslate"><span class="pre">rref(</span></code> to see which case it is</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">INVALID</span> <span class="pre">DIMENSION</span></code></p></td>
+<td><p>You asked for the inverse of a matrix that is not square</p></td>
+<td><p>Only square matrices can have an inverse</p></td>
+</tr>
+<tr class="row-odd"><td><p>A small number such as <code class="docutils literal notranslate"><span class="pre">2E-13</span></code></p></td>
+<td><p>Rounding inside the calculator</p></td>
+<td><p>Read it as 0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Solve <span class="math notranslate nohighlight">\(2x + 5y = 1\)</span> and <span class="math notranslate nohighlight">\(x + 3y = 2\)</span> with an inverse.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>With</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 2 &amp; 5 \\ 1 &amp; 3 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 1 \\ 2 \end{bmatrix},\end{split}\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">[A]⁻¹[B]</span></code> gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} -7 \\ 3 \end{bmatrix},\end{split}\]</div>
+<p>so <span class="math notranslate nohighlight">\(x = -7\)</span> and <span class="math notranslate nohighlight">\(y = 3\)</span>.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-two-breakfasts">
+<h2>6.5.9 Explore real data: two breakfasts<a class="headerlink" href="#explore-real-data-two-breakfasts" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="Two bowls of oats with fruit, nuts and seeds, one larger than the other" src="../_images/bowls.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 23 </span><span class="caption-text">Two bowls made from the same kinds of ingredients in different amounts. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Tropical_Fruit_%26_Nut_Overnight_Oats_Bowl.jpg">Sannidhishetty</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>In Section 6.3 you used the grams of protein, carbohydrate and fat in 100 grams of oats, whole milk and almonds. That table is a matrix <span class="math notranslate nohighlight">\(N\)</span>. Put two recipes in a matrix <span class="math notranslate nohighlight">\(R\)</span>, with one column for each and the amounts in <em>hundreds</em> of grams.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}N = \begin{bmatrix} 13.20 &amp; 3.15 &amp; 21.20 \\ 67.70 &amp; 4.80 &amp; 21.60 \\ 6.52 &amp; 3.25 &amp; 49.90 \end{bmatrix}, \qquad R = \begin{bmatrix} 0.8 &amp; 0.5 \\ 2.4 &amp; 3.0 \\ 0.3 &amp; 0.1 \end{bmatrix}\end{split}\]</div>
+<p>The rows of <span class="math notranslate nohighlight">\(N\)</span> are the nutrients, and its columns are the foods. The rows of <span class="math notranslate nohighlight">\(R\)</span> are the foods, and its columns are the recipes. So <span class="math notranslate nohighlight">\(NR\)</span> is (nutrient by recipe):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}NR \approx \begin{bmatrix} 24.5 &amp; 18.2 \\ 72.2 &amp; 50.4 \\ 28.0 &amp; 18.0 \end{bmatrix}.\end{split}\]</div>
+<p>Recipe 1 has about 24.5 grams of protein, and Recipe 2 has about 18.2 grams.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/13afb9ce08ae2d1e882f9778c4497fb1/section_6_5_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_6_5_data.xlsx</span></code></a>. On the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, <span class="math notranslate nohighlight">\(N\)</span> is in <code class="docutils literal notranslate"><span class="pre">B2:D4</span></code>, and on the <code class="docutils literal notranslate"><span class="pre">Recipes</span></code> sheet, <span class="math notranslate nohighlight">\(R\)</span> is in <code class="docutils literal notranslate"><span class="pre">B2:C4</span></code>.</p>
+<ol class="arabic simple">
+<li><p>On the <code class="docutils literal notranslate"><span class="pre">Recipes</span></code> sheet, select <code class="docutils literal notranslate"><span class="pre">E2:F4</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=MMULT(Foods!B2:D4,B2:C4)</span></code>.</p></li>
+<li><p>Change a recipe until it has at least 25 grams of protein and less than 20 grams of fat.</p></li>
+<li><p>Now go backward. Which amounts give exactly 25, 72 and 28 grams? Enter <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(Foods!B2:D4),H2:H4)</span></code> with 25, 72 and 28 in <code class="docutils literal notranslate"><span class="pre">H2:H4</span></code>.</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">E1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Recipes</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>recipe_1_total	recipe_2_total		target_g	hundreds_of_grams
+=INDEX(MMULT(Foods!$B$2:$D$4,$B$2:$C$4),1,1)	=INDEX(MMULT(Foods!$B$2:$D$4,$B$2:$C$4),1,2)		25	=INDEX(MMULT(MINVERSE(Foods!$B$2:$D$4),$H$2:$H$4),1,1)
+=INDEX(MMULT(Foods!$B$2:$D$4,$B$2:$C$4),2,1)	=INDEX(MMULT(Foods!$B$2:$D$4,$B$2:$C$4),2,2)		72	=INDEX(MMULT(MINVERSE(Foods!$B$2:$D$4),$H$2:$H$4),2,1)
+=INDEX(MMULT(Foods!$B$2:$D$4,$B$2:$C$4),3,1)	=INDEX(MMULT(Foods!$B$2:$D$4,$B$2:$C$4),3,2)		28	=INDEX(MMULT(MINVERSE(Foods!$B$2:$D$4),$H$2:$H$4),3,1)
+</pre></div>
+</div>
+<p>Rows 2, 3 and 4 of columns E and F are protein, carbohydrate and fat. These formulas pick out one entry of the answer at a time, so they work in every version of Excel and you do not need <strong>Ctrl+Shift+Enter</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p>Going forward, <span class="math notranslate nohighlight">\(NR\)</span> turns recipes into nutrients. Going backward, <span class="math notranslate nohighlight">\(N^{-1}\)</span> turns nutrients into a recipe. Step 3 gives about 0.774, 2.842 and 0.275, the same answer as in Section 6.3. In step 2 there are many answers. One is 100 grams of oats and 400 grams of milk, with no almonds: about 25.8 grams of protein and 19.5 grams of fat.</p>
+</div>
+<p><em>Data source:</em> U.S. Department of Agriculture, FoodData Central, SR Legacy: <a class="reference external" href="https://fdc.nal.usda.gov/food-details/173904/nutrients">oats</a>, <a class="reference external" href="https://fdc.nal.usda.gov/food-details/171265/nutrients">whole milk</a> and <a class="reference external" href="https://fdc.nal.usda.gov/food-details/170567/nutrients">almonds</a>, accessed December 28, 2026. The recipes are our own examples and not nutrition advice.</p>
+</section>
+<section id="exercises">
+<h2>6.5.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(2 \times 4\)</span>, <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(4 \times 3\)</span> and <span class="math notranslate nohighlight">\(C\)</span> is <span class="math notranslate nohighlight">\(3 \times 2\)</span>. Which products exist: <span class="math notranslate nohighlight">\(AB\)</span>, <span class="math notranslate nohighlight">\(BA\)</span>, <span class="math notranslate nohighlight">\(BC\)</span>, <span class="math notranslate nohighlight">\(CA\)</span>, <span class="math notranslate nohighlight">\(AC\)</span>? Give the sizes.</p></li>
+<li><p>Compute</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 3 &amp; 0 &amp; -2 \end{bmatrix}\begin{bmatrix} 2 \\ 7 \\ 1 \end{bmatrix}.\end{split}\]</div>
+</li>
+<li><p>What is <span class="math notranslate nohighlight">\(AI\)</span> if</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 5 &amp; -1 \\ 2 &amp; 8 \end{bmatrix} \quad \text{and} \quad I = I_2?\end{split}\]</div>
+</li>
+<li><p>Does</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 3 &amp; 6 \\ 2 &amp; 4 \end{bmatrix}\end{split}\]</div>
+<p>have an inverse?</p>
+</li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="5">
+<li><p>Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{bmatrix} 1 &amp; -2 \\ 4 &amp; 3 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 5 &amp; 0 \\ -1 &amp; 2 \end{bmatrix}.\end{split}\]</div>
+<p>Find <span class="math notranslate nohighlight">\(AB\)</span> and <span class="math notranslate nohighlight">\(BA\)</span>. Are they equal?</p>
+</li>
+<li><p>Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}C = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ -1 &amp; 3 &amp; 1 \end{bmatrix} \quad \text{and} \quad D = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 4 \\ 5 &amp; -2 \end{bmatrix}.\end{split}\]</div>
+<p>Find <span class="math notranslate nohighlight">\(CD\)</span> and <span class="math notranslate nohighlight">\(DC\)</span>.</p>
+</li>
+<li><p>Show that</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 5 &amp; 7 \\ 2 &amp; 3 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 3 &amp; -7 \\ -2 &amp; 5 \end{bmatrix}\end{split}\]</div>
+<p>are inverses.</p>
+</li>
+<li><p>Find the inverse with row operations. Show each computation. (a) <span class="math notranslate nohighlight">\(\begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 7 \end{bmatrix}\)</span>, (b) <span class="math notranslate nohighlight">\(\begin{bmatrix} 3 &amp; 6 \\ 1 &amp; 4 \end{bmatrix}\)</span>.</p></li>
+<li><p>Find the inverse of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 2 \end{bmatrix}\end{split}\]</div>
+<p>with row operations.</p>
+</li>
+<li><p>Use your answer to Exercise 8(a) to solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + 3y &amp;= 5 \\ 2x + 7y &amp;= 12. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Use your answer to Exercise 9 to solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;= 3 \\ y + z &amp;= 5 \\ x + 2y + 2z &amp;= 11. \end{aligned}\end{split}\]</div>
+</li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="12">
+<li><p>A bakery sells boxes in two styles. The rows of <span class="math notranslate nohighlight">\(M\)</span> are the styles, and the columns are the numbers of muffins, cookies and brownies in a box:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M = \begin{bmatrix} 4 &amp; 6 &amp; 2 \\ 2 &amp; 12 &amp; 0 \end{bmatrix}.\end{split}\]</div>
+<p>The column</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}K = \begin{bmatrix} 370 \\ 150 \\ 240 \end{bmatrix}\end{split}\]</div>
+<p>has the calories in one of each. Find <span class="math notranslate nohighlight">\(MK\)</span> and explain each entry.</p>
+</li>
+<li><p>Two classes order supplies. The rows of <span class="math notranslate nohighlight">\(Q\)</span> are the classes and the columns are notebooks and pens:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}Q = \begin{bmatrix} 20 &amp; 50 \\ 40 &amp; 10 \end{bmatrix}.\end{split}\]</div>
+<p>The rows of <span class="math notranslate nohighlight">\(P\)</span> are notebooks and pens, and the columns are the prices at two shops, in dollars:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}P = \begin{bmatrix} 2.25 &amp; 2.75 \\ 0.90 &amp; 0.60 \end{bmatrix}.\end{split}\]</div>
+<p>Find <span class="math notranslate nohighlight">\(QP\)</span>. Where should each class shop?</p>
+</li>
+<li><p>An economy has two industries, farming and transport. To make $1 of farm products takes $0.10 of farm products and $0.20 of transport. To make $1 of transport takes $0.30 of farm products and $0.40 of transport. The final demand is $60 million of farm products and $120 million of transport. How much must each industry produce?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="15">
+<li><p><strong>Find the mistake.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix} = \begin{bmatrix} 5 &amp; 12 \\ 21 &amp; 32 \end{bmatrix}.\end{split}\]</div>
+</li>
+<li><p>If <span class="math notranslate nohighlight">\(AB\)</span> is defined and <span class="math notranslate nohighlight">\(BA\)</span> is defined, must <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> be square?</p></li>
+<li><p><strong>True or false?</strong> If <span class="math notranslate nohighlight">\(AX = B\)</span>, then <span class="math notranslate nohighlight">\(X = BA^{-1}\)</span>.</p></li>
+<li><p>A system <span class="math notranslate nohighlight">\(AX = B\)</span> has infinitely many solutions. Can <span class="math notranslate nohighlight">\(A\)</span> have an inverse?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="19">
+<li><p><strong>Check your work.</strong> Use <code class="docutils literal notranslate"><span class="pre">MMULT</span></code> and <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code> to check Exercises 5, 8 and 9.</p></li>
+<li><p><strong>A singular matrix.</strong> Enter</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 1 &amp; 5 \\ 5 &amp; 3 &amp; 8 \end{bmatrix}\end{split}\]</div>
+<p>and use <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code>. What happens? Find a relation between the rows that explains it.</p>
+</li>
+<li><p><strong>Same coefficients, new constants.</strong> Use one inverse to solve the system of Example 6.5.10 with the constants 7, 13, 8, then 10, 20, 12, then 0, 1, 0. What do you notice about the last answer and the inverse?</p></li>
+<li><p><strong>Powers of a matrix.</strong> Each year 10% of the people in a city move to its suburbs, and 5% of the people in the suburbs move to the city. Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}T = \begin{bmatrix} 0.90 &amp; 0.05 \\ 0.10 &amp; 0.95 \end{bmatrix}\end{split}\]</div>
+<p>and start with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = \begin{bmatrix} 500 \\ 400 \end{bmatrix}.\end{split}\]</div>
+<p>Compute <span class="math notranslate nohighlight">\(TX\)</span>, then multiply the result by <span class="math notranslate nohighlight">\(T\)</span> again, for 10 years. What happens to the two populations?</p>
+</li>
+<li><p><strong>Real data.</strong> On the <code class="docutils literal notranslate"><span class="pre">Recipes</span></code> sheet, add a third recipe with 60 grams of oats, 200 grams of milk and 40 grams of almonds. Extend the formula. Which of the three recipes has the most protein? Which has the most fat?</p></li>
+<li><p><strong>More demand.</strong> In Excel Example 4, raise the demand for energy from 90 to 100. By how much do the two outputs change? Compare the changes with the first column of <span class="math notranslate nohighlight">\((I - A)^{-1}\)</span>.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="25">
+<li><p>Multiply to show that the matrix in Property 6.5.6 is the inverse of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}.\end{split}\]</div>
+<p>Why is the condition <span class="math notranslate nohighlight">\(ad - bc \ne 0\)</span> needed?</p>
+</li>
+<li><p><strong>A secret code.</strong> Number the letters A = 1, B = 2, up to Z = 26. The message MATH becomes the columns of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 13 &amp; 20 \\ 1 &amp; 8 \end{bmatrix}.\end{split}\]</div>
+<p>Multiply by</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}E = \begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 2 \end{bmatrix}\end{split}\]</div>
+<p>to hide it. What does your friend receive? What must the friend do to read it? Do it.</p>
+</li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(AB\)</span> is <span class="math notranslate nohighlight">\(2 \times 3\)</span>. <span class="math notranslate nohighlight">\(BA\)</span> does not exist (3 and 2). <span class="math notranslate nohighlight">\(BC\)</span> is <span class="math notranslate nohighlight">\(4 \times 2\)</span>. <span class="math notranslate nohighlight">\(CA\)</span> is <span class="math notranslate nohighlight">\(3 \times 4\)</span>. <span class="math notranslate nohighlight">\(AC\)</span> does not exist (4 and 3).</p></li>
+<li><p><span class="math notranslate nohighlight">\(3(2) + 0(7) + (-2)(1) = 4\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> itself.</p></li>
+<li><p>No. <span class="math notranslate nohighlight">\(ad - bc = 3(4) - 6(2) = 0\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}AB = \begin{bmatrix} 7 &amp; -4 \\ 17 &amp; 6 \end{bmatrix} \quad \text{and} \quad BA = \begin{bmatrix} 5 &amp; -10 \\ 7 &amp; 8 \end{bmatrix}.\end{split}\]</div>
+<p>They are not equal.</p>
+<p><strong>6.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}CD = \begin{bmatrix} 12 &amp; -3 \\ 3 &amp; 9 \end{bmatrix}\end{split}\]</div>
+<p>is <span class="math notranslate nohighlight">\(2 \times 2\)</span>, and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}DC = \begin{bmatrix} 1 &amp; 3 &amp; 5 \\ -4 &amp; 12 &amp; 4 \\ 7 &amp; -6 &amp; 8 \end{bmatrix}\end{split}\]</div>
+<p>is <span class="math notranslate nohighlight">\(3 \times 3\)</span>.</p>
+<p><strong>7.</strong> Both products equal <span class="math notranslate nohighlight">\(I_2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 5(3) + 7(-2) &amp;= 1 \\ 5(-7) + 7(5) &amp;= 0 \\ 2(3) + 3(-2) &amp;= 0 \\ 2(-7) + 3(5) &amp;= 1. \end{aligned}\end{split}\]</div>
+<p>The other order also gives <span class="math notranslate nohighlight">\(I_2\)</span>.</p>
+<p><strong>8.</strong> (a) The inverse is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 7 &amp; -3 \\ -2 &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} -2R_1: &amp; -2 &amp; -6 &amp; -2 &amp; 0 \\ +\,R_2: &amp; 2 &amp; 7 &amp; 0 &amp; 1 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; -2 &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} 1 &amp; \enclose{box}{3} &amp; 1 &amp; 0 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{-2} &amp; \mathbf{1} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-3R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-3R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} -3R_2: &amp; 0 &amp; -3 &amp; 6 &amp; -3 \\ +\,R_1: &amp; 1 &amp; 3 &amp; 1 &amp; 0 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 7 &amp; -3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{7} &amp; \mathbf{-3} \\ 0 &amp; 1 &amp; -2 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p>(b) The inverse is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} \frac{2}{3} &amp; -1 \\[3pt] -\frac{1}{6} &amp; \frac{1}{2} \end{bmatrix}.\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{3}R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{3}R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} R_1: &amp; 3 &amp; 6 &amp; 1 &amp; 0 \\[3pt] \frac{1}{3}R_1: &amp; 1 &amp; 2 &amp; \frac{1}{3} &amp; 0 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} \enclose{circle}{\mathbf{1}} &amp; \mathbf{2} &amp; \mathbf{\frac{1}{3}} &amp; \mathbf{0} \\[6pt] \enclose{box}{1} &amp; 4 &amp; 0 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} -R_1: &amp; -1 &amp; -2 &amp; -\frac{1}{3} &amp; 0 \\[3pt] +\,R_2: &amp; 1 &amp; 4 &amp; 0 &amp; 1 \\[3pt] \hline \text{new } R_2: &amp; 0 &amp; 2 &amp; -\frac{1}{3} &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} 1 &amp; \enclose{box}{2} &amp; \frac{1}{3} &amp; 0 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{2}} &amp; \mathbf{-\frac{1}{3}} &amp; \mathbf{1} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} R_2: &amp; 0 &amp; 2 &amp; -\frac{1}{3} &amp; 1 \\[3pt] \frac{1}{2}R_2: &amp; 0 &amp; 1 &amp; -\frac{1}{6} &amp; \frac{1}{2} \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} 1 &amp; \enclose{box}{2} &amp; \frac{1}{3} &amp; 0 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{-\frac{1}{6}} &amp; \mathbf{\frac{1}{2}} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(-2R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-2R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|rr} -2R_2: &amp; 0 &amp; -2 &amp; \frac{1}{3} &amp; -1 \\[3pt] +\,R_1: &amp; 1 &amp; 2 &amp; \frac{1}{3} &amp; 0 \\[3pt] \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; \frac{2}{3} &amp; -1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|rr} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{\frac{2}{3}} &amp; \mathbf{-1} \\[3pt] 0 &amp; 1 &amp; -\frac{1}{6} &amp; \frac{1}{2} \end{array}\right]\end{split}\]</div>
+<p><strong>9.</strong> The inverse is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 0 &amp; -2 &amp; 1 \\ 1 &amp; 2 &amp; -1 \\ -1 &amp; -1 &amp; 1 \end{bmatrix}.\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} -R_1: &amp; -1 &amp; -1 &amp; 0 &amp; -1 &amp; 0 &amp; 0 \\ +\,R_3: &amp; 1 &amp; 2 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \\ \hline \text{new } R_3: &amp; 0 &amp; 1 &amp; 2 &amp; -1 &amp; 0 &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} 1 &amp; \enclose{box}{1} &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{1}} &amp; \mathbf{2} &amp; \mathbf{-1} &amp; \mathbf{0} &amp; \mathbf{1} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} -R_2: &amp; 0 &amp; -1 &amp; -1 &amp; 0 &amp; -1 &amp; 0 \\ +\,R_1: &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; -1 &amp; 1 &amp; -1 &amp; 0 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{-1} &amp; \mathbf{1} &amp; \mathbf{-1} &amp; \mathbf{0} \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\[6pt] 0 &amp; \enclose{box}{1} &amp; 2 &amp; -1 &amp; 0 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} -R_2: &amp; 0 &amp; -1 &amp; -1 &amp; 0 &amp; -1 &amp; 0 \\ +\,R_3: &amp; 0 &amp; 1 &amp; 2 &amp; -1 &amp; 0 &amp; 1 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} 1 &amp; 0 &amp; \enclose{box}{-1} &amp; 1 &amp; -1 &amp; 0 \\[6pt] 0 &amp; 1 &amp; \enclose{box}{1} &amp; 0 &amp; 1 &amp; 0 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{-1} &amp; \mathbf{-1} &amp; \mathbf{1} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(R_3 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((R_3 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} R_3: &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 &amp; 1 \\ +\,R_1: &amp; 1 &amp; 0 &amp; -1 &amp; 1 &amp; -1 &amp; 0 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; -2 &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{-2} &amp; \mathbf{1} \\[6pt] 0 &amp; 1 &amp; \enclose{box}{1} &amp; 0 &amp; 1 &amp; 0 \\[6pt] 0 &amp; 0 &amp; \enclose{circle}{1} &amp; -1 &amp; -1 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(-R_3 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-R_3 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|rrr} -R_3: &amp; 0 &amp; 0 &amp; -1 &amp; 1 &amp; 1 &amp; -1 \\ +\,R_2: &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 2 &amp; -1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|rrr} 1 &amp; 0 &amp; 0 &amp; 0 &amp; -2 &amp; 1 \\ \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{2} &amp; \mathbf{-1} \\ 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><strong>10.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = \begin{bmatrix} 7 &amp; -3 \\ -2 &amp; 1 \end{bmatrix}\begin{bmatrix} 5 \\ 12 \end{bmatrix} = \begin{bmatrix} -1 \\ 2 \end{bmatrix},\end{split}\]</div>
+<p>so <span class="math notranslate nohighlight">\(x = -1\)</span> and <span class="math notranslate nohighlight">\(y = 2\)</span>.</p>
+<p><strong>11.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = \begin{bmatrix} 0 &amp; -2 &amp; 1 \\ 1 &amp; 2 &amp; -1 \\ -1 &amp; -1 &amp; 1 \end{bmatrix}\begin{bmatrix} 3 \\ 5 \\ 11 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix},\end{split}\]</div>
+<p>so <span class="math notranslate nohighlight">\(x = 1\)</span>, <span class="math notranslate nohighlight">\(y = 2\)</span> and <span class="math notranslate nohighlight">\(z = 3\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>12.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}MK = \begin{bmatrix} 2860 \\ 2540 \end{bmatrix}.\end{split}\]</div>
+<p>A box of the first style has 2,860 calories, and a box of the second style has 2,540.</p>
+<p><strong>13.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}QP = \begin{bmatrix} 90.00 &amp; 85.00 \\ 99.00 &amp; 116.00 \end{bmatrix}.\end{split}\]</div>
+<p>The rows are the classes and the columns are the shops. Class 1 pays $90.00 or $85.00, so it should choose Shop 2. Class 2 pays $99.00 or $116.00, so it should choose Shop 1.</p>
+<p><strong>14.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} A &amp;= \begin{bmatrix} 0.1 &amp; 0.3 \\ 0.2 &amp; 0.4 \end{bmatrix} \\[4pt] I - A &amp;= \begin{bmatrix} 0.9 &amp; -0.3 \\ -0.2 &amp; 0.6 \end{bmatrix} \\[4pt] ad - bc &amp;= 0.9(0.6) - 0.06 = 0.48. \end{aligned}\end{split}\]</div>
+<p>Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X = \frac{1}{0.48}\begin{bmatrix} 0.6 &amp; 0.3 \\ 0.2 &amp; 0.9 \end{bmatrix}\begin{bmatrix} 60 \\ 120 \end{bmatrix} = \begin{bmatrix} 150 \\ 250 \end{bmatrix}.\end{split}\]</div>
+<p>Farming must produce $150 million and transport $250 million. <em>Check:</em> <span class="math notranslate nohighlight">\(150 - 0.1(150) - 0.3(250) = 60\)</span> and <span class="math notranslate nohighlight">\(250 - 0.2(150) - 0.4(250) = 120\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>15.</strong> The student multiplied matching entries. Row times column gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}.\end{split}\]</div>
+<p><strong>16.</strong> No. If <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(2 \times 3\)</span> and <span class="math notranslate nohighlight">\(B\)</span> is <span class="math notranslate nohighlight">\(3 \times 2\)</span>, both products exist. They have different sizes.</p>
+<p><strong>17.</strong> False. You must multiply on the left on both sides, so <span class="math notranslate nohighlight">\(X = A^{-1}B\)</span>. The product <span class="math notranslate nohighlight">\(BA^{-1}\)</span> is usually different, and if <span class="math notranslate nohighlight">\(B\)</span> is a column with more than one entry it is not even defined.</p>
+<p><strong>18.</strong> No. If <span class="math notranslate nohighlight">\(A\)</span> had an inverse, there would be exactly one solution, <span class="math notranslate nohighlight">\(X = A^{-1}B\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>19.</strong> The blocks match the solutions above.</p>
+<p><strong>20.</strong> Excel shows <code class="docutils literal notranslate"><span class="pre">#NUM!</span></code> or very large numbers. The third row is the sum of the first two rows, so the matrix is singular.</p>
+<p><strong>21.</strong> The solutions are <span class="math notranslate nohighlight">\((3, 1, 2)\)</span>, <span class="math notranslate nohighlight">\((6, 2, 2)\)</span> and <span class="math notranslate nohighlight">\((2, 0, -1)\)</span>. The last one is the second <em>column</em> of the inverse.</p>
+<p><strong>22.</strong> After 1 year there are 470 thousand in the city and 430 thousand in the suburbs. After 10 years there are about 339 and 561 thousand. The total stays at 900 thousand. The populations move toward 300 and 600 thousand and change less each year.</p>
+<p><strong>23.</strong> The third recipe has about 22.7 grams of protein and 30.4 grams of fat. Recipe 1 has 24.5 and 28.0, and Recipe 2 has 18.2 and 18.0. Recipe 1 has the most protein, and Recipe 3 has the most fat.</p>
+<p><strong>24.</strong> The outputs become about 173.33 and 386.67, up by about 13.33 and 6.67. The first column of <span class="math notranslate nohighlight">\((I - A)^{-1}\)</span> is about 1.333 and 0.667. Each extra $1 of energy demand needs $1.33 more energy and $0.67 more goods, so $10 million needs ten times as much.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>25.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}\begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix} = \begin{bmatrix} ad - bc &amp; -ab + ab \\ cd - cd &amp; -bc + ad \end{bmatrix} = (ad - bc)I.\end{split}\]</div>
+<p>Multiply by <span class="math notranslate nohighlight">\(\frac{1}{ad - bc}\)</span> to get <span class="math notranslate nohighlight">\(I\)</span>. The other order works the same way. If <span class="math notranslate nohighlight">\(ad - bc = 0\)</span>, you cannot divide by it. The product above is then the zero matrix, and no inverse can exist.</p>
+<p><strong>26.</strong> The friend receives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}E\begin{bmatrix} 13 &amp; 20 \\ 1 &amp; 8 \end{bmatrix} = \begin{bmatrix} 29 &amp; 64 \\ 15 &amp; 36 \end{bmatrix}.\end{split}\]</div>
+<p>To read it, multiply on the left by</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}E^{-1} = \begin{bmatrix} 2 &amp; -3 \\ -1 &amp; 2 \end{bmatrix}.\end{split}\]</div>
+<p>The result is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} 13 &amp; 20 \\ 1 &amp; 8 \end{bmatrix},\end{split}\]</div>
+<p>which spells MATH.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.5.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The product <span class="math notranslate nohighlight">\(AB\)</span> exists when the number of <strong>columns of <span class="math notranslate nohighlight">\(A\)</span></strong> equals the number of <strong>rows of <span class="math notranslate nohighlight">\(B\)</span></strong>. Each entry is a row of <span class="math notranslate nohighlight">\(A\)</span> times a column of <span class="math notranslate nohighlight">\(B\)</span>. The order matters. The <strong>identity matrix</strong> <span class="math notranslate nohighlight">\(I\)</span> leaves a matrix unchanged. The <strong>inverse</strong> <span class="math notranslate nohighlight">\(A^{-1}\)</span> satisfies <span class="math notranslate nohighlight">\(AA^{-1} = A^{-1}A = I\)</span>, and you find it by turning <span class="math notranslate nohighlight">\([A \;|\; I]\)</span> into <span class="math notranslate nohighlight">\([I \;|\; A^{-1}]\)</span>. A <strong>singular</strong> matrix has no inverse. If <span class="math notranslate nohighlight">\(A\)</span> has an inverse, the system <span class="math notranslate nohighlight">\(AX = B\)</span> has the single solution <span class="math notranslate nohighlight">\(X = A^{-1}B\)</span>, which Excel computes with <code class="docutils literal notranslate"><span class="pre">MMULT</span></code> and <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code>.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>Why is <span class="math notranslate nohighlight">\(AB\)</span> sometimes defined when <span class="math notranslate nohighlight">\(BA\)</span> is not?</em> Use the words <strong>row</strong>, <strong>column</strong> and <strong>size</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> Systems of equations have exact answers. In Chapter 7 the conditions are inequalities, such as “at most 40 hours”, and there are many possible answers. You will look for the best one.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 6.5 (Matrix Products and Inverses).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04-basic-matrix-operations.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6.4 Basic Matrix Operations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch07/00-overview-module-5.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 7 · Linear Programming</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#row-times-column">6.5.1 Row times column</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-product-of-two-matrices">6.5.2 The product of two matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-identity-matrix">6.5.3 The identity matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-inverse-of-a-matrix">6.5.4 The inverse of a matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-a-system-with-an-inverse">6.5.5 Solving a system with an inverse</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-input-output-model">6.5.6 An input-output model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.5.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.5.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-two-breakfasts">6.5.9 Explore real data: two breakfasts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.5.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.5.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

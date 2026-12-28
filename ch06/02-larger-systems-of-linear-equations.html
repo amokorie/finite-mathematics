@@ -1,0 +1,1491 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.2 Larger Systems of Linear Equations &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/02-larger-systems-of-linear-equations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.3 Applications of Systems of Linear Equations" href="03-applications-of-systems.html" />
+    <link rel="prev" title="6.1 Systems of Two Linear Equations in Two Variables" href="01-systems-of-two-linear-equations.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.2 Larger Systems of Linear Equations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-augmented-matrix">6.2.1 The augmented matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#row-operations">6.2.2 Row operations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#row-echelon-form-and-back-substitution">6.2.3 Row echelon form and back substitution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gauss-jordan-method">6.2.4 The Gauss-Jordan method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#no-solution-or-infinitely-many">6.2.5 No solution, or infinitely many</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-equations-than-unknowns">6.2.6 More equations than unknowns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.2.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.2.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-does-one-line-fit-three-counts">6.2.9 Explore real data: does one line fit three counts?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.2.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.2.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="larger-systems-of-linear-equations">
+<h1>6.2 Larger Systems of Linear Equations<a class="headerlink" href="#larger-systems-of-linear-equations" title="Link to this heading">#</a></h1>
+<p>With two unknowns you can keep track of everything in your head. With three unknowns, elimination takes more steps, and it is easy to lose a sign or a term. The cure is to write only the numbers, in a table, and to follow the same steps every time. The table is a <strong>matrix</strong>, and the method in this section is close to what computers use to solve systems with thousands of unknowns.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="Rows of tall computer cabinets with the NASA logo in a white room" src="../_images/super.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">NASA’s Pleiades supercomputer. Computers solve very large systems by working on rows of numbers. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Pleiades_supercomputer_racks_4.jpg">Oleg Alexandrov</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.2.1 The augmented matrix</p></li>
+<li><p>6.2.2 Row operations</p></li>
+<li><p>6.2.3 Row echelon form and back substitution</p></li>
+<li><p>6.2.4 The Gauss-Jordan method</p></li>
+<li><p>6.2.5 No solution, or infinitely many</p></li>
+<li><p>6.2.6 More equations than unknowns</p></li>
+<li><p>6.2.7 Use Excel</p></li>
+<li><p>6.2.8 Use the TI-84 calculator</p></li>
+<li><p>6.2.9 Explore real data: does one line fit three counts?</p></li>
+<li><p>6.2.10 Exercises</p></li>
+<li><p>6.2.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that each row of an augmented matrix is an equation;</p></li>
+<li><p>why row operations do not change the solutions;</p></li>
+<li><p>how the final matrix shows whether there is one solution, none, or infinitely many.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write a system as an augmented matrix;</p></li>
+<li><p>carry out row operations and show the computation;</p></li>
+<li><p>solve a system by back substitution and by the Gauss-Jordan method;</p></li>
+<li><p>write all the solutions of a dependent system;</p></li>
+<li><p>do row operations in Excel.</p></li>
+</ul>
+</div>
+<section id="the-augmented-matrix">
+<h2>6.2.1 The augmented matrix<a class="headerlink" href="#the-augmented-matrix" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-2-1-matrix-and-augmented-matrix admonition">
+<p class="admonition-title">Definition 6.2.1 (Matrix and augmented matrix)</p>
+<p>A <strong>matrix</strong> is a rectangular table of numbers. The <strong>augmented matrix</strong> of a system has one row for each equation. The entries to the left of the bar are the coefficients, in the same order in every row. The entries to the right of the bar are the constants.</p>
+</div>
+<p><strong>Example 6.2.1.</strong> Write the augmented matrix of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + 2y + z &amp;= 8 \\ 2x + 5y + 3z &amp;= 21 \\ -x + y + 4z &amp;= 13. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> The columns stand for <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span>, <span class="math notranslate nohighlight">\(z\)</span> and the constants:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 2 &amp; 1 &amp; 8 \\[6pt] \enclose{box}{2} &amp; 5 &amp; 3 &amp; 21 \\[6pt] \enclose{box}{-1} &amp; 1 &amp; 4 &amp; 13 \end{array}\right].\end{split}\]</div>
+<p>If a variable is missing from an equation, its coefficient is 0. Write the 0.</p>
+<p><strong>Quick Check 1.</strong> Write the augmented matrix of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x - z &amp;= 5 \\ x + 3y &amp;= 4 \\ y + z &amp;= 1. \end{aligned}\end{split}\]</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} 2 &amp; 0 &amp; -1 &amp; 5 \\ 1 &amp; 3 &amp; 0 &amp; 4 \\ 0 &amp; 1 &amp; 1 &amp; 1 \end{array}\right]\end{split}\]</div>
+</div>
+</section>
+<section id="row-operations">
+<h2>6.2.2 Row operations<a class="headerlink" href="#row-operations" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-2-2-row-operations admonition">
+<p class="admonition-title">Definition 6.2.2 (Row operations)</p>
+<p>Each of these changes a matrix into another one with the <em>same solutions</em>:</p>
+<ol class="arabic simple">
+<li><p><strong>Interchange</strong> two rows.</p></li>
+<li><p><strong>Multiply</strong> a row by a number that is not 0.</p></li>
+<li><p><strong>Add</strong> a multiple of one row to another row, and put the result in place of the <em>other</em> row.</p></li>
+</ol>
+</div>
+<p>These are the steps of elimination from Section 6.1: writing the equations in another order, multiplying an equation by a number, and adding equations.</p>
+<p><strong>How to write an operation.</strong> You can use words or an arrow. The arrow <span class="math notranslate nohighlight">\(\to\)</span> means “replaces”: the row on the left of the arrow takes the place of the row on the right. These notes give both, with the arrow form in parentheses.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>In words</p></th>
+<th class="head"><p>With an arrow</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>interchange <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(R_1 \leftrightarrow R_2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\frac12R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac12R_1 \to R_1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-2R_1 + R_2 \to R_2\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>How to show your work.</strong> Name the operation, then write the computation row by row. These notes always use the same layout. Here are the two kinds of computation.</p>
+<p><em>Multiply a row.</em> Suppose <span class="math notranslate nohighlight">\(\frac12R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac12R_1 \to R_1\right)\)</span>, and <span class="math notranslate nohighlight">\(R_1\)</span> is <span class="math notranslate nohighlight">\([2 \;\; 4 \;\; 6 \;|\; 18]\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_1: &amp; 2 &amp; 4 &amp; 6 &amp; 18 \\ \frac{1}{2}R_1: &amp; 1 &amp; 2 &amp; 3 &amp; 9 \end{array}\end{split}\]</div>
+<p><em>Add a multiple of one row to another.</em> Suppose <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>, where <span class="math notranslate nohighlight">\(R_1\)</span> is <span class="math notranslate nohighlight">\([1 \;\; 2 \;\; 1 \;|\; 8]\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> is <span class="math notranslate nohighlight">\([2 \;\; 5 \;\; 3 \;|\; 21]\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_1: &amp; -2 &amp; -4 &amp; -2 &amp; -16 \\ +\,R_2: &amp; 2 &amp; 5 &amp; 3 &amp; 21 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 1 &amp; 5 \end{array}\end{split}\]</div>
+<p>The row that is <em>multiplied</em> stays as it was in the matrix. Only the row that is <em>replaced</em> changes. In the examples, the row that just changed is in <strong>bold</strong>.</p>
+<p><strong>Circle and box.</strong> Before you compute, mark the column you are working on.</p>
+<ul class="simple">
+<li><p><strong>Circle</strong> the number that must be 1. If it is already 1, it is ready to use.</p></li>
+<li><p><strong>Box</strong> every number that must become 0.</p></li>
+</ul>
+<p>For example,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{2} &amp; 4 &amp; 6 &amp; 18 \\[6pt] \enclose{box}{1} &amp; 3 &amp; 2 &amp; 5 \\[6pt] \enclose{box}{3} &amp; 1 &amp; -1 &amp; 2 \end{array}\right]\end{split}\]</div>
+<p>says: make the 2 a 1, then use its row to turn the 1 and the 3 into 0. These notes mark each matrix for the <em>next</em> steps, so the marks move to a new column when a column is done.</p>
+</section>
+<section id="row-echelon-form-and-back-substitution">
+<h2>6.2.3 Row echelon form and back substitution<a class="headerlink" href="#row-echelon-form-and-back-substitution" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-2-3-row-echelon-form admonition">
+<p class="admonition-title">Definition 6.2.3 (Row echelon form)</p>
+<p>A matrix is in <strong>row echelon form</strong> if</p>
+<ul class="simple">
+<li><p>the first nonzero entry in each row is 1 (a <strong>leading 1</strong>);</p></li>
+<li><p>each leading 1 is to the right of the leading 1 in the row above it;</p></li>
+<li><p>any rows of zeros are at the bottom.</p></li>
+</ul>
+</div>
+<p>Work from left to right. In each column, make the leading 1, then make the entries <em>below</em> it 0. When you reach row echelon form, solve from the last row upward. This is <strong>back substitution</strong>.</p>
+<p><strong>Example 6.2.2.</strong> Solve the system in Example 6.2.1.</p>
+<p><em>Solution.</em> The first row already begins with 1. Clear the entries below it.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_1: &amp; -2 &amp; -4 &amp; -2 &amp; -16 \\ +\,R_2: &amp; 2 &amp; 5 &amp; 3 &amp; 21 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 1 &amp; 5 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 2 &amp; 1 &amp; 8 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{1} &amp; \mathbf{5} \\[6pt] \enclose{box}{-1} &amp; 1 &amp; 4 &amp; 13 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_1: &amp; 1 &amp; 2 &amp; 1 &amp; 8 \\ +\,R_3: &amp; -1 &amp; 1 &amp; 4 &amp; 13 \\ \hline \text{new } R_3: &amp; 0 &amp; 3 &amp; 5 &amp; 21 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 2 &amp; 1 &amp; 8 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 1 &amp; 5 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{3}} &amp; \mathbf{5} &amp; \mathbf{21} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-3R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-3R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -3R_2: &amp; 0 &amp; -3 &amp; -3 &amp; -15 \\ +\,R_3: &amp; 0 &amp; 3 &amp; 5 &amp; 21 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 2 &amp; 6 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 2 &amp; 1 &amp; 8 \\[6pt] 0 &amp; 1 &amp; 1 &amp; 5 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{2}} &amp; \mathbf{6} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 2 &amp; 6 \\ \frac{1}{2}R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 2 &amp; 1 &amp; 8 \\ 0 &amp; 1 &amp; 1 &amp; 5 \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{3} \end{array}\right]\end{split}\]</div>
+<p>This is row echelon form. Read each row as an equation, from the bottom up.</p>
+<ul class="simple">
+<li><p>Row 3 says <span class="math notranslate nohighlight">\(z = 3\)</span>.</p></li>
+<li><p>Row 2 says <span class="math notranslate nohighlight">\(y + z = 5\)</span>, so <span class="math notranslate nohighlight">\(y = 2\)</span>.</p></li>
+<li><p>Row 1 says <span class="math notranslate nohighlight">\(x + 2y + z = 8\)</span>, so <span class="math notranslate nohighlight">\(x = 8 - 4 - 3 = 1\)</span>.</p></li>
+</ul>
+<p>The solution is <span class="math notranslate nohighlight">\((1, 2, 3)\)</span>.</p>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(1 + 4 + 3 = 8\)</span>, <span class="math notranslate nohighlight">\(2 + 10 + 9 = 21\)</span> and <span class="math notranslate nohighlight">\(-1 + 2 + 12 = 13\)</span>.</p>
+</section>
+<section id="the-gauss-jordan-method">
+<h2>6.2.4 The Gauss-Jordan method<a class="headerlink" href="#the-gauss-jordan-method" title="Link to this heading">#</a></h2>
+<p>The <strong>Gauss-Jordan method</strong> goes further. It also makes the entries <em>above</em> each leading 1 equal to 0. The matrix is then in <strong>reduced row echelon form</strong>, and you can read the solution without back substitution.</p>
+<div class="admonition-method-6-2-4-gauss-jordan admonition">
+<p class="admonition-title">Method 6.2.4 (Gauss-Jordan)</p>
+<ol class="arabic simple">
+<li><p>Write the augmented matrix.</p></li>
+<li><p>Make the first entry of row 1 a leading 1. Interchange rows if that entry is 0, or if it is easier.</p></li>
+<li><p>Use that row to make every <em>other</em> entry in its column 0.</p></li>
+<li><p>Go to the next row and the next column. Make a leading 1, then clear the rest of the column, above and below.</p></li>
+<li><p>Stop when every column to the left of the bar is done, or when no more leading 1s are possible. Read the solution.</p></li>
+</ol>
+</div>
+<p><strong>Example 6.2.3.</strong> Solve by the Gauss-Jordan method:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x + 4y + 6z &amp;= 18 \\ x + 3y + 2z &amp;= 5 \\ 3x + y - z &amp;= 2. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> Start with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{2} &amp; 4 &amp; 6 &amp; 18 \\[6pt] \enclose{box}{1} &amp; 3 &amp; 2 &amp; 5 \\[6pt] \enclose{box}{3} &amp; 1 &amp; -1 &amp; 2 \end{array}\right].\end{split}\]</div>
+<p><strong>Column 1.</strong> Make the leading 1, then clear the rest of the column.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_1: &amp; 2 &amp; 4 &amp; 6 &amp; 18 \\ \frac{1}{2}R_1: &amp; 1 &amp; 2 &amp; 3 &amp; 9 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{\mathbf{1}} &amp; \mathbf{2} &amp; \mathbf{3} &amp; \mathbf{9} \\[6pt] \enclose{box}{1} &amp; 3 &amp; 2 &amp; 5 \\[6pt] \enclose{box}{3} &amp; 1 &amp; -1 &amp; 2 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_1: &amp; -1 &amp; -2 &amp; -3 &amp; -9 \\ +\,R_2: &amp; 1 &amp; 3 &amp; 2 &amp; 5 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; -1 &amp; -4 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 2 &amp; 3 &amp; 9 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{-1} &amp; \mathbf{-4} \\[6pt] \enclose{box}{3} &amp; 1 &amp; -1 &amp; 2 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-3R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-3R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -3R_1: &amp; -3 &amp; -6 &amp; -9 &amp; -27 \\ +\,R_3: &amp; 3 &amp; 1 &amp; -1 &amp; 2 \\ \hline \text{new } R_3: &amp; 0 &amp; -5 &amp; -10 &amp; -25 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{2} &amp; 3 &amp; 9 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; -1 &amp; -4 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{-5}} &amp; \mathbf{-10} &amp; \mathbf{-25} \end{array}\right]\end{split}\]</div>
+<p><strong>Column 2.</strong> The leading 1 is already there. Clear above and below it.</p>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(-2R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-2R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_2: &amp; 0 &amp; -2 &amp; 2 &amp; 8 \\ +\,R_1: &amp; 1 &amp; 2 &amp; 3 &amp; 9 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 5 &amp; 17 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{5} &amp; \mathbf{17} \\[6pt] 0 &amp; \enclose{circle}{1} &amp; -1 &amp; -4 \\[6pt] 0 &amp; \enclose{box}{-5} &amp; -10 &amp; -25 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(5R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((5R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} 5R_2: &amp; 0 &amp; 5 &amp; -5 &amp; -20 \\ +\,R_3: &amp; 0 &amp; -5 &amp; -10 &amp; -25 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; -15 &amp; -45 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 0 &amp; \enclose{box}{5} &amp; 17 \\[6pt] 0 &amp; 1 &amp; \enclose{box}{-1} &amp; -4 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{-15}} &amp; \mathbf{-45} \end{array}\right]\end{split}\]</div>
+<p><strong>Column 3.</strong> Make the leading 1, then clear above it.</p>
+<p><em>Operation 6:</em> <span class="math notranslate nohighlight">\(-\frac{1}{15}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{15}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; -15 &amp; -45 \\ -\frac{1}{15}R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 0 &amp; \enclose{box}{5} &amp; 17 \\[6pt] 0 &amp; 1 &amp; \enclose{box}{-1} &amp; -4 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{3} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 7:</em> <span class="math notranslate nohighlight">\(-5R_3 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-5R_3 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -5R_3: &amp; 0 &amp; 0 &amp; -5 &amp; -15 \\ +\,R_1: &amp; 1 &amp; 0 &amp; 5 &amp; 17 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 0 &amp; 2 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{2} \\[6pt] 0 &amp; 1 &amp; \enclose{box}{-1} &amp; -4 \\[6pt] 0 &amp; 0 &amp; \enclose{circle}{1} &amp; 3 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 8:</em> <span class="math notranslate nohighlight">\(R_3 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((R_3 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 3 \\ +\,R_2: &amp; 0 &amp; 1 &amp; -1 &amp; -4 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 0 &amp; -1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 0 &amp; 0 &amp; 2 \\ \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{-1} \\ 0 &amp; 0 &amp; 1 &amp; 3 \end{array}\right]\end{split}\]</div>
+<p>The rows now say <span class="math notranslate nohighlight">\(x = 2\)</span>, <span class="math notranslate nohighlight">\(y = -1\)</span> and <span class="math notranslate nohighlight">\(z = 3\)</span>. The solution is <span class="math notranslate nohighlight">\((2, -1, 3)\)</span>.</p>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(4 - 4 + 18 = 18\)</span>, <span class="math notranslate nohighlight">\(2 - 3 + 6 = 5\)</span> and <span class="math notranslate nohighlight">\(6 - 1 - 3 = 2\)</span>.</p>
+<p><strong>Quick Check 2.</strong> A Gauss-Jordan solution ends with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} 1 &amp; 0 &amp; 0 &amp; 4 \\ 0 &amp; 1 &amp; 0 &amp; -2 \\ 0 &amp; 0 &amp; 1 &amp; 7 \end{array}\right].\end{split}\]</div>
+<p>What is the solution?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p><span class="math notranslate nohighlight">\(x = 4\)</span>, <span class="math notranslate nohighlight">\(y = -2\)</span> and <span class="math notranslate nohighlight">\(z = 7\)</span>.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Forgetting the last column.</strong> A row operation changes the <em>whole</em> row, including the constant.</p>
+<p><strong>Changing the wrong row.</strong> In <span class="math notranslate nohighlight">\(-2R_1 + R_2 \to R_2\)</span>, the arrow points to the row that changes. Row 1 stays the same.</p>
+<p><strong>Doing two things at once.</strong> Clear one entry at a time until you are confident. Most errors come from skipped steps.</p>
+<p><strong>Undoing your own work.</strong> Finish one column before you start the next, and use the row with the leading 1 to clear its column.</p>
+</div>
+</section>
+<section id="no-solution-or-infinitely-many">
+<h2>6.2.5 No solution, or infinitely many<a class="headerlink" href="#no-solution-or-infinitely-many" title="Link to this heading">#</a></h2>
+<div class="admonition-property-6-2-5-reading-the-final-matrix admonition">
+<p class="admonition-title">Property 6.2.5 (Reading the final matrix)</p>
+<ul class="simple">
+<li><p>A row <span class="math notranslate nohighlight">\([0 \;\; 0 \;\; 0 \;|\; c]\)</span> with <span class="math notranslate nohighlight">\(c \ne 0\)</span> says <span class="math notranslate nohighlight">\(0 = c\)</span>. The system is <strong>inconsistent</strong>. It has no solution.</p></li>
+<li><p>If there is no such row and every variable has a leading 1, the system is <strong>independent</strong>. It has exactly one solution.</p></li>
+<li><p>If there is no such row and some variable has <em>no</em> leading 1, the system is <strong>dependent</strong>. It has infinitely many solutions.</p></li>
+</ul>
+<p>A row of zeros says <span class="math notranslate nohighlight">\(0 = 0\)</span>. It adds no information.</p>
+</div>
+<p><strong>Example 6.2.4 (Infinitely many solutions).</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x - y + 2z &amp;= 3 \\ 2x - y + 5z &amp;= 8 \\ 3x - 2y + 7z &amp;= 11. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; -1 &amp; 2 &amp; 3 \\[6pt] \enclose{box}{2} &amp; -1 &amp; 5 &amp; 8 \\[6pt] \enclose{box}{3} &amp; -2 &amp; 7 &amp; 11 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_1: &amp; -2 &amp; 2 &amp; -4 &amp; -6 \\ +\,R_2: &amp; 2 &amp; -1 &amp; 5 &amp; 8 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 1 &amp; 2 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; -1 &amp; 2 &amp; 3 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{1} &amp; \mathbf{2} \\[6pt] \enclose{box}{3} &amp; -2 &amp; 7 &amp; 11 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-3R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-3R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -3R_1: &amp; -3 &amp; 3 &amp; -6 &amp; -9 \\ +\,R_3: &amp; 3 &amp; -2 &amp; 7 &amp; 11 \\ \hline \text{new } R_3: &amp; 0 &amp; 1 &amp; 1 &amp; 2 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{-1} &amp; 2 &amp; 3 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 1 &amp; 2 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{1}} &amp; \mathbf{1} &amp; \mathbf{2} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_2: &amp; 0 &amp; -1 &amp; -1 &amp; -2 \\ +\,R_3: &amp; 0 &amp; 1 &amp; 1 &amp; 2 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{-1} &amp; 2 &amp; 3 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 1 &amp; 2 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_2: &amp; 0 &amp; 1 &amp; 1 &amp; 2 \\ +\,R_1: &amp; 1 &amp; -1 &amp; 2 &amp; 3 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 3 &amp; 5 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{3} &amp; \mathbf{5} \\ 0 &amp; 1 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p>There is no leading 1 in the <span class="math notranslate nohighlight">\(z\)</span> column, so <span class="math notranslate nohighlight">\(z\)</span> can be any number. Such a variable is called a <strong>parameter</strong>. Solve the other rows in terms of <span class="math notranslate nohighlight">\(z\)</span>:</p>
+<ul class="simple">
+<li><p>Row 1 says <span class="math notranslate nohighlight">\(x + 3z = 5\)</span>, so <span class="math notranslate nohighlight">\(x = 5 - 3z\)</span>.</p></li>
+<li><p>Row 2 says <span class="math notranslate nohighlight">\(y + z = 2\)</span>, so <span class="math notranslate nohighlight">\(y = 2 - z\)</span>.</p></li>
+</ul>
+<p>The solutions are</p>
+<div class="math notranslate nohighlight">
+\[(5 - 3z,\; 2 - z,\; z), \qquad \text{where } z \text{ is any real number.}\]</div>
+<p>For example, <span class="math notranslate nohighlight">\(z = 0\)</span> gives <span class="math notranslate nohighlight">\((5, 2, 0)\)</span> and <span class="math notranslate nohighlight">\(z = 1\)</span> gives <span class="math notranslate nohighlight">\((2, 1, 1)\)</span>. Each one satisfies all three equations.</p>
+<p><strong>Example 6.2.5 (No solution).</strong> Change the last constant in Example 6.2.4 from 11 to 14. What happens?</p>
+<p><em>Solution.</em> The first two operations now give</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} 1 &amp; -1 &amp; 2 &amp; 3 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 1 &amp; 2 \\[6pt] 0 &amp; \enclose{box}{1} &amp; 1 &amp; 5 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_2: &amp; 0 &amp; -1 &amp; -1 &amp; -2 \\ +\,R_3: &amp; 0 &amp; 1 &amp; 1 &amp; 5 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 0 &amp; 3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; -1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 1 &amp; 2 \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{3} \end{array}\right]\end{split}\]</div>
+<p>The last row says <span class="math notranslate nohighlight">\(0 = 3\)</span>. The system is inconsistent.</p>
+</section>
+<section id="more-equations-than-unknowns">
+<h2>6.2.6 More equations than unknowns<a class="headerlink" href="#more-equations-than-unknowns" title="Link to this heading">#</a></h2>
+<p>Three lines in a plane usually do not pass through one point. Sometimes they do. The matrix decides.</p>
+<p><strong>Example 6.2.6.</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;= 5 \\ 2x - y &amp;= 1 \\ x + 2y &amp;= 8. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rr|r} \enclose{circle}{1} &amp; 1 &amp; 5 \\[6pt] \enclose{box}{2} &amp; -1 &amp; 1 \\[6pt] \enclose{box}{1} &amp; 2 &amp; 8 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} -2R_1: &amp; -2 &amp; -2 &amp; -10 \\ +\,R_2: &amp; 2 &amp; -1 &amp; 1 \\ \hline \text{new } R_2: &amp; 0 &amp; -3 &amp; -9 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} \enclose{circle}{1} &amp; 1 &amp; 5 \\[6pt] \mathbf{0} &amp; \mathbf{-3} &amp; \mathbf{-9} \\[6pt] \enclose{box}{1} &amp; 2 &amp; 8 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} -R_1: &amp; -1 &amp; -1 &amp; -5 \\ +\,R_3: &amp; 1 &amp; 2 &amp; 8 \\ \hline \text{new } R_3: &amp; 0 &amp; 1 &amp; 3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} 1 &amp; 1 &amp; 5 \\ 0 &amp; -3 &amp; -9 \\ \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{3} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> interchange <span class="math notranslate nohighlight">\(R_2\)</span> and <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((R_2 \leftrightarrow R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rr|r} 1 &amp; \enclose{box}{1} &amp; 5 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{3} \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{-3}} &amp; \mathbf{-9} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(3R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((3R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} 3R_2: &amp; 0 &amp; 3 &amp; 9 \\ +\,R_3: &amp; 0 &amp; -3 &amp; -9 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 0 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} 1 &amp; \enclose{box}{1} &amp; 5 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 3 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(-R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} -R_2: &amp; 0 &amp; -1 &amp; -3 \\ +\,R_1: &amp; 1 &amp; 1 &amp; 5 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 2 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{2} \\ 0 &amp; 1 &amp; 3 \\ 0 &amp; 0 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p>The last row is all zeros, so the third equation agrees with the other two. The solution is <span class="math notranslate nohighlight">\((2, 3)\)</span>. If the last row had been <span class="math notranslate nohighlight">\([0 \;\; 0 \;|\; c]\)</span> with <span class="math notranslate nohighlight">\(c \ne 0\)</span>, there would be no solution.</p>
+</section>
+<section id="use-excel">
+<h2>6.2.7 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INDEX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=INDEX(block,</span> <span class="pre">row,</span> <span class="pre">[column])</span></code></p></td>
+<td><p>one entry of a block</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MINVERSE(matrix)</span></code></p></td>
+<td><p>the inverse of a square matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MMULT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MMULT(matrix1,</span> <span class="pre">matrix2)</span></code></p></td>
+<td><p>the matrix product; the columns of the first must match the rows of the second</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(range1,</span> <span class="pre">range2)</span></code></p></td>
+<td><p>multiplies matching cells, then adds; the ranges must have the same shape</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (A row operation).</strong> Type the augmented matrix from Example 6.2.1 in <code class="docutils literal notranslate"><span class="pre">A1:D3</span></code>. You want <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> to replace <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>. Leave the first matrix alone and build the next one below it.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A5</span></code> type <code class="docutils literal notranslate"><span class="pre">=A1</span></code>. Fill right to <code class="docutils literal notranslate"><span class="pre">D5</span></code>. Row 1 is copied.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A6</span></code> type <code class="docutils literal notranslate"><span class="pre">=-2*A1+A2</span></code>. Fill right to <code class="docutils literal notranslate"><span class="pre">D6</span></code>. This is the row operation.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A7</span></code> type <code class="docutils literal notranslate"><span class="pre">=A3</span></code>. Fill right to <code class="docutils literal notranslate"><span class="pre">D7</span></code>.</p></li>
+</ol>
+<p>Row 6 shows <code class="docutils literal notranslate"><span class="pre">0</span>&#160; <span class="pre">1</span>&#160; <span class="pre">1</span>&#160; <span class="pre">5</span></code>, the same as the first operation in Example 6.2.2.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	2	1	8
+2	5	3	21
+-1	1	4	13
+
+=A1	=B1	=C1	=D1
+=-2*A1+A2	=-2*B1+B2	=-2*C1+C2	=-2*D1+D2
+=A3	=B3	=C3	=D3
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Finish the solution).</strong> Build each new matrix four rows below the last one.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>To do</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Then</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((R_1 + R_3 \to R_3)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=A5+A7</span></code> in <code class="docutils literal notranslate"><span class="pre">A11</span></code></p></td>
+<td><p>Fill right to <code class="docutils literal notranslate"><span class="pre">D11</span></code>, and copy rows 5 and 6 to rows 9 and 10 with <code class="docutils literal notranslate"><span class="pre">=A5</span></code> and <code class="docutils literal notranslate"><span class="pre">=A6</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(-3R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-3R_2 + R_3 \to R_3)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-3*A10+A11</span></code> in <code class="docutils literal notranslate"><span class="pre">A15</span></code></p></td>
+<td><p>Fill right, and copy the other two rows</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\frac12R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(\frac12R_3 \to R_3\right)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=A15/2</span></code> in <code class="docutils literal notranslate"><span class="pre">A19</span></code></p></td>
+<td><p>Fill right, and copy the other two rows</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">A19:D19</span></code> shows <code class="docutils literal notranslate"><span class="pre">0</span>&#160; <span class="pre">0</span>&#160; <span class="pre">1</span>&#160; <span class="pre">3</span></code>, so <span class="math notranslate nohighlight">\(z = 3\)</span>. Every formula is still connected to the first matrix. Change a number in <code class="docutils literal notranslate"><span class="pre">A1:D3</span></code> and every later matrix updates. The operations will clear the same entries only if the coefficients stay the same, but you may change the constants in column D as you like.</p>
+<!-- paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	2	1	8
+2	5	3	21
+-1	1	4	13
+
+=A1	=B1	=C1	=D1
+=-2*A1+A2	=-2*B1+B2	=-2*C1+C2	=-2*D1+D2
+=A3	=B3	=C3	=D3
+
+=A5	=B5	=C5	=D5
+=A6	=B6	=C6	=D6
+=A5+A7	=B5+B7	=C5+C7	=D5+D7
+
+=A9	=B9	=C9	=D9
+=A10	=B10	=C10	=D10
+=-3*A10+A11	=-3*B10+B11	=-3*C10+C11	=-3*D10+D11
+
+=A13	=B13	=C13	=D13
+=A14	=B14	=C14	=D14
+=A15/2	=B15/2	=C15/2	=D15/2
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Check a solution).</strong> With the first matrix in <code class="docutils literal notranslate"><span class="pre">A1:D3</span></code>, type the solution <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code> in <code class="docutils literal notranslate"><span class="pre">F1:H1</span></code>. In <code class="docutils literal notranslate"><span class="pre">E1</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(A1:C1,$F$1:$H$1)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">E3</span></code>. Column E should match column D: 8, 21, 13.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	2	1	8	=SUMPRODUCT(A1:C1,$F$1:$H$1)	1	2	3
+2	5	3	21	=SUMPRODUCT(A2:C2,$F$1:$H$1)
+-1	1	4	13	=SUMPRODUCT(A3:C3,$F$1:$H$1)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (A shortcut).</strong> Select three empty cells in a column, such as <code class="docutils literal notranslate"><span class="pre">J1:J3</span></code>, type <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(A1:C3),D1:D3)</span></code>, and press <strong>Ctrl+Shift+Enter</strong>. In Microsoft 365 you can type it in one cell and press Enter. The cells show 1, 2 and 3. Section 6.5 explains why this works. Use it to <em>check</em> your row operations. It works only when there are as many equations as unknowns and exactly one solution.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	2	1	8					x =	=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),1)
+2	5	3	21					y =	=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),2)
+-1	1	4	13					z =	=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),3)
+</pre></div>
+</div>
+<p>These formulas pick out one entry of the answer at a time, so they work in every version of Excel and you do not need <strong>Ctrl+Shift+Enter</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#NUM!</span></code> from <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p>The system does not have exactly one solution</p></td>
+<td><p>Use row operations to see which case it is</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#VALUE!</span></code></p></td>
+<td><p>An empty cell or some text in the matrix</p></td>
+<td><p>Type 0 for a missing term</p></td>
+</tr>
+<tr class="row-even"><td><p>One number where you expected three</p></td>
+<td><p>Your version needs the array keys</p></td>
+<td><p>Select all three cells first, then press <strong>Ctrl+Shift+Enter</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0.333333</span></code></p></td>
+<td><p>Excel shows decimals</p></td>
+<td><p>Choose the <strong>Fraction</strong> number format</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">1.1E-16</span></code> where you expect 0</p></td>
+<td><p>Rounding inside the computer</p></td>
+<td><p>Read it as 0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>6.2.8 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>You may use a TI-84 calculator in this course, also on the tests. If you do not own one, use the free online calculator at <a class="reference external" href="https://ti84.io/">ti84.io</a>. It has the same keys and the same menus. (It is an independent website, not a Texas Instruments product.)</p>
+<p>The calculator is quick and makes no arithmetic mistakes. But <em>you</em> write the matrix, and <em>you</em> explain the answer. If a question asks for row operations, show them. Then use the calculator to check.</p>
+<p><strong>TI-84 Example 1 (Enter a matrix and solve the system).</strong> Solve the system in Example 6.2.3 again:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x + 4y + 6z &amp;= 18 \\ x + 3y + 2z &amp;= 5 \\ 3x + y - z &amp;= 2. \end{aligned}\end{split}\]</div>
+<p><em>Step 1. Enter the matrix.</em> Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> to open the <strong>MATRIX</strong> menu. Press <kbd>▶</kbd> <kbd>▶</kbd> to move to <strong>EDIT</strong>, then <kbd>1</kbd> for <code class="docutils literal notranslate"><span class="pre">[A]</span></code>. Type the size, <code class="docutils literal notranslate"><span class="pre">3</span></code> <kbd>enter</kbd> <code class="docutils literal notranslate"><span class="pre">4</span></code> <kbd>enter</kbd>. Then type the entries row by row, and press <kbd>enter</kbd> after each one. For <span class="math notranslate nohighlight">\(-1\)</span> use the <kbd>(−)</kbd> key, not the minus key.</p>
+<p><em>Step 2. Leave the editor.</em> Press <kbd>2nd</kbd> <kbd>mode</kbd> (<strong>QUIT</strong>). The matrix is saved.</p>
+<p><em>Step 3. Ask for the reduced row echelon form.</em> Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd>, then <kbd>▶</kbd> to move to <strong>MATH</strong>. Press <kbd>▲</kbd> until you reach <code class="docutils literal notranslate"><span class="pre">rref(</span></code>, and press <kbd>enter</kbd>. Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>1</kbd> to type <code class="docutils literal notranslate"><span class="pre">[A]</span></code>, then <kbd>)</kbd> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Step 1: the augmented matrix, with no bar" src="../_images/62-enter.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Step 3: rref( is near the end of the list" src="../_images/62-menu.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The result" src="../_images/62-rref.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Step 1: the augmented matrix, with no bar</p></td>
+<td class="text-center"><p>Step 3: <code class="docutils literal notranslate"><span class="pre">rref(</span></code> is near the end of the list</p></td>
+<td class="text-center"><p>The result</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The calculator does not draw the bar. Remember that the last column holds the constants. The rows say <span class="math notranslate nohighlight">\(x = 2\)</span>, <span class="math notranslate nohighlight">\(y = -1\)</span> and <span class="math notranslate nohighlight">\(z = 3\)</span>, the same as in Example 6.2.3.</p>
+<p><strong>TI-84 Example 2 (One row operation at a time).</strong> The same menu has a command for each kind of row operation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Command</p></th>
+<th class="head"><p>In words</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(R_1 \leftrightarrow R_2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rowSwap([A],1,2)</span></code></p></td>
+<td><p>interchange rows 1 and 2</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\frac12R_3 \to R_3\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*row(1/2,[A],3)</span></code></p></td>
+<td><p>multiply row 3 by <span class="math notranslate nohighlight">\(\frac12\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(R_1 + R_3 \to R_3\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">row+([A],1,3)</span></code></p></td>
+<td><p>add row 1 to row 3</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(-2R_1 + R_2 \to R_2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*row+(-2,[A],1,2)</span></code></p></td>
+<td><p>multiply row 1 by <span class="math notranslate nohighlight">\(-2\)</span> and add it to row 2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <strong>last</strong> number is always the row that changes.</p>
+<p>Follow Example 6.2.2. Enter its matrix as <code class="docutils literal notranslate"><span class="pre">[B]</span></code>: press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd> <kbd>▶</kbd> <kbd>2</kbd>, and type the entries. On the home screen, press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>2</kbd> <kbd>enter</kbd> to show it. Now do the four operations. Each one starts from the last result, so type <strong>Ans</strong> in place of the matrix name: press <kbd>2nd</kbd> <kbd>(−)</kbd>.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(-2R_1 + R_2 \to R_2\)</span> is <code class="docutils literal notranslate"><span class="pre">*row+(-2,Ans,1,2)</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(R_1 + R_3 \to R_3\)</span> is <code class="docutils literal notranslate"><span class="pre">row+(Ans,1,3)</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(-3R_2 + R_3 \to R_3\)</span> is <code class="docutils literal notranslate"><span class="pre">*row+(-3,Ans,2,3)</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac12R_3 \to R_3\)</span> is <code class="docutils literal notranslate"><span class="pre">*row(1/2,Ans,3)</span></code>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Operation 1" src="../_images/62-op1.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Operation 2" src="../_images/62-op2.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Operations 3 and 4" src="../_images/62-op4.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Operation 1</p></td>
+<td class="text-center"><p>Operation 2</p></td>
+<td class="text-center"><p>Operations 3 and 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Compare each screen with Example 6.2.2. This is a good way to find a mistake in your own work. The first matrix that does not agree shows the wrong step.</p>
+<p><strong>TI-84 Example 3 (Infinitely many solutions, or none).</strong> Use <code class="docutils literal notranslate"><span class="pre">rref(</span></code> on the matrices of Examples 6.2.4 and 6.2.5. Only the last constant is different: 11 in the first and 14 in the second.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Example 6.2.4, last constant 11" src="../_images/62-inf.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Example 6.2.5, last constant 14" src="../_images/62-none.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Example 6.2.4, last constant 11</p></td>
+<td class="text-center"><p>Example 6.2.5, last constant 14</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>In the first result, the last row is <span class="math notranslate nohighlight">\(0 = 0\)</span>, and the <span class="math notranslate nohighlight">\(z\)</span> column has no leading 1. The system is <strong>dependent</strong>. Rows 1 and 2 say <span class="math notranslate nohighlight">\(x + 3z = 5\)</span> and <span class="math notranslate nohighlight">\(y + z = 2\)</span>, so the solutions are <span class="math notranslate nohighlight">\((5 - 3z,\; 2 - z,\; z)\)</span>. The calculator does not write this for you.</p></li>
+<li><p>In the second result, the last row says <span class="math notranslate nohighlight">\(0 = 1\)</span>. The system is <strong>inconsistent</strong>. Do not read <span class="math notranslate nohighlight">\(x = 0\)</span> and <span class="math notranslate nohighlight">\(y = 0\)</span> from the other rows. There is no solution.</p></li>
+</ul>
+<p>By hand, the last row of Example 6.2.5 was <span class="math notranslate nohighlight">\(0 = 3\)</span>. The calculator goes one step further and divides the row by 3. Both rows say the same thing: there is no solution.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">SYNTAX</span></code></p></td>
+<td><p>You used the minus key for a negative number</p></td>
+<td><p>Choose <strong>Goto</strong>, delete the minus, and press <kbd>(−)</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">ARGUMENT</span></code></p></td>
+<td><p>A number is missing in a row command</p></td>
+<td><p>Check the order: multiplier, matrix, row used, row that changes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">INVALID</span> <span class="pre">DIMENSION</span></code></p></td>
+<td><p>The matrix has more rows than columns</p></td>
+<td><p>Add a column of zeros on the right, and ignore it in the result</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.3333333333</span></code></p></td>
+<td><p>The calculator shows decimals</p></td>
+<td><p>Press <kbd>math</kbd> <kbd>1</kbd> <kbd>enter</kbd> for <code class="docutils literal notranslate"><span class="pre">▶Frac</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>The answer is wrong, with no message</p></td>
+<td><p>One entry was typed wrong</p></td>
+<td><p>Open <strong>MATRIX</strong>, <strong>EDIT</strong> and compare every entry</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Use the calculator to (a) check Example 6.2.6 and (b) solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + 2y + z &amp;= 3 \\ 2x + 5y + 3z &amp;= 5 \\ -x + y + 4z &amp;= -10. \end{aligned}\end{split}\]</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>(a) The first two rows say <span class="math notranslate nohighlight">\(x = 2\)</span> and <span class="math notranslate nohighlight">\(y = 3\)</span>, and the last row is all zeros. The solution is <span class="math notranslate nohighlight">\((2, 3)\)</span>.</p>
+<p>(b) <span class="math notranslate nohighlight">\(x = 3\)</span>, <span class="math notranslate nohighlight">\(y = 1\)</span> and <span class="math notranslate nohighlight">\(z = -2\)</span>.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-does-one-line-fit-three-counts">
+<h2>6.2.9 Explore real data: does one line fit three counts?<a class="headerlink" href="#explore-real-data-does-one-line-fit-three-counts" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="Downtown Wilmington reflected in the Christina River" src="../_images/wilmington.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 19 </span><span class="caption-text">Wilmington, the largest city in Delaware, in 2006. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Wilmington_Delaware_skyline.jpg">Tim Kiser</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>Two points always lie on a line. Three points usually do not. The census counted these people in Delaware, in thousands: 783.6 in 2000, 897.9 in 2010 and 989.9 in 2020.</p>
+<p>Suppose a line <span class="math notranslate nohighlight">\(y = mt + b\)</span> passes through all three points, with <span class="math notranslate nohighlight">\(t\)</span> in decades since 2000. The counts give three equations in the two unknowns <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(b\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} b &amp;= 783.6, \\ m + b &amp;= 897.9, \\ 2m + b &amp;= 989.9. \end{aligned}\end{split}\]</div>
+<p>Put the second equation first, and use <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(b\)</span> as the columns.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rr|r} \enclose{circle}{1} &amp; 1 &amp; 897.9 \\[6pt] 0 &amp; 1 &amp; 783.6 \\[6pt] \enclose{box}{2} &amp; 1 &amp; 989.9 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} -2R_1: &amp; -2 &amp; -2 &amp; -1795.8 \\ +\,R_3: &amp; 2 &amp; 1 &amp; 989.9 \\ \hline \text{new } R_3: &amp; 0 &amp; -1 &amp; -805.9 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} 1 &amp; 1 &amp; 897.9 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 783.6 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{-1}} &amp; \mathbf{-805.9} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} R_2: &amp; 0 &amp; 1 &amp; 783.6 \\ +\,R_3: &amp; 0 &amp; -1 &amp; -805.9 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; -22.3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} 1 &amp; 1 &amp; 897.9 \\ 0 &amp; 1 &amp; 783.6 \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{-22.3} \end{array}\right]\end{split}\]</div>
+<p>The last row says <span class="math notranslate nohighlight">\(0 = -22.3\)</span>, so no line passes through all three points. The number has a meaning. If Delaware had added as many people in the 2010s as in the 2000s, the 2020 count would have been 22.3 thousand higher. Growth slowed down.</p>
+<p><img alt="Delaware census counts for 2000, 2010 and 2020 with the line through the first two" src="../_images/fig_6_3_delaware.png" /></p>
+<p><em>Figure 6.3. The line through the first two counts misses the third by about 22,300 people.</em></p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/94a4f678a995a7512886c9a5d43288fa/section_6_2_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_6_2_data.xlsx</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Three_counts</span></code> sheet has six states. In <code class="docutils literal notranslate"><span class="pre">E2</span></code> type <code class="docutils literal notranslate"><span class="pre">=D2-2*C2+B2</span></code> and fill down. A result of 0 would mean that the three counts lie on one line. Which state is closest to a line? Which states sped up?</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">E1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Three_counts</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2020 count minus the line
+=D2-2*C2+B2
+=D3-2*C3+B3
+=D4-2*C4+B4
+=D5-2*C5+B5
+=D6-2*C6+B6
+=D7-2*C7+B7
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>State</p></th>
+<th class="head"><p>Column E</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Delaware</p></td>
+<td><p>-22,320</p></td>
+</tr>
+<tr class="row-odd"><td><p>Florida</p></td>
+<td><p>-82,055</p></td>
+</tr>
+<tr class="row-even"><td><p>Maryland</p></td>
+<td><p>-73,394</p></td>
+</tr>
+<tr class="row-odd"><td><p>New York</p></td>
+<td><p>421,502</p></td>
+</tr>
+<tr class="row-even"><td><p>Pennsylvania</p></td>
+<td><p>-121,004</p></td>
+</tr>
+<tr class="row-odd"><td><p>Texas</p></td>
+<td><p>-293,797</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Delaware is closest to a line, but it also has the smallest population. Only New York added more people in the 2010s than in the 2000s.</p>
+</div>
+<p><em>Data source:</em> U.S. Census Bureau, <a class="reference external" href="https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html">Historical Population Change Data (1910–2020)</a>, accessed December 28, 2026.</p>
+</section>
+<section id="exercises">
+<h2>6.2.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Write the augmented matrix of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x - 4z &amp;= 2 \\ 3x + y &amp;= 0 \\ 2y + 5z &amp;= -1. \end{aligned}\end{split}\]</div>
+</li>
+<li><p><span class="math notranslate nohighlight">\(R_1\)</span> is <span class="math notranslate nohighlight">\([1 \;\; {-2} \;\; 4 \;|\; 5]\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> is <span class="math notranslate nohighlight">\([3 \;\; 1 \;\; 0 \;|\; 2]\)</span>. Find <span class="math notranslate nohighlight">\(-3R_1 + R_2\)</span>. Show the computation.</p></li>
+<li><p>What does each row say about the system: (a) <span class="math notranslate nohighlight">\([0 \;\; 0 \;\; 0 \;|\; 0]\)</span>, (b) <span class="math notranslate nohighlight">\([0 \;\; 0 \;\; 0 \;|\; 6]\)</span>, (c) <span class="math notranslate nohighlight">\([0 \;\; 0 \;\; 1 \;|\; 6]\)</span>?</p></li>
+<li><p>Is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rr|r} 1 &amp; 3 &amp; 2 \\ 0 &amp; 1 &amp; 5 \end{array}\right]\end{split}\]</div>
+<p>in row echelon form? Is it in reduced row echelon form?</p>
+</li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="5">
+<li><p>Use back substitution:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} 1 &amp; 2 &amp; -1 &amp; 4 \\ 0 &amp; 1 &amp; 3 &amp; 5 \\ 0 &amp; 0 &amp; 1 &amp; 2 \end{array}\right].\end{split}\]</div>
+</li>
+<li><p>Solve by row echelon form and back substitution:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y + z &amp;= 4 \\ 2x + 3y + z &amp;= 7 \\ x + 2y + 4z &amp;= 11. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Solve by the Gauss-Jordan method:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + 2y + z &amp;= 3 \\ 2x + 5y + 3z &amp;= 5 \\ -x + y + 4z &amp;= -10. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Solve by the Gauss-Jordan method:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 3x + 6y &amp;= 9 \\ 2x - y &amp;= 11. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Is each system independent, dependent or inconsistent? If it is dependent, write all the solutions. (a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y - z &amp;= 2 \\ 2x + 3y + z &amp;= 7 \\ 3x + 4y &amp;= 9, \end{aligned}\end{split}\]</div>
+<p>(b) the same system with 9 changed to 12.</p>
+</li>
+<li><p>The first row begins with 0. Interchange rows first, then solve:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y + 2z &amp;= 7 \\ x + y + z &amp;= 6 \\ 2x + y - z &amp;= 1. \end{aligned}\end{split}\]</div>
+</li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="11">
+<li><p>A theater sold 300 tickets for $2,700. Adult tickets cost $12, student tickets $8 and child tickets $5. There were twice as many students as children. How many of each were sold?</p></li>
+<li><p>Three volunteers wrote down equations for the same two unknown amounts:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;= 7 \\ 3x - y &amp;= 5 \\ 2x + 3y &amp;= 17. \end{aligned}\end{split}\]</div>
+<p>Can all three be right? What constant in the last equation would make the system consistent?</p>
+</li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="13">
+<li><p>Why may you not multiply a row by 0?</p></li>
+<li><p><strong>Find the mistake.</strong> Start with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rr|r} 1 &amp; 3 &amp; 7 \\ 2 &amp; 5 &amp; 12 \end{array}\right].\end{split}\]</div>
+<p>For <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> a student writes the new row 2 as <span class="math notranslate nohighlight">\([0 \;\; {-1} \;|\; 12]\)</span>.</p>
+</li>
+<li><p><strong>True or false?</strong> Three equations in three unknowns always have exactly one solution.</p></li>
+<li><p>Can a system of two equations in three unknowns have exactly one solution? Explain with leading 1s.</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p><strong>Do the row operations.</strong> Carry out Exercise 7 in Excel, with one new matrix for each operation.</p></li>
+<li><p><strong>Check.</strong> Use <code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code>, as in Excel Example 3, to check your answers to Exercises 6, 7 and 10.</p></li>
+<li><p><strong>Shortcut.</strong> Solve Exercise 11 with <code class="docutils literal notranslate"><span class="pre">MMULT</span></code> and <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code>. Then try the shortcut on Exercise 9(a). What happens?</p></li>
+<li><p><strong>Change a constant.</strong> Set up Example 6.2.3 for the shortcut. Change the first constant from 18 to 20. How much does each variable change? Change it to 22. What pattern do you see?</p></li>
+<li><p><strong>Real data.</strong> On the <code class="docutils literal notranslate"><span class="pre">Three_counts</span></code> sheet, divide column E by column D to compare states of different sizes. Which state is now closest to a line?</p></li>
+<li><p><strong>Use the line.</strong> For Maryland, find the line through the 2000 and 2010 counts, in decades since 2000. What does it predict for 2020? Compare with the count.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="23">
+<li><p>For which value of <span class="math notranslate nohighlight">\(k\)</span> does the system</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y + z &amp;= 2 \\ x + 2y + 3z &amp;= 5 \\ 2x + 3y + kz &amp;= 7 \end{aligned}\end{split}\]</div>
+<p>have infinitely many solutions? What happens for every other value of <span class="math notranslate nohighlight">\(k\)</span>?</p>
+</li>
+<li><p>In Example 6.2.4, find every solution in which <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> are all whole numbers that are not negative.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<p><strong>1.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} 1 &amp; 0 &amp; -4 &amp; 2 \\ 3 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 5 &amp; -1 \end{array}\right]\end{split}\]</div>
+<p><strong>2.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -3R_1: &amp; -3 &amp; 6 &amp; -12 &amp; -15 \\ +\,R_2: &amp; 3 &amp; 1 &amp; 0 &amp; 2 \\ \hline \text{new } R_2: &amp; 0 &amp; 7 &amp; -12 &amp; -13 \end{array}\end{split}\]</div>
+<p><strong>3.</strong> (a) <span class="math notranslate nohighlight">\(0 = 0\)</span>. It adds nothing. (b) <span class="math notranslate nohighlight">\(0 = 6\)</span>. There is no solution. (c) <span class="math notranslate nohighlight">\(z = 6\)</span>.</p>
+<p><strong>4.</strong> It is in row echelon form. It is not reduced, because there is a 3 above the leading 1 in column 2.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} z &amp;= 2 \\ y + 6 &amp;= 5 \\ y &amp;= -1 \\ x - 2 - 2 &amp;= 4 \\ x &amp;= 8. \end{aligned}\end{split}\]</div>
+<p>The solution is <span class="math notranslate nohighlight">\((8, -1, 2)\)</span>.</p>
+<p><strong>6.</strong> The solution is <span class="math notranslate nohighlight">\((1, 1, 2)\)</span>.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_1: &amp; -2 &amp; -2 &amp; -2 &amp; -8 \\ +\,R_2: &amp; 2 &amp; 3 &amp; 1 &amp; 7 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; -1 &amp; -1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 4 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{-1} &amp; \mathbf{-1} \\[6pt] \enclose{box}{1} &amp; 2 &amp; 4 &amp; 11 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_1: &amp; -1 &amp; -1 &amp; -1 &amp; -4 \\ +\,R_3: &amp; 1 &amp; 2 &amp; 4 &amp; 11 \\ \hline \text{new } R_3: &amp; 0 &amp; 1 &amp; 3 &amp; 7 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 4 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; -1 &amp; -1 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{1}} &amp; \mathbf{3} &amp; \mathbf{7} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_2: &amp; 0 &amp; -1 &amp; 1 &amp; 1 \\ +\,R_3: &amp; 0 &amp; 1 &amp; 3 &amp; 7 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 4 &amp; 8 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 4 \\[6pt] 0 &amp; 1 &amp; -1 &amp; -1 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{4}} &amp; \mathbf{8} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(\frac{1}{4}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{4}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 4 &amp; 8 \\ \frac{1}{4}R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 2 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 4 \\ 0 &amp; 1 &amp; -1 &amp; -1 \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{2} \end{array}\right]\end{split}\]</div>
+<p>Then <span class="math notranslate nohighlight">\(z = 2\)</span>, <span class="math notranslate nohighlight">\(y = -1 + 2 = 1\)</span> and <span class="math notranslate nohighlight">\(x = 4 - 1 - 2 = 1\)</span>.</p>
+<p><strong>7.</strong> The solution is <span class="math notranslate nohighlight">\((3, 1, -2)\)</span>.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_1: &amp; -2 &amp; -4 &amp; -2 &amp; -6 \\ +\,R_2: &amp; 2 &amp; 5 &amp; 3 &amp; 5 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 1 &amp; -1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 2 &amp; 1 &amp; 3 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{1} &amp; \mathbf{-1} \\[6pt] \enclose{box}{-1} &amp; 1 &amp; 4 &amp; -10 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_1: &amp; 1 &amp; 2 &amp; 1 &amp; 3 \\ +\,R_3: &amp; -1 &amp; 1 &amp; 4 &amp; -10 \\ \hline \text{new } R_3: &amp; 0 &amp; 3 &amp; 5 &amp; -7 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{2} &amp; 1 &amp; 3 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 1 &amp; -1 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{3}} &amp; \mathbf{5} &amp; \mathbf{-7} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-2R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-2R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_2: &amp; 0 &amp; -2 &amp; -2 &amp; 2 \\ +\,R_1: &amp; 1 &amp; 2 &amp; 1 &amp; 3 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; -1 &amp; 5 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{-1} &amp; \mathbf{5} \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 1 &amp; -1 \\[6pt] 0 &amp; \enclose{box}{3} &amp; 5 &amp; -7 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(-3R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-3R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -3R_2: &amp; 0 &amp; -3 &amp; -3 &amp; 3 \\ +\,R_3: &amp; 0 &amp; 3 &amp; 5 &amp; -7 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 2 &amp; -4 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 0 &amp; \enclose{box}{-1} &amp; 5 \\[6pt] 0 &amp; 1 &amp; \enclose{box}{1} &amp; -1 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{2}} &amp; \mathbf{-4} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 2 &amp; -4 \\ \frac{1}{2}R_3: &amp; 0 &amp; 0 &amp; 1 &amp; -2 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 0 &amp; \enclose{box}{-1} &amp; 5 \\[6pt] 0 &amp; 1 &amp; \enclose{box}{1} &amp; -1 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{-2} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 6:</em> <span class="math notranslate nohighlight">\(R_3 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((R_3 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 1 &amp; -2 \\ +\,R_1: &amp; 1 &amp; 0 &amp; -1 &amp; 5 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 0 &amp; 3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{3} \\[6pt] 0 &amp; 1 &amp; \enclose{box}{1} &amp; -1 \\[6pt] 0 &amp; 0 &amp; \enclose{circle}{1} &amp; -2 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 7:</em> <span class="math notranslate nohighlight">\(-R_3 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-R_3 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_3: &amp; 0 &amp; 0 &amp; -1 &amp; 2 \\ +\,R_2: &amp; 0 &amp; 1 &amp; 1 &amp; -1 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 0 &amp; 1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 0 &amp; 0 &amp; 3 \\ \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{1} \\ 0 &amp; 0 &amp; 1 &amp; -2 \end{array}\right]\end{split}\]</div>
+<p><strong>8.</strong> The solution is <span class="math notranslate nohighlight">\((5, -1)\)</span>.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{3}R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{3}R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} R_1: &amp; 3 &amp; 6 &amp; 9 \\ \frac{1}{3}R_1: &amp; 1 &amp; 2 &amp; 3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} \enclose{circle}{\mathbf{1}} &amp; \mathbf{2} &amp; \mathbf{3} \\[6pt] \enclose{box}{2} &amp; -1 &amp; 11 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} -2R_1: &amp; -2 &amp; -4 &amp; -6 \\ +\,R_2: &amp; 2 &amp; -1 &amp; 11 \\ \hline \text{new } R_2: &amp; 0 &amp; -5 &amp; 5 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} 1 &amp; \enclose{box}{2} &amp; 3 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{-5}} &amp; \mathbf{5} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-\frac{1}{5}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{5}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} R_2: &amp; 0 &amp; -5 &amp; 5 \\ -\frac{1}{5}R_2: &amp; 0 &amp; 1 &amp; -1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} 1 &amp; \enclose{box}{2} &amp; 3 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{-1} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(-2R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-2R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} -2R_2: &amp; 0 &amp; -2 &amp; 2 \\ +\,R_1: &amp; 1 &amp; 2 &amp; 3 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 5 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{5} \\ 0 &amp; 1 &amp; -1 \end{array}\right]\end{split}\]</div>
+<p><strong>9.</strong> (a) Dependent. The operations are</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_1: &amp; -2 &amp; -2 &amp; 2 &amp; -4 \\ +\,R_2: &amp; 2 &amp; 3 &amp; 1 &amp; 7 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 3 &amp; 3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; -1 &amp; 2 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{3} &amp; \mathbf{3} \\[6pt] \enclose{box}{3} &amp; 4 &amp; 0 &amp; 9 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-3R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-3R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -3R_1: &amp; -3 &amp; -3 &amp; 3 &amp; -6 \\ +\,R_3: &amp; 3 &amp; 4 &amp; 0 &amp; 9 \\ \hline \text{new } R_3: &amp; 0 &amp; 1 &amp; 3 &amp; 3 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{1} &amp; -1 &amp; 2 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 3 &amp; 3 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{1}} &amp; \mathbf{3} &amp; \mathbf{3} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_2: &amp; 0 &amp; -1 &amp; -3 &amp; -3 \\ +\,R_3: &amp; 0 &amp; 1 &amp; 3 &amp; 3 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{1} &amp; -1 &amp; 2 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 3 &amp; 3 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{0} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(-R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_2: &amp; 0 &amp; -1 &amp; -3 &amp; -3 \\ +\,R_1: &amp; 1 &amp; 1 &amp; -1 &amp; 2 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; -4 &amp; -1 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{-4} &amp; \mathbf{-1} \\ 0 &amp; 1 &amp; 3 &amp; 3 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p>Then <span class="math notranslate nohighlight">\(x = -1 + 4z\)</span> and <span class="math notranslate nohighlight">\(y = 3 - 3z\)</span>, so the solutions are <span class="math notranslate nohighlight">\((-1 + 4z,\; 3 - 3z,\; z)\)</span> for any <span class="math notranslate nohighlight">\(z\)</span>. (b) Inconsistent. The last row becomes <span class="math notranslate nohighlight">\([0 \;\; 0 \;\; 0 \;|\; 3]\)</span>.</p>
+<p><strong>10.</strong> The solution is <span class="math notranslate nohighlight">\((3, -1, 4)\)</span>.</p>
+<p><em>Operation 1:</em> interchange <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((R_1 \leftrightarrow R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{\mathbf{1}} &amp; \mathbf{1} &amp; \mathbf{1} &amp; \mathbf{6} \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{2} &amp; \mathbf{7} \\[6pt] \enclose{box}{2} &amp; 1 &amp; -1 &amp; 1 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_1: &amp; -2 &amp; -2 &amp; -2 &amp; -12 \\ +\,R_3: &amp; 2 &amp; 1 &amp; -1 &amp; 1 \\ \hline \text{new } R_3: &amp; 0 &amp; -1 &amp; -3 &amp; -11 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 6 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; 2 &amp; 7 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{-1}} &amp; \mathbf{-3} &amp; \mathbf{-11} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_2: &amp; 0 &amp; 1 &amp; 2 &amp; 7 \\ +\,R_3: &amp; 0 &amp; -1 &amp; -3 &amp; -11 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; -1 &amp; -4 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 6 \\[6pt] 0 &amp; 1 &amp; 2 &amp; 7 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{-1}} &amp; \mathbf{-4} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(-R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; -1 &amp; -4 \\ -R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 4 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 6 \\ 0 &amp; 1 &amp; 2 &amp; 7 \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{4} \end{array}\right]\end{split}\]</div>
+<p>Then <span class="math notranslate nohighlight">\(z = 4\)</span>, <span class="math notranslate nohighlight">\(y = 7 - 8 = -1\)</span> and <span class="math notranslate nohighlight">\(x = 6 + 1 - 4 = 3\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>11.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} a + s + c &amp;= 300 \\ 12a + 8s + 5c &amp;= 2700 \\ s - 2c &amp;= 0. \end{aligned}\end{split}\]</div>
+<p>The solution is <span class="math notranslate nohighlight">\(a = 120\)</span>, <span class="math notranslate nohighlight">\(s = 120\)</span> and <span class="math notranslate nohighlight">\(c = 60\)</span>: 120 adults, 120 students and 60 children. <em>Check:</em> <span class="math notranslate nohighlight">\(1440 + 960 + 300 = 2700\)</span>.</p>
+<p><strong>12.</strong> The first two give <span class="math notranslate nohighlight">\(x = 3\)</span> and <span class="math notranslate nohighlight">\(y = 4\)</span>. Then <span class="math notranslate nohighlight">\(2(3) + 3(4) = 18\)</span>, not 17. All three cannot be right. With 18 the system is consistent.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> Multiplying by 0 turns the row into <span class="math notranslate nohighlight">\(0 = 0\)</span>. That erases an equation, so the new system can have solutions that the old one did not.</p>
+<p><strong>14.</strong> The constant was not changed. The computation is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrr|r} -2R_1: &amp; -2 &amp; -6 &amp; -14 \\ +\,R_2: &amp; 2 &amp; 5 &amp; 12 \\ \hline \text{new } R_2: &amp; 0 &amp; -1 &amp; -2 \end{array}\end{split}\]</div>
+<p>so the new row is <span class="math notranslate nohighlight">\([0 \;\; {-1} \;|\; {-2}]\)</span>.</p>
+<p><strong>15.</strong> False. Examples 6.2.4 and 6.2.5 have three equations and three unknowns, with infinitely many solutions and with none.</p>
+<p><strong>16.</strong> No. Two rows can hold at most two leading 1s, so at least one of the three variables has none. The system has infinitely many solutions or none.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>17.</strong> The matrices match the solution to Exercise 7. The last one shows 3, 1 and <span class="math notranslate nohighlight">\(-2\)</span> in column D.</p>
+<p><strong>18.</strong> The checks give 4, 7, 11 for Exercise 6, then 3, 5, <span class="math notranslate nohighlight">\(-10\)</span> for Exercise 7, and 7, 6, 1 for Exercise 10.</p>
+<p><strong>19.</strong> The shortcut gives 120, 120 and 60. For Exercise 9(a) it fails, because the system has no single solution. Excel shows <code class="docutils literal notranslate"><span class="pre">#NUM!</span></code>, or very large numbers caused by rounding.</p>
+<p><strong>20.</strong> With 20 the solution is <span class="math notranslate nohighlight">\(\left(\frac{7}{3}, -\frac{22}{15}, \frac{53}{15}\right)\)</span>. The changes are <span class="math notranslate nohighlight">\(\frac{1}{3}\)</span>, <span class="math notranslate nohighlight">\(-\frac{7}{15}\)</span> and <span class="math notranslate nohighlight">\(\frac{8}{15}\)</span>. With 22 the changes are twice as large. When a constant changes by the same amount each time, so does every variable.</p>
+<p><strong>21.</strong> Florida, at about 0.38% of its 2020 count. Delaware is at about 2.25%.</p>
+<p><strong>22.</strong> <span class="math notranslate nohighlight">\(y = 5296.5 + 477.1t\)</span> in thousands, so the prediction for <span class="math notranslate nohighlight">\(t = 2\)</span> is about 6,250.6 thousand. The count was 6,177.2 thousand, about 73.4 thousand lower.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(k = 4\)</span>. After <span class="math notranslate nohighlight">\(-R_1 + R_2\)</span>, <span class="math notranslate nohighlight">\(-2R_1 + R_3\)</span> and <span class="math notranslate nohighlight">\(-R_2 + R_3\)</span>, the last row is <span class="math notranslate nohighlight">\([0 \;\; 0 \;\; k - 4 \;|\; 0]\)</span>. If <span class="math notranslate nohighlight">\(k = 4\)</span> it is a row of zeros and there are infinitely many solutions. For every other <span class="math notranslate nohighlight">\(k\)</span> it gives <span class="math notranslate nohighlight">\(z = 0\)</span> and one solution, <span class="math notranslate nohighlight">\((-1, 3, 0)\)</span>.</p>
+<p><strong>24.</strong> The solutions are <span class="math notranslate nohighlight">\((5 - 3z, 2 - z, z)\)</span>. We need <span class="math notranslate nohighlight">\(z \ge 0\)</span> and <span class="math notranslate nohighlight">\(5 - 3z \ge 0\)</span>, so <span class="math notranslate nohighlight">\(z\)</span> is 0 or 1. The solutions are <span class="math notranslate nohighlight">\((5, 2, 0)\)</span> and <span class="math notranslate nohighlight">\((2, 1, 1)\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.2.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>An <strong>augmented matrix</strong> holds the coefficients and constants of a system. Three <strong>row operations</strong> change the matrix but not its solutions. <strong>Row echelon form</strong> has leading 1s with zeros below them, and you finish by back substitution. The <strong>Gauss-Jordan method</strong> also clears the entries above each leading 1, so you can read the solution. A row that says <span class="math notranslate nohighlight">\(0 = c\)</span> with <span class="math notranslate nohighlight">\(c \ne 0\)</span> means there is no solution. If there is no such row and a variable has no leading 1, there are infinitely many solutions.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>What does “<span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span>”, or <span class="math notranslate nohighlight">\(-2R_1 + R_2 \to R_2\)</span>, mean, and how do you show the work?</em> Use the words <strong>multiply</strong>, <strong>add</strong> and <strong>replace</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> Now you can solve any system someone hands you. In Section 6.3 you write the systems yourself, from budgets, mixtures and data.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 6.2 (Larger Systems of Linear Equations).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-systems-of-two-linear-equations.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6.1 Systems of Two Linear Equations in Two Variables</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-applications-of-systems.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6.3 Applications of Systems of Linear Equations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-augmented-matrix">6.2.1 The augmented matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#row-operations">6.2.2 Row operations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#row-echelon-form-and-back-substitution">6.2.3 Row echelon form and back substitution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gauss-jordan-method">6.2.4 The Gauss-Jordan method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#no-solution-or-infinitely-many">6.2.5 No solution, or infinitely many</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-equations-than-unknowns">6.2.6 More equations than unknowns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.2.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.2.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-does-one-line-fit-three-counts">6.2.9 Explore real data: does one line fit three counts?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.2.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.2.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

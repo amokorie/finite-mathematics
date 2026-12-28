@@ -1,0 +1,1548 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.4 The Simplex Method: Maximization &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/04-the-simplex-method';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7.5 Maximization Applications" href="05-maximization-applications.html" />
+    <link rel="prev" title="Chapter 7 · The Simplex Method" href="00-overview-module-6.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.4 The Simplex Method: Maximization</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-maximum-form">7.4.1 Standard maximum form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slack-variables">7.4.2 Slack variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-initial-simplex-tableau">7.4.3 The initial simplex tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-solution-from-a-tableau">7.4.4 Reading a solution from a tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-pivot">7.4.5 Choosing the pivot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pivoting">7.4.6 Pivoting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-complete-method">7.4.7 The complete method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-there-is-no-maximum">7.4.8 When there is no maximum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.4.9 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.4.10 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-five-crops">7.4.11 Explore real data: five crops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.4.12 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.4.13 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-simplex-method-maximization">
+<h1>7.4 The Simplex Method: Maximization<a class="headerlink" href="#the-simplex-method-maximization" title="Link to this heading">#</a></h1>
+<p>The graphical method needs a picture, and a picture needs two variables. A farm that chooses among five crops has five. In 1947 George Dantzig, a mathematician who worked for the U.S. Air Force, found a method that does not need a picture (<a class="reference external" href="https://www.nationalacademies.org/read/12473/chapter/18">National Academy of Engineering</a>). It moves from corner to corner of the feasible region with the row operations you learned in Chapter 6. At each step the objective gets better, until no better corner is left.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A green combine harvests a dry soybean field" src="../_images/combine.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Soybean harvest in Indiana. A farm must decide how many acres to give each crop. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Mike_Starkey_Soybean_Harvest_%2852490323767%29.jpg">U.S. Department of Agriculture</a>, public domain.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.4.1 Standard maximum form</p></li>
+<li><p>7.4.2 Slack variables</p></li>
+<li><p>7.4.3 The initial simplex tableau</p></li>
+<li><p>7.4.4 Reading a solution from a tableau</p></li>
+<li><p>7.4.5 Choosing the pivot</p></li>
+<li><p>7.4.6 Pivoting</p></li>
+<li><p>7.4.7 The complete method</p></li>
+<li><p>7.4.8 When there is no maximum</p></li>
+<li><p>7.4.9 Use Excel</p></li>
+<li><p>7.4.10 Use the TI-84 calculator</p></li>
+<li><p>7.4.11 Explore real data: five crops</p></li>
+<li><p>7.4.12 Exercises</p></li>
+<li><p>7.4.13 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>what a slack variable measures;</p></li>
+<li><p>why the most negative indicator and the smallest quotient choose the pivot;</p></li>
+<li><p>how each tableau matches a corner of the feasible region.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>decide whether a problem is in standard maximum form;</p></li>
+<li><p>write constraints as equations and build the initial simplex tableau;</p></li>
+<li><p>pivot with row operations and show the computation;</p></li>
+<li><p>read the solution from a final tableau;</p></li>
+<li><p>pivot in Excel, and use Solver for problems with many variables.</p></li>
+</ul>
+</div>
+<section id="standard-maximum-form">
+<h2>7.4.1 Standard maximum form<a class="headerlink" href="#standard-maximum-form" title="Link to this heading">#</a></h2>
+<p>With many variables we run out of letters, so we write <span class="math notranslate nohighlight">\(x_1\)</span>, <span class="math notranslate nohighlight">\(x_2\)</span>, <span class="math notranslate nohighlight">\(x_3\)</span> and so on. Read <span class="math notranslate nohighlight">\(x_1\)</span> as “x sub one”.</p>
+<div class="admonition-definition-7-4-1-standard-maximum-form admonition">
+<p class="admonition-title">Definition 7.4.1 (Standard maximum form)</p>
+<p>A linear programming problem is in <strong>standard maximum form</strong> if</p>
+<ol class="arabic simple">
+<li><p>the objective function is to be <strong>maximized</strong>;</p></li>
+<li><p>every variable is <strong>nonnegative</strong>: <span class="math notranslate nohighlight">\(x_1 \ge 0\)</span>, <span class="math notranslate nohighlight">\(x_2 \ge 0\)</span>, and so on;</p></li>
+<li><p>every other constraint has the form (linear expression) <span class="math notranslate nohighlight">\(\le\)</span> (constant);</p></li>
+<li><p>the constants on the right are <strong>nonnegative</strong>.</p></li>
+</ol>
+</div>
+<p><strong>Example 7.4.1.</strong> Which problems are in standard maximum form?</p>
+<p>(a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 4x_1 + x_2 \\ \text{subject to} \quad x_1 + x_2 &amp;\le 9 \\ 2x_1 - x_2 &amp;\le 5 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>(b)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 4x_1 + x_2 \\ \text{subject to} \quad x_1 + x_2 &amp;\ge 9 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>(c)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 4x_1 + x_2 \\ \text{subject to} \quad x_1 - x_2 &amp;\le -2 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em></p>
+<p>(a) Yes. A negative <em>coefficient</em>, such as the <span class="math notranslate nohighlight">\(-1\)</span> in <span class="math notranslate nohighlight">\(2x_1 - x_2\)</span>, is allowed.</p>
+<p>(b) No. It is a minimization problem, and it has a <span class="math notranslate nohighlight">\(\ge\)</span> constraint.</p>
+<p>(c) No. The constant <span class="math notranslate nohighlight">\(-2\)</span> is negative.</p>
+<p>This section solves problems in standard maximum form only.</p>
+</section>
+<section id="slack-variables">
+<h2>7.4.2 Slack variables<a class="headerlink" href="#slack-variables" title="Link to this heading">#</a></h2>
+<p>Row operations work on equations, so we turn each <span class="math notranslate nohighlight">\(\le\)</span> into <span class="math notranslate nohighlight">\(=\)</span>.</p>
+<div class="admonition-definition-7-4-2-slack-variable admonition">
+<p class="admonition-title">Definition 7.4.2 (Slack variable)</p>
+<p>A <strong>slack variable</strong> is a nonnegative variable added to the left side of a <span class="math notranslate nohighlight">\(\le\)</span> constraint to make it an equation. Its value is the amount of the resource that is <strong>left over</strong>. Use one slack variable for each constraint: <span class="math notranslate nohighlight">\(s_1\)</span>, <span class="math notranslate nohighlight">\(s_2\)</span>, and so on.</p>
+</div>
+<p><strong>Example 7.4.2 (The pottery studio).</strong> In Section 7.2 the studio made <span class="math notranslate nohighlight">\(x_1\)</span> mugs and <span class="math notranslate nohighlight">\(x_2\)</span> bowls, with 40 hours of labor and 60 pounds of clay:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 12x_1 + 16x_2 \\ \text{subject to} \quad x_1 + 2x_2 &amp;\le 40 \\ 3x_1 + 2x_2 &amp;\le 60 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>(a) Write the constraints as equations. (b) Find the slack variables for the plan with 5 mugs and 10 bowls.</p>
+<p><em>Solution.</em></p>
+<p>(a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x_1 + 2x_2 + s_1 &amp;= 40 \\ 3x_1 + 2x_2 + s_2 &amp;= 60 \\ s_1 \ge 0, \quad s_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>(b) <span class="math notranslate nohighlight">\(s_1 = 40 - 5 - 2(10) = 15\)</span> and <span class="math notranslate nohighlight">\(s_2 = 60 - 3(5) - 2(10) = 25\)</span>. This plan leaves 15 hours of labor and 25 pounds of clay.</p>
+<p><strong>Quick Check 1.</strong> Find <span class="math notranslate nohighlight">\(s_1\)</span> and <span class="math notranslate nohighlight">\(s_2\)</span> for the plan with 0 mugs and 20 bowls.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(s_1 = 40 - 0 - 40 = 0\)</span> and <span class="math notranslate nohighlight">\(s_2 = 60 - 0 - 40 = 20\)</span>. All the labor is used, and 20 pounds of clay are left.</p>
+</div>
+</section>
+<section id="the-initial-simplex-tableau">
+<h2>7.4.3 The initial simplex tableau<a class="headerlink" href="#the-initial-simplex-tableau" title="Link to this heading">#</a></h2>
+<p>Write the objective function with every variable on the left. For the studio, <span class="math notranslate nohighlight">\(z = 12x_1 + 16x_2\)</span> becomes</p>
+<div class="math notranslate nohighlight">
+\[-12x_1 - 16x_2 + z = 0.\]</div>
+<p>Now put all the equations in one table. It is an augmented matrix with names on the columns.</p>
+<div class="admonition-definition-7-4-3-simplex-tableau admonition">
+<p class="admonition-title">Definition 7.4.3 (Simplex tableau)</p>
+<p>The <strong>initial simplex tableau</strong> has</p>
+<ul class="simple">
+<li><p>a column for each variable, each slack variable and <span class="math notranslate nohighlight">\(z\)</span>, and a last column for the constants;</p></li>
+<li><p>a row for each constraint;</p></li>
+<li><p>a last row for the objective function. The numbers in this row, except the constant, are called <strong>indicators</strong>.</p></li>
+</ul>
+</div>
+<p><strong>Example 7.4.3.</strong> Write the initial tableau for the pottery studio.</p>
+<p><em>Solution.</em> The three equations are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x_1 + 2x_2 + s_1 \phantom{{}+s_2+z} &amp;= 40 \\ 3x_1 + 2x_2 \phantom{{}+s_1} + s_2 \phantom{{}+z} &amp;= 60 \\ -12x_1 - 16x_2 \phantom{{}+s_1+s_2} + z &amp;= 0. \end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 &amp; 40 \\ R_2 &amp; 3 &amp; 2 &amp; 0 &amp; 1 &amp; 0 &amp; 60 \\ \hline R_3 &amp; -12 &amp; -16 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \end{array}\end{split}\]</div>
+<p>The coefficients of <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(x_2\)</span> change sign in the last row. The slack columns and the <span class="math notranslate nohighlight">\(z\)</span> column look like the identity matrix.</p>
+</section>
+<section id="reading-a-solution-from-a-tableau">
+<h2>7.4.4 Reading a solution from a tableau<a class="headerlink" href="#reading-a-solution-from-a-tableau" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-7-4-4-basic-variables admonition">
+<p class="admonition-title">Definition 7.4.4 (Basic variables)</p>
+<p>In a simplex tableau, a variable is <strong>basic</strong> if its column has a single 1 and all other entries 0. The other variables are <strong>nonbasic</strong>.</p>
+<p>To read the solution, set every nonbasic variable equal to 0. Each basic variable then equals the constant in the row of its 1.</p>
+</div>
+<p><strong>Example 7.4.4.</strong> Read the solution from the initial tableau of the pottery studio.</p>
+<p><em>Solution.</em> The basic variables are <span class="math notranslate nohighlight">\(s_1\)</span>, <span class="math notranslate nohighlight">\(s_2\)</span> and <span class="math notranslate nohighlight">\(z\)</span>. Set the nonbasic variables <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(x_2\)</span> equal to 0. Then <span class="math notranslate nohighlight">\(s_1 = 40\)</span>, <span class="math notranslate nohighlight">\(s_2 = 60\)</span> and <span class="math notranslate nohighlight">\(z = 0\)</span>. The studio makes nothing, earns nothing, and has all its labor and clay. This is the corner <span class="math notranslate nohighlight">\((0, 0)\)</span>.</p>
+<div class="admonition-property-7-4-5-tableaus-and-corners admonition">
+<p class="admonition-title">Property 7.4.5 (Tableaus and corners)</p>
+<p>The solution that you read from each tableau in the simplex method is a corner point of the feasible region.</p>
+</div>
+</section>
+<section id="choosing-the-pivot">
+<h2>7.4.5 Choosing the pivot<a class="headerlink" href="#choosing-the-pivot" title="Link to this heading">#</a></h2>
+<p>The corner <span class="math notranslate nohighlight">\((0, 0)\)</span> earns nothing. Which variable should grow first, and how far can it grow?</p>
+<p><strong>Which variable?</strong> One more mug adds $12 and one more bowl adds $16. Bowls add more. In the tableau, bowls have the <em>most negative</em> indicator, <span class="math notranslate nohighlight">\(-16\)</span>.</p>
+<p><strong>How far?</strong> Keep <span class="math notranslate nohighlight">\(x_1 = 0\)</span> and make only bowls. Each bowl takes 2 hours, so labor allows <span class="math notranslate nohighlight">\(40 \div 2 = 20\)</span> bowls. Each bowl takes 2 pounds, so clay allows <span class="math notranslate nohighlight">\(60 \div 2 = 30\)</span> bowls. Labor runs out first, so the <em>smallest</em> quotient decides.</p>
+<div class="admonition-method-7-4-6-choose-the-pivot admonition">
+<p class="admonition-title">Method 7.4.6 (Choose the pivot)</p>
+<ol class="arabic simple">
+<li><p><strong>Pivot column.</strong> Find the most negative indicator. Its column is the pivot column. If there is a tie, choose either one.</p></li>
+<li><p><strong>Quotients.</strong> For each <em>positive</em> entry in the pivot column above the last row, divide the constant in that row by the entry. Skip entries that are 0 or negative.</p></li>
+<li><p><strong>Pivot row.</strong> The row with the smallest quotient is the pivot row.</p></li>
+</ol>
+<p>The <strong>pivot</strong> is the entry in the pivot row and the pivot column.</p>
+</div>
+<p><strong>Example 7.4.5.</strong> Find the pivot in the initial tableau of the pottery studio.</p>
+<p><em>Solution.</em> The most negative indicator is <span class="math notranslate nohighlight">\(-16\)</span>, so the pivot column is <span class="math notranslate nohighlight">\(x_2\)</span>. The smallest quotient is 20, so the pivot row is <span class="math notranslate nohighlight">\(R_1\)</span>. The pivot is the 2 in the circle. As in Section 6.2, <strong>circle</strong> the number that must become 1, and <strong>box</strong> every number in its column that must become 0.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; 1 &amp; \enclose{circle}{2} &amp; 1 &amp; 0 &amp; 0 &amp; 40 &amp; 40 \div 2 = 20 \\[6pt] R_2 &amp; 3 &amp; \enclose{box}{2} &amp; 0 &amp; 1 &amp; 0 &amp; 60 &amp; 60 \div 2 = 30 \\[6pt] \hline R_3 &amp; -12 &amp; \enclose{box}{-16} &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp;  \end{array}\end{split}\]</div>
+<p><em>Why skip zero and negative entries?</em> A resource with a 0 is not used by that variable. A negative entry means the slack grows. Neither one sets a limit.</p>
+<p><strong>Quick Check 2.</strong> Find the pivot.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 10 \\ R_2 &amp; 2 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 16 \\ \hline R_3 &amp; -7 &amp; -3 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \end{array}\end{split}\]</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>The most negative indicator is <span class="math notranslate nohighlight">\(-7\)</span>, in the <span class="math notranslate nohighlight">\(x_1\)</span> column. The quotients are <span class="math notranslate nohighlight">\(10 \div 1 = 10\)</span> and <span class="math notranslate nohighlight">\(16 \div 2 = 8\)</span>. The smallest is 8, so the pivot is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column.</p>
+</div>
+</section>
+<section id="pivoting">
+<h2>7.4.6 Pivoting<a class="headerlink" href="#pivoting" title="Link to this heading">#</a></h2>
+<div class="admonition-method-7-4-7-pivot admonition">
+<p class="admonition-title">Method 7.4.7 (Pivot)</p>
+<ol class="arabic simple">
+<li><p>Multiply the pivot row by the reciprocal of the pivot, so the pivot becomes 1.</p></li>
+<li><p>Add multiples of the <em>new</em> pivot row to every other row, including the last one, so the other entries in the pivot column become 0.</p></li>
+</ol>
+</div>
+<p>This is the elimination of Section 6.2. Do not interchange rows, and never multiply the last row by a negative number.</p>
+<p><strong>Example 7.4.6 (First round).</strong> Pivot on the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column.</p>
+<p><em>Solution.</em></p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} R_1: &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 &amp; 40 \\[3pt] \frac{1}{2}R_1: &amp; \frac{1}{2} &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 20 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -2R_1: &amp; -1 &amp; -2 &amp; -1 &amp; 0 &amp; 0 &amp; -40 \\[3pt] +\,R_2: &amp; 3 &amp; 2 &amp; 0 &amp; 1 &amp; 0 &amp; 60 \\[3pt] \hline \text{new } R_2: &amp; 2 &amp; 0 &amp; -1 &amp; 1 &amp; 0 &amp; 20 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(16R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((16R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} 16R_1: &amp; 8 &amp; 16 &amp; 8 &amp; 0 &amp; 0 &amp; 320 \\[3pt] +\,R_3: &amp; -12 &amp; -16 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\[3pt] \hline \text{new } R_3: &amp; -4 &amp; 0 &amp; 8 &amp; 0 &amp; 1 &amp; 320 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; \frac{1}{2} &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 20 \\[4pt] R_2 &amp; 2 &amp; 0 &amp; -1 &amp; 1 &amp; 0 &amp; 20 \\[4pt] \hline R_3 &amp; -4 &amp; 0 &amp; 8 &amp; 0 &amp; 1 &amp; 320 \end{array}\end{split}\]</div>
+<p><em>Read it.</em> The basic variables are <span class="math notranslate nohighlight">\(x_2 = 20\)</span>, <span class="math notranslate nohighlight">\(s_2 = 20\)</span> and <span class="math notranslate nohighlight">\(z = 320\)</span>. The nonbasic variables are <span class="math notranslate nohighlight">\(x_1 = 0\)</span> and <span class="math notranslate nohighlight">\(s_1 = 0\)</span>. The studio makes 20 bowls and earns $320. All the labor is used and 20 pounds of clay are left, as in Quick Check 1.</p>
+<p>There is still a negative indicator, <span class="math notranslate nohighlight">\(-4\)</span>. So the plan can get better.</p>
+<p><strong>Example 7.4.7 (Second round).</strong> Finish the problem.</p>
+<p><em>Solution.</em> The only negative indicator is <span class="math notranslate nohighlight">\(-4\)</span>, so the pivot column is <span class="math notranslate nohighlight">\(x_1\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r|l} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; \enclose{box}{\frac{1}{2}} &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 20 &amp; 20 \div \frac{1}{2} = 40 \\[6pt] R_2 &amp; \enclose{circle}{2} &amp; 0 &amp; -1 &amp; 1 &amp; 0 &amp; 20 &amp; 20 \div 2 = 10 \\[6pt] \hline R_3 &amp; \enclose{box}{-4} &amp; 0 &amp; 8 &amp; 0 &amp; 1 &amp; 320 &amp;  \end{array}\end{split}\]</div>
+<p>The smallest quotient is 10, so the pivot is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span>.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} R_2: &amp; 2 &amp; 0 &amp; -1 &amp; 1 &amp; 0 &amp; 20 \\[3pt] \frac{1}{2}R_2: &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 10 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-\frac{1}{2}R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}R_2 + R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} -\frac{1}{2}R_2: &amp; -\frac{1}{2} &amp; 0 &amp; \frac{1}{4} &amp; -\frac{1}{4} &amp; 0 &amp; -5 \\[3pt] +\,R_1: &amp; \frac{1}{2} &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 20 \\[3pt] \hline \text{new } R_1: &amp; 0 &amp; 1 &amp; \frac{3}{4} &amp; -\frac{1}{4} &amp; 0 &amp; 15 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(4R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((4R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrr|r} 4R_2: &amp; 4 &amp; 0 &amp; -2 &amp; 2 &amp; 0 &amp; 40 \\[3pt] +\,R_3: &amp; -4 &amp; 0 &amp; 8 &amp; 0 &amp; 1 &amp; 320 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 6 &amp; 2 &amp; 1 &amp; 360 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 0 &amp; 1 &amp; \frac{3}{4} &amp; -\frac{1}{4} &amp; 0 &amp; 15 \\[4pt] R_2 &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 10 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 6 &amp; 2 &amp; 1 &amp; 360 \end{array}\end{split}\]</div>
+<p>No indicator is negative, so this is the <strong>final tableau</strong>. The basic variables are <span class="math notranslate nohighlight">\(x_1 = 10\)</span>, <span class="math notranslate nohighlight">\(x_2 = 15\)</span> and <span class="math notranslate nohighlight">\(z = 360\)</span>. The nonbasic variables are <span class="math notranslate nohighlight">\(s_1 = 0\)</span> and <span class="math notranslate nohighlight">\(s_2 = 0\)</span>.</p>
+<p>The studio should make 10 mugs and 15 bowls, for $360. No labor and no clay are left. Section 7.2 found the same answer with a graph.</p>
+<p><img alt="The feasible region of the pottery studio. Arrows go from the corner (0, 0) to (0, 20) and then to (10, 15)" src="../_images/fig_7_9_simplex_path.png" /></p>
+<p><em>Figure 7.9. The path of the simplex method. Each round of pivoting moves to a neighboring corner with a larger <span class="math notranslate nohighlight">\(z\)</span>.</em></p>
+<p><strong>Why stop when no indicator is negative?</strong> The last row says <span class="math notranslate nohighlight">\(6s_1 + 2s_2 + z = 360\)</span>, so <span class="math notranslate nohighlight">\(z = 360 - 6s_1 - 2s_2\)</span>. The slack variables cannot be negative. Any plan with labor or clay left over earns <em>less</em> than $360.</p>
+</section>
+<section id="the-complete-method">
+<h2>7.4.7 The complete method<a class="headerlink" href="#the-complete-method" title="Link to this heading">#</a></h2>
+<div class="admonition-method-7-4-8-the-simplex-method admonition">
+<p class="admonition-title">Method 7.4.8 (The simplex method)</p>
+<ol class="arabic simple">
+<li><p>Check that the problem is in <strong>standard maximum form</strong>.</p></li>
+<li><p>Add a <strong>slack variable</strong> to each constraint, and write the <strong>initial tableau</strong>.</p></li>
+<li><p>If no indicator is negative, go to step 6.</p></li>
+<li><p>Choose the <strong>pivot</strong>: most negative indicator, then smallest quotient.</p></li>
+<li><p><strong>Pivot</strong>, and return to step 3.</p></li>
+<li><p><strong>Read the solution.</strong> Set the nonbasic variables equal to 0. The maximum is the number in the lower right corner.</p></li>
+</ol>
+</div>
+<p><strong>Example 7.4.8 (Three variables).</strong> Maximize <span class="math notranslate nohighlight">\(z = 10x_1 + 8x_2 + 6x_3\)</span> subject to</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x_1 + 4x_2 + x_3 &amp;\le 46 \\ 3x_1 + x_2 + x_3 &amp;\le 82 \\ 2x_1 + 2x_2 + 2x_3 &amp;\le 88 \\ x_1 \ge 0, \quad x_2 \ge 0, \quad x_3 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> There are three constraints, so there are three slack variables. The most negative indicator is <span class="math notranslate nohighlight">\(-10\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrrr|r|l} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; s_3 &amp; z &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; \enclose{circle}{2} &amp; 4 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 46 &amp; 46 \div 2 = 23 \\[6pt] R_2 &amp; \enclose{box}{3} &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 82 &amp; 82 \div 3 = \frac{82}{3} \\[6pt] R_3 &amp; \enclose{box}{2} &amp; 2 &amp; 2 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 88 &amp; 88 \div 2 = 44 \\[6pt] \hline R_4 &amp; \enclose{box}{-10} &amp; -8 &amp; -6 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp;  \end{array}\end{split}\]</div>
+<p><em>Round 1.</em> The pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrrrr|r} R_1: &amp; 2 &amp; 4 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 46 \\[3pt] \frac{1}{2}R_1: &amp; 1 &amp; 2 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 0 &amp; 23 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-3R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-3R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrrrr|r} -3R_1: &amp; -3 &amp; -6 &amp; -\frac{3}{2} &amp; -\frac{3}{2} &amp; 0 &amp; 0 &amp; 0 &amp; -69 \\[3pt] +\,R_2: &amp; 3 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 82 \\[3pt] \hline \text{new } R_2: &amp; 0 &amp; -5 &amp; -\frac{1}{2} &amp; -\frac{3}{2} &amp; 1 &amp; 0 &amp; 0 &amp; 13 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrrrr|r} -2R_1: &amp; -2 &amp; -4 &amp; -1 &amp; -1 &amp; 0 &amp; 0 &amp; 0 &amp; -46 \\[3pt] +\,R_3: &amp; 2 &amp; 2 &amp; 2 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 88 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; -2 &amp; 1 &amp; -1 &amp; 0 &amp; 1 &amp; 0 &amp; 42 \end{array}\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(10R_1 + R_4\)</span> replaces <span class="math notranslate nohighlight">\(R_4\)</span> <span class="math notranslate nohighlight">\((10R_1 + R_4 \to R_4)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrrrr|r} 10R_1: &amp; 10 &amp; 20 &amp; 5 &amp; 5 &amp; 0 &amp; 0 &amp; 0 &amp; 230 \\[3pt] +\,R_4: &amp; -10 &amp; -8 &amp; -6 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\[3pt] \hline \text{new } R_4: &amp; 0 &amp; 12 &amp; -1 &amp; 5 &amp; 0 &amp; 0 &amp; 1 &amp; 230 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; s_3 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; 2 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 0 &amp; 23 \\[4pt] R_2 &amp; 0 &amp; -5 &amp; -\frac{1}{2} &amp; -\frac{3}{2} &amp; 1 &amp; 0 &amp; 0 &amp; 13 \\[4pt] R_3 &amp; 0 &amp; -2 &amp; 1 &amp; -1 &amp; 0 &amp; 1 &amp; 0 &amp; 42 \\[4pt] \hline R_4 &amp; 0 &amp; 12 &amp; -1 &amp; 5 &amp; 0 &amp; 0 &amp; 1 &amp; 230 \end{array}\end{split}\]</div>
+<p><em>Round 2.</em> The only negative indicator is <span class="math notranslate nohighlight">\(-1\)</span>, so the pivot column is <span class="math notranslate nohighlight">\(x_3\)</span>. The entry in <span class="math notranslate nohighlight">\(R_2\)</span> is negative, so <span class="math notranslate nohighlight">\(R_2\)</span> has no quotient.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrrr|r|l} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; s_3 &amp; z &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; 1 &amp; 2 &amp; \enclose{box}{\frac{1}{2}} &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 0 &amp; 23 &amp; 23 \div \frac{1}{2} = 46 \\[6pt] R_2 &amp; 0 &amp; -5 &amp; \enclose{box}{-\frac{1}{2}} &amp; -\frac{3}{2} &amp; 1 &amp; 0 &amp; 0 &amp; 13 &amp;  \\[6pt] R_3 &amp; 0 &amp; -2 &amp; \enclose{circle}{1} &amp; -1 &amp; 0 &amp; 1 &amp; 0 &amp; 42 &amp; 42 \div 1 = 42 \\[6pt] \hline R_4 &amp; 0 &amp; 12 &amp; \enclose{box}{-1} &amp; 5 &amp; 0 &amp; 0 &amp; 1 &amp; 230 &amp;  \end{array}\end{split}\]</div>
+<p>The pivot is the 1 in <span class="math notranslate nohighlight">\(R_3\)</span>.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-\frac{1}{2}R_3 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}R_3 + R_1 \to R_1\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrrrr|r} -\frac{1}{2}R_3: &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; -\frac{1}{2} &amp; 0 &amp; -21 \\[3pt] +\,R_1: &amp; 1 &amp; 2 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 0 &amp; 23 \\[3pt] \hline \text{new } R_1: &amp; 1 &amp; 3 &amp; 0 &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; 0 &amp; 2 \end{array}\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_3 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_3 + R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrrrr|r} \frac{1}{2}R_3: &amp; 0 &amp; -1 &amp; \frac{1}{2} &amp; -\frac{1}{2} &amp; 0 &amp; \frac{1}{2} &amp; 0 &amp; 21 \\[3pt] +\,R_2: &amp; 0 &amp; -5 &amp; -\frac{1}{2} &amp; -\frac{3}{2} &amp; 1 &amp; 0 &amp; 0 &amp; 13 \\[3pt] \hline \text{new } R_2: &amp; 0 &amp; -6 &amp; 0 &amp; -2 &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; 34 \end{array}\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(R_3 + R_4\)</span> replaces <span class="math notranslate nohighlight">\(R_4\)</span> <span class="math notranslate nohighlight">\((R_3 + R_4 \to R_4)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrrrrrr|r} R_3: &amp; 0 &amp; -2 &amp; 1 &amp; -1 &amp; 0 &amp; 1 &amp; 0 &amp; 42 \\ +\,R_4: &amp; 0 &amp; 12 &amp; -1 &amp; 5 &amp; 0 &amp; 0 &amp; 1 &amp; 230 \\ \hline \text{new } R_4: &amp; 0 &amp; 10 &amp; 0 &amp; 4 &amp; 0 &amp; 1 &amp; 1 &amp; 272 \end{array}\end{split}\]</div>
+<p>The new tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; s_3 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; 3 &amp; 0 &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; 0 &amp; 2 \\[4pt] R_2 &amp; 0 &amp; -6 &amp; 0 &amp; -2 &amp; 1 &amp; \frac{1}{2} &amp; 0 &amp; 34 \\[4pt] R_3 &amp; 0 &amp; -2 &amp; 1 &amp; -1 &amp; 0 &amp; 1 &amp; 0 &amp; 42 \\[4pt] \hline R_4 &amp; 0 &amp; 10 &amp; 0 &amp; 4 &amp; 0 &amp; 1 &amp; 1 &amp; 272 \end{array}\end{split}\]</div>
+<p>No indicator is negative. The nonbasic variables are <span class="math notranslate nohighlight">\(x_2\)</span>, <span class="math notranslate nohighlight">\(s_1\)</span> and <span class="math notranslate nohighlight">\(s_3\)</span>, and they are 0. So</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x_1 &amp;= 2, \\ x_2 &amp;= 0, \\ x_3 &amp;= 42, \\ s_2 &amp;= 34, \\ z &amp;= 272. \end{aligned}\end{split}\]</div>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(z = 10(2) + 8(0) + 6(42) = 272\)</span>. The constraints give <span class="math notranslate nohighlight">\(4 + 42 = 46\)</span>, then <span class="math notranslate nohighlight">\(6 + 42 = 48\)</span> (34 below 82), then <span class="math notranslate nohighlight">\(4 + 84 = 88\)</span>.</p>
+<p><strong>Quick Check 3.</strong> In the final tableau of Example 7.4.8, which constraints are used completely?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p>The first and the third, because <span class="math notranslate nohighlight">\(s_1 = 0\)</span> and <span class="math notranslate nohighlight">\(s_3 = 0\)</span>. The second has 34 left, because <span class="math notranslate nohighlight">\(s_2 = 34\)</span>.</p>
+</div>
+</section>
+<section id="when-there-is-no-maximum">
+<h2>7.4.8 When there is no maximum<a class="headerlink" href="#when-there-is-no-maximum" title="Link to this heading">#</a></h2>
+<div class="admonition-property-7-4-9-no-maximum admonition">
+<p class="admonition-title">Property 7.4.9 (No maximum)</p>
+<p>If the pivot column has no positive entry above the last row, the variable can grow without limit. The problem has no maximum.</p>
+</div>
+<p><strong>Example 7.4.9.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= x_1 + 3x_2 \\ \text{subject to} \quad x_1 - 2x_2 &amp;\le 6 \\ 2x_1 - x_2 &amp;\le 8 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; -2 &amp; 1 &amp; 0 &amp; 0 &amp; 6 \\ R_2 &amp; 2 &amp; -1 &amp; 0 &amp; 1 &amp; 0 &amp; 8 \\ \hline R_3 &amp; -1 &amp; -3 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \end{array}\end{split}\]</div>
+<p>The pivot column is <span class="math notranslate nohighlight">\(x_2\)</span>. Its entries above the last row are <span class="math notranslate nohighlight">\(-2\)</span> and <span class="math notranslate nohighlight">\(-1\)</span>, so there are no quotients. Making <span class="math notranslate nohighlight">\(x_2\)</span> larger never breaks a constraint. There is no maximum.</p>
+<p>In a real problem this usually means that a constraint is missing.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Forgetting to change the signs in the last row.</strong> Maximize <span class="math notranslate nohighlight">\(z = 12x_1 + 16x_2\)</span> gives <span class="math notranslate nohighlight">\(-12\)</span> and <span class="math notranslate nohighlight">\(-16\)</span>.</p>
+<p><strong>Using a negative or zero entry for a quotient.</strong> Only positive entries count.</p>
+<p><strong>Choosing the largest quotient.</strong> The smallest one shows which resource runs out first. A larger one makes a slack variable negative.</p>
+<p><strong>Using the old pivot row.</strong> First make the pivot 1. Then use the <em>new</em> pivot row for the other operations.</p>
+<p><strong>Forgetting the last column or the last row.</strong> Row operations change the whole row, and every row needs a 0 in the pivot column.</p>
+<p><strong>Reading a nonbasic variable from the tableau.</strong> If a column is not a column of the identity matrix, that variable is 0.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>7.4.9 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IF(test,</span> <span class="pre">value_if_true,</span> <span class="pre">value_if_false)</span></code></p></td>
+<td><p>chooses one of two results</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MIN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MIN(range)</span></code></p></td>
+<td><p>the smallest number</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUM(range)</span></code></p></td>
+<td><p>adds the numbers in the range</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUMPRODUCT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(range1,</span> <span class="pre">range2)</span></code></p></td>
+<td><p>multiplies matching cells, then adds; the ranges must have the same shape</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>Excel does the arithmetic of pivoting. You choose the pivot.</p>
+<p><strong>Excel Example 1 (The initial tableau).</strong> In a new sheet type <code class="docutils literal notranslate"><span class="pre">x1</span></code>, <code class="docutils literal notranslate"><span class="pre">x2</span></code>, <code class="docutils literal notranslate"><span class="pre">s1</span></code>, <code class="docutils literal notranslate"><span class="pre">s2</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">RHS</span></code> in <code class="docutils literal notranslate"><span class="pre">A1:F1</span></code> (“RHS” means right-hand side). Type the initial tableau of the pottery studio in <code class="docutils literal notranslate"><span class="pre">A2:F4</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>A</p></th>
+<th class="head"><p>B</p></th>
+<th class="head"><p>C</p></th>
+<th class="head"><p>D</p></th>
+<th class="head"><p>E</p></th>
+<th class="head"><p>F</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>3</p></td>
+<td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>-12</p></td>
+<td><p>-16</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">H4</span></code> type <code class="docutils literal notranslate"><span class="pre">=MIN(A4:E4)</span></code>. It shows <span class="math notranslate nohighlight">\(-16\)</span>, so the pivot column is B. In <code class="docutils literal notranslate"><span class="pre">G2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(B2&gt;0,F2/B2,&quot;&quot;)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">G3</span></code>. The quotients are 20 and 30, so the pivot is <code class="docutils literal notranslate"><span class="pre">B2</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x1	x2	s1	s2	z	RHS	Quotient	Most negative
+1	2	1	0	0	40	=IF(B2&gt;0,F2/B2,"")
+3	2	0	1	0	60	=IF(B3&gt;0,F3/B3,"")
+-12	-16	0	0	1	0		=MIN(A4:E4)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Pivot).</strong> The next tableau goes in rows 7 to 9.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A7</span></code> type <code class="docutils literal notranslate"><span class="pre">=A2/$B$2</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">F7</span></code>. This is the new pivot row.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A8</span></code> type <code class="docutils literal notranslate"><span class="pre">=A3-$B3*A$7</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">F8</span></code>, then down to <code class="docutils literal notranslate"><span class="pre">F9</span></code>.</p></li>
+</ol>
+<p>Row 9 shows <code class="docutils literal notranslate"><span class="pre">-4,</span> <span class="pre">0,</span> <span class="pre">8,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">320</span></code>. The formula in step 2 says: old entry, minus the entry in the pivot column times the new pivot row.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x1	x2	s1	s2	z	RHS	Quotient	Most negative
+1	2	1	0	0	40	=IF(B2&gt;0,F2/B2,"")
+3	2	0	1	0	60	=IF(B3&gt;0,F3/B3,"")
+-12	-16	0	0	1	0		=MIN(A4:E4)
+
+
+=A2/$B$2	=B2/$B$2	=C2/$B$2	=D2/$B$2	=E2/$B$2	=F2/$B$2
+=A3-$B3*A$7	=B3-$B3*B$7	=C3-$B3*C$7	=D3-$B3*D$7	=E3-$B3*E$7	=F3-$B3*F$7
+=A4-$B4*A$7	=B4-$B4*B$7	=C4-$B4*C$7	=D4-$B4*D$7	=E4-$B4*E$7	=F4-$B4*F$7
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Pivot again).</strong> The most negative indicator in row 9 is in column A. In <code class="docutils literal notranslate"><span class="pre">G7</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(A7&gt;0,F7/A7,&quot;&quot;)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">G8</span></code>. The quotients are 40 and 10, so the pivot is <code class="docutils literal notranslate"><span class="pre">A8</span></code>.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A13</span></code> type <code class="docutils literal notranslate"><span class="pre">=A8/$A$8</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">F13</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A12</span></code> type <code class="docutils literal notranslate"><span class="pre">=A7-$A7*A$13</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">F12</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A14</span></code> type <code class="docutils literal notranslate"><span class="pre">=A9-$A9*A$13</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">F14</span></code>.</p></li>
+</ol>
+<p>Row 14 shows <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">6,</span> <span class="pre">2,</span> <span class="pre">1,</span> <span class="pre">360</span></code>. Column F shows 15, 10 and 360.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x1	x2	s1	s2	z	RHS	Quotient	Most negative
+1	2	1	0	0	40	=IF(B2&gt;0,F2/B2,"")
+3	2	0	1	0	60	=IF(B3&gt;0,F3/B3,"")
+-12	-16	0	0	1	0		=MIN(A4:E4)
+
+
+=A2/$B$2	=B2/$B$2	=C2/$B$2	=D2/$B$2	=E2/$B$2	=F2/$B$2	=IF(A7&gt;0,F7/A7,"")
+=A3-$B3*A$7	=B3-$B3*B$7	=C3-$B3*C$7	=D3-$B3*D$7	=E3-$B3*E$7	=F3-$B3*F$7	=IF(A8&gt;0,F8/A8,"")
+=A4-$B4*A$7	=B4-$B4*B$7	=C4-$B4*C$7	=D4-$B4*D$7	=E4-$B4*E$7	=F4-$B4*F$7
+
+
+=A7-$A7*A$13	=B7-$A7*B$13	=C7-$A7*C$13	=D7-$A7*D$13	=E7-$A7*E$13	=F7-$A7*F$13
+=A8/$A$8	=B8/$A$8	=C8/$A$8	=D8/$A$8	=E8/$A$8	=F8/$A$8
+=A9-$A9*A$13	=B9-$A9*B$13	=C9-$A9*C$13	=D9-$A9*D$13	=E9-$A9*E$13	=F9-$A9*F$13
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Three variables with Solver).</strong> In a new sheet enter Example 7.4.8:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>A</p></th>
+<th class="head"><p>B</p></th>
+<th class="head"><p>C</p></th>
+<th class="head"><p>D</p></th>
+<th class="head"><p>E</p></th>
+<th class="head"><p>F</p></th>
+<th class="head"><p>G</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p></p></td>
+<td><p>x1</p></td>
+<td><p>x2</p></td>
+<td><p>x3</p></td>
+<td><p>Used</p></td>
+<td><p>Limit</p></td>
+<td><p>Slack</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Amount</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Objective</p></td>
+<td><p>10</p></td>
+<td><p>8</p></td>
+<td><p>6</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Constraint 1</p></td>
+<td><p>2</p></td>
+<td><p>4</p></td>
+<td><p>1</p></td>
+<td><p></p></td>
+<td><p>46</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Constraint 2</p></td>
+<td><p>3</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p></p></td>
+<td><p>82</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Constraint 3</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p></p></td>
+<td><p>88</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">E3</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B3:D3,$B$2:$D$2)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">E6</span></code>. In <code class="docutils literal notranslate"><span class="pre">G4</span></code> type <code class="docutils literal notranslate"><span class="pre">=F4-E4</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">G6</span></code>.</p></li>
+<li><p>Open <strong>Data &gt; Solver</strong>. Set Objective <code class="docutils literal notranslate"><span class="pre">E3</span></code>, <strong>Max</strong>, By Changing Variable Cells <code class="docutils literal notranslate"><span class="pre">B2:D2</span></code>.</p></li>
+<li><p>Add the constraint <code class="docutils literal notranslate"><span class="pre">E4:E6</span> <span class="pre">&lt;=</span> <span class="pre">F4:F6</span></code>.</p></li>
+<li><p>Check <strong>Make Unconstrained Variables Non-Negative</strong>, choose <strong>Simplex LP</strong>, and click <strong>Solve</strong>.</p></li>
+</ol>
+<p>You should see 2, 0 and 42 in row 2, and 272 in <code class="docutils literal notranslate"><span class="pre">E3</span></code>. The slacks in column G are 0, 34 and 0. Section 7.2 shows how to turn on Solver.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Example 7.4.8	x1	x2	x3	Used	Limit	Slack
+Amount	0	0	0
+Objective	10	8	6	=SUMPRODUCT(B3:D3,$B$2:$D$2)
+Constraint 1	2	4	1	=SUMPRODUCT(B4:D4,$B$2:$D$2)	46	=F4-E4
+Constraint 2	3	1	1	=SUMPRODUCT(B5:D5,$B$2:$D$2)	82	=F5-E5
+Constraint 3	2	2	2	=SUMPRODUCT(B6:D6,$B$2:$D$2)	88	=F6-E6
+</pre></div>
+</div>
+<p>The sheet is ready. Continue with step 2, Solver.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The pivot column does not become 1 and 0s</p></td>
+<td><p>A missing <code class="docutils literal notranslate"><span class="pre">$</span></code> in the formula</p></td>
+<td><p>Compare the <code class="docutils literal notranslate"><span class="pre">$</span></code> signs in Excel Example 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>A negative number in the RHS column</p></td>
+<td><p>The wrong pivot row</p></td>
+<td><p>Use the smallest quotient, and skip entries that are not positive</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#DIV/0!</span></code></p></td>
+<td><p>You divided by an entry that is 0</p></td>
+<td><p>Use the <code class="docutils literal notranslate"><span class="pre">IF</span></code> formula for the quotients</p></td>
+</tr>
+<tr class="row-odd"><td><p>The lower right number got smaller</p></td>
+<td><p>The wrong pivot column</p></td>
+<td><p>Use the most negative indicator</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0.33333</span></code> in place of <span class="math notranslate nohighlight">\(\frac13\)</span></p></td>
+<td><p>Excel shows decimals</p></td>
+<td><p>Choose <strong>Home &gt; Number &gt; Fraction</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Solver says the cells do not converge</p></td>
+<td><p>There is no maximum, or a constraint is missing</p></td>
+<td><p>Compare your sheet with the problem</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>7.4.10 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The row commands of Section 6.2 also do the pivoting. You choose the pivot, and the calculator does the arithmetic. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>Before you start.</strong> <code class="docutils literal notranslate"><span class="pre">rref(</span></code> does <em>not</em> solve a simplex problem. It does not know about the most negative indicator or the smallest quotient.</p>
+<p><strong>TI-84 Example 1 (The first round).</strong> Enter the initial tableau of Example 7.4.3 in <code class="docutils literal notranslate"><span class="pre">[A]</span></code>: 3 rows and 6 columns, with the indicators in the last row. In Example 7.4.6 the pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column.</p>
+<p>The commands are at the end of the <strong>MATRIX</strong> <strong>MATH</strong> menu: press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd>, and move <kbd>▲</kbd>.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\frac12R_1 \to R_1\)</span>: <code class="docutils literal notranslate"><span class="pre">*row(1/2,[A],1)</span></code></p></li>
+<li><p><span class="math notranslate nohighlight">\(-2R_1 + R_2 \to R_2\)</span>: <code class="docutils literal notranslate"><span class="pre">*row+(-2,Ans,1,2)</span></code></p></li>
+<li><p><span class="math notranslate nohighlight">\(16R_1 + R_3 \to R_3\)</span>: <code class="docutils literal notranslate"><span class="pre">*row+(16,Ans,1,3)</span></code></p></li>
+</ol>
+<p>From the second command on, use <strong>Ans</strong> (<kbd>2nd</kbd> <kbd>(−)</kbd>), so that each step continues from the last one.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The initial tableau" src="../_images/74-start.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Operations 1 and 2" src="../_images/74-r1a.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Operation 3" src="../_images/74-r1b.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The initial tableau</p></td>
+<td class="text-center"><p>Operations 1 and 2</p></td>
+<td class="text-center"><p>Operation 3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The multiplier of the pivot row is the <em>opposite</em> of the number that must become 0. The <span class="math notranslate nohighlight">\(-16\)</span> needs <span class="math notranslate nohighlight">\(+16\)</span>.</p>
+<p><strong>TI-84 Example 2 (The second round).</strong> There is still a negative indicator, so choose the next pivot by hand, as in Example 7.4.7: the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\frac12R_2 \to R_2\)</span>: <code class="docutils literal notranslate"><span class="pre">*row(1/2,Ans,2)</span></code></p></li>
+<li><p><span class="math notranslate nohighlight">\(-\frac12R_2 + R_1 \to R_1\)</span>: <code class="docutils literal notranslate"><span class="pre">*row+(-1/2,Ans,2,1)</span></code></p></li>
+<li><p><span class="math notranslate nohighlight">\(4R_2 + R_3 \to R_3\)</span>: <code class="docutils literal notranslate"><span class="pre">*row+(4,Ans,2,3)</span></code></p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Operation 1" src="../_images/74-r2a.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Operations 2 and 3: the final tableau" src="../_images/74-r2b.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Operation 1</p></td>
+<td class="text-center"><p>Operations 2 and 3: the final tableau</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No indicator is negative, so stop. Read <span class="math notranslate nohighlight">\(x_1 = 10\)</span>, <span class="math notranslate nohighlight">\(x_2 = 15\)</span> and <span class="math notranslate nohighlight">\(z = 360\)</span>.</p>
+<p>If a tableau is too wide for the screen, use <kbd>▶</kbd> and <kbd>◀</kbd> to see the rest. For fractions, press <kbd>math</kbd> <kbd>1</kbd> <kbd>enter</kbd>.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A number above or below the pivot is not 0</p></td>
+<td><p>The multiplier has the wrong sign</p></td>
+<td><p>Use the opposite of the number</p></td>
+</tr>
+<tr class="row-odd"><td><p>A negative constant in the last column</p></td>
+<td><p>The pivot row was wrong</p></td>
+<td><p>Compare the quotients again, for positive entries only</p></td>
+</tr>
+<tr class="row-even"><td><p>The tableau goes back to the start</p></td>
+<td><p>You typed <code class="docutils literal notranslate"><span class="pre">[A]</span></code> and not <strong>Ans</strong></p></td>
+<td><p>Use <kbd>2nd</kbd> <kbd>(−)</kbd> after the first step</p></td>
+</tr>
+<tr class="row-odd"><td><p>An error message erased your progress</p></td>
+<td><p><strong>Ans</strong> still holds the last good result</p></td>
+<td><p>Choose <strong>Quit</strong> and type the command again</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> In Example 7.4.8, the first operation is <span class="math notranslate nohighlight">\(\frac12R_1 \to R_1\)</span> and the second is <span class="math notranslate nohighlight">\(-3R_1 + R_2 \to R_2\)</span>. Write the two commands. Then write the command for <span class="math notranslate nohighlight">\(10R_1 + R_4 \to R_4\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><code class="docutils literal notranslate"><span class="pre">*row(1/2,[A],1)</span></code>, <code class="docutils literal notranslate"><span class="pre">*row+(-3,Ans,1,2)</span></code> and <code class="docutils literal notranslate"><span class="pre">*row+(10,Ans,1,4)</span></code>. After all the operations of round 1, the last row begins <span class="math notranslate nohighlight">\(0, 12, -1, 5\)</span>, as in the example.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-five-crops">
+<h2>7.4.11 Explore real data: five crops<a class="headerlink" href="#explore-real-data-five-crops" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="A golden wheat field under a blue sky" src="../_images/wheat_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A field of open white cotton" src="../_images/cotton_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="Rows of low green peanut plants" src="../_images/peanuts_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Wheat</p></td>
+<td class="text-center"><p>Cotton</p></td>
+<td class="text-center"><p>Peanuts</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Classic_Kansas_field_of_waving_wheat_LCCN2011632245.tif">Carol M. Highsmith, Library of Congress</a>, public domain; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Cotton_field,_Floyd_County,_GA,_US.jpg">Bubba73</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Cultivation_of_peanut_crop_in_Junagadh_region_of_Western_India.jpg">Abhay iari</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<!-- /photo -->
+<p>In Section 7.2 a farmer chose between corn and soybeans. Now there are five crops. The U.S. Department of Agriculture estimates these national averages for 2025, in dollars for one planted acre. Fertilizer is part of the operating costs.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Corn, <span class="math notranslate nohighlight">\(x_1\)</span></p></th>
+<th class="head"><p>Soybeans, <span class="math notranslate nohighlight">\(x_2\)</span></p></th>
+<th class="head"><p>Wheat, <span class="math notranslate nohighlight">\(x_3\)</span></p></th>
+<th class="head"><p>Cotton, <span class="math notranslate nohighlight">\(x_4\)</span></p></th>
+<th class="head"><p>Peanuts, <span class="math notranslate nohighlight">\(x_5\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Value of the crop less operating costs</p></td>
+<td><p>326.64</p></td>
+<td><p>311.27</p></td>
+<td><p>117.36</p></td>
+<td><p>174.20</p></td>
+<td><p>393.78</p></td>
+</tr>
+<tr class="row-odd"><td><p>Operating costs</p></td>
+<td><p>455.80</p></td>
+<td><p>250.88</p></td>
+<td><p>162.96</p></td>
+<td><p>571.56</p></td>
+<td><p>642.64</p></td>
+</tr>
+<tr class="row-even"><td><p>Fertilizer</p></td>
+<td><p>171.89</p></td>
+<td><p>59.18</p></td>
+<td><p>63.93</p></td>
+<td><p>104.67</p></td>
+<td><p>110.14</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The farmer has 300 acres, $100,000 for operating costs, and wants to spend at most $25,000 of it on fertilizer. Which plan earns the most?</p>
+<p>This problem has five variables and three constraints, so nobody can draw it. The initial tableau has ten columns, counting <span class="math notranslate nohighlight">\(z\)</span> and the constants.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/39e413f860e7c14236a0a22feb130986/section_7_4_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_7_4_data.xlsx</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Crops</span></code> sheet has the table above in <code class="docutils literal notranslate"><span class="pre">A1:F4</span></code>. The coefficients are in columns B to F.</p>
+<ol class="arabic simple">
+<li><p>In row 6, put 0 in <code class="docutils literal notranslate"><span class="pre">B6:F6</span></code>. These are the acres of each crop.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">H2</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUMPRODUCT(B2:F2,$B$6:$F$6)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">H4</span></code>. In <code class="docutils literal notranslate"><span class="pre">H5</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(B6:F6)</span></code>.</p></li>
+<li><p>Use Solver: maximize <code class="docutils literal notranslate"><span class="pre">H2</span></code> by changing <code class="docutils literal notranslate"><span class="pre">B6:F6</span></code>, with <code class="docutils literal notranslate"><span class="pre">H3</span> <span class="pre">&lt;=</span> <span class="pre">100000</span></code>, <code class="docutils literal notranslate"><span class="pre">H4</span> <span class="pre">&lt;=</span> <span class="pre">25000</span></code> and <code class="docutils literal notranslate"><span class="pre">H5</span> <span class="pre">&lt;=</span> <span class="pre">300</span></code>. Use <strong>Simplex LP</strong>.</p></li>
+<li><p>How many crops are in the plan? Which resources have slack?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the acres, all starting at 0</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A6</span></code> in the <code class="docutils literal notranslate"><span class="pre">Crops</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acres	0	0	0	0	0
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the totals</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">G1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Crops</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Total	Amount
+Value	=SUMPRODUCT(B2:F2,$B$6:$F$6)
+Operating costs	=SUMPRODUCT(B3:F3,$B$6:$F$6)
+Fertilizer	=SUMPRODUCT(B4:F4,$B$6:$F$6)
+Acres	=SUM(B6:F6)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Soybeans</p></td>
+<td><p>236.9 acres</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peanuts</p></td>
+<td><p>63.1 acres</p></td>
+</tr>
+<tr class="row-even"><td><p>Corn, wheat and cotton</p></td>
+<td><p>0 acres</p></td>
+</tr>
+<tr class="row-odd"><td><p>Value less operating costs</p></td>
+<td><p>$98,591</p></td>
+</tr>
+<tr class="row-even"><td><p>Land left over</p></td>
+<td><p>0 acres</p></td>
+</tr>
+<tr class="row-odd"><td><p>Operating money left over</p></td>
+<td><p>$0</p></td>
+</tr>
+<tr class="row-even"><td><p>Fertilizer money left over</p></td>
+<td><p>$4,028</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only two of the five crops are in the plan. An acre of peanuts earns the most, but peanuts are also the most expensive crop to grow. Soybeans cost much less, so they fill the rest of the land.</p>
+<p>Corn earns more than soybeans on an acre, but it is not in the plan. It costs almost twice as much to grow.</p>
+</div>
+<p><strong>What the model leaves out.</strong> Peanuts and cotton grow well only in some parts of the country. A real farmer uses local costs and prices, and also thinks about soil, weather and risk.</p>
+<p><em>Data source:</em> U.S. Department of Agriculture, Economic Research Service, <a class="reference external" href="https://www.ers.usda.gov/data-products/commodity-costs-and-returns">Commodity Costs and Returns</a>, corn, soybeans, wheat, cotton and peanuts, U.S. total, 2025, accessed December 28, 2026. The 300 acres, $100,000 and $25,000 are our own example.</p>
+</section>
+<section id="exercises">
+<h2>7.4.12 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Is each problem in standard maximum form? If not, say why. (a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 2x_1 + 9x_2 \\ \text{subject to} \quad x_1 + 5x_2 &amp;\le 0 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>(b)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 2x_1 + 9x_2 \\ \text{subject to} \quad x_1 + 5x_2 &amp;\ge 20 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>(c)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 2x_1 + 9x_2 \\ \text{subject to} \quad x_1 + 5x_2 &amp;\le 20 \\ x_1 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>A constraint is <span class="math notranslate nohighlight">\(3x_1 + x_2 \le 50\)</span>. Find the slack when <span class="math notranslate nohighlight">\(x_1 = 10\)</span> and <span class="math notranslate nohighlight">\(x_2 = 12\)</span>.</p></li>
+<li><p>Find the pivot in this tableau.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 2 &amp; -1 &amp; 1 &amp; 0 &amp; 0 &amp; 6 \\ R_2 &amp; 1 &amp; 3 &amp; 0 &amp; 1 &amp; 0 &amp; 24 \\ \hline R_3 &amp; -4 &amp; -9 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \end{array}\end{split}\]</div>
+</li>
+<li><p>List the basic and nonbasic variables, and read the solution. Is this tableau final?</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 2 &amp; 0 &amp; 1 &amp; \frac{1}{3} &amp; 0 &amp; 14 \\[4pt] R_2 &amp; 1 &amp; 1 &amp; 0 &amp; \frac{1}{3} &amp; 0 &amp; 8 \\[4pt] \hline R_3 &amp; 5 &amp; 0 &amp; 0 &amp; 3 &amp; 1 &amp; 72 \end{array}\end{split}\]</div>
+</li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<p>In Exercises 5 to 10, every variable is nonnegative.</p>
+<ol class="arabic" start="5">
+<li><p>Write the initial simplex tableau, and find the first pivot.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 3x_1 + 8x_2 + 7x_3 \\ \text{subject to} \quad x_1 + 2x_2 + x_3 &amp;\le 58 \\ x_1 + 2x_2 + 2x_3 &amp;\le 106. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Finish Exercise 5.</p></li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 10x_1 + 8x_2 \\ \text{subject to} \quad x_1 + 2x_2 &amp;\le 50 \\ 2x_1 + x_2 &amp;\le 70. \end{aligned}\end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 7x_1 + 10x_2 \\ \text{subject to} \quad x_1 + x_2 &amp;\le 80 \\ x_1 + 2x_2 &amp;\le 110. \end{aligned}\end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 9x_1 + 4x_2 + 8x_3 \\ \text{subject to} \quad x_1 + x_2 + x_3 &amp;\le 76 \\ 2x_1 + 2x_2 + x_3 &amp;\le 100. \end{aligned}\end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 8x_1 + 12x_2 \\ \text{subject to} \quad x_1 + 2x_2 &amp;\le 80 \\ x_1 + x_2 &amp;\le 120 \\ x_1 + x_2 &amp;\le 60. \end{aligned}\end{split}\]</div>
+</li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="11">
+<li><p>A shop makes scarves and hats. A scarf takes 2 hours of knitting and 1 hour of finishing. A hat takes 1 hour of each. There are 30 hours of knitting and 20 of finishing. The profit is $14 on a scarf and $9 on a hat. Solve this problem with the simplex method. (Section 7.2, Exercise 10, solved it with a graph.)</p></li>
+<li><p>In Exercise 11, which corner of the feasible region matches each tableau?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Find the mistake.</strong> “The pivot column is <span class="math notranslate nohighlight">\(3, -1, 4\)</span> and the constants are <span class="math notranslate nohighlight">\(12, 5, 20\)</span>. The quotients are <span class="math notranslate nohighlight">\(4\)</span>, <span class="math notranslate nohighlight">\(-5\)</span> and <span class="math notranslate nohighlight">\(5\)</span>. The smallest is <span class="math notranslate nohighlight">\(-5\)</span>, so I use row 2.”</p></li>
+<li><p><strong>True or false?</strong> If a slack variable is 0 in the final tableau, all of that resource is used.</p></li>
+<li><p>In Example 7.4.6, suppose you choose <span class="math notranslate nohighlight">\(R_2\)</span> as the pivot row. What are <span class="math notranslate nohighlight">\(x_2\)</span> and <span class="math notranslate nohighlight">\(s_1\)</span>? What is wrong with this plan?</p></li>
+<li><p>A final tableau has the last row <span class="math notranslate nohighlight">\(5x_1 + 3s_2 + z = 90\)</span>. Explain why <span class="math notranslate nohighlight">\(z\)</span> cannot be more than 90.</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p><strong>Check your work.</strong> Use the sheet of Excel Examples 1 to 3 for Exercise 7. The first pivot is in a different place. Which cells do the formulas divide by now?</p></li>
+<li><p><strong>A wrong pivot.</strong> In Excel Example 2, pivot on <code class="docutils literal notranslate"><span class="pre">B3</span></code> in place of <code class="docutils literal notranslate"><span class="pre">B2</span></code>. Which number in the last column tells you that something is wrong?</p></li>
+<li><p><strong>Solver.</strong> Solve Exercise 9 with Solver. Add a column for slack.</p></li>
+<li><p><strong>More labor.</strong> In Excel Examples 1 to 3, change the 40 hours in <code class="docutils literal notranslate"><span class="pre">F2</span></code> to 41. How much does <span class="math notranslate nohighlight">\(z\)</span> change? Where did you see this number in the final tableau?</p></li>
+<li><p><strong>Real data.</strong> In the five-crop problem, remove the fertilizer limit. Does the plan change? Explain with the slack.</p></li>
+<li><p><strong>Real data.</strong> Change the fertilizer limit to $20,000. What is the best plan now, and which resource has slack?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="23">
+<li><p>The studio earns $15 on a mug and $10 on a bowl. Solve with the simplex method. In the final tableau, a <em>nonbasic</em> variable has the indicator 0. Pivot once more in that column. What do you find, and what does it mean?</p></li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 5x_1 + 9x_2 + 12x_3 \\ \text{subject to} \quad x_1 + x_2 + 2x_3 &amp;\le 46 \\ 3x_1 + 2x_3 &amp;\le 106 \\ x_2 + x_3 &amp;\le 22 \\ \text{every variable} &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>This one takes three rounds. A variable enters and later leaves. Which one?</p>
+</li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) Yes. The constant 0 is nonnegative. (b) No, because of the <span class="math notranslate nohighlight">\(\ge\)</span>. (c) No, because <span class="math notranslate nohighlight">\(x_2 \ge 0\)</span> is missing.</p></li>
+<li><p><span class="math notranslate nohighlight">\(50 - 30 - 12 = 8\)</span>.</p></li>
+<li><p>The most negative indicator is <span class="math notranslate nohighlight">\(-9\)</span>, in the <span class="math notranslate nohighlight">\(x_2\)</span> column. The only positive entry above the last row is 3, in <span class="math notranslate nohighlight">\(R_2\)</span>, with quotient <span class="math notranslate nohighlight">\(24 \div 3 = 8\)</span>. The pivot is the 3.</p></li>
+<li><p>Basic: <span class="math notranslate nohighlight">\(x_2\)</span>, <span class="math notranslate nohighlight">\(s_1\)</span> and <span class="math notranslate nohighlight">\(z\)</span>. Nonbasic: <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(s_2\)</span>. The solution is <span class="math notranslate nohighlight">\(x_1 = 0\)</span>, <span class="math notranslate nohighlight">\(x_2 = 8\)</span>, <span class="math notranslate nohighlight">\(s_1 = 14\)</span>, <span class="math notranslate nohighlight">\(s_2 = 0\)</span> and <span class="math notranslate nohighlight">\(z = 72\)</span>. No indicator is negative, so it is final.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> The pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrr|r|l} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; z &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; 1 &amp; \enclose{circle}{2} &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 58 &amp; 58 \div 2 = 29 \\[6pt] R_2 &amp; 1 &amp; \enclose{box}{2} &amp; 2 &amp; 0 &amp; 1 &amp; 0 &amp; 106 &amp; 106 \div 2 = 53 \\[6pt] \hline R_3 &amp; -3 &amp; \enclose{box}{-8} &amp; -7 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp;  \end{array}\end{split}\]</div>
+<p><strong>6.</strong> After <span class="math notranslate nohighlight">\(\frac{1}{2}R_1 \to R_1, -2R_1 + R_2 \to R_2, 8R_1 + R_3 \to R_3\)</span> the tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrr|r|l} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; z &amp; &amp; \text{Quotient} \\ \hline R_1 &amp; \frac{1}{2} &amp; 1 &amp; \enclose{box}{\frac{1}{2}} &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 29 &amp; 29 \div \frac{1}{2} = 58 \\[6pt] R_2 &amp; 0 &amp; 0 &amp; \enclose{circle}{1} &amp; -1 &amp; 1 &amp; 0 &amp; 48 &amp; 48 \div 1 = 48 \\[6pt] \hline R_3 &amp; 1 &amp; 0 &amp; \enclose{box}{-3} &amp; 4 &amp; 0 &amp; 1 &amp; 232 &amp;  \end{array}\end{split}\]</div>
+<p>The next pivot is the 1 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_3\)</span> column. After <span class="math notranslate nohighlight">\(-\frac{1}{2}R_2 + R_1 \to R_1, 3R_2 + R_3 \to R_3\)</span> the final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; \frac{1}{2} &amp; 1 &amp; 0 &amp; 1 &amp; -\frac{1}{2} &amp; 0 &amp; 5 \\[4pt] R_2 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 1 &amp; 0 &amp; 48 \\[4pt] \hline R_3 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 3 &amp; 1 &amp; 376 \end{array}\end{split}\]</div>
+<p>The maximum is 376 at <span class="math notranslate nohighlight">\(x_1 = 0\)</span>, <span class="math notranslate nohighlight">\(x_2 = 5\)</span>, <span class="math notranslate nohighlight">\(x_3 = 48\)</span>.</p>
+<p><strong>7.</strong> The first pivot is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The second is the <span class="math notranslate nohighlight">\(\frac32\)</span> in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 0 &amp; 1 &amp; \frac{2}{3} &amp; -\frac{1}{3} &amp; 0 &amp; 10 \\[4pt] R_2 &amp; 1 &amp; 0 &amp; -\frac{1}{3} &amp; \frac{2}{3} &amp; 0 &amp; 30 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 2 &amp; 4 &amp; 1 &amp; 380 \end{array}\end{split}\]</div>
+<p>The maximum is 380 at <span class="math notranslate nohighlight">\(x_1 = 30\)</span>, <span class="math notranslate nohighlight">\(x_2 = 10\)</span>.</p>
+<p><strong>8.</strong> The first pivot is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column. The second is the <span class="math notranslate nohighlight">\(\frac12\)</span> in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; 2 &amp; -1 &amp; 0 &amp; 50 \\ R_2 &amp; 0 &amp; 1 &amp; -1 &amp; 1 &amp; 0 &amp; 30 \\ \hline R_3 &amp; 0 &amp; 0 &amp; 4 &amp; 3 &amp; 1 &amp; 650 \end{array}\end{split}\]</div>
+<p>The maximum is 650 at <span class="math notranslate nohighlight">\(x_1 = 50\)</span>, <span class="math notranslate nohighlight">\(x_2 = 30\)</span>.</p>
+<p><strong>9.</strong> The first pivot is the 2 in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The second is the <span class="math notranslate nohighlight">\(\frac12\)</span> in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_3\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 0 &amp; 0 &amp; 1 &amp; 2 &amp; -1 &amp; 0 &amp; 52 \\ R_2 &amp; 1 &amp; 1 &amp; 0 &amp; -1 &amp; 1 &amp; 0 &amp; 24 \\ \hline R_3 &amp; 0 &amp; 5 &amp; 0 &amp; 7 &amp; 1 &amp; 1 &amp; 632 \end{array}\end{split}\]</div>
+<p>The maximum is 632 at <span class="math notranslate nohighlight">\(x_1 = 24\)</span>, <span class="math notranslate nohighlight">\(x_2 = 0\)</span>, <span class="math notranslate nohighlight">\(x_3 = 52\)</span>.</p>
+<p><strong>10.</strong> The first pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column. The second is the <span class="math notranslate nohighlight">\(\frac12\)</span> in <span class="math notranslate nohighlight">\(R_3\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; s_3 &amp; z &amp;  \\ \hline R_1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 20 \\ R_2 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 0 &amp; 60 \\ R_3 &amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 2 &amp; 0 &amp; 40 \\ \hline R_4 &amp; 0 &amp; 0 &amp; 4 &amp; 0 &amp; 4 &amp; 1 &amp; 560 \end{array}\end{split}\]</div>
+<p>The maximum is 560 at <span class="math notranslate nohighlight">\(x_1 = 40\)</span>, <span class="math notranslate nohighlight">\(x_2 = 20\)</span>. The second constraint has slack 60.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>11.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 14x_1 + 9x_2 \\ \text{subject to} \quad 2x_1 + x_2 &amp;\le 30 \\ x_1 + x_2 &amp;\le 20 \\ x_1 \ge 0, \quad x_2 &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The first pivot is the 2 in <span class="math notranslate nohighlight">\(R_1\)</span> and the <span class="math notranslate nohighlight">\(x_1\)</span> column, and the next tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; \frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 0 &amp; 15 \\[4pt] R_2 &amp; 0 &amp; \frac{1}{2} &amp; -\frac{1}{2} &amp; 1 &amp; 0 &amp; 5 \\[4pt] \hline R_3 &amp; 0 &amp; -2 &amp; 7 &amp; 0 &amp; 1 &amp; 210 \end{array}\end{split}\]</div>
+<p>The second pivot is the <span class="math notranslate nohighlight">\(\frac12\)</span> in <span class="math notranslate nohighlight">\(R_2\)</span> and the <span class="math notranslate nohighlight">\(x_2\)</span> column, and the final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; 1 &amp; -1 &amp; 0 &amp; 10 \\ R_2 &amp; 0 &amp; 1 &amp; -1 &amp; 2 &amp; 0 &amp; 10 \\ \hline R_3 &amp; 0 &amp; 0 &amp; 5 &amp; 4 &amp; 1 &amp; 230 \end{array}\end{split}\]</div>
+<p>Make 10 scarves and 10 hats, for $230.</p>
+<p><strong>12.</strong> The initial tableau matches <span class="math notranslate nohighlight">\((0, 0)\)</span>, the second matches <span class="math notranslate nohighlight">\((15, 0)\)</span>, and the final one matches <span class="math notranslate nohighlight">\((10, 10)\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> Only positive entries give quotients. The entry <span class="math notranslate nohighlight">\(-1\)</span> is skipped. The smallest quotient is 4, so the pivot row is row 1.</p>
+<p><strong>14.</strong> True. The slack is what is left over, and nothing is left.</p>
+<p><strong>15.</strong> Then <span class="math notranslate nohighlight">\(x_2 = 30\)</span> and <span class="math notranslate nohighlight">\(s_1 = 40 - 2(30) = -20\)</span>. Thirty bowls need 60 hours of labor, and there are only 40. The plan is not feasible.</p>
+<p><strong>16.</strong> Solve for <span class="math notranslate nohighlight">\(z\)</span>: <span class="math notranslate nohighlight">\(z = 90 - 5x_1 - 3s_2\)</span>. Neither <span class="math notranslate nohighlight">\(x_1\)</span> nor <span class="math notranslate nohighlight">\(s_2\)</span> can be negative, so <span class="math notranslate nohighlight">\(z \le 90\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>17.</strong> The first pivot is <code class="docutils literal notranslate"><span class="pre">A3</span></code>, so row 8 is row 3 divided by <code class="docutils literal notranslate"><span class="pre">$A$3</span></code>. Row 7 is <code class="docutils literal notranslate"><span class="pre">=A2-$A2*A$8</span></code> and row 9 is <code class="docutils literal notranslate"><span class="pre">=A4-$A4*A$8</span></code>. The second pivot is <code class="docutils literal notranslate"><span class="pre">B7</span></code>.</p>
+<p><strong>18.</strong> The labor row shows <span class="math notranslate nohighlight">\(-20\)</span> in the RHS column. A constant can never be negative in the simplex method.</p>
+<p><strong>19.</strong> You should see 24, 0 and 52, with the maximum 632. Both slacks are 0.</p>
+<p><strong>20.</strong> <span class="math notranslate nohighlight">\(z\)</span> goes from 360 to 366. The change, 6, is the indicator in the <span class="math notranslate nohighlight">\(s_1\)</span> column of the final tableau. Section 7.5 explains why.</p>
+<p><strong>21.</strong> No. The limit had about $4,028 of slack, so it did not affect the plan.</p>
+<p><strong>22.</strong> About 255.9 acres of soybeans and 44.1 of peanuts, for $97,018. Now the land and the fertilizer money are used completely, and about $7,470 of operating money is left.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> One round of pivoting gives the final tableau</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 0 &amp; \frac{4}{3} &amp; 1 &amp; -\frac{1}{3} &amp; 0 &amp; 20 \\[4pt] R_2 &amp; 1 &amp; \frac{2}{3} &amp; 0 &amp; \frac{1}{3} &amp; 0 &amp; 20 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 0 &amp; 5 &amp; 1 &amp; 300 \end{array}\end{split}\]</div>
+<p>The solution is <span class="math notranslate nohighlight">\(x_1 = 20\)</span>, <span class="math notranslate nohighlight">\(x_2 = 0\)</span>, with <span class="math notranslate nohighlight">\(z = 300\)</span>. The nonbasic variable <span class="math notranslate nohighlight">\(x_2\)</span> has the indicator 0. Pivoting on the <span class="math notranslate nohighlight">\(\frac43\)</span> in the <span class="math notranslate nohighlight">\(x_2\)</span> column gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrr|r} &amp; x_1 &amp; x_2 &amp; s_1 &amp; s_2 &amp; z &amp;  \\ \hline R_1 &amp; 0 &amp; 1 &amp; \frac{3}{4} &amp; -\frac{1}{4} &amp; 0 &amp; 15 \\[4pt] R_2 &amp; 1 &amp; 0 &amp; -\frac{1}{2} &amp; \frac{1}{2} &amp; 0 &amp; 10 \\[4pt] \hline R_3 &amp; 0 &amp; 0 &amp; 0 &amp; 5 &amp; 1 &amp; 300 \end{array}\end{split}\]</div>
+<p>Now <span class="math notranslate nohighlight">\(x_1 = 10\)</span>, <span class="math notranslate nohighlight">\(x_2 = 15\)</span>, and <span class="math notranslate nohighlight">\(z\)</span> is still 300. A zero indicator on a nonbasic variable means that there may be another corner with the same maximum. Here every point between the two corners is optimal, as in Example 7.2.5.</p>
+<p><strong>24.</strong> The three pivots are in the <span class="math notranslate nohighlight">\(x_3\)</span>, <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(x_2\)</span> columns. The final tableau is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{c|rrrrrrr|r} &amp; x_1 &amp; x_2 &amp; x_3 &amp; s_1 &amp; s_2 &amp; s_3 &amp; z &amp;  \\ \hline R_1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; -1 &amp; 0 &amp; 24 \\ R_2 &amp; 0 &amp; 0 &amp; -1 &amp; -3 &amp; 1 &amp; 3 &amp; 0 &amp; 34 \\ R_3 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 22 \\ \hline R_4 &amp; 0 &amp; 0 &amp; 2 &amp; 5 &amp; 0 &amp; 4 &amp; 1 &amp; 318 \end{array}\end{split}\]</div>
+<p>The maximum is 318 at <span class="math notranslate nohighlight">\(x_1 = 24\)</span>, <span class="math notranslate nohighlight">\(x_2 = 22\)</span>, <span class="math notranslate nohighlight">\(x_3 = 0\)</span>. The variable <span class="math notranslate nohighlight">\(x_3\)</span> enters first and leaves in the last round. The most negative indicator is a good guess, not a promise.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.4.13 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The <strong>simplex method</strong> solves problems in <strong>standard maximum form</strong> with any number of variables. A <strong>slack variable</strong> turns each <span class="math notranslate nohighlight">\(\le\)</span> into <span class="math notranslate nohighlight">\(=\)</span> and measures what is left over. The <strong>most negative indicator</strong> chooses the pivot column, and the <strong>smallest quotient</strong> chooses the pivot row. Row operations then make a new tableau, which matches a better corner. When no indicator is negative, set the nonbasic variables equal to 0 and read the solution. The maximum is in the lower right corner.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>How do you choose the pivot, and why does the rule make sense?</em> Use the words <strong>indicator</strong>, <strong>quotient</strong> and <strong>slack</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Section 7.5 you start from a story, build the tableau, and explain what every number in the final tableau means.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 7.4 (The Simplex Method: Maximization).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview-module-6.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 7 · The Simplex Method</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-maximization-applications.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7.5 Maximization Applications</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-maximum-form">7.4.1 Standard maximum form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slack-variables">7.4.2 Slack variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-initial-simplex-tableau">7.4.3 The initial simplex tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-solution-from-a-tableau">7.4.4 Reading a solution from a tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-pivot">7.4.5 Choosing the pivot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pivoting">7.4.6 Pivoting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-complete-method">7.4.7 The complete method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-there-is-no-maximum">7.4.8 When there is no maximum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.4.9 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.4.10 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-five-crops">7.4.11 Explore real data: five crops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.4.12 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.4.13 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

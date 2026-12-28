@@ -1,0 +1,1378 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5.2 Compound Interest &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch05/02-compound-interest';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5.3 Annuities, Future Value, and Sinking Funds" href="03-annuities-future-value-and-sinking-funds.html" />
+    <link rel="prev" title="5.1 Simple Interest and Discount" href="01-simple-interest-and-discount.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Chapter 5 · Mathematics of Finance</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>5.2 Compound Interest</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interest-on-interest">5.2.1 Interest on interest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compounding-more-than-once-a-year">5.2.2 Compounding more than once a year</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-compounding">5.2.3 Continuous compounding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effective-rate-apy">5.2.4 Effective rate (APY)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#present-value-and-zero-coupon-bonds">5.2.5 Present value and zero-coupon bonds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-an-unknown-rate-or-time">5.2.6 Finding an unknown rate or time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">5.2.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">5.2.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-does-your-money-keep-up-with-prices">5.2.9 Explore real data: does your money keep up with prices?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.2.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.2.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="compound-interest">
+<h1>5.2 Compound Interest<a class="headerlink" href="#compound-interest" title="Link to this heading">#</a></h1>
+<p>Put $2,000 in a bank at 5% and leave it alone. With simple interest it would earn $100 every year. Banks do better than that. In the second year you also earn interest on the first year’s $100. The extra is small at first, but over a working life it can be larger than the deposit itself.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A glass jar with a slot in its red lid, holding coins and a folded bill" src="../_images/jar.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Money in a jar earns nothing. Money in an account earns interest on its interest. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Piggy-bank-968302.jpg">stevepb</a>, <a class="reference external" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>5.2.1 Interest on interest</p></li>
+<li><p>5.2.2 Compounding more than once a year</p></li>
+<li><p>5.2.3 Continuous compounding</p></li>
+<li><p>5.2.4 Effective rate (APY)</p></li>
+<li><p>5.2.5 Present value and zero-coupon bonds</p></li>
+<li><p>5.2.6 Finding an unknown rate or time</p></li>
+<li><p>5.2.7 Use Excel</p></li>
+<li><p>5.2.8 Use the TI-84 calculator</p></li>
+<li><p>5.2.9 Explore real data: does your money keep up with prices?</p></li>
+<li><p>5.2.10 Exercises</p></li>
+<li><p>5.2.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that compound interest is exponential growth, while simple interest is linear growth;</p></li>
+<li><p>why the same stated rate earns more when interest is compounded more often;</p></li>
+<li><p>why the effective rate is the fair way to compare two offers.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>find the compound amount and the interest for any compounding schedule, including continuous;</p></li>
+<li><p>find the effective rate (APY) and use it to compare offers;</p></li>
+<li><p>find present value, an unknown rate and an unknown time;</p></li>
+<li><p>use the Excel functions <code class="docutils literal notranslate"><span class="pre">FV</span></code>, <code class="docutils literal notranslate"><span class="pre">PV</span></code>, <code class="docutils literal notranslate"><span class="pre">RATE</span></code>, <code class="docutils literal notranslate"><span class="pre">NPER</span></code> and <code class="docutils literal notranslate"><span class="pre">EFFECT</span></code>.</p></li>
+</ul>
+</div>
+<section id="interest-on-interest">
+<h2>5.2.1 Interest on interest<a class="headerlink" href="#interest-on-interest" title="Link to this heading">#</a></h2>
+<p><strong>Compound interest</strong> is paid on the principal <em>and</em> on the interest already earned. Here is $2,000 at 5%, compounded annually.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Year</p></th>
+<th class="head"><p>Balance at the start</p></th>
+<th class="head"><p>Interest, 5%</p></th>
+<th class="head"><p>Balance at the end</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>$2,000.00</p></td>
+<td><p>$100.00</p></td>
+<td><p>$2,100.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>$2,100.00</p></td>
+<td><p>$105.00</p></td>
+<td><p>$2,205.00</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>$2,205.00</p></td>
+<td><p>$110.25</p></td>
+<td><p>$2,315.25</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each year multiplies the balance by 1.05, so after 3 years it is <span class="math notranslate nohighlight">\(2000(1.05)^3 = 2315.25\)</span>. Simple interest would give only $2,300.</p>
+<div class="admonition-property-5-2-1-compound-amount admonition">
+<p class="admonition-title">Property 5.2.1 (Compound amount)</p>
+<p>If <span class="math notranslate nohighlight">\(PV\)</span> dollars earn interest at rate <span class="math notranslate nohighlight">\(i\)</span> per period for <span class="math notranslate nohighlight">\(n\)</span> periods, the <strong>compound amount</strong>, or <strong>future value</strong>, is</p>
+<div class="math notranslate nohighlight">
+\[FV = PV(1 + i)^n.\]</div>
+<p>The interest earned is <span class="math notranslate nohighlight">\(FV - PV\)</span>.</p>
+</div>
+<p>This is the exponential growth of Section 4.2, with starting amount <span class="math notranslate nohighlight">\(PV\)</span> and growth factor <span class="math notranslate nohighlight">\(1 + i\)</span>.</p>
+<p><strong>Example 5.2.1.</strong> Find the compound amount and the interest when $6,500 earns 4.2%, compounded annually, for 8 years.</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} FV &amp;= 6500(1.042)^8 \\ &amp;\approx 9{,}033.48. \end{aligned}\end{split}\]</div>
+<p>The amount is $9,033.48, and the interest is $2,533.48.</p>
+<p><img alt="Left, simple and compound interest over 40 years. Right, consumer prices and a constant-rate curve" src="../_images/fig_5_2_compound.png" /></p>
+<p><em>Figure 5.2. Left: $2,000 at 5% for 40 years. Simple interest reaches $6,000, and compound interest reaches $14,080. Right: U.S. consumer prices, used in Section 5.2.9.</em></p>
+</section>
+<section id="compounding-more-than-once-a-year">
+<h2>5.2.2 Compounding more than once a year<a class="headerlink" href="#compounding-more-than-once-a-year" title="Link to this heading">#</a></h2>
+<p>Banks usually add interest more often than once a year. A <strong>nominal rate</strong> <span class="math notranslate nohighlight">\(r\)</span> is the stated yearly rate. If interest is compounded <span class="math notranslate nohighlight">\(m\)</span> times a year, each period earns <span class="math notranslate nohighlight">\(\frac{r}{m}\)</span>.</p>
+<div class="admonition-property-5-2-2-compounding-m-times-a-year admonition">
+<p class="admonition-title">Property 5.2.2 (Compounding m times a year)</p>
+<p>For nominal rate <span class="math notranslate nohighlight">\(r\)</span>, compounded <span class="math notranslate nohighlight">\(m\)</span> times a year for <span class="math notranslate nohighlight">\(t\)</span> years,</p>
+<div class="math notranslate nohighlight">
+\[FV = PV(1 + i)^n, \qquad i = \frac{r}{m}, \qquad n = mt.\]</div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Compounded</p></th>
+<th class="head"><p>annually</p></th>
+<th class="head"><p>semiannually</p></th>
+<th class="head"><p>quarterly</p></th>
+<th class="head"><p>monthly</p></th>
+<th class="head"><p>daily</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(m\)</span></p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>4</p></td>
+<td><p>12</p></td>
+<td><p>365</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 5.2.2.</strong> You deposit $4,000 at 3.6%, compounded monthly, for 5 years. Find the final balance.</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} i &amp;= \frac{0.036}{12} = 0.003 \\[4pt] n &amp;= 12(5) = 60 \\[4pt] FV &amp;= 4000(1.003)^{60} \approx 4{,}787.58, \end{aligned}\end{split}\]</div>
+<p>so the balance is $4,787.58.</p>
+<p><strong>Example 5.2.3 (Does the schedule matter?).</strong> Invest $10,000 at 6% for one year.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Compounded</p></th>
+<th class="head"><p>Calculation</p></th>
+<th class="head"><p>Balance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>annually</p></td>
+<td><p><span class="math notranslate nohighlight">\(10000(1.06)\)</span></p></td>
+<td><p>$10,600.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>semiannually</p></td>
+<td><p><span class="math notranslate nohighlight">\(10000(1.03)^2\)</span></p></td>
+<td><p>$10,609.00</p></td>
+</tr>
+<tr class="row-even"><td><p>quarterly</p></td>
+<td><p><span class="math notranslate nohighlight">\(10000(1.015)^4\)</span></p></td>
+<td><p>$10,613.64</p></td>
+</tr>
+<tr class="row-odd"><td><p>monthly</p></td>
+<td><p><span class="math notranslate nohighlight">\(10000(1.005)^{12}\)</span></p></td>
+<td><p>$10,616.78</p></td>
+</tr>
+<tr class="row-even"><td><p>daily</p></td>
+<td><p><span class="math notranslate nohighlight">\(10000\left(1 + \frac{0.06}{365}\right)^{365}\)</span></p></td>
+<td><p>$10,618.31</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>More frequent compounding earns more, but each step adds less than the one before. The balances approach a limit.</p>
+<p><strong>Quick Check 1.</strong> For 8% compounded quarterly for 3 years, find <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(i = \frac{0.08}{4} = 0.02\)</span> and <span class="math notranslate nohighlight">\(n = 4(3) = 12\)</span>.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Changing the rate but not the time.</strong> For monthly compounding, use <span class="math notranslate nohighlight">\(\frac{r}{12}\)</span> <em>and</em> count the months.</p>
+<p><strong>Rounding <span class="math notranslate nohighlight">\(i\)</span> too early.</strong> For 5% monthly, <span class="math notranslate nohighlight">\(i = 0.0041666\ldots\)</span> With <span class="math notranslate nohighlight">\(i = 0.004\)</span>, $10,000 grows to $42,086 in 30 years. The correct amount is $44,677. Type <code class="docutils literal notranslate"><span class="pre">0.05/12</span></code> and round only at the end.</p>
+</div>
+</section>
+<section id="continuous-compounding">
+<h2>5.2.3 Continuous compounding<a class="headerlink" href="#continuous-compounding" title="Link to this heading">#</a></h2>
+<p>In Section 4.1, compounding more and more often led to the number <span class="math notranslate nohighlight">\(e\)</span>. In the limit, interest is added at every moment.</p>
+<div class="admonition-property-5-2-3-continuous-compounding admonition">
+<p class="admonition-title">Property 5.2.3 (Continuous compounding)</p>
+<p>If <span class="math notranslate nohighlight">\(PV\)</span> dollars earn interest at rate <span class="math notranslate nohighlight">\(r\)</span>, compounded continuously, for <span class="math notranslate nohighlight">\(t\)</span> years, then</p>
+<div class="math notranslate nohighlight">
+\[FV = PV e^{rt}.\]</div>
+</div>
+<p><strong>Example 5.2.4.</strong> Invest $3,500 at 4.5%, compounded continuously, for 6 years. Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} FV &amp;= 3500e^{0.045(6)} \\ &amp;= 3500e^{0.27} \\ &amp;\approx 4{,}584.88, \end{aligned}\end{split}\]</div>
+<p>so the balance is $4,584.88.</p>
+<p>For $10,000 at 6% for one year, continuous compounding gives $10,618.37. That is the limit in Example 5.2.3, and only 6 cents more than daily compounding.</p>
+</section>
+<section id="effective-rate-apy">
+<h2>5.2.4 Effective rate (APY)<a class="headerlink" href="#effective-rate-apy" title="Link to this heading">#</a></h2>
+<p>Is 8.1% compounded monthly better or worse than 8.2% compounded semiannually? You cannot tell from the stated rates, because the schedules differ. Ask what $1 really earns in one year.</p>
+<div class="admonition-definition-5-2-4-effective-rate admonition">
+<p class="admonition-title">Definition 5.2.4 (Effective rate)</p>
+<p>The <strong>effective rate</strong> <span class="math notranslate nohighlight">\(r_E\)</span>, also called the <strong>annual percentage yield (APY)</strong>, is the simple interest rate that earns the same amount in one year:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} r_E &amp;= \left(1 + \frac{r}{m}\right)^m - 1, \\[4pt] \text{or} \qquad r_E &amp;= e^r - 1 \text{ for continuous compounding}. \end{aligned}\end{split}\]</div>
+</div>
+<p><strong>Example 5.2.5 (Compare two loans).</strong> Lender A charges 8.2%, compounded semiannually. Lender B charges 8.1%, compounded monthly. Which loan costs less?</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{A: } \left(1 + \frac{0.082}{2}\right)^2 - 1 &amp;\approx 0.08368, \\[4pt] \text{B: } \left(1 + \frac{0.081}{12}\right)^{12} - 1 &amp;\approx 0.08408. \end{aligned}\end{split}\]</div>
+<p>The effective rates are 8.368% and 8.408%. Loan A costs slightly less, even though its stated rate is higher.</p>
+<p><strong>Quick Check 2.</strong> When is the effective rate equal to the nominal rate?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>When interest is compounded once a year. Then <span class="math notranslate nohighlight">\(m = 1\)</span> and <span class="math notranslate nohighlight">\(r_E = (1 + r) - 1 = r\)</span>.</p>
+</div>
+</section>
+<section id="present-value-and-zero-coupon-bonds">
+<h2>5.2.5 Present value and zero-coupon bonds<a class="headerlink" href="#present-value-and-zero-coupon-bonds" title="Link to this heading">#</a></h2>
+<div class="admonition-property-5-2-5-present-value admonition">
+<p class="admonition-title">Property 5.2.5 (Present value)</p>
+<p>The amount to invest now, at rate <span class="math notranslate nohighlight">\(i\)</span> per period, to have <span class="math notranslate nohighlight">\(FV\)</span> dollars after <span class="math notranslate nohighlight">\(n\)</span> periods is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} PV &amp;= \frac{FV}{(1 + i)^n} \\[4pt] &amp;= FV(1 + i)^{-n}. \end{aligned}\end{split}\]</div>
+</div>
+<p><strong>Example 5.2.6.</strong> How much must you invest today at 5.4%, compounded monthly, to have $20,000 in 6 years?</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} i &amp;= \frac{0.054}{12} = 0.0045 \\[4pt] n &amp;= 72 \\[4pt] PV &amp;= 20000(1.0045)^{-72} \approx 14{,}475.52. \end{aligned}\end{split}\]</div>
+<p>Invest $14,475.52.</p>
+<p>A <strong>zero-coupon bond</strong> pays no interest along the way. The buyer pays less than the face value and receives the face value at the end. Its fair price is a present value. In this course, zero-coupon bonds are compounded semiannually.</p>
+<p><strong>Example 5.2.7 (A zero-coupon bond).</strong> Find the fair price of a 12-year, $10,000 zero-coupon bond when the interest rate is 4.6%.</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} i &amp;= 0.023 \\ n &amp;= 24 \\ PV &amp;= 10000(1.023)^{-24} \approx 5{,}794.08. \end{aligned}\end{split}\]</div>
+<p>The price is $5,794.08.</p>
+</section>
+<section id="finding-an-unknown-rate-or-time">
+<h2>5.2.6 Finding an unknown rate or time<a class="headerlink" href="#finding-an-unknown-rate-or-time" title="Link to this heading">#</a></h2>
+<p>If the rate is unknown, take a root. If the time is unknown, take logarithms, as in Section 4.4.</p>
+<p><strong>Example 5.2.8 (Find the rate).</strong> An investment of $1,500 grows to $2,100 in 7 years, compounded annually. Find the rate.</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(1500(1 + i)^7 = 2100\)</span>, so <span class="math notranslate nohighlight">\((1 + i)^7 = 1.4\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[i = 1.4^{1/7} - 1 \approx 0.0492.\]</div>
+<p>The rate is about 4.92%.</p>
+<p><strong>Example 5.2.9 (Find the time).</strong> How long does it take $3,000 to grow to $5,000 at 4.8%, compounded monthly?</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(i = 0.004\)</span>, so <span class="math notranslate nohighlight">\(3000(1.004)^n = 5000\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} n &amp;= \frac{\ln(5/3)}{\ln 1.004} \\[4pt] &amp;\approx 127.96 \text{ months}. \end{aligned}\end{split}\]</div>
+<p>Interest is added at the end of each month, so the balance first passes $5,000 after 128 months, which is 10 years and 8 months.</p>
+</section>
+<section id="use-excel">
+<h2>5.2.7 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EFFECT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=EFFECT(nominal_rate,</span> <span class="pre">npery)</span></code></p></td>
+<td><p>the APY; <code class="docutils literal notranslate"><span class="pre">npery</span></code> is the number of compounding periods in a year</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EXP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=EXP(number)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(e\)</span> raised to the power <code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FV</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=FV(rate,</span> <span class="pre">nper,</span> <span class="pre">pmt,</span> <span class="pre">[pv],</span> <span class="pre">[type])</span></code></p></td>
+<td><p>future value; <code class="docutils literal notranslate"><span class="pre">rate</span></code> for one period, <code class="docutils literal notranslate"><span class="pre">nper</span></code> periods, <code class="docutils literal notranslate"><span class="pre">pmt</span></code> each period, <code class="docutils literal notranslate"><span class="pre">pv</span></code> paid in at the start, <code class="docutils literal notranslate"><span class="pre">type</span></code> 0 for the end of the period or 1 for the beginning</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NPER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=NPER(rate,</span> <span class="pre">pmt,</span> <span class="pre">pv,</span> <span class="pre">[fv])</span></code></p></td>
+<td><p>the number of periods; money you pay in is negative</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PV</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=PV(rate,</span> <span class="pre">nper,</span> <span class="pre">pmt,</span> <span class="pre">[fv],</span> <span class="pre">[type])</span></code></p></td>
+<td><p>present value; <code class="docutils literal notranslate"><span class="pre">rate</span></code> for one period, <code class="docutils literal notranslate"><span class="pre">nper</span></code> periods, <code class="docutils literal notranslate"><span class="pre">pmt</span></code> each period, <code class="docutils literal notranslate"><span class="pre">fv</span></code> received at the end</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RATE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=RATE(nper,</span> <span class="pre">pmt,</span> <span class="pre">pv,</span> <span class="pre">[fv])</span></code></p></td>
+<td><p>the rate for one period; money you pay in is negative</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>Excel’s finance functions use the same inputs again and again: <code class="docutils literal notranslate"><span class="pre">rate</span></code> is the rate <em>per period</em>, <code class="docutils literal notranslate"><span class="pre">nper</span></code> is the number of <em>periods</em>, and <code class="docutils literal notranslate"><span class="pre">pmt</span></code> is a regular payment, which is 0 in this section.</p>
+<p><strong>Signs show direction.</strong> Money you pay in is negative. Money you receive is positive. That is why the deposit is typed as <code class="docutils literal notranslate"><span class="pre">-4000</span></code>.</p>
+<p><strong>Excel Example 1 (Future and present value).</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>To compute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Example 5.2.2, future value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=FV(3.6%/12,60,0,-4000)</span></code></p></td>
+<td><p>4,787.58</p></td>
+</tr>
+<tr class="row-odd"><td><p>The same, from the formula</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=4000*(1+3.6%/12)^60</span></code></p></td>
+<td><p>4,787.58</p></td>
+</tr>
+<tr class="row-even"><td><p>Example 5.2.6, present value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-PV(5.4%/12,72,0,20000)</span></code></p></td>
+<td><p>14,475.52</p></td>
+</tr>
+<tr class="row-odd"><td><p>Example 5.2.7, bond price</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-PV(4.6%/2,24,0,10000)</span></code></p></td>
+<td><p>5,794.08</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+Example 5.2.2, future value	=FV(3.6%/12,60,0,-4000)
+The same, from the formula	=4000*(1+3.6%/12)^60
+Example 5.2.6, present value	=-PV(5.4%/12,72,0,20000)
+Example 5.2.7, bond price	=-PV(4.6%/2,24,0,10000)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Rate, time and APY).</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>To compute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Example 5.2.8, rate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=RATE(7,0,-1500,2100)</span></code></p></td>
+<td><p>0.0492</p></td>
+</tr>
+<tr class="row-odd"><td><p>Example 5.2.9, months</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=NPER(4.8%/12,0,-3000,5000)</span></code></p></td>
+<td><p>127.96</p></td>
+</tr>
+<tr class="row-even"><td><p>Example 5.2.5, APY of A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=EFFECT(8.2%,2)</span></code></p></td>
+<td><p>0.08368</p></td>
+</tr>
+<tr class="row-odd"><td><p>Example 5.2.5, APY of B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=EFFECT(8.1%,12)</span></code></p></td>
+<td><p>0.08408</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+Example 5.2.8, rate	=RATE(7,0,-1500,2100)
+Example 5.2.9, months	=NPER(4.8%/12,0,-3000,5000)
+Example 5.2.5, APY of A	=EFFECT(8.2%,2)
+Example 5.2.5, APY of B	=EFFECT(8.1%,12)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Watch the interest grow).</strong> Rebuild the table in Section 5.2.1.</p>
+<ol class="arabic simple">
+<li><p>Type <code class="docutils literal notranslate"><span class="pre">2000</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code>, and years 1 to 40 in <code class="docutils literal notranslate"><span class="pre">A2:A41</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=B2*5%</span></code> for the interest, and in <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=B2+C2</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">B3</span></code> type <code class="docutils literal notranslate"><span class="pre">=D2</span></code>. Fill <code class="docutils literal notranslate"><span class="pre">C2:D2</span></code> down one row, then fill <code class="docutils literal notranslate"><span class="pre">B3:D3</span></code> down to row 41.</p></li>
+</ol>
+<p>The interest in year 1 is $100. In year 40 it is $670.48, from the same deposit.</p>
+<!-- paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Year	Start	Interest	End
+1	2000	=B2*5%	=B2+C2
+2	=D2	=B3*5%	=B3+C3
+3	=D3	=B4*5%	=B4+C4
+4	=D4	=B5*5%	=B5+C5
+5	=D5	=B6*5%	=B6+C6
+6	=D6	=B7*5%	=B7+C7
+7	=D7	=B8*5%	=B8+C8
+8	=D8	=B9*5%	=B9+C9
+9	=D9	=B10*5%	=B10+C10
+10	=D10	=B11*5%	=B11+C11
+11	=D11	=B12*5%	=B12+C12
+12	=D12	=B13*5%	=B13+C13
+13	=D13	=B14*5%	=B14+C14
+14	=D14	=B15*5%	=B15+C15
+15	=D15	=B16*5%	=B16+C16
+16	=D16	=B17*5%	=B17+C17
+17	=D17	=B18*5%	=B18+C18
+18	=D18	=B19*5%	=B19+C19
+19	=D19	=B20*5%	=B20+C20
+20	=D20	=B21*5%	=B21+C21
+21	=D21	=B22*5%	=B22+C22
+22	=D22	=B23*5%	=B23+C23
+23	=D23	=B24*5%	=B24+C24
+24	=D24	=B25*5%	=B25+C25
+25	=D25	=B26*5%	=B26+C26
+26	=D26	=B27*5%	=B27+C27
+27	=D27	=B28*5%	=B28+C28
+28	=D28	=B29*5%	=B29+C29
+29	=D29	=B30*5%	=B30+C30
+30	=D30	=B31*5%	=B31+C31
+31	=D31	=B32*5%	=B32+C32
+32	=D32	=B33*5%	=B33+C33
+33	=D33	=B34*5%	=B34+C34
+34	=D34	=B35*5%	=B35+C35
+35	=D35	=B36*5%	=B36+C36
+36	=D36	=B37*5%	=B37+C37
+37	=D37	=B38*5%	=B38+C38
+38	=D38	=B39*5%	=B39+C39
+39	=D39	=B40*5%	=B40+C40
+40	=D40	=B41*5%	=B41+C41
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Simple and compound on one graph).</strong> Put <span class="math notranslate nohighlight">\(t = 0, 1, \ldots, 40\)</span> in column A. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=2000*(1+5%*A2)</span></code> and in <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=2000*(1+5%)^A2</span></code>. Fill down and insert a scatter chart with smooth lines. You should see the left side of Figure 5.2.</p>
+<!-- paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t (years)	Simple	Compound
+0	=2000*(1+5%*A2)	=2000*(1+5%)^A2
+1	=2000*(1+5%*A3)	=2000*(1+5%)^A3
+2	=2000*(1+5%*A4)	=2000*(1+5%)^A4
+3	=2000*(1+5%*A5)	=2000*(1+5%)^A5
+4	=2000*(1+5%*A6)	=2000*(1+5%)^A6
+5	=2000*(1+5%*A7)	=2000*(1+5%)^A7
+6	=2000*(1+5%*A8)	=2000*(1+5%)^A8
+7	=2000*(1+5%*A9)	=2000*(1+5%)^A9
+8	=2000*(1+5%*A10)	=2000*(1+5%)^A10
+9	=2000*(1+5%*A11)	=2000*(1+5%)^A11
+10	=2000*(1+5%*A12)	=2000*(1+5%)^A12
+11	=2000*(1+5%*A13)	=2000*(1+5%)^A13
+12	=2000*(1+5%*A14)	=2000*(1+5%)^A14
+13	=2000*(1+5%*A15)	=2000*(1+5%)^A15
+14	=2000*(1+5%*A16)	=2000*(1+5%)^A16
+15	=2000*(1+5%*A17)	=2000*(1+5%)^A17
+16	=2000*(1+5%*A18)	=2000*(1+5%)^A18
+17	=2000*(1+5%*A19)	=2000*(1+5%)^A19
+18	=2000*(1+5%*A20)	=2000*(1+5%)^A20
+19	=2000*(1+5%*A21)	=2000*(1+5%)^A21
+20	=2000*(1+5%*A22)	=2000*(1+5%)^A22
+21	=2000*(1+5%*A23)	=2000*(1+5%)^A23
+22	=2000*(1+5%*A24)	=2000*(1+5%)^A24
+23	=2000*(1+5%*A25)	=2000*(1+5%)^A25
+24	=2000*(1+5%*A26)	=2000*(1+5%)^A26
+25	=2000*(1+5%*A27)	=2000*(1+5%)^A27
+26	=2000*(1+5%*A28)	=2000*(1+5%)^A28
+27	=2000*(1+5%*A29)	=2000*(1+5%)^A29
+28	=2000*(1+5%*A30)	=2000*(1+5%)^A30
+29	=2000*(1+5%*A31)	=2000*(1+5%)^A31
+30	=2000*(1+5%*A32)	=2000*(1+5%)^A32
+31	=2000*(1+5%*A33)	=2000*(1+5%)^A33
+32	=2000*(1+5%*A34)	=2000*(1+5%)^A34
+33	=2000*(1+5%*A35)	=2000*(1+5%)^A35
+34	=2000*(1+5%*A36)	=2000*(1+5%)^A36
+35	=2000*(1+5%*A37)	=2000*(1+5%)^A37
+36	=2000*(1+5%*A38)	=2000*(1+5%)^A38
+37	=2000*(1+5%*A39)	=2000*(1+5%)^A39
+38	=2000*(1+5%*A40)	=2000*(1+5%)^A40
+39	=2000*(1+5%*A41)	=2000*(1+5%)^A41
+40	=2000*(1+5%*A42)	=2000*(1+5%)^A42
+</pre></div>
+</div>
+<p>To draw the graph, select <code class="docutils literal notranslate"><span class="pre">A1:C42</span></code> and choose <strong>Insert &gt; Scatter &gt; Scatter with Smooth Lines</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A negative balance</p></td>
+<td><p>You typed the deposit as a positive number</p></td>
+<td><p>Type the money you pay in as negative</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#NUM!</span></code> from <code class="docutils literal notranslate"><span class="pre">RATE</span></code> or <code class="docutils literal notranslate"><span class="pre">NPER</span></code></p></td>
+<td><p>Both amounts have the same sign</p></td>
+<td><p>Make the amount you pay in negative</p></td>
+</tr>
+<tr class="row-even"><td><p>A huge balance</p></td>
+<td><p>You used the yearly rate for each month</p></td>
+<td><p>Divide the rate by 12, and count months</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>5.2.8 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>You can type the compound interest formula, or let the <strong>TVM Solver</strong> do the work. <em>TVM</em> means “time value of money”. The solver uses the names of this chapter: <code class="docutils literal notranslate"><span class="pre">PV</span></code>, <code class="docutils literal notranslate"><span class="pre">PMT</span></code> and <code class="docutils literal notranslate"><span class="pre">FV</span></code>. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (Type the formula).</strong> In Example 5.2.2, <span class="math notranslate nohighlight">\(FV = 4000\left(1 + \frac{0.036}{12}\right)^{60}\)</span>. In Example 5.2.4, <span class="math notranslate nohighlight">\(FV = 3500e^{0.045(6)}\)</span>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">4000</span></code> <kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">1</span></code> <kbd>+</kbd> <code class="docutils literal notranslate"><span class="pre">.036</span></code> <kbd>÷</kbd> <code class="docutils literal notranslate"><span class="pre">12</span></code> <kbd>)</kbd> <kbd>^</kbd> <code class="docutils literal notranslate"><span class="pre">60</span></code> <kbd>▶</kbd> <kbd>enter</kbd></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">3500</span></code> <kbd>2nd</kbd> <kbd>ln</kbd> <code class="docutils literal notranslate"><span class="pre">.045</span></code> <kbd>×</kbd> <code class="docutils literal notranslate"><span class="pre">6</span></code> <kbd>▶</kbd> <kbd>enter</kbd></p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: ,787.58 compounded monthly, and ,584.88 compounded continuously" src="../_images/52-home.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>$4,787.58 compounded monthly, and $4,584.88 compounded continuously</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Type <code class="docutils literal notranslate"><span class="pre">.036/12</span></code> and not a rounded decimal.</p>
+<p><strong>TI-84 Example 2 (The TVM Solver).</strong> Press <kbd>apps</kbd> <kbd>1</kbd> <kbd>1</kbd> to open it. It has one line for each quantity:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Line</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">N</span></code></p></td>
+<td><p>the number of periods, <span class="math notranslate nohighlight">\(n\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">I%</span></code></p></td>
+<td><p>the yearly rate as a <strong>percent</strong>: type 3.6, not 0.036</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PV</span></code></p></td>
+<td><p>the amount today</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PMT</span></code></p></td>
+<td><p>the payment each period: 0 in this section</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FV</span></code></p></td>
+<td><p>the amount at the end</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">P/Y</span></code> and <code class="docutils literal notranslate"><span class="pre">C/Y</span></code></p></td>
+<td><p>payments and compounding periods per year: 12 for monthly</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Signs.</strong> Money that <em>leaves</em> you is negative, and money that <em>comes to</em> you is positive. A deposit leaves you, so <code class="docutils literal notranslate"><span class="pre">PV</span></code> is negative and <code class="docutils literal notranslate"><span class="pre">FV</span></code> is positive.</p>
+<p><strong>To solve,</strong> fill in every line except the unknown one. (Put 0 there.) Move the cursor <strong>to the unknown line</strong> and press <kbd>alpha</kbd> <kbd>enter</kbd> (<strong>SOLVE</strong>). A small square marks the answer.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Example 5.2.2: solve for FV" src="../_images/52-fv.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Example 5.2.6: solve for PV" src="../_images/52-pv.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Example 5.2.2: solve for <code class="docutils literal notranslate"><span class="pre">FV</span></code></p></td>
+<td class="text-center"><p>Example 5.2.6: solve for <code class="docutils literal notranslate"><span class="pre">PV</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In Example 5.2.6 the answer is negative because you must pay in $14,475.52 today.</p>
+<p><strong>TI-84 Example 3 (An unknown rate or time).</strong> The same screen finds the rate in Example 5.2.8 and the time in Example 5.2.9. <code class="docutils literal notranslate"><span class="pre">PV</span></code> and <code class="docutils literal notranslate"><span class="pre">FV</span></code> must have opposite signs.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Example 5.2.8: about 4.92% a year" src="../_images/52-rate.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Example 5.2.9: 127.96 months, so 128 months" src="../_images/52-n.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Example 5.2.8: about 4.92% a year</p></td>
+<td class="text-center"><p>Example 5.2.9: 127.96 months, so 128 months</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 4 (Effective rate).</strong> Compare the two loans of Example 5.2.5. Press <kbd>apps</kbd> <kbd>1</kbd>, move <kbd>▲</kbd> to <code class="docutils literal notranslate"><span class="pre">▶Eff(</span></code> and press <kbd>enter</kbd>. Type the yearly rate in percent, a comma, and the number of compounding periods: <code class="docutils literal notranslate"><span class="pre">8.2,2)</span></code>. Then do the same with <code class="docutils literal notranslate"><span class="pre">8.1,12)</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: ▶Eff( is near the end of the list" src="../_images/52-menu.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Effective rates in percent" src="../_images/52-eff.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">▶Eff(</span></code> is near the end of the list</p></td>
+<td class="text-center"><p>Effective rates in percent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Loan A has the lower effective rate, so it costs slightly less.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">NO</span> <span class="pre">SIGN</span> <span class="pre">CHANGE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PV</span></code> and <code class="docutils literal notranslate"><span class="pre">FV</span></code> have the same sign</p></td>
+<td><p>Make the deposit negative</p></td>
+</tr>
+<tr class="row-odd"><td><p>An answer that is much too small</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">I%</span></code> was typed as a decimal</p></td>
+<td><p>Type 3.6 for 3.6%</p></td>
+</tr>
+<tr class="row-even"><td><p>An answer that is much too large</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P/Y</span></code> and <code class="docutils literal notranslate"><span class="pre">C/Y</span></code> are still 1, but <code class="docutils literal notranslate"><span class="pre">N</span></code> counts months</p></td>
+<td><p>Set both to 12</p></td>
+</tr>
+<tr class="row-odd"><td><p>The unknown did not change</p></td>
+<td><p>The cursor was on another line</p></td>
+<td><p>Move to the unknown line, then <kbd>alpha</kbd> <kbd>enter</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Use the TVM Solver to find (a) the value of $7,000 at 4.8%, compounded quarterly, after 3 years, and (b) the price of the zero-coupon bond in Example 5.2.7.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>(a) <code class="docutils literal notranslate"><span class="pre">N=12</span></code>, <code class="docutils literal notranslate"><span class="pre">I%=4.8</span></code>, <code class="docutils literal notranslate"><span class="pre">PV=-7000</span></code>, <code class="docutils literal notranslate"><span class="pre">PMT=0</span></code>, <code class="docutils literal notranslate"><span class="pre">P/Y=4</span></code>, <code class="docutils literal notranslate"><span class="pre">C/Y=4</span></code> gives $8,077.26. (b) <code class="docutils literal notranslate"><span class="pre">N=24</span></code>, <code class="docutils literal notranslate"><span class="pre">I%=4.6</span></code>, <code class="docutils literal notranslate"><span class="pre">FV=10000</span></code>, <code class="docutils literal notranslate"><span class="pre">P/Y=2</span></code>, <code class="docutils literal notranslate"><span class="pre">C/Y=2</span></code> gives <code class="docutils literal notranslate"><span class="pre">PV</span></code> <span class="math notranslate nohighlight">\(\approx -5794.08\)</span>, so the price is $5,794.08.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-does-your-money-keep-up-with-prices">
+<h2>5.2.9 Explore real data: does your money keep up with prices?<a class="headerlink" href="#explore-real-data-does-your-money-keep-up-with-prices" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="A grocery store aisle with full shelves on both sides" src="../_images/aisle.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text">The Consumer Price Index follows the prices of everyday purchases such as groceries. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Langenstein%27s_grocery_store,_Uptown_New_Orleans_-_Interior_aisle,_October_2021.jpg">Infrogmation of New Orleans</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>Prices also grow by compounding. The Consumer Price Index (CPI) measures the cost of a typical basket of goods. The World Bank’s version sets the year 2010 equal to 100. It was 59.92 in 1990 and 143.86 in 2024.</p>
+<p><strong>What was the average inflation rate?</strong> This is Example 5.2.8 with real numbers. There are 34 years between 1990 and 2024, so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} i &amp;= \left(\frac{143.86}{59.92}\right)^{1/34} - 1 \\[4pt] &amp;\approx 0.0261. \end{aligned}\end{split}\]</div>
+<p>Prices rose by an average of about 2.61% per year. Something that cost $100 in 1990 cost about $240 in 2024.</p>
+<p><strong>Did savings keep up?</strong> In December 2026 the average U.S. savings account paid 0.43%. Suppose $1,000 earned that rate for 10 years while prices rose 2.61% a year. The balance would be about $1,044, but goods that cost $1,000 today would cost about $1,294. You would have more dollars and be able to buy less.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/1c82a28d44e4c021a20e09851297005b/section_5_2_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_5_2_data.xlsx</span></code></a>. In the <code class="docutils literal notranslate"><span class="pre">CPI</span></code> sheet, 1990 is in row 2 and 2024 is in row 36. Type <code class="docutils literal notranslate"><span class="pre">=RATE(34,0,-B2,B36)</span></code> to check the inflation rate. Then find the average rate for 1990 to 2020, and for 2020 to 2024.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">D1</span></code> in the <code class="docutils literal notranslate"><span class="pre">CPI</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Average rate, 1990 to 2024	=RATE(34,0,-B2,B36)
+Average rate, 1990 to 2020	=RATE(30,0,-B2,B32)
+Average rate, 2020 to 2024	=RATE(4,0,-B32,B36)
+</pre></div>
+</div>
+<p>Choose the percent format with two decimals for <code class="docutils literal notranslate"><span class="pre">E1:E3</span></code>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p><code class="docutils literal notranslate"><span class="pre">=RATE(30,0,-B2,B32)</span></code> gives about 2.30% and <code class="docutils literal notranslate"><span class="pre">=RATE(4,0,-B32,B36)</span></code> gives about 4.92%. Prices rose about twice as fast after 2020. An average rate can hide very different periods.</p>
+</div>
+<p><em>Data sources:</em> World Bank, <a class="reference external" href="https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL?format=json&amp;amp;per_page=100">Consumer price index (2010 = 100), United States, FP.CPI.TOTL</a>, updated December 16, 2026. Federal Deposit Insurance Corporation, <a class="reference external" href="https://www.fdic.gov/national-rates-and-rate-caps">National Rates and Rate Caps</a>, rates as of December 21, 2026. Both accessed December 27, 2026. The 10-year comparison is our own and assumes that both rates stay the same.</p>
+</section>
+<section id="exercises">
+<h2>5.2.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Find <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(n\)</span>: (a) 6% compounded monthly for 4 years, (b) 5% compounded semiannually for 10 years.</p></li>
+<li><p>Which earns more in one year: 4% compounded daily or 4% compounded annually?</p></li>
+<li><p>True or false: at 7% compounded annually, $100 earns exactly $14 in 2 years.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="4">
+<li><p>Find the compound amount: (a) $2,500 at 6% compounded annually for 5 years, (b) $7,000 at 4.8% compounded quarterly for 3 years, (c) $1,200 at 9% compounded monthly for 2 years.</p></li>
+<li><p>Find the interest earned in each part of Exercise 4.</p></li>
+<li><p>Find the balance when $5,200 earns 3.9%, compounded continuously, for 10 years.</p></li>
+<li><p>Find the effective rate, to two decimal places of a percent: (a) 6% compounded quarterly, (b) 18% compounded monthly, (c) 5% compounded continuously.</p></li>
+<li><p>Find the present value of $15,000 due in 9 years at 5%: (a) compounded annually, (b) compounded monthly.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Bank A offers 4.05%, compounded annually. Bank B offers 3.98%, compounded daily. Which pays more? By how much on a $10,000 deposit for one year?</p></li>
+<li><p>A grandparent wants a child to have $30,000 in 18 years. How much should be invested now at 5.1%, compounded quarterly?</p></li>
+<li><p>A credit card charges 21.9%, compounded daily. (a) What is the effective rate? (b) If you owe $1,000 and make no payments, how much interest builds up in one year?</p></li>
+<li><p>A 20-year, $25,000 zero-coupon bond is sold when the interest rate is 5%. Find its fair price.</p></li>
+<li><p>A house bought for $180,000 sells for $265,000 after 11 years. What yearly growth rate is that?</p></li>
+<li><p>How many whole years does it take $8,000 to reach at least $12,000 at 5%, compounded annually?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="15">
+<li><p>Explain why $1,000 at 5% simple interest and $1,000 at 5% compounded annually have the same balance after one year, but not after two.</p></li>
+<li><p><strong>Find the mistake.</strong> “$3,000 at 6% compounded monthly for 2 years is <span class="math notranslate nohighlight">\(3000\left(1 + \frac{0.06}{12}\right)^2\)</span>.”</p></li>
+<li><p><strong>Valid or invalid?</strong> “If you compound often enough, you can make $1 grow to any amount in one year at a rate of 6%.”</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="18">
+<li><p><strong>Check with functions.</strong> Use <code class="docutils literal notranslate"><span class="pre">FV</span></code>, <code class="docutils literal notranslate"><span class="pre">PV</span></code> and <code class="docutils literal notranslate"><span class="pre">EFFECT</span></code> to check Exercises 4, 7(a), 7(b) and 8.</p></li>
+<li><p><strong>Toward the limit.</strong> Put <span class="math notranslate nohighlight">\(m = 1, 2, 4, 12, 52, 365, 8760\)</span> in column A. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=10000*(1+6%/A2)^A2</span></code> and fill down. In another cell type <code class="docutils literal notranslate"><span class="pre">=10000*EXP(6%)</span></code>. By how much does hourly compounding (<span class="math notranslate nohighlight">\(m = 8760\)</span>) beat daily compounding?</p></li>
+<li><p><strong>Small rate, long time.</strong> Put <span class="math notranslate nohighlight">\(t = 0, 5, 10, \ldots, 40\)</span> in column A. In columns B, C and D compute the value of $1,000 at 3%, 5% and 7%, compounded annually. Is the 7% balance after 40 years twice the 3% balance?</p></li>
+<li><p><strong>When does interest beat the deposit?</strong> Use the table from Excel Example 3. In which year does the balance first pass $4,000? Check with <code class="docutils literal notranslate"><span class="pre">NPER</span></code>.</p></li>
+<li><p><strong>Which CD?</strong> The <code class="docutils literal notranslate"><span class="pre">Deposit_rates</span></code> sheet lists average U.S. rates from the FDIC. Treat each one as an APY. For a $5,000 deposit, use <code class="docutils literal notranslate"><span class="pre">=5000*(1+C2/100)^(B2/12)</span></code> to find the value of each certificate of deposit (CD) at the end of its term. Which CD has the highest rate? Which has the highest final value? Why are they different?</p></li>
+<li><p><strong>Keep up with prices.</strong> In the <code class="docutils literal notranslate"><span class="pre">CPI</span></code> sheet, how much would you need in 2024 to buy what $50 bought in 2000? Use <code class="docutils literal notranslate"><span class="pre">=50*B36/B12</span></code>.</p></li>
+<li><p><strong>Goal Seek or RATE.</strong> Use Excel to find the yearly rate at which $1,000 becomes $1,000,000 in 45 years.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="25">
+<li><p>Show that at rate <span class="math notranslate nohighlight">\(i\)</span> per period, money doubles after <span class="math notranslate nohighlight">\(n = \dfrac{\ln 2}{\ln(1 + i)}\)</span> periods, whatever the deposit.</p></li>
+<li><p>An account has an APY of exactly 5% and compounds monthly. What is its nominal rate? Check with <code class="docutils literal notranslate"><span class="pre">=NOMINAL(5%,12)</span></code>.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) <span class="math notranslate nohighlight">\(i = 0.005\)</span>, <span class="math notranslate nohighlight">\(n = 48\)</span>. (b) <span class="math notranslate nohighlight">\(i = 0.025\)</span>, <span class="math notranslate nohighlight">\(n = 20\)</span>.</p></li>
+<li><p>Compounded daily.</p></li>
+<li><p>False. It earns <span class="math notranslate nohighlight">\(100(1.07)^2 - 100 = 14.49\)</span> dollars.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>4.</strong> (a) <span class="math notranslate nohighlight">\(2500(1.06)^5 \approx 3{,}345.56\)</span>. (b) <span class="math notranslate nohighlight">\(7000(1.012)^{12} \approx 8{,}077.26\)</span>. (c) <span class="math notranslate nohighlight">\(1200(1.0075)^{24} \approx 1{,}435.70\)</span>. All are in dollars.</p>
+<p><strong>5.</strong> (a) $845.56. (b) $1,077.26. (c) $235.70.</p>
+<p><strong>6.</strong> <span class="math notranslate nohighlight">\(5200e^{0.39} \approx 7{,}680.30\)</span>, so $7,680.30.</p>
+<p><strong>7.</strong> (a) <span class="math notranslate nohighlight">\((1.015)^4 - 1 \approx 6.14\%\)</span>. (b) <span class="math notranslate nohighlight">\((1.015)^{12} - 1 \approx 19.56\%\)</span>. (c) <span class="math notranslate nohighlight">\(e^{0.05} - 1 \approx 5.13\%\)</span>.</p>
+<p><strong>8.</strong> (a) <span class="math notranslate nohighlight">\(15000(1.05)^{-9} \approx 9{,}669.13\)</span>, so $9,669.13. (b)</p>
+<div class="math notranslate nohighlight">
+\[15000\left(1 + \frac{0.05}{12}\right)^{-108} \approx 9{,}573.37,\]</div>
+<p>so $9,573.37.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>9.</strong> Bank B:</p>
+<div class="math notranslate nohighlight">
+\[\left(1 + \frac{0.0398}{365}\right)^{365} - 1 \approx 4.060\%,\]</div>
+<p>against 4.05% for Bank A. On $10,000 the difference is $1.00.</p>
+<p><strong>10.</strong> <span class="math notranslate nohighlight">\(30000(1.01275)^{-72} \approx 12{,}049.23\)</span>, so $12,049.23.</p>
+<p><strong>11.</strong> (a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \left(1 + \frac{0.219}{365}\right)^{365} - 1 &amp;= (1.0006)^{365} - 1 \\[4pt] &amp;\approx 24.47\%. \end{aligned}\end{split}\]</div>
+<p>(b) About $244.75.</p>
+<p><strong>12.</strong> <span class="math notranslate nohighlight">\(25000(1.025)^{-40} \approx 9{,}310.77\)</span>, so $9,310.77.</p>
+<p><strong>13.</strong> <span class="math notranslate nohighlight">\(\left(\frac{265}{180}\right)^{1/11} - 1 \approx 0.0358\)</span>, or about 3.58% per year.</p>
+<p><strong>14.</strong> <span class="math notranslate nohighlight">\(n = \frac{\ln 1.5}{\ln 1.05} \approx 8.31\)</span>, so 9 years. <em>Check:</em> $11,819.64 after 8 years and $12,410.63 after 9.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>15.</strong> In the first year both earn 5% of $1,000. In the second year the compound account also earns 5% of the first year’s $50, which is $2.50 more.</p>
+<p><strong>16.</strong> The exponent must count months, so it is <span class="math notranslate nohighlight">\(n = 24\)</span>. The correct amount is <span class="math notranslate nohighlight">\(3000(1.005)^{24} \approx 3{,}381.48\)</span>, or $3,381.48.</p>
+<p><strong>17.</strong> Invalid. The balance never passes the continuous limit, <span class="math notranslate nohighlight">\(e^{0.06} \approx 1.0618\)</span> dollars.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>18.</strong> For example, <code class="docutils literal notranslate"><span class="pre">=FV(4.8%/4,12,0,-7000)</span></code> gives 8077.26, and <code class="docutils literal notranslate"><span class="pre">=EFFECT(18%,12)</span></code> gives 0.1956.</p>
+<p><strong>19.</strong> Hourly compounding gives $10,618.3633 and daily gives $10,618.3131. The difference is about 5 cents. The limit is $10,618.3655.</p>
+<p><strong>20.</strong> The balances after 40 years are $3,262.04, $7,039.99 and $14,974.46. The 7% balance is about 4.6 times the 3% balance.</p>
+<p><strong>21.</strong> In year 15, when the balance is $4,157.86. <code class="docutils literal notranslate"><span class="pre">=NPER(5%,0,-2000,4000)</span></code> gives 14.21.</p>
+<p><strong>22.</strong> The 12-month CD has the highest rate, 1.84%, and grows to $5,092.00. The 60-month CD has a rate of only 1.49%, but it grows to $5,383.77, the highest value, because it earns for 5 years. Final values are only fair to compare when the times are the same.</p>
+<p><strong>23.</strong> About $91.08.</p>
+<p><strong>24.</strong> <code class="docutils literal notranslate"><span class="pre">=RATE(45,0,-1000,1000000)</span></code> gives about 16.59%.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>25.</strong> <span class="math notranslate nohighlight">\(PV(1 + i)^n = 2PV\)</span> gives <span class="math notranslate nohighlight">\((1 + i)^n = 2\)</span>. Take logarithms: <span class="math notranslate nohighlight">\(n\ln(1 + i) = \ln 2\)</span>. The deposit <span class="math notranslate nohighlight">\(PV\)</span> cancels.</p>
+<p><strong>26.</strong> <span class="math notranslate nohighlight">\(\left(1 + \frac{r}{12}\right)^{12} = 1.05\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} r &amp;= 12\left(1.05^{1/12} - 1\right) \\ &amp;\approx 0.0489, \end{aligned}\end{split}\]</div>
+<p>or about 4.89%.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>5.2.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p><strong>Compound interest</strong> pays interest on interest: <span class="math notranslate nohighlight">\(FV = PV(1 + i)^n\)</span>, with <span class="math notranslate nohighlight">\(i = \frac{r}{m}\)</span> and <span class="math notranslate nohighlight">\(n = mt\)</span>. With <strong>continuous</strong> compounding, <span class="math notranslate nohighlight">\(FV = PV e^{rt}\)</span>. The <strong>effective rate</strong>, <span class="math notranslate nohighlight">\(\left(1 + \frac{r}{m}\right)^m - 1\)</span>, lets you compare offers with different schedules. The <strong>present value</strong> is <span class="math notranslate nohighlight">\(PV = FV(1 + i)^{-n}\)</span>. Take a root to find a rate and logarithms to find a time. Inflation compounds too, so compare a savings rate with the rate at which prices rise.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>One loan is advertised at 8.2% and another at 8.1%. Why might the first one cost less?</em> Use the words <strong>nominal rate</strong>, <strong>compounded</strong> and <strong>effective rate</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> So far you have made one deposit and waited. In Section 5.3 you will add money every month.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 5.2 (Compound Interest).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch05"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-simple-interest-and-discount.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">5.1 Simple Interest and Discount</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-annuities-future-value-and-sinking-funds.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">5.3 Annuities, Future Value, and Sinking Funds</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interest-on-interest">5.2.1 Interest on interest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compounding-more-than-once-a-year">5.2.2 Compounding more than once a year</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-compounding">5.2.3 Continuous compounding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effective-rate-apy">5.2.4 Effective rate (APY)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#present-value-and-zero-coupon-bonds">5.2.5 Present value and zero-coupon bonds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-an-unknown-rate-or-time">5.2.6 Finding an unknown rate or time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">5.2.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">5.2.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-does-your-money-keep-up-with-prices">5.2.9 Explore real data: does your money keep up with prices?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.2.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.2.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

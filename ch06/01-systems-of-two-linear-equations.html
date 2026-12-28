@@ -1,0 +1,1223 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.1 Systems of Two Linear Equations in Two Variables &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/01-systems-of-two-linear-equations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.2 Larger Systems of Linear Equations" href="02-larger-systems-of-linear-equations.html" />
+    <link rel="prev" title="Chapter 6 · Systems of Linear Equations" href="00-overview-module-3.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.1 Systems of Two Linear Equations in Two Variables</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-a-solution-is">6.1.1 What a solution is</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#substitution">6.1.2 Substitution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elimination">6.1.3 Elimination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-solution-none-or-infinitely-many">6.1.4 One solution, none, or infinitely many</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-a-system">6.1.5 Setting up a system</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.1.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.1.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-when-did-florida-pass-new-york">6.1.8 Explore real data: when did Florida pass New York?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.1.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="systems-of-two-linear-equations-in-two-variables">
+<h1>6.1 Systems of Two Linear Equations in Two Variables<a class="headerlink" href="#systems-of-two-linear-equations-in-two-variables" title="Link to this heading">#</a></h1>
+<p>In 2010 the census counted 19.38 million people in New York and 18.80 million in Florida. Both states were growing, but Florida was growing faster. In what year did Florida catch up? Each state gives one equation, and the answer must satisfy both equations at once. That is a <strong>system of equations</strong>.</p>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="The skyline of Lower Manhattan across the Hudson River" src="../_images/newyork_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="High-rise buildings along the water in Miami" src="../_images/miami_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>New York City</p></td>
+<td class="text-center"><p>Miami, Florida</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Lower_Manhattan_from_Jersey_City_November_2014_panorama_2.jpg">King of Hearts</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Miami,_Florida_skyline.jpg">Wilfredo Rodríguez (Wilfredor)</a>, <a class="reference external" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.1.1 What a solution is</p></li>
+<li><p>6.1.2 Substitution</p></li>
+<li><p>6.1.3 Elimination</p></li>
+<li><p>6.1.4 One solution, none, or infinitely many</p></li>
+<li><p>6.1.5 Setting up a system</p></li>
+<li><p>6.1.6 Use Excel</p></li>
+<li><p>6.1.7 Use the TI-84 calculator</p></li>
+<li><p>6.1.8 Explore real data: when did Florida pass New York?</p></li>
+<li><p>6.1.9 Exercises</p></li>
+<li><p>6.1.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a solution of a system must satisfy every equation in it;</p></li>
+<li><p>that the solution is the point where the two lines meet;</p></li>
+<li><p>why a system of two linear equations has one solution, no solution, or infinitely many.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>solve a system by substitution and by elimination;</p></li>
+<li><p>tell from the algebra whether a system is independent, dependent or inconsistent;</p></li>
+<li><p>turn a word problem into a system and explain the answer;</p></li>
+<li><p>check, graph and solve a system in Excel.</p></li>
+</ul>
+</div>
+<section id="what-a-solution-is">
+<h2>6.1.1 What a solution is<a class="headerlink" href="#what-a-solution-is" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-1-1-system-and-solution admonition">
+<p class="admonition-title">Definition 6.1.1 (System and solution)</p>
+<p>A <strong>system of two linear equations in two variables</strong> is a pair of equations of the form</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} a_1x + b_1y &amp;= c_1 \\ a_2x + b_2y &amp;= c_2. \end{aligned}\end{split}\]</div>
+<p>A <strong>solution</strong> is an ordered pair <span class="math notranslate nohighlight">\((x, y)\)</span> that makes <em>both</em> equations true.</p>
+</div>
+<p><strong>Example 6.1.1 (Check a solution).</strong> Is <span class="math notranslate nohighlight">\((3, 4)\)</span> a solution of <span class="math notranslate nohighlight">\(x + y = 7\)</span> and <span class="math notranslate nohighlight">\(2x - y = 2\)</span>?</p>
+<p><em>Solution.</em> Substitute <span class="math notranslate nohighlight">\(x = 3\)</span> and <span class="math notranslate nohighlight">\(y = 4\)</span> in both equations.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(3 + 4 = 7\)</span>. True.</p></li>
+<li><p><span class="math notranslate nohighlight">\(2(3) - 4 = 2\)</span>. True.</p></li>
+</ul>
+<p>Both are true, so <span class="math notranslate nohighlight">\((3, 4)\)</span> is a solution. The pair <span class="math notranslate nohighlight">\((5, 2)\)</span> satisfies the first equation, but <span class="math notranslate nohighlight">\(2(5) - 2 = 8\)</span>, so it is not a solution of the system.</p>
+<p>Each equation is a line. A point on both lines satisfies both equations, so <strong>the solution is the point where the lines meet</strong>. A graph shows roughly where that is. Algebra finds it exactly.</p>
+</section>
+<section id="substitution">
+<h2>6.1.2 Substitution<a class="headerlink" href="#substitution" title="Link to this heading">#</a></h2>
+<div class="admonition-method-6-1-2-substitution admonition">
+<p class="admonition-title">Method 6.1.2 (Substitution)</p>
+<ol class="arabic simple">
+<li><p>Solve one equation for one variable. Choose a variable with coefficient <span class="math notranslate nohighlight">\(1\)</span> or <span class="math notranslate nohighlight">\(-1\)</span> if there is one.</p></li>
+<li><p>Substitute the result into the <em>other</em> equation. Now there is only one variable. Solve for it.</p></li>
+<li><p>Substitute back to find the second variable.</p></li>
+<li><p>Check the pair in both original equations.</p></li>
+</ol>
+</div>
+<p><strong>Example 6.1.2.</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 4x - y &amp;= 11 \\ x + 2y &amp;= 5. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> The first equation gives <span class="math notranslate nohighlight">\(y = 4x - 11\)</span>. Substitute this in the second:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + 2(4x - 11) &amp;= 5, \\ 9x - 22 &amp;= 5, \\ x &amp;= 3. \end{aligned}\end{split}\]</div>
+<p>Then <span class="math notranslate nohighlight">\(y = 4(3) - 11 = 1\)</span>. The solution is <span class="math notranslate nohighlight">\((3, 1)\)</span>.</p>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(4(3) - 1 = 11\)</span> and <span class="math notranslate nohighlight">\(3 + 2(1) = 5\)</span>.</p>
+<p><strong>Quick Check 1.</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;= 2x \\ x + y &amp;= 12. \end{aligned}\end{split}\]</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(x + 2x = 12\)</span>, so <span class="math notranslate nohighlight">\(x = 4\)</span> and <span class="math notranslate nohighlight">\(y = 8\)</span>. The solution is <span class="math notranslate nohighlight">\((4, 8)\)</span>.</p>
+</div>
+</section>
+<section id="elimination">
+<h2>6.1.3 Elimination<a class="headerlink" href="#elimination" title="Link to this heading">#</a></h2>
+<p>Two true equations can be added, and the result is still true. If the coefficients of one variable are opposites, that variable disappears.</p>
+<div class="admonition-method-6-1-3-elimination admonition">
+<p class="admonition-title">Method 6.1.3 (Elimination)</p>
+<ol class="arabic simple">
+<li><p>Write both equations as <span class="math notranslate nohighlight">\(ax + by = c\)</span>.</p></li>
+<li><p>Multiply one or both equations by numbers that make the coefficients of one variable opposites.</p></li>
+<li><p>Add the equations and solve for the variable that is left.</p></li>
+<li><p>Substitute back to find the other variable, and check.</p></li>
+</ol>
+</div>
+<p><strong>Example 6.1.3 (Add at once).</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 3x + 2y &amp;= 17 \\ 5x - 2y &amp;= 7. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> The <span class="math notranslate nohighlight">\(y\)</span>-coefficients are already opposites. Add:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{r} 3x + 2y = 17 \\ +\;\; 5x - 2y = \phantom{0}7 \\ \hline 8x \phantom{{}+2y} = 24 \end{array}\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(x = 3\)</span>. Then <span class="math notranslate nohighlight">\(3(3) + 2y = 17\)</span> gives <span class="math notranslate nohighlight">\(y = 4\)</span>. The solution is <span class="math notranslate nohighlight">\((3, 4)\)</span>.</p>
+<p><strong>Example 6.1.4 (Multiply first).</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x + 3y &amp;= 1 \\ 5x + 4y &amp;= 13. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> To eliminate <span class="math notranslate nohighlight">\(x\)</span>, multiply the first equation by <span class="math notranslate nohighlight">\(5\)</span> and the second by <span class="math notranslate nohighlight">\(-2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{r} 10x + 15y = \phantom{-0}5 \\ +\;\; {-10x} - \phantom{0}8y = -26 \\ \hline 7y = -21 \end{array}\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(y = -3\)</span>. Then <span class="math notranslate nohighlight">\(2x + 3(-3) = 1\)</span> gives <span class="math notranslate nohighlight">\(x = 5\)</span>. The solution is <span class="math notranslate nohighlight">\((5, -3)\)</span>.</p>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(2(5) + 3(-3) = 1\)</span> and <span class="math notranslate nohighlight">\(5(5) + 4(-3) = 13\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Multiplying only one side.</strong> If you multiply an equation by 5, multiply <em>every</em> term, including the constant.</p>
+<p><strong>Losing a sign.</strong> In Example 6.1.4, <span class="math notranslate nohighlight">\(-2 \cdot 4y = -8y\)</span> and <span class="math notranslate nohighlight">\(-2 \cdot 13 = -26\)</span>.</p>
+<p><strong>Stopping after one variable.</strong> A solution is a pair. Find both <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>.</p>
+<p><strong>Checking only one equation.</strong> Many pairs satisfy one equation. The solution must satisfy both.</p>
+</div>
+</section>
+<section id="one-solution-none-or-infinitely-many">
+<h2>6.1.4 One solution, none, or infinitely many<a class="headerlink" href="#one-solution-none-or-infinitely-many" title="Link to this heading">#</a></h2>
+<p>Two lines can meet once, never meet, or be the same line. Elimination shows you which.</p>
+<p><strong>Example 6.1.5 (No solution).</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x - 4y &amp;= 6 \\ -3x + 6y &amp;= 5. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> Multiply the first by 3 and the second by 2, then add:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{r} 6x - 12y = 18 \\ +\;\; {-6x} + 12y = 10 \\ \hline 0 = 28 \end{array}\end{split}\]</div>
+<p>No <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> can make <span class="math notranslate nohighlight">\(0 = 28\)</span> true. There is no solution. The lines are parallel.</p>
+<p><strong>Example 6.1.6 (Infinitely many solutions).</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x - 4y &amp;= 6 \\ -3x + 6y &amp;= -9. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> The same steps give <span class="math notranslate nohighlight">\(0 = 0\)</span>, which is always true. The second equation says nothing new, because it is the first one multiplied by <span class="math notranslate nohighlight">\(-\frac32\)</span>. Both equations describe one line.</p>
+<p>To describe every solution, solve for <span class="math notranslate nohighlight">\(x\)</span>: <span class="math notranslate nohighlight">\(x = 2y + 3\)</span>. The solutions are all pairs</p>
+<div class="math notranslate nohighlight">
+\[(2y + 3,\; y), \qquad \text{where } y \text{ is any real number.}\]</div>
+<p>For example, <span class="math notranslate nohighlight">\(y = 0\)</span> gives <span class="math notranslate nohighlight">\((3, 0)\)</span> and <span class="math notranslate nohighlight">\(y = 1\)</span> gives <span class="math notranslate nohighlight">\((5, 1)\)</span>.</p>
+<div class="admonition-property-6-1-4-three-kinds-of-systems admonition">
+<p class="admonition-title">Property 6.1.4 (Three kinds of systems)</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>Lines</p></th>
+<th class="head"><p>Solutions</p></th>
+<th class="head"><p>What elimination gives</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Independent</strong></p></td>
+<td><p>Meet at one point</p></td>
+<td><p>Exactly one</p></td>
+<td><p>A value for each variable</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Inconsistent</strong></p></td>
+<td><p>Parallel</p></td>
+<td><p>None</p></td>
+<td><p>A false statement, such as <span class="math notranslate nohighlight">\(0 = 28\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependent</strong></p></td>
+<td><p>The same line</p></td>
+<td><p>Infinitely many</p></td>
+<td><p><span class="math notranslate nohighlight">\(0 = 0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><img alt="Three small graphs: two lines that cross, two parallel lines, and two equations with the same line" src="../_images/fig_6_1_cases.png" /></p>
+<p><em>Figure 6.1. The systems in Examples 6.1.4, 6.1.5 and 6.1.6.</em></p>
+<p><strong>Quick Check 2.</strong> While solving a system you reach <span class="math notranslate nohighlight">\(0 = -4\)</span>. What kind of system is it, and what does its graph look like?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>It is inconsistent. The lines are parallel, so there is no solution.</p>
+</div>
+</section>
+<section id="setting-up-a-system">
+<h2>6.1.5 Setting up a system<a class="headerlink" href="#setting-up-a-system" title="Link to this heading">#</a></h2>
+<p>Name the unknowns, with units, before you write anything else. Then look for two facts. Each fact gives one equation.</p>
+<p><strong>Example 6.1.7 (Tickets).</strong> A concert sold 260 tickets for $3,060. Student tickets cost $8 and general tickets cost $15. How many of each were sold?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> be the number of student tickets and <span class="math notranslate nohighlight">\(y\)</span> the number of general tickets.</p>
+<ul class="simple">
+<li><p>Number of tickets: <span class="math notranslate nohighlight">\(x + y = 260\)</span>.</p></li>
+<li><p>Money collected: <span class="math notranslate nohighlight">\(8x + 15y = 3060\)</span>.</p></li>
+</ul>
+<p>Multiply the first equation by <span class="math notranslate nohighlight">\(-8\)</span> and add:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 7y &amp;= 3060 - 2080 = 980 \\ y &amp;= 140 \\ x &amp;= 120. \end{aligned}\end{split}\]</div>
+<p>The concert sold 120 student tickets and 140 general tickets.</p>
+<p><em>Check:</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 8(120) + 15(140) &amp;= 960 + 2100 \\ &amp;= 3060. \end{aligned}\end{split}\]</div>
+<p><strong>Example 6.1.8 (Two phone plans).</strong> Plan A costs $30 a month plus $5 for each gigabyte. Plan B costs $45 a month plus $2 for each gigabyte. When do they cost the same?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> be the gigabytes used and <span class="math notranslate nohighlight">\(y\)</span> the monthly cost in dollars. Then <span class="math notranslate nohighlight">\(y = 30 + 5x\)</span> and <span class="math notranslate nohighlight">\(y = 45 + 2x\)</span>. Both expressions equal <span class="math notranslate nohighlight">\(y\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[30 + 5x = 45 + 2x, \qquad x = 5, \qquad y = 55.\]</div>
+<p>At 5 gigabytes both cost $55. Below 5 gigabytes Plan A is cheaper, and above 5 gigabytes Plan B is cheaper.</p>
+</section>
+<section id="use-excel">
+<h2>6.1.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Check a solution).</strong> To check <span class="math notranslate nohighlight">\((5, -3)\)</span> in Example 6.1.4, type <code class="docutils literal notranslate"><span class="pre">5</span></code> in <code class="docutils literal notranslate"><span class="pre">A1</span></code> and <code class="docutils literal notranslate"><span class="pre">-3</span></code> in <code class="docutils literal notranslate"><span class="pre">B1</span></code>. Type <code class="docutils literal notranslate"><span class="pre">=2*A1+3*B1</span></code> in <code class="docutils literal notranslate"><span class="pre">C1</span></code> and <code class="docutils literal notranslate"><span class="pre">=5*A1+4*B1</span></code> in <code class="docutils literal notranslate"><span class="pre">C2</span></code>. They should show 1 and 13. Change <code class="docutils literal notranslate"><span class="pre">A1</span></code> and <code class="docutils literal notranslate"><span class="pre">B1</span></code> to test any other pair.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>5	-3	=2*A1+3*B1
+		=5*A1+4*B1
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (See the lines cross).</strong> Solve each equation in Example 6.1.1 for <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;= 7 - x \\ y &amp;= 2x - 2. \end{aligned}\end{split}\]</div>
+<ol class="arabic simple">
+<li><p>Put <span class="math notranslate nohighlight">\(x = 0, 1, \ldots, 6\)</span> in <code class="docutils literal notranslate"><span class="pre">A2:A8</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=7-A2</span></code>. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=2*A2-2</span></code>. Fill both down.</p></li>
+<li><p>Select <code class="docutils literal notranslate"><span class="pre">A1:C8</span></code> and choose <strong>Insert &gt; Scatter &gt; Scatter with Straight Lines</strong>.</p></li>
+</ol>
+<p>In the row for <span class="math notranslate nohighlight">\(x = 3\)</span>, both columns show 4. That row is the solution. If the lines cross <em>between</em> two rows, the table shows only about where.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	y = 7 - x	y = 2x - 2
+0	=7-A2	=2*A2-2
+1	=7-A3	=2*A3-2
+2	=7-A4	=2*A4-2
+3	=7-A5	=2*A5-2
+4	=7-A6	=2*A6-2
+5	=7-A7	=2*A7-2
+6	=7-A8	=2*A8-2
+</pre></div>
+</div>
+<p>Select <code class="docutils literal notranslate"><span class="pre">A1:C8</span></code> and choose <strong>Insert &gt; Scatter &gt; Scatter with Straight Lines</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (A calculator for any system).</strong> Type the coefficients and constants of Example 6.1.4 as they stand:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>A</p></th>
+<th class="head"><p>B</p></th>
+<th class="head"><p>C</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Then type these formulas. Challenge 24 shows where they come from.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">B4</span></code> for <span class="math notranslate nohighlight">\(x\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=(C1*B2-C2*B1)/(A1*B2-A2*B1)</span></code></p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">B5</span></code> for <span class="math notranslate nohighlight">\(y\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=(A1*C2-A2*C1)/(A1*B2-A2*B1)</span></code></p></td>
+<td><p>-3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Now change the six numbers to solve another system.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2	3	1
+5	4	13
+
+x =	=(C1*B2-C2*B1)/(A1*B2-A2*B1)
+y =	=(A1*C2-A2*C1)/(A1*B2-A2*B1)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Goal Seek for the phone plans).</strong> Type <code class="docutils literal notranslate"><span class="pre">0</span></code> in <code class="docutils literal notranslate"><span class="pre">A2</span></code>, <code class="docutils literal notranslate"><span class="pre">=30+5*A2</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code>, <code class="docutils literal notranslate"><span class="pre">=45+2*A2</span></code> in <code class="docutils literal notranslate"><span class="pre">C2</span></code> and <code class="docutils literal notranslate"><span class="pre">=B2-C2</span></code> in <code class="docutils literal notranslate"><span class="pre">D2</span></code>. The plans cost the same when the difference is 0. Choose <strong>Data &gt; What-If Analysis &gt; Goal Seek</strong>, set cell <code class="docutils literal notranslate"><span class="pre">D2</span></code> to value <code class="docutils literal notranslate"><span class="pre">0</span></code> by changing cell <code class="docutils literal notranslate"><span class="pre">A2</span></code>. Excel finds 5.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Gigabytes	Plan A	Plan B	Difference
+0	=30+5*A2	=45+2*A2	=B2-C2
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#DIV/0!</span></code> in the calculator</p></td>
+<td><p>The lines are parallel or the same, so there is no single solution</p></td>
+<td><p>Use elimination to see which one it is</p></td>
+</tr>
+<tr class="row-odd"><td><p>A wrong answer with no error</p></td>
+<td><p>An equation was not in the form <span class="math notranslate nohighlight">\(ax + by = c\)</span></p></td>
+<td><p>Move the variables to the left first, and type 0 for a missing term</p></td>
+</tr>
+<tr class="row-even"><td><p>The chart shows points and no lines</p></td>
+<td><p>A different scatter type was chosen</p></td>
+<td><p>Choose <strong>Scatter with Straight Lines</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>4.9999999 from Goal Seek</p></td>
+<td><p>Goal Seek stops when it is close enough</p></td>
+<td><p>Round it, then check it by hand</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>6.1.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The calculator can solve a system in two ways: with a graph, and with a matrix. Solve by hand first, and use the calculator to check. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (Find where two lines cross).</strong> In Example 6.1.2, solve each equation for <span class="math notranslate nohighlight">\(y\)</span>: <span class="math notranslate nohighlight">\(4x - y = 11\)</span> gives <span class="math notranslate nohighlight">\(y = 4x - 11\)</span>, and <span class="math notranslate nohighlight">\(x + 2y = 5\)</span> gives <span class="math notranslate nohighlight">\(y = \dfrac{5 - x}{2}\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>y=</kbd>. Type <code class="docutils literal notranslate"><span class="pre">4</span></code> <kbd>X,T,θ,n</kbd> <kbd>-</kbd> <code class="docutils literal notranslate"><span class="pre">11</span></code> in <code class="docutils literal notranslate"><span class="pre">Y1</span></code>, and <kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">5</span></code> <kbd>-</kbd> <kbd>X,T,θ,n</kbd> <kbd>)</kbd> <kbd>÷</kbd> <code class="docutils literal notranslate"><span class="pre">2</span></code> in <code class="docutils literal notranslate"><span class="pre">Y2</span></code>.</p></li>
+<li><p>Press <kbd>zoom</kbd> <kbd>6</kbd> for a window from <span class="math notranslate nohighlight">\(-10\)</span> to 10.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>trace</kbd> (<strong>CALC</strong>), then <kbd>5</kbd> for <code class="docutils literal notranslate"><span class="pre">intersect</span></code>. Press <kbd>enter</kbd> three times.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The two equations, solved for y" src="../_images/61-y.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: They cross at (3, 1)" src="../_images/61-inter.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The two equations, solved for <span class="math notranslate nohighlight">\(y\)</span></p></td>
+<td class="text-center"><p>They cross at <span class="math notranslate nohighlight">\((3, 1)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 2 (Choose a window that fits the story).</strong> For the phone plans of Example 6.1.8, type <code class="docutils literal notranslate"><span class="pre">30+5X</span></code> in <code class="docutils literal notranslate"><span class="pre">Y1</span></code> and <code class="docutils literal notranslate"><span class="pre">45+2X</span></code> in <code class="docutils literal notranslate"><span class="pre">Y2</span></code>. The costs are more than 10 dollars, so <kbd>zoom</kbd> <kbd>6</kbd> does not show them. Press <kbd>window</kbd> and use <span class="math notranslate nohighlight">\(x\)</span> from 0 to 10 and <span class="math notranslate nohighlight">\(y\)</span> from 0 to 100. Then find the intersection.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The plans cost the same at 5 gigabytes, 5" src="../_images/61-plans.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The plans cost the same at 5 gigabytes, $55</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 3 (Use a matrix).</strong> For the tickets of Example 6.1.7, the equations are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;= 260 \\ 8x + 15y &amp;= 3060. \end{aligned}\end{split}\]</div>
+<p>Put only the numbers in a matrix with 2 rows and 3 columns.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> (<strong>MATRIX</strong>), <kbd>▶</kbd> <kbd>▶</kbd> for <strong>EDIT</strong>, and <kbd>1</kbd>. Type the size, <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>enter</kbd> <code class="docutils literal notranslate"><span class="pre">3</span></code> <kbd>enter</kbd>, and then the six numbers. Press <kbd>2nd</kbd> <kbd>mode</kbd> to leave.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd>, <kbd>▶</kbd> for <strong>MATH</strong>, and <kbd>▲</kbd> until you reach <code class="docutils literal notranslate"><span class="pre">rref(</span></code>. Press <kbd>enter</kbd>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>1</kbd> <kbd>)</kbd> <kbd>enter</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Row 1 says x = 120, and row 2 says y = 140" src="../_images/61-tickets.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Example 6.1.5" src="../_images/61-none.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Example 6.1.6" src="../_images/61-many.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Row 1 says <span class="math notranslate nohighlight">\(x = 120\)</span>, and row 2 says <span class="math notranslate nohighlight">\(y = 140\)</span></p></td>
+<td class="text-center"><p>Example 6.1.5</p></td>
+<td class="text-center"><p>Example 6.1.6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In Example 6.1.5, the last row says <span class="math notranslate nohighlight">\(0 = 1\)</span>, so there is <strong>no solution</strong>. In Example 6.1.6, the last row says <span class="math notranslate nohighlight">\(0 = 0\)</span>, so there are <strong>infinitely many</strong>. Its first row says <span class="math notranslate nohighlight">\(x - 2y = 3\)</span>, the same as <span class="math notranslate nohighlight">\(x = 2y + 3\)</span>. Section 6.2 explains why this command works.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">NO</span> <span class="pre">SIGN</span> <span class="pre">CHANGE</span></code></p></td>
+<td><p>The lines are parallel, or they cross outside the window</p></td>
+<td><p>Compare the slopes, or change <kbd>window</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p>Only one line on the graph</p></td>
+<td><p>The equations describe the same line, or one is outside the window</p></td>
+<td><p>Look at the table with <kbd>2nd</kbd> <kbd>graph</kbd></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">SYNTAX</span></code></p></td>
+<td><p>The minus key was used for a negative number</p></td>
+<td><p>Use <kbd>(−)</kbd></p></td>
+</tr>
+<tr class="row-odd"><td><p>A wrong answer with no message</p></td>
+<td><p>A sign or a number was typed wrong in the matrix</p></td>
+<td><p>Open <strong>EDIT</strong> and compare</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2x + 3y &amp;= 1 \\ 5x + 4y &amp;= 13 \end{aligned}\end{split}\]</div>
+<p>(Example 6.1.4) with <code class="docutils literal notranslate"><span class="pre">rref(</span></code>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>The matrix has the rows <span class="math notranslate nohighlight">\(2, 3, 1\)</span> and <span class="math notranslate nohighlight">\(5, 4, 13\)</span>. The result says <span class="math notranslate nohighlight">\(x = 5\)</span> and <span class="math notranslate nohighlight">\(y = -3\)</span>.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-when-did-florida-pass-new-york">
+<h2>6.1.8 Explore real data: when did Florida pass New York?<a class="headerlink" href="#explore-real-data-when-did-florida-pass-new-york" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Census</p></th>
+<th class="head"><p>Florida (millions)</p></th>
+<th class="head"><p>New York (millions)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2010</p></td>
+<td><p>18.80</p></td>
+<td><p>19.38</p></td>
+</tr>
+<tr class="row-odd"><td><p>2020</p></td>
+<td><p>21.54</p></td>
+<td><p>20.20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Let <span class="math notranslate nohighlight">\(t\)</span> be the years since 2010 and <span class="math notranslate nohighlight">\(y\)</span> the population in millions. Suppose each state grew along a straight line. Florida gained <span class="math notranslate nohighlight">\(\frac{21.54 - 18.80}{10} = 0.274\)</span> million a year, and New York gained <span class="math notranslate nohighlight">\(\frac{20.20 - 19.38}{10} = 0.082\)</span> million a year. The system is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;= 18.80 + 0.274t, \\ y &amp;= 19.38 + 0.082t. \end{aligned}\end{split}\]</div>
+<p>Set them equal: <span class="math notranslate nohighlight">\(0.192t = 0.58\)</span>, so <span class="math notranslate nohighlight">\(t \approx 3.02\)</span>. The lines cross in 2013, at about 19.6 million people.</p>
+<p><img alt="Census counts for Florida and New York with lines through 2010 and 2020 that cross in 2013" src="../_images/fig_6_2_states.png" /></p>
+<p><em>Figure 6.2. Census counts (dots) and the straight lines through the last two counts.</em></p>
+<p><strong>How good is the answer?</strong> The Census Bureau announced in December 2014 that Florida had passed New York, using its estimates for July 1, 2014. Our straight lines say 2013. They are close, but a population does not grow by exactly the same number every year.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/805d9190c4b1286fadc8e5656355d2a1/section_6_1_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_6_1_data.xlsx</span></code></a>. On the <code class="docutils literal notranslate"><span class="pre">States</span></code> sheet, 2010 is in row 12 and 2020 is in row 13. In a blank cell type <code class="docutils literal notranslate"><span class="pre">=(C12-B12)/((B13-B12)/10-(C13-C12)/10)</span></code>. It gives 3.01 years, from the exact counts.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">F1</span></code> in the <code class="docutils literal notranslate"><span class="pre">States</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Years after 2010	=(C12-B12)/((B13-B12)/10-(C13-C12)/10)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><em>Data sources:</em> U.S. Census Bureau, <a class="reference external" href="https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html">Historical Population Change Data (1910–2020)</a>, accessed December 28, 2026. U.S. Census Bureau, <a class="reference external" href="https://www.census.gov/newsroom/archives/2014-pr/cb14-232.html">release CB14-232</a>, December 23, 2014. The straight-line models are our own.</p>
+</section>
+<section id="exercises">
+<h2>6.1.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Is <span class="math notranslate nohighlight">\((2, -1)\)</span> a solution of <span class="math notranslate nohighlight">\(3x + y = 5\)</span> and <span class="math notranslate nohighlight">\(x - 4y = 6\)</span>?</p></li>
+<li><p>How many solutions does a system have if its lines are (a) parallel, (b) the same, (c) perpendicular?</p></li>
+<li><p>Elimination gives <span class="math notranslate nohighlight">\(0 = 0\)</span>. What kind of system is it?</p></li>
+<li><p>To eliminate <span class="math notranslate nohighlight">\(y\)</span> from <span class="math notranslate nohighlight">\(3x + 2y = 8\)</span> and <span class="math notranslate nohighlight">\(x - 6y = 6\)</span>, by what number would you multiply the first equation?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="5">
+<li><p>Solve by substitution: (a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;= 3x - 4 \\ 2x + y &amp;= 11, \end{aligned}\end{split}\]</div>
+<p>(b)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x - 3y &amp;= -7 \\ 2x + 5y &amp;= 8. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Solve by elimination: (a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 4x + 3y &amp;= 10 \\ 2x - 3y &amp;= 14, \end{aligned}\end{split}\]</div>
+<p>(b)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 3x + 4y &amp;= -1 \\ 5x - 2y &amp;= 33, \end{aligned}\end{split}\]</div>
+<p>(c)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 6x + 5y &amp;= 8 \\ 4x - 3y &amp;= 18. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Is each system independent, dependent or inconsistent? Solve it if you can. (a) <span class="math notranslate nohighlight">\(x - 2y = 4\)</span> and <span class="math notranslate nohighlight">\(-3x + 6y = -12\)</span>, (b) <span class="math notranslate nohighlight">\(x - 2y = 4\)</span> and <span class="math notranslate nohighlight">\(3x - 6y = 5\)</span>, (c)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x - 2y &amp;= 4 \\ 3x + 6y &amp;= 0. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Graph <span class="math notranslate nohighlight">\(y = x + 1\)</span> and <span class="math notranslate nohighlight">\(y = -x + 5\)</span> on the same axes. Read the solution from the graph, then check it by algebra.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Two coffees and three bagels cost $15.50. Four coffees and one bagel cost $16. Find the price of each.</p></li>
+<li><p>A lab has a 20% salt solution and a 50% salt solution. How many liters of each make 30 liters of a 40% solution?</p></li>
+<li><p>You split $12,000 between an account that pays 3% simple interest and one that pays 5%. The interest for one year is $520. How much is in each account?</p></li>
+<li><p>A club sells T-shirts for $14 each. The printer charges a $1,200 setup fee plus $8 per shirt. How many shirts must the club sell to break even?</p></li>
+<li><p>A boat travels 30 miles downstream in 2 hours. The return trip upstream takes 3 hours. Find the speed of the boat in still water and the speed of the current.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="14">
+<li><p>Explain with a graph why a system of two linear equations can never have exactly two solutions.</p></li>
+<li><p><strong>Find the mistake.</strong> To eliminate <span class="math notranslate nohighlight">\(x\)</span> from <span class="math notranslate nohighlight">\(x + y = 5\)</span> and <span class="math notranslate nohighlight">\(3x - y = 7\)</span>, a student multiplies the first equation by <span class="math notranslate nohighlight">\(-3\)</span> and writes <span class="math notranslate nohighlight">\(-3x - 3y = 5\)</span>.</p></li>
+<li><p><strong>Valid or invalid?</strong> “Elimination gave <span class="math notranslate nohighlight">\(0 = 0\)</span>, so the solution is <span class="math notranslate nohighlight">\((0, 0)\)</span>.”</p></li>
+<li><p>For what value of <span class="math notranslate nohighlight">\(k\)</span> is the system <span class="math notranslate nohighlight">\(2x + ky = 6\)</span> and <span class="math notranslate nohighlight">\(4x + 10y = 12\)</span> dependent? With the same <span class="math notranslate nohighlight">\(k\)</span>, what happens if 12 is changed to 15?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="18">
+<li><p><strong>Use the calculator.</strong> Check your answers to Exercise 6 with the calculator from Excel Example 3.</p></li>
+<li><p><strong>When the calculator fails.</strong> Enter the systems in Exercise 7(a) and 7(b). What does Excel show? Type <code class="docutils literal notranslate"><span class="pre">=A1*B2-A2*B1</span></code> in a blank cell. What do you notice?</p></li>
+<li><p><strong>Two job offers.</strong> Job A pays $2,400 a month plus 4% of your sales. Job B pays $3,000 a month plus 1.5% of your sales. Put sales of $0 to $40,000, in steps of $4,000, in column A. Compute the pay for each job in columns B and C and make a chart. Where do the lines cross? Find the exact point with Goal Seek.</p></li>
+<li><p><strong>Real data: Florida and Pennsylvania.</strong> On the <code class="docutils literal notranslate"><span class="pre">States</span></code> sheet, Florida is in column B and Pennsylvania is in column D. Between which two censuses did Florida pass Pennsylvania? Use straight lines through those two counts to estimate the year.</p></li>
+<li><p><strong>Does the model matter?</strong> Estimate the year Florida passed New York again, this time with lines through the 2000 and 2010 counts. Compare your answer with 2013. Why are they different?</p></li>
+<li><p><strong>Three lines.</strong> Enter <span class="math notranslate nohighlight">\(x = 0, 1, \ldots, 5\)</span> and graph</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;= 5 - x \\[4pt] y &amp;= 2x - 1 \\[4pt] y &amp;= \frac{8 - x}{2}. \end{aligned}\end{split}\]</div>
+<p>Do all three lines meet at one point? Section 6.2 returns to this question.</p>
+</li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="24">
+<li><p>Use elimination on <span class="math notranslate nohighlight">\(a_1x + b_1y = c_1\)</span> and <span class="math notranslate nohighlight">\(a_2x + b_2y = c_2\)</span> to show that</p>
+<div class="math notranslate nohighlight">
+\[x = \dfrac{c_1b_2 - c_2b_1}{a_1b_2 - a_2b_1}.\]</div>
+<p>When does the formula fail, and why does that make sense?</p>
+</li>
+<li><p>Write a system of two equations whose only solution is <span class="math notranslate nohighlight">\((2, -3)\)</span>. Use no zero coefficients. Is there only one such system?</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>Yes. <span class="math notranslate nohighlight">\(3(2) + (-1) = 5\)</span> and <span class="math notranslate nohighlight">\(2 - 4(-1) = 6\)</span>.</p></li>
+<li><p>(a) None. (b) Infinitely many. (c) Exactly one, because perpendicular lines cross.</p></li>
+<li><p>Dependent.</p></li>
+<li><p>Multiply by 3, since <span class="math notranslate nohighlight">\(3 \cdot 2y = 6y\)</span> and <span class="math notranslate nohighlight">\(6y - 6y = 0\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> (a) <span class="math notranslate nohighlight">\(2x + 3x - 4 = 11\)</span>, so <span class="math notranslate nohighlight">\(x = 3\)</span>, <span class="math notranslate nohighlight">\(y = 5\)</span>. (b)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x &amp;= 3y - 7 \\ 2(3y - 7) + 5y &amp;= 8 \\ 11y &amp;= 22 \\ y &amp;= 2 \\ x &amp;= -1. \end{aligned}\end{split}\]</div>
+<p><strong>6.</strong> (a) Add: <span class="math notranslate nohighlight">\(6x = 24\)</span>, so <span class="math notranslate nohighlight">\((4, -2)\)</span>. (b) Multiply the second by 2 and add: <span class="math notranslate nohighlight">\(13x = 65\)</span>, so <span class="math notranslate nohighlight">\((5, -4)\)</span>. (c) Multiply by 3 and by 5 and add: <span class="math notranslate nohighlight">\(38x = 114\)</span>, so <span class="math notranslate nohighlight">\((3, -2)\)</span>.</p>
+<p><strong>7.</strong> (a) Dependent. The solutions are <span class="math notranslate nohighlight">\((2y + 4, y)\)</span> for any <span class="math notranslate nohighlight">\(y\)</span>. (b) Inconsistent. Multiplying the first by <span class="math notranslate nohighlight">\(-3\)</span> and adding gives <span class="math notranslate nohighlight">\(0 = -7\)</span>. (c) Independent. Substitute <span class="math notranslate nohighlight">\(x = 2y + 4\)</span>: <span class="math notranslate nohighlight">\(12y + 12 = 0\)</span>, so <span class="math notranslate nohighlight">\(y = -1\)</span> and <span class="math notranslate nohighlight">\(x = 2\)</span>.</p>
+<p><strong>8.</strong> The lines meet at <span class="math notranslate nohighlight">\((2, 3)\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(2 + 1 = 3\)</span> and <span class="math notranslate nohighlight">\(-2 + 5 = 3\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>9.</strong> Let <span class="math notranslate nohighlight">\(c\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be the prices. Then <span class="math notranslate nohighlight">\(2c + 3b = 15.50\)</span> and <span class="math notranslate nohighlight">\(4c + b = 16\)</span>. Substitute <span class="math notranslate nohighlight">\(b = 16 - 4c\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 48 - 10c &amp;= 15.50 \\ c &amp;= 3.25 \\ b &amp;= 3. \end{aligned}\end{split}\]</div>
+<p>A coffee costs $3.25 and a bagel costs $3.00.</p>
+<p><strong>10.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;= 30 \\ 0.20x + 0.50y &amp;= 12 \\ 0.30y &amp;= 6 \\ y &amp;= 20 \\ x &amp;= 10. \end{aligned}\end{split}\]</div>
+<p>Use 10 liters of the 20% solution and 20 liters of the 50% solution.</p>
+<p><strong>11.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;= 12000 \\ 0.03x + 0.05y &amp;= 520 \\ 0.02y &amp;= 160 \\ y &amp;= 8000 \\ x &amp;= 4000. \end{aligned}\end{split}\]</div>
+<p>There is $4,000 at 3% and $8,000 at 5%.</p>
+<p><strong>12.</strong> Cost <span class="math notranslate nohighlight">\(y = 1200 + 8x\)</span> and revenue <span class="math notranslate nohighlight">\(y = 14x\)</span>. Then <span class="math notranslate nohighlight">\(6x = 1200\)</span>, so <span class="math notranslate nohighlight">\(x = 200\)</span> shirts. Cost and revenue are both $2,800.</p>
+<p><strong>13.</strong> Let <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span> be the speeds. Downstream <span class="math notranslate nohighlight">\(b + c = 15\)</span> and upstream <span class="math notranslate nohighlight">\(b - c = 10\)</span>. Add: <span class="math notranslate nohighlight">\(2b = 25\)</span>, so <span class="math notranslate nohighlight">\(b = 12.5\)</span> and <span class="math notranslate nohighlight">\(c = 2.5\)</span>. The boat goes 12.5 miles per hour and the current 2.5 miles per hour.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>14.</strong> Two points determine a line. If two lines shared two points, they would be the same line, and then they would share every point.</p>
+<p><strong>15.</strong> The right side must be multiplied too: <span class="math notranslate nohighlight">\(-3x - 3y = -15\)</span>. Adding gives <span class="math notranslate nohighlight">\(-4y = -8\)</span>, so <span class="math notranslate nohighlight">\(y = 2\)</span> and <span class="math notranslate nohighlight">\(x = 3\)</span>.</p>
+<p><strong>16.</strong> Invalid. <span class="math notranslate nohighlight">\(0 = 0\)</span> means the equations describe the same line, so there are infinitely many solutions. The point <span class="math notranslate nohighlight">\((0, 0)\)</span> may not even be one of them.</p>
+<p><strong>17.</strong> The second equation must be twice the first, so <span class="math notranslate nohighlight">\(2k = 10\)</span> and <span class="math notranslate nohighlight">\(k = 5\)</span>. If 12 becomes 15, the left sides still match but <span class="math notranslate nohighlight">\(15 \ne 2 \cdot 6\)</span>, so the system is inconsistent.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>18.</strong> The results are <span class="math notranslate nohighlight">\((4, -2)\)</span>, <span class="math notranslate nohighlight">\((5, -4)\)</span> and <span class="math notranslate nohighlight">\((3, -2)\)</span>.</p>
+<p><strong>19.</strong> Both show <code class="docutils literal notranslate"><span class="pre">#DIV/0!</span></code>. The expression <span class="math notranslate nohighlight">\(a_1b_2 - a_2b_1\)</span> is 0 in both cases. The formula cannot tell a dependent system from an inconsistent one, but elimination can.</p>
+<p><strong>20.</strong> The pay is the same when</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2400 + 0.04x &amp;= 3000 + 0.015x \\ 0.025x &amp;= 600 \\ x &amp;= 24000. \end{aligned}\end{split}\]</div>
+<p>At $24,000 in sales both jobs pay $3,360. Above that, Job A pays more.</p>
+<p><strong>21.</strong> Pennsylvania was larger in 1980 and Florida was larger in 1990. The lines meet 6.7 years after 1980, in 1986.</p>
+<p><strong>22.</strong> The lines meet 12.4 years after 2000, in 2012. The answer is a little earlier because Florida grew faster from 2000 to 2010 than from 2010 to 2020. A different assumption gives a different answer.</p>
+<p><strong>23.</strong> Yes. All three meet at <span class="math notranslate nohighlight">\((2, 3)\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>24.</strong> Multiply the first equation by <span class="math notranslate nohighlight">\(b_2\)</span> and the second by <span class="math notranslate nohighlight">\(-b_1\)</span>, then add. The <span class="math notranslate nohighlight">\(y\)</span>-terms cancel: <span class="math notranslate nohighlight">\((a_1b_2 - a_2b_1)x = c_1b_2 - c_2b_1\)</span>. Divide. The formula fails when <span class="math notranslate nohighlight">\(a_1b_2 - a_2b_1 = 0\)</span>. For lines that are not vertical, that means the slopes <span class="math notranslate nohighlight">\(-\frac{a_1}{b_1}\)</span> and <span class="math notranslate nohighlight">\(-\frac{a_2}{b_2}\)</span> are equal, so the lines are parallel or the same and there is no single solution.</p>
+<p><strong>25.</strong> Choose the coefficients first, then compute the constants. For example, <span class="math notranslate nohighlight">\(x + y = 2 + (-3) = -1\)</span> and <span class="math notranslate nohighlight">\(x - y = 2 - (-3) = 5\)</span>. There are infinitely many such systems, because infinitely many lines pass through one point.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.1.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A <strong>solution</strong> of a system satisfies every equation. On a graph it is the point where the lines meet. <strong>Substitution</strong> replaces a variable with an equal expression. <strong>Elimination</strong> adds multiples of the equations so that a variable disappears. An <strong>independent</strong> system has one solution. An <strong>inconsistent</strong> system has none, and elimination ends in a false statement. A <strong>dependent</strong> system has infinitely many, and elimination ends in <span class="math notranslate nohighlight">\(0 = 0\)</span>. In a word problem, name the unknowns, then write one equation for each fact.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>You are solving a system and all the variables disappear. How do you know whether there is no solution or infinitely many?</em> Use the words <strong>parallel</strong>, <strong>same line</strong> and <strong>true or false</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> Two unknowns can be handled by hand. In Section 6.2 you organize elimination in a table of numbers, called a matrix, so that it works for three unknowns or thirty.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 6.1 (Systems of Two Linear Equations in Two Variables).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview-module-3.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 6 · Systems of Linear Equations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-larger-systems-of-linear-equations.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6.2 Larger Systems of Linear Equations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-a-solution-is">6.1.1 What a solution is</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#substitution">6.1.2 Substitution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elimination">6.1.3 Elimination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-solution-none-or-infinitely-many">6.1.4 One solution, none, or infinitely many</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-a-system">6.1.5 Setting up a system</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.1.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.1.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-when-did-florida-pass-new-york">6.1.8 Explore real data: when did Florida pass New York?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.1.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

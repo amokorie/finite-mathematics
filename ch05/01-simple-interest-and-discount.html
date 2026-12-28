@@ -1,0 +1,1168 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5.1 Simple Interest and Discount &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch05/01-simple-interest-and-discount';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5.2 Compound Interest" href="02-compound-interest.html" />
+    <link rel="prev" title="Chapter 5 · Mathematics of Finance" href="00-overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Chapter 5 · Mathematics of Finance</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>5.1 Simple Interest and Discount</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simple-interest">5.1.1 Simple interest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maturity-value">5.1.2 Maturity value</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#present-value">5.1.3 Present value</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simple-discount-and-treasury-bills">5.1.4 Simple discount and Treasury bills</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">5.1.5 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">5.1.6 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-what-does-a-treasury-bill-really-pay">5.1.7 Explore real data: what does a Treasury bill really pay?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.1.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.1.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="simple-interest-and-discount">
+<h1>5.1 Simple Interest and Discount<a class="headerlink" href="#simple-interest-and-discount" title="Link to this heading">#</a></h1>
+<p>A friend lends you $1,200 and asks for $1,239 back in five months. Is that a good deal? The federal government borrows in a similar way every week. It sells a promise to pay $10,000 in 13 weeks, and investors pay a little less than $10,000 for it today. In both cases, someone pays for the use of money over a short time. That payment is <strong>interest</strong>.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A pile of U.S. dollar bills" src="../_images/cash.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">A loan between friends and a Treasury bill both put a price on the use of money. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Money_-_Flickr_-_Tracy_O.jpg">Tracy O</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>5.1.1 Simple interest</p></li>
+<li><p>5.1.2 Maturity value</p></li>
+<li><p>5.1.3 Present value</p></li>
+<li><p>5.1.4 Simple discount and Treasury bills</p></li>
+<li><p>5.1.5 Use Excel</p></li>
+<li><p>5.1.6 Use the TI-84 calculator</p></li>
+<li><p>5.1.7 Explore real data: what does a Treasury bill really pay?</p></li>
+<li><p>5.1.8 Exercises</p></li>
+<li><p>5.1.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that simple interest is always a percentage of the original amount, so the balance grows along a straight line;</p></li>
+<li><p>that money today and money later are not worth the same;</p></li>
+<li><p>why a discount rate is always lower than the interest rate actually paid.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>find simple interest, maturity value and present value;</p></li>
+<li><p>solve for an unknown rate or time;</p></li>
+<li><p>find the price of a Treasury bill and the interest rate its buyer earns;</p></li>
+<li><p>do these calculations in Excel.</p></li>
+</ul>
+</div>
+<section id="simple-interest">
+<h2>5.1.1 Simple interest<a class="headerlink" href="#simple-interest" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-5-1-1-simple-interest admonition">
+<p class="admonition-title">Definition 5.1.1 (Simple interest)</p>
+<p>The <strong>simple interest</strong> <span class="math notranslate nohighlight">\(I\)</span> on a <strong>principal</strong> of <span class="math notranslate nohighlight">\(PV\)</span> dollars, at an annual interest rate <span class="math notranslate nohighlight">\(r\)</span>, for <span class="math notranslate nohighlight">\(t\)</span> <em>years</em>, is</p>
+<div class="math notranslate nohighlight">
+\[I = PV \cdot r \cdot t.\]</div>
+</div>
+<p><strong>Three names to remember.</strong> This chapter uses the same names as Excel: <span class="math notranslate nohighlight">\(PV\)</span> is the <strong>present value</strong> (the money at the start), <span class="math notranslate nohighlight">\(FV\)</span> is the <strong>future value</strong> (the money at the end), and <span class="math notranslate nohighlight">\(PMT\)</span> is an equal <strong>payment</strong> made every period, which you will meet in Section 5.3. Each name is one quantity, not a product of letters.</p>
+<p>Write <span class="math notranslate nohighlight">\(r\)</span> as a decimal and <span class="math notranslate nohighlight">\(t\)</span> in years. For <span class="math notranslate nohighlight">\(k\)</span> months use <span class="math notranslate nohighlight">\(t = \frac{k}{12}\)</span>. For <span class="math notranslate nohighlight">\(d\)</span> days use <span class="math notranslate nohighlight">\(t = \frac{d}{365}\)</span>, unless a problem says otherwise.</p>
+<p><strong>Example 5.1.1 (Months).</strong> Find the simple interest on $1,800 at 5% for 9 months.</p>
+<p><em>Solution.</em> Here <span class="math notranslate nohighlight">\(t = \frac{9}{12} = 0.75\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} I &amp;= 1800(0.05)(0.75) \\ &amp;= 67.50. \end{aligned}\end{split}\]</div>
+<p>The interest is $67.50.</p>
+<p><strong>Example 5.1.2 (Days).</strong> You borrow $900 at 8% simple interest for 60 days. The interest is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} I &amp;= 900(0.08)\left(\frac{60}{365}\right) \\[4pt] &amp;\approx 11.84. \end{aligned}\end{split}\]</div>
+<p>You pay $11.84 in interest.</p>
+<p><strong>Quick Check 1.</strong> Find the simple interest on $600 at 10% for 3 months.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(I = 600(0.10)(0.25) = 15\)</span>, so the interest is $15.</p>
+</div>
+</section>
+<section id="maturity-value">
+<h2>5.1.2 Maturity value<a class="headerlink" href="#maturity-value" title="Link to this heading">#</a></h2>
+<p>When the loan ends, the borrower pays back the principal and the interest together.</p>
+<div class="admonition-property-5-1-2-maturity-value admonition">
+<p class="admonition-title">Property 5.1.2 (Maturity value)</p>
+<p>The <strong>maturity value</strong>, or <strong>future value</strong>, of <span class="math notranslate nohighlight">\(PV\)</span> dollars at simple interest rate <span class="math notranslate nohighlight">\(r\)</span> for <span class="math notranslate nohighlight">\(t\)</span> years is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} FV &amp;= PV + I \\ &amp;= PV + PV \cdot r \cdot t \\ &amp;= PV(1 + rt). \end{aligned}\end{split}\]</div>
+</div>
+<p>As a function of <span class="math notranslate nohighlight">\(t\)</span>, this is a straight line. It starts at <span class="math notranslate nohighlight">\(PV\)</span> and rises by <span class="math notranslate nohighlight">\(PV \cdot r\)</span> dollars every year. Compare it with Chapter 4, where a quantity grew by the same <em>percentage</em> each year and its graph curved.</p>
+<p><strong>Example 5.1.3.</strong> Find the maturity value of $4,200 at 6.5% simple interest for 10 months.</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} FV &amp;= 4200\left(1 + 0.065 \cdot \frac{10}{12}\right) \\[4pt] &amp;= 4{,}427.50. \end{aligned}\end{split}\]</div>
+<p>The borrower repays $4,427.50, and $227.50 of it is interest.</p>
+<p><strong>Example 5.1.4 (Find the rate).</strong> Return to the friend who lends $1,200 and wants $1,239 in 5 months. What annual rate is that?</p>
+<p><em>Solution.</em> The interest is <span class="math notranslate nohighlight">\(1239 - 1200 = 39\)</span> dollars. Solve <span class="math notranslate nohighlight">\(I = PV \cdot r \cdot t\)</span> for <span class="math notranslate nohighlight">\(r\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} r &amp;= \frac{I}{PV \cdot t} \\[4pt] &amp;= \frac{39}{1200 \cdot \frac{5}{12}} \\[4pt] &amp;= \frac{39}{500} \\[4pt] &amp;= 0.078. \end{aligned}\end{split}\]</div>
+<p>The rate is 7.8% per year.</p>
+<p><strong>Example 5.1.5 (Find the time).</strong> How long must $2,000 stay at 4% simple interest to earn $50?</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} t &amp;= \dfrac{I}{PV \cdot r} \\[4pt] &amp;= \dfrac{50}{2000(0.04)} \\[4pt] &amp;= 0.625 \end{aligned}\end{split}\]</div>
+<p>years, which is <span class="math notranslate nohighlight">\(0.625 \times 12 = 7.5\)</span> months.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using months as years.</strong> For 9 months, <span class="math notranslate nohighlight">\(t = 0.75\)</span>, not 9. With <span class="math notranslate nohighlight">\(t = 9\)</span>, the interest in Example 5.1.1 would be $810, almost half the loan.</p>
+<p><strong>Reading <span class="math notranslate nohighlight">\(FV\)</span> as the interest.</strong> <span class="math notranslate nohighlight">\(FV\)</span> includes the principal. The interest is <span class="math notranslate nohighlight">\(FV - PV\)</span>.</p>
+<p><strong>Dividing by the wrong amount.</strong> In Example 5.1.4, divide the interest by the amount <em>borrowed</em>, $1,200, not by the amount repaid.</p>
+</div>
+</section>
+<section id="present-value">
+<h2>5.1.3 Present value<a class="headerlink" href="#present-value" title="Link to this heading">#</a></h2>
+<p>Turn the question around. How much must you invest today to have a certain amount later? Solve <span class="math notranslate nohighlight">\(FV = PV(1 + rt)\)</span> for <span class="math notranslate nohighlight">\(PV\)</span>.</p>
+<div class="admonition-property-5-1-3-present-value admonition">
+<p class="admonition-title">Property 5.1.3 (Present value)</p>
+<p>The <strong>present value</strong> of <span class="math notranslate nohighlight">\(FV\)</span> dollars due in <span class="math notranslate nohighlight">\(t\)</span> years, when money earns simple interest at rate <span class="math notranslate nohighlight">\(r\)</span>, is</p>
+<div class="math notranslate nohighlight">
+\[PV = \frac{FV}{1 + rt}.\]</div>
+</div>
+<p><strong>Example 5.1.6.</strong> You must pay $5,000 in 9 months. How much should you deposit today at 4.8% simple interest?</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} PV &amp;= \dfrac{5000}{1 + 0.048(0.75)} \\[4pt] &amp;= \dfrac{5000}{1.036} \\[4pt] &amp;\approx 4{,}826.25. \end{aligned}\end{split}\]</div>
+<p>Deposit $4,826.25.</p>
+<p><strong>Example 5.1.7 (Choose between two offers).</strong> A landlord offers a choice: pay $950 now, or $1,000 in 6 months. Your money can earn 6% simple interest. Which costs less?</p>
+<p><em>Solution.</em> Compare both offers at the same moment, today. The present value of $1,000 in 6 months is <span class="math notranslate nohighlight">\(\dfrac{1000}{1 + 0.06(0.5)} \approx 970.87\)</span>. Paying $950 now costs less, by about $20.87.</p>
+<p><strong>Quick Check 2.</strong> What is the present value of $1,060 due in one year, if money earns 6%?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p><span class="math notranslate nohighlight">\(PV = \frac{1060}{1.06} = 1000\)</span>, so it is $1,000.</p>
+</div>
+</section>
+<section id="simple-discount-and-treasury-bills">
+<h2>5.1.4 Simple discount and Treasury bills<a class="headerlink" href="#simple-discount-and-treasury-bills" title="Link to this heading">#</a></h2>
+<p>In an ordinary loan, interest is added at the end. In a <strong>simple discount</strong> loan, the interest is taken out at the <em>start</em>. The borrower receives less than the amount written on the loan and repays the full amount. A <strong>Treasury bill</strong>, or T-bill, works this way. The amount paid at the end is its <strong>face value</strong>.</p>
+<div class="admonition-definition-5-1-4-simple-discount admonition">
+<p class="admonition-title">Definition 5.1.4 (Simple discount)</p>
+<p>The face value is paid at the end, so it is a future value. Suppose a loan with face value <span class="math notranslate nohighlight">\(FV\)</span> has discount rate <span class="math notranslate nohighlight">\(d\)</span> and lasts <span class="math notranslate nohighlight">\(t\)</span> years.</p>
+<ul class="simple">
+<li><p>The <strong>discount</strong> is <span class="math notranslate nohighlight">\(D = FV \cdot d \cdot t\)</span>.</p></li>
+<li><p>The <strong>price</strong>, or the amount the borrower receives, is <span class="math notranslate nohighlight">\(PV = FV - D\)</span>.</p></li>
+<li><p>The <strong>actual interest rate</strong> is <span class="math notranslate nohighlight">\(r = \dfrac{D}{PV \cdot t}\)</span>.</p></li>
+</ul>
+</div>
+<p>The discount rate is applied to the face value <span class="math notranslate nohighlight">\(FV\)</span>. The actual rate compares the same dollars with <span class="math notranslate nohighlight">\(PV\)</span>, the money that really changed hands. Since <span class="math notranslate nohighlight">\(PV\)</span> is less than <span class="math notranslate nohighlight">\(FV\)</span>, the actual rate is always higher.</p>
+<p><strong>Example 5.1.8 (A Treasury bill).</strong> An investor buys a 13-week, $10,000 T-bill at a discount rate of 4.34%. Find the discount, the price and the actual interest rate. Use <span class="math notranslate nohighlight">\(t = \frac{13}{52} = 0.25\)</span>.</p>
+<p><em>Solution.</em></p>
+<ul>
+<li><p>Discount:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} D &amp;= 10000(0.0434)(0.25) \\ &amp;= 108.50. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Price:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} PV &amp;= 10000 - 108.50 \\ &amp;= 9{,}891.50. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Actual rate:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} r &amp;= \dfrac{108.50}{9891.50(0.25)} \\[4pt] &amp;\approx 0.0439. \end{aligned}\end{split}\]</div>
+</li>
+</ul>
+<p>The investor pays $9,891.50, receives $10,000 after 13 weeks, and earns about 4.39%.</p>
+<p><strong>Quick Check 3.</strong> A bank discounts a $2,000, one-year loan at 10%. How much does the borrower receive, and what is the actual interest rate?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p>The discount is $200, so the borrower receives $1,800. The actual rate is <span class="math notranslate nohighlight">\(\frac{200}{1800} \approx 0.1111\)</span>, or about 11.1%.</p>
+</div>
+<p><img alt="Left, simple interest balances are straight lines. Right, the actual rate of each Treasury bill is higher than its discount rate" src="../_images/fig_5_1_simple.png" /></p>
+<p><em>Figure 5.1. Left: $1,000 at simple interest grows along a straight line. Right: Treasury bill rates on December 24, 2026. The actual rate is above the discount rate for every maturity shown.</em></p>
+</section>
+<section id="use-excel">
+<h2>5.1.5 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Type a formula).</strong> Excel accepts percent signs, so you can type a rate as <code class="docutils literal notranslate"><span class="pre">6.5%</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>To compute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Interest on $1,800 at 5% for 9 months</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=1800*5%*9/12</span></code></p></td>
+<td><p>67.50</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maturity value of $4,200 at 6.5% for 10 months</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=4200*(1+6.5%*10/12)</span></code></p></td>
+<td><p>4,427.50</p></td>
+</tr>
+<tr class="row-even"><td><p>Present value of $5,000 due in 9 months at 4.8%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=5000/(1+4.8%*9/12)</span></code></p></td>
+<td><p>4,826.25</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rate when $1,200 earns $39 in 5 months</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=39/(1200*5/12)</span></code></p></td>
+<td><p>0.078</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+Interest on $1,800 at 5% for 9 months	=1800*5%*9/12
+Maturity value of $4,200 at 6.5% for 10 months	=4200*(1+6.5%*10/12)
+Present value of $5,000 due in 9 months at 4.8%	=5000/(1+4.8%*9/12)
+Rate when $1,200 earns $39 in 5 months	=39/(1200*5/12)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (A loan calculator).</strong> Give each quantity its own cell, so that you can change it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>A</p></th>
+<th class="head"><p>B</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1</strong></p></td>
+<td><p>Principal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4200</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2</strong></p></td>
+<td><p>Annual rate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6.5%</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3</strong></p></td>
+<td><p>Months</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4</strong></p></td>
+<td><p>Interest</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=B1*B2*B3/12</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>5</strong></p></td>
+<td><p>Maturity value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=B1+B4</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">B4</span></code> shows 227.50 and <code class="docutils literal notranslate"><span class="pre">B5</span></code> shows 4427.50. Change <code class="docutils literal notranslate"><span class="pre">B3</span></code> to <code class="docutils literal notranslate"><span class="pre">20</span></code>. The interest doubles.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Principal	4200
+Annual rate	6.5%
+Months	10
+Interest	=B1*B2*B3/12
+Maturity value	=B1+B4
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (See the straight line).</strong> Put <span class="math notranslate nohighlight">\(t = 0, 1, \ldots, 10\)</span> in <code class="docutils literal notranslate"><span class="pre">A2:A12</span></code>. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=1000*(1+0.08*A2)</span></code> and fill down. Insert a scatter chart with straight lines. Each balance is 80 more than the one before it.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t (years)	Balance
+0	=1000*(1+0.08*A2)
+1	=1000*(1+0.08*A3)
+2	=1000*(1+0.08*A4)
+3	=1000*(1+0.08*A5)
+4	=1000*(1+0.08*A6)
+5	=1000*(1+0.08*A7)
+6	=1000*(1+0.08*A8)
+7	=1000*(1+0.08*A9)
+8	=1000*(1+0.08*A10)
+9	=1000*(1+0.08*A11)
+10	=1000*(1+0.08*A12)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (A Treasury bill).</strong> Type the face value <code class="docutils literal notranslate"><span class="pre">10000</span></code> in <code class="docutils literal notranslate"><span class="pre">B1</span></code>, the discount rate <code class="docutils literal notranslate"><span class="pre">4.34%</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code> and the weeks <code class="docutils literal notranslate"><span class="pre">13</span></code> in <code class="docutils literal notranslate"><span class="pre">B3</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">B4</span></code> discount</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=B1*B2*B3/52</span></code></p></td>
+<td><p>108.50</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">B5</span></code> price</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=B1-B4</span></code></p></td>
+<td><p>9891.50</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">B6</span></code> actual rate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=B4/(B5*B3/52)</span></code></p></td>
+<td><p>0.0439</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Face value	10000
+Discount rate	4.34%
+Weeks	13
+Discount	=B1*B2*B3/52
+Price	=B1-B4
+Actual rate	=B4/(B5*B3/52)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Interest of 6750 in place of 67.5</p></td>
+<td><p>You typed <code class="docutils literal notranslate"><span class="pre">5</span></code> for 5%</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">5%</span></code> or <code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>The rate shows as <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">4%</span></code></p></td>
+<td><p>The cell shows too few decimal places</p></td>
+<td><p>Choose <strong>Home &gt; Increase Decimal</strong>, or the percent format with two decimals</p></td>
+</tr>
+<tr class="row-even"><td><p>A maturity value of 4427.5</p></td>
+<td><p>Excel drops the last zero</p></td>
+<td><p>Choose the Currency format on the <strong>Home</strong> tab</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>5.1.6 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>Simple interest needs only the home screen. The skill is to type the whole formula once, with parentheses, and to round only at the end. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (Maturity value, then the interest).</strong> In Example 5.1.3, <span class="math notranslate nohighlight">\(FV = 4200\left(1 + 0.065 \cdot \frac{10}{12}\right)\)</span>. Type</p>
+<p><code class="docutils literal notranslate"><span class="pre">4200</span></code> <kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">1</span></code> <kbd>+</kbd> <code class="docutils literal notranslate"><span class="pre">.065</span></code> <kbd>×</kbd> <code class="docutils literal notranslate"><span class="pre">10</span></code> <kbd>÷</kbd> <code class="docutils literal notranslate"><span class="pre">12</span></code> <kbd>)</kbd> <kbd>enter</kbd>.</p>
+<p>Then press <kbd>-</kbd> <code class="docutils literal notranslate"><span class="pre">4200</span></code> <kbd>enter</kbd>. The calculator writes <strong>Ans</strong>, the last answer, in front of the minus sign.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The maturity value is ,427.50 and the interest is 27.50" src="../_images/51-fv.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The maturity value is $4,427.50 and the interest is $227.50</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 2 (Present value: the denominator needs parentheses).</strong> In Example 5.1.6, <span class="math notranslate nohighlight">\(PV = \dfrac{5000}{1 + 0.048(0.75)}\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Right: ,826.25. Wrong: 5000.036" src="../_images/51-pv.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Right: $4,826.25. Wrong: 5000.036</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The second line has no parentheses, so the calculator divides 5000 by 1 and then adds 0.036. A present value must be <em>smaller</em> than $5,000. This check shows the mistake.</p>
+<p><strong>TI-84 Example 3 (A Treasury bill in three lines).</strong> In Example 5.1.8 the face value is $10,000, the discount rate is 4.34% and <span class="math notranslate nohighlight">\(t = 0.25\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Discount: <code class="docutils literal notranslate"><span class="pre">10000</span></code> <kbd>×</kbd> <code class="docutils literal notranslate"><span class="pre">.0434</span></code> <kbd>×</kbd> <code class="docutils literal notranslate"><span class="pre">.25</span></code> <kbd>enter</kbd>.</p></li>
+<li><p>Price: <code class="docutils literal notranslate"><span class="pre">10000</span></code> <kbd>-</kbd> <kbd>2nd</kbd> <kbd>(−)</kbd> <kbd>enter</kbd>. The keys <kbd>2nd</kbd> <kbd>(−)</kbd> type <strong>Ans</strong>, which is the discount.</p></li>
+<li><p>Actual rate: <code class="docutils literal notranslate"><span class="pre">108.5</span></code> <kbd>÷</kbd> <kbd>(</kbd> <kbd>2nd</kbd> <kbd>(−)</kbd> <kbd>×</kbd> <code class="docutils literal notranslate"><span class="pre">.25</span></code> <kbd>)</kbd> <kbd>enter</kbd>. Now <strong>Ans</strong> is the price.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Discount 08.50, price ,891.50, actual rate about 4.39%" src="../_images/51-tbill.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Discount $108.50, price $9,891.50, actual rate about 4.39%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Interest larger than the loan</p></td>
+<td><p>The time is in months, or the rate is not a decimal</p></td>
+<td><p>Use <span class="math notranslate nohighlight">\(t = \frac{10}{12}\)</span> and <span class="math notranslate nohighlight">\(r = 0.065\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>A present value larger than the future value</p></td>
+<td><p>No parentheses in the denominator</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">5000/(1+.048*.75)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">SYNTAX</span></code></p></td>
+<td><p>A comma in a number, such as <code class="docutils literal notranslate"><span class="pre">4,200</span></code></p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">4200</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> (a) Find the maturity value of $6,000 at 5.5% for 8 months. (b) A friend lends $1,200 and gets back $1,239 after 5 months. Find the rate in one line.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>(a) <code class="docutils literal notranslate"><span class="pre">6000(1+.055*8/12)</span></code> gives 6220, so $6,220. (b) <code class="docutils literal notranslate"><span class="pre">39/(1200*5/12)</span></code> gives 0.078, or 7.8%.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-what-does-a-treasury-bill-really-pay">
+<h2>5.1.7 Explore real data: what does a Treasury bill really pay?<a class="headerlink" href="#explore-real-data-what-does-a-treasury-bill-really-pay" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="The stone U.S. Treasury Building, with the Washington Monument behind it" src="../_images/treasury.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 11 </span><span class="caption-text">The U.S. Treasury Building in Washington, DC. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Us-treasury-building.jpg">MeanieHyaena</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>Each business day the U.S. Treasury publishes two rates for its bills: the <em>bank discount rate</em> and the <em>coupon equivalent</em>, which is the actual rate. The second can be computed from the first.</p>
+<p>The Treasury counts days, not weeks. It uses a 360-day year for the discount and a 365-day or 366-day year for the actual rate. A 13-week bill has 91 days, so at a discount rate of 4.34%,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} D &amp;= 10000(0.0434)\left(\frac{91}{360}\right) \approx 109.71, \\[4pt] PV &amp;\approx 9{,}890.29, \\[4pt] r &amp;= \frac{D}{PV} \cdot \frac{365}{91} \approx 0.0445. \end{aligned}\end{split}\]</div>
+<p>The published coupon equivalent that day was 4.45%, the same as ours. Our answer in Example 5.1.8, 4.39%, was a little lower because it did not use the 360-day rule.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/9b7d8f94f3fea57909d8d7e7f0ddaf30/section_5_1_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_5_1_data.xlsx</span></code></a> and open the <code class="docutils literal notranslate"><span class="pre">Bills</span></code> sheet. It lists the rates for December 24, 2026.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">E2</span></code> type <code class="docutils literal notranslate"><span class="pre">=10000*C2/100*B2/360</span></code> for the discount, and in <code class="docutils literal notranslate"><span class="pre">F2</span></code> type <code class="docutils literal notranslate"><span class="pre">=10000-E2</span></code> for the price.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">G2</span></code> type <code class="docutils literal notranslate"><span class="pre">=E2/F2*365/B2*100</span></code> for the actual rate in percent.</p></li>
+<li><p>Fill down to row 8 and compare column G with column D.</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">E1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Bills</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Discount	Price	Actual rate (percent)
+=10000*C2/100*B2/360	=10000-E2	=E2/F2*365/B2*100
+=10000*C3/100*B3/360	=10000-E3	=E3/F3*365/B3*100
+=10000*C4/100*B4/360	=10000-E4	=E4/F4*365/B4*100
+=10000*C5/100*B5/360	=10000-E5	=E5/F5*365/B5*100
+=10000*C6/100*B6/360	=10000-E6	=E6/F6*365/B6*100
+=10000*C7/100*B7/360	=10000-E7	=E7/F7*365/B7*100
+=10000*C8/100*B8/360	=10000-E8	=E8/F8*365/B8*100
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>For which bills does your rate match the published one, to two decimal places?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p>Your rates are 4.23, 4.31, 4.38, 4.45, 4.56, 4.67 and 4.82. The first six match. The 52-week bill does not: you get 4.82, and the Treasury reports 4.77. A bill that lasts more than half a year is compared with bonds that pay interest twice a year, so the Treasury uses a different formula for it. That kind of interest is the subject of Section 5.2.</p>
+</div>
+<p><em>Data source:</em> U.S. Department of the Treasury, <a class="reference external" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates&amp;amp;field_tdr_date_value_month=202612">Daily Treasury Bill Rates, December 2026</a>, accessed December 27, 2026.</p>
+</section>
+<section id="exercises">
+<h2>5.1.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write each time in years: (a) 8 months, (b) 73 days, (c) 26 weeks.</p></li>
+<li><p>Find the simple interest on $500 at 6% for 2 years.</p></li>
+<li><p>True or false: at simple interest, a deposit earns more dollars in its second year than in its first.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="4">
+<li><p>Find the simple interest: (a) $3,500 at 4.2% for 7 months, (b) $1,250 at 9% for 120 days.</p></li>
+<li><p>Find the maturity value: (a) $6,000 at 5.5% for 8 months, (b) $820 at 7% for 1.5 years.</p></li>
+<li><p>Find the present value: (a) $4,000 due in 6 months at 5%, (b) $12,500 due in 10 months at 3.9%.</p></li>
+<li><p>Find the annual rate if $2,400 earns $63 in 7 months.</p></li>
+<li><p>How many months does it take $5,000 to earn $150 at 4.5%?</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>A student borrows $1,600 at 6.3% simple interest and repays it in 9 months. How much is repaid?</p></li>
+<li><p>A payday lender gives you $300 today and asks for $345 in two weeks. What annual simple interest rate is this? Use <span class="math notranslate nohighlight">\(t = \frac{14}{365}\)</span>.</p></li>
+<li><p>A roommate owes you $800, due in 5 months with no interest. Your money can earn 4.4%. What is the smallest amount you should accept today?</p></li>
+<li><p>A 26-week, $10,000 Treasury bill has a discount rate of 4.50%. Using <span class="math notranslate nohighlight">\(t = 0.5\)</span>, find the discount, the price and the actual rate.</p></li>
+<li><p>A bank discounts a $5,000 loan at 8% for 9 months. (a) How much does the borrower receive? (b) What is the actual rate?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="14">
+<li><p>Two loans each last one year and charge $90 on a $1,000 note. Loan A adds the $90 at the end. Loan B takes it out at the start. Which has the higher actual rate? Explain without a formula.</p></li>
+<li><p><strong>Find the mistake.</strong> “$2,000 at 6% for 5 months earns <span class="math notranslate nohighlight">\(2000(0.06)(5) = 600\)</span> dollars.”</p></li>
+<li><p><strong>Valid or invalid?</strong> “Doubling the time doubles the simple interest, so doubling the time doubles the maturity value.”</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p><strong>Check your answers.</strong> Build the calculator in Excel Example 2 and use it to check Exercises 5 and 9.</p></li>
+<li><p><strong>Which change matters more?</strong> Start with $4,200 at 6.5% for 10 months. In one copy of the calculator, double the rate. In another, double the time. Compare the interest. Explain with <span class="math notranslate nohighlight">\(I = PV \cdot r \cdot t\)</span>.</p></li>
+<li><p><strong>Read the slope.</strong> In Excel Example 3, add a linear trendline and show its equation. What do the slope and the intercept mean?</p></li>
+<li><p><strong>The gap grows with time.</strong> Put <span class="math notranslate nohighlight">\(t = 0.25, 0.5, 0.75, 1, 2, 3\)</span> in column A. For a discount rate of 8%, type <code class="docutils literal notranslate"><span class="pre">=0.08/(1-0.08*A2)</span></code> in column B for the actual rate. What happens as <span class="math notranslate nohighlight">\(t\)</span> grows? <em>Challenge 24 explains the formula.</em></p></li>
+<li><p><strong>How did rates move?</strong> The <code class="docutils literal notranslate"><span class="pre">Daily</span></code> sheet has the 13-week and 26-week discount rates for every trading day from December 1 to December 24, 2026. Find the price of a $10,000, 13-week bill for each day with <code class="docutils literal notranslate"><span class="pre">=10000-10000*B2/100*91/360</span></code>. On which days was the price highest and lowest? What happens to the price when the rate rises?</p></li>
+<li><p><strong>Goal Seek.</strong> In the calculator from Excel Example 2, use <strong>Data &gt; What-If Analysis &gt; Goal Seek</strong> to find the rate that makes the maturity value $4,500. Check it by algebra.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="23">
+<li><p>How long does it take money to double at simple interest rate <span class="math notranslate nohighlight">\(r\)</span>? Find the time when <span class="math notranslate nohighlight">\(r = 5\%\)</span>.</p></li>
+<li><p>Show that a loan with discount rate <span class="math notranslate nohighlight">\(d\)</span> has actual rate <span class="math notranslate nohighlight">\(r = \dfrac{d}{1 - dt}\)</span>. Use this to explain why <span class="math notranslate nohighlight">\(r &gt; d\)</span>.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) <span class="math notranslate nohighlight">\(\frac{8}{12} = \frac23\)</span>. (b) <span class="math notranslate nohighlight">\(\frac{73}{365} = 0.2\)</span>. (c) <span class="math notranslate nohighlight">\(\frac{26}{52} = 0.5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(I = 500(0.06)(2) = 60\)</span>, so $60.</p></li>
+<li><p>False. It earns the same amount every year, <span class="math notranslate nohighlight">\(PV \cdot r\)</span> dollars.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>4.</strong> (a) <span class="math notranslate nohighlight">\(3500(0.042)\left(\frac{7}{12}\right) = 85.75\)</span>, so $85.75. (b) <span class="math notranslate nohighlight">\(1250(0.09)\left(\frac{120}{365}\right) \approx 36.99\)</span>, so $36.99.</p>
+<p><strong>5.</strong> (a)</p>
+<div class="math notranslate nohighlight">
+\[6000\left(1 + 0.055 \cdot \frac{8}{12}\right) = 6{,}220.00,\]</div>
+<p>so $6,220.00. (b) <span class="math notranslate nohighlight">\(820(1 + 0.07 \cdot 1.5) = 906.10\)</span>, so $906.10.</p>
+<p><strong>6.</strong> (a) <span class="math notranslate nohighlight">\(\frac{4000}{1.025} \approx 3{,}902.44\)</span>, so $3,902.44. (b)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{12500}{1 + 0.039(10/12)} &amp;= \frac{12500}{1.0325} \\[4pt] &amp;\approx 12{,}106.54, \end{aligned}\end{split}\]</div>
+<p>so $12,106.54.</p>
+<p><strong>7.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} r &amp;= \frac{63}{2400(7/12)} \\[4pt] &amp;= \frac{63}{1400} \\[4pt] &amp;= 0.045, \end{aligned}\end{split}\]</div>
+<p>or 4.5%.</p>
+<p><strong>8.</strong> <span class="math notranslate nohighlight">\(t = \frac{150}{5000(0.045)} = \frac23\)</span> of a year, or 8 months.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>9.</strong> <span class="math notranslate nohighlight">\(1600(1 + 0.063 \cdot 0.75) = 1{,}675.60\)</span>, so $1,675.60.</p>
+<p><strong>10.</strong> <span class="math notranslate nohighlight">\(r = \frac{45}{300(14/365)} \approx 3.91\)</span>, or about 391% per year.</p>
+<p><strong>11.</strong> <span class="math notranslate nohighlight">\(\frac{800}{1 + 0.044(5/12)} \approx 785.60\)</span>, so $785.60.</p>
+<p><strong>12.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} D &amp;= 10000(0.045)(0.5) \\ &amp;= 225, \end{aligned}\end{split}\]</div>
+<p>so the discount is $225 and the price is $9,775. The actual rate is <span class="math notranslate nohighlight">\(\frac{225}{9775(0.5)} \approx 0.0460\)</span>, or 4.60%.</p>
+<p><strong>13.</strong> (a) <span class="math notranslate nohighlight">\(D = 5000(0.08)(0.75) = 300\)</span>, so the borrower receives $4,700. (b) <span class="math notranslate nohighlight">\(r = \frac{300}{4700(0.75)} \approx 0.0851\)</span>, or 8.51%.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>14.</strong> Loan B. Both cost $90, but the Loan B borrower has the use of only $910, so the same cost is a larger share of the money received. The rates are 9% and about 9.89%.</p>
+<p><strong>15.</strong> The time must be in years: <span class="math notranslate nohighlight">\(t = \frac{5}{12}\)</span>. The interest is <span class="math notranslate nohighlight">\(2000(0.06)\left(\frac{5}{12}\right) = 50\)</span>, so $50.</p>
+<p><strong>16.</strong> Invalid. The first part is true, but the maturity value also contains the principal, which does not double. For example, $100 at 10% grows to $110 after 1 year and $120 after 2 years.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>17.</strong> The calculator gives $6,220.00, $906.10 and $1,675.60. For 1.5 years, enter 18 months.</p>
+<p><strong>18.</strong> Both give $455.00, twice $227.50. In <span class="math notranslate nohighlight">\(I = PV \cdot r \cdot t\)</span>, the rate and the time play the same role.</p>
+<p><strong>19.</strong> The trendline is <span class="math notranslate nohighlight">\(y = 80x + 1000\)</span>. The slope is the interest earned each year, $80, and the intercept is the principal, $1,000.</p>
+<p><strong>20.</strong> The actual rates are about 8.16%, 8.33%, 8.51%, 8.70%, 9.52% and 10.53%. The longer the loan, the further the actual rate is above the discount rate.</p>
+<p><strong>21.</strong> The price was highest, $9,893.33, on December 1, 2 and 3, when the rate was lowest (4.22%). It was lowest, $9,890.29, on December 21, 22, 23 and 24, when the rate was highest (4.34%). When the rate rises, the price falls.</p>
+<p><strong>22.</strong> Set <code class="docutils literal notranslate"><span class="pre">B5</span></code> to <code class="docutils literal notranslate"><span class="pre">4500</span></code> by changing <code class="docutils literal notranslate"><span class="pre">B2</span></code>. The rate is about 8.57%. By algebra,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} r &amp;= \frac{300}{4200(10/12)} \\[4pt] &amp;= \frac{300}{3500} \\[4pt] &amp;\approx 0.0857. \end{aligned}\end{split}\]</div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(PV(1 + rt) = 2PV\)</span> gives <span class="math notranslate nohighlight">\(rt = 1\)</span>, so <span class="math notranslate nohighlight">\(t = \frac1r\)</span>. At 5% it takes 20 years.</p>
+<p><strong>24.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} r &amp;= \dfrac{D}{PV \cdot t} \\[4pt] &amp;= \dfrac{FV \cdot d \cdot t}{(FV - FV \cdot d \cdot t)t} \\[4pt] &amp;= \dfrac{d}{1 - dt}. \end{aligned}\end{split}\]</div>
+<p>Since <span class="math notranslate nohighlight">\(1 - dt\)</span> is between 0 and 1, dividing <span class="math notranslate nohighlight">\(d\)</span> by it gives a larger number.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>5.1.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p><strong>Simple interest</strong> is <span class="math notranslate nohighlight">\(I = PV \cdot r \cdot t\)</span>, with <span class="math notranslate nohighlight">\(t\)</span> in years. The <strong>maturity value</strong> is <span class="math notranslate nohighlight">\(FV = PV(1 + rt)\)</span>, which grows along a straight line. The <strong>present value</strong> of a future amount is <span class="math notranslate nohighlight">\(PV = \frac{FV}{1 + rt}\)</span>. In a <strong>simple discount</strong> loan the interest <span class="math notranslate nohighlight">\(D = FV \cdot d \cdot t\)</span> is taken from the face value at the start, so the borrower receives <span class="math notranslate nohighlight">\(PV = FV - D\)</span> and the actual rate, <span class="math notranslate nohighlight">\(\frac{D}{PV \cdot t}\)</span>, is higher than the discount rate.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>A Treasury bill is quoted at 4.34%, but its buyer earns about 4.45%. How can both numbers be right?</em> Use the words <strong>face value</strong>, <strong>price</strong> and <strong>actual rate</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> Simple interest never pays interest on interest. In Section 5.2 it does, and the straight line becomes the exponential curve of Chapter 4.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 5.1 (Simple Interest and Discount).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch05"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 5 · Mathematics of Finance</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-compound-interest.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">5.2 Compound Interest</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simple-interest">5.1.1 Simple interest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maturity-value">5.1.2 Maturity value</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#present-value">5.1.3 Present value</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simple-discount-and-treasury-bills">5.1.4 Simple discount and Treasury bills</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">5.1.5 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">5.1.6 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-what-does-a-treasury-bill-really-pay">5.1.7 Explore real data: what does a Treasury bill really pay?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.1.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.1.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

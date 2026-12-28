@@ -1,0 +1,1338 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5.4 Annuities, Present Value, and Amortization &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch05/04-annuities-present-value-and-amortization';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 6 · Systems of Linear Equations" href="../ch06/00-overview-module-3.html" />
+    <link rel="prev" title="5.3 Annuities, Future Value, and Sinking Funds" href="03-annuities-future-value-and-sinking-funds.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Chapter 5 · Mathematics of Finance</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>5.4 Annuities, Present Value, and Amortization</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#present-value-of-an-annuity">5.4.1 Present value of an annuity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pricing-a-bond">5.4.2 Pricing a bond</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loan-payments">5.4.3 Loan payments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-amortization-schedule">5.4.4 The amortization schedule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-remaining-balance">5.4.5 The remaining balance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">5.4.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">5.4.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-the-cost-of-a-student-loan">5.4.8 Explore real data: the cost of a student loan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.4.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.4.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="annuities-present-value-and-amortization">
+<h1>5.4 Annuities, Present Value, and Amortization<a class="headerlink" href="#annuities-present-value-and-amortization" title="Link to this heading">#</a></h1>
+<p>On December 24, 2026, the average rate for a new 30-year mortgage in the United States was 7.21%. A year earlier it was 6.18%. For a $250,000 loan, that one percentage point adds about $171 to every monthly payment. Where does a number like that come from? And after ten years of payments, how much of the house do you own?</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A new blue house with a wooden porch" src="../_images/house.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">A new house for sale in New Orleans. Most buyers pay for a house with a monthly mortgage payment. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Prieur_Street,_Broadmoor,_New_Orleans_-_New_house_for_sale,_Sept_2023.jpg">Infrogmation of New Orleans</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>5.4.1 Present value of an annuity</p></li>
+<li><p>5.4.2 Pricing a bond</p></li>
+<li><p>5.4.3 Loan payments</p></li>
+<li><p>5.4.4 The amortization schedule</p></li>
+<li><p>5.4.5 The remaining balance</p></li>
+<li><p>5.4.6 Use Excel</p></li>
+<li><p>5.4.7 Use the TI-84 calculator</p></li>
+<li><p>5.4.8 Explore real data: the cost of a student loan</p></li>
+<li><p>5.4.9 Exercises</p></li>
+<li><p>5.4.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that the present value of an annuity is the single amount today that is worth the same as all its payments;</p></li>
+<li><p>that a loan is an annuity in which the amount borrowed is the present value;</p></li>
+<li><p>why the early payments on a long loan are mostly interest.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>find the present value of an ordinary annuity and the fair price of a bond;</p></li>
+<li><p>find the payment that pays off a loan;</p></li>
+<li><p>build an amortization schedule and find a remaining balance;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">PV</span></code>, <code class="docutils literal notranslate"><span class="pre">PMT</span></code>, <code class="docutils literal notranslate"><span class="pre">IPMT</span></code> and <code class="docutils literal notranslate"><span class="pre">PPMT</span></code> in Excel.</p></li>
+</ul>
+</div>
+<section id="present-value-of-an-annuity">
+<h2>5.4.1 Present value of an annuity<a class="headerlink" href="#present-value-of-an-annuity" title="Link to this heading">#</a></h2>
+<p>How much must you deposit today, so that you can take out $1,000 at the end of each year for 4 years? You need less than $4,000, because the money that is waiting earns interest.</p>
+<p><strong>Example 5.4.1 (One payment at a time).</strong> Suppose the account pays 5%, compounded annually. Find the present value of each payment with <span class="math notranslate nohighlight">\(PV = FV(1 + i)^{-n}\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Payment at the end of year</p></th>
+<th class="head"><p>Present value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(1000(1.05)^{-1} \approx 952.38\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(1000(1.05)^{-2} \approx 907.03\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(1000(1.05)^{-3} \approx 863.84\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(1000(1.05)^{-4} \approx 822.70\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The total is $3,545.95. If you deposit that today, you can make all four withdrawals, and the account ends at zero.</p>
+<p>There is a shorter way. In Section 5.3 the same four payments had a <em>future</em> value of <span class="math notranslate nohighlight">\(1000\left[\frac{(1.05)^4 - 1}{0.05}\right]\)</span>. Bring that single amount back 4 years by multiplying by <span class="math notranslate nohighlight">\((1.05)^{-4}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 1000\left[\frac{(1.05)^4 - 1}{0.05}\right](1.05)^{-4} &amp;= 1000\left[\frac{1 - (1.05)^{-4}}{0.05}\right] \\[4pt] &amp;\approx 3{,}545.95. \end{aligned}\end{split}\]</div>
+<div class="admonition-property-5-4-1-present-value-of-an-ordinary-annuity admonition">
+<p class="admonition-title">Property 5.4.1 (Present value of an ordinary annuity)</p>
+<p>If <span class="math notranslate nohighlight">\(PMT\)</span> dollars are paid at the end of each of <span class="math notranslate nohighlight">\(n\)</span> periods, at interest rate <span class="math notranslate nohighlight">\(i\)</span> per period, the present value is</p>
+<div class="math notranslate nohighlight">
+\[PV = PMT\left[\frac{1 - (1 + i)^{-n}}{i}\right].\]</div>
+</div>
+<p><strong>Example 5.4.2 (Retirement income).</strong> A retiree wants $2,000 at the end of each month for 20 years. The account earns 5.4%, compounded monthly. How much must be in it at the start?</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(i = 0.0045\)</span> and <span class="math notranslate nohighlight">\(n = 240\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} PV &amp;= 2000\left[\frac{1 - (1.0045)^{-240}}{0.0045}\right] \\[4pt] &amp;\approx 293{,}146.99. \end{aligned}\end{split}\]</div>
+<p>The account needs $293,146.99. It pays out <span class="math notranslate nohighlight">\(2000 \times 240 = 480000\)</span> dollars in all. The rest comes from interest.</p>
+<p><strong>Quick Check 1.</strong> For each question, do you need future value or present value? (a) You save $100 a month. How much will you have? (b) You will receive $100 a month. What is that worth today?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p>(a) Future value, Section 5.3. (b) Present value.</p>
+</div>
+</section>
+<section id="pricing-a-bond">
+<h2>5.4.2 Pricing a bond<a class="headerlink" href="#pricing-a-bond" title="Link to this heading">#</a></h2>
+<p>A <strong>bond</strong> is a loan to a company or a government. The owner receives a fixed payment, called a <strong>coupon</strong>, every six months. At the end, the owner also receives the face value. The coupon rate is set when the bond is issued. If market rates change later, the coupon stays the same, so the <em>price</em> must change.</p>
+<p>The fair price is the present value of everything the owner will receive: an annuity of coupons, plus one final payment.</p>
+<p><strong>Example 5.4.3.</strong> A $5,000 bond has a 5% coupon rate, paid semiannually, and 6 years left. Similar bonds now pay 4%, compounded semiannually. What is a fair price?</p>
+<p><em>Solution.</em> Each coupon is <span class="math notranslate nohighlight">\(5000(0.05)\left(\frac12\right) = 125\)</span> dollars. There are <span class="math notranslate nohighlight">\(n = 12\)</span> periods left. Use the <em>market</em> rate, <span class="math notranslate nohighlight">\(i = \frac{0.04}{2} = 0.02\)</span>.</p>
+<ul>
+<li><p>Coupons:</p>
+<div class="math notranslate nohighlight">
+\[125\left[\dfrac{1 - (1.02)^{-12}}{0.02}\right] \approx 1{,}321.92.\]</div>
+</li>
+<li><p>Face value: <span class="math notranslate nohighlight">\(5000(1.02)^{-12} \approx 3{,}942.47\)</span>.</p></li>
+</ul>
+<p>Add them before rounding. The fair price is $5,264.38. It is above $5,000, because this bond pays more than new ones do.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Mixing up the two rates.</strong> The coupon rate gives the size of the payment. The market rate gives <span class="math notranslate nohighlight">\(i\)</span> in the present value formulas.</p>
+<p><strong>Dropping the negative exponent.</strong> The present value formula uses <span class="math notranslate nohighlight">\(1 - (1 + i)^{-n}\)</span>. The future value formula uses <span class="math notranslate nohighlight">\((1 + i)^n - 1\)</span>.</p>
+</div>
+</section>
+<section id="loan-payments">
+<h2>5.4.3 Loan payments<a class="headerlink" href="#loan-payments" title="Link to this heading">#</a></h2>
+<p>When you borrow, the lender gives you the present value now, and you pay the annuity. A loan is <strong>amortized</strong> when equal payments cover all the interest and all the principal by the end. The payment is unknown, so solve the formula for <span class="math notranslate nohighlight">\(PMT\)</span>.</p>
+<div class="admonition-property-5-4-2-loan-payment admonition">
+<p class="admonition-title">Property 5.4.2 (Loan payment)</p>
+<p>A loan of <span class="math notranslate nohighlight">\(PV\)</span> dollars at rate <span class="math notranslate nohighlight">\(i\)</span> per period is paid off by <span class="math notranslate nohighlight">\(n\)</span> equal payments of</p>
+<div class="math notranslate nohighlight">
+\[PMT = \frac{PV \cdot i}{1 - (1 + i)^{-n}}.\]</div>
+</div>
+<p><strong>Example 5.4.4 (Car loan).</strong> You borrow $18,000 at 7.2%, compounded monthly, for 5 years. Find the monthly payment and the total interest.</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(i = 0.006\)</span> and <span class="math notranslate nohighlight">\(n = 60\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} PMT &amp;= \frac{18000(0.006)}{1 - (1.006)^{-60}} \\[4pt] &amp;\approx 358.12. \end{aligned}\end{split}\]</div>
+<p>The payment is $358.12. You pay <span class="math notranslate nohighlight">\(358.12 \times 60 = 21{,}487.20\)</span> dollars in all, so the interest is $3,487.20.</p>
+<p><strong>Example 5.4.5 (Mortgage).</strong> Find the monthly payment on a $250,000, 30-year mortgage at 7.21%.</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(i = \frac{0.0721}{12}\)</span> and <span class="math notranslate nohighlight">\(n = 360\)</span>. Keep <span class="math notranslate nohighlight">\(i\)</span> unrounded.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} PMT &amp;= \frac{250000\left(\frac{0.0721}{12}\right)}{1 - \left(1 + \frac{0.0721}{12}\right)^{-360}} \\[4pt] &amp;\approx 1{,}698.66. \end{aligned}\end{split}\]</div>
+<p>The payment is $1,698.66. At last year’s rate of 6.18% it would have been $1,527.93. Taxes and insurance are extra.</p>
+</section>
+<section id="the-amortization-schedule">
+<h2>5.4.4 The amortization schedule<a class="headerlink" href="#the-amortization-schedule" title="Link to this heading">#</a></h2>
+<p>Each payment does two jobs. It pays the interest on what you still owe, and the rest reduces the debt.</p>
+<div class="admonition-method-5-4-3-one-row-of-an-amortization-schedule admonition">
+<p class="admonition-title">Method 5.4.3 (One row of an amortization schedule)</p>
+<ol class="arabic simple">
+<li><p><strong>Interest</strong> = previous balance <span class="math notranslate nohighlight">\(\times\ i\)</span>.</p></li>
+<li><p><strong>Principal paid</strong> = payment <span class="math notranslate nohighlight">\(-\)</span> interest.</p></li>
+<li><p><strong>New balance</strong> = previous balance <span class="math notranslate nohighlight">\(-\)</span> principal paid.</p></li>
+</ol>
+</div>
+<p><strong>Example 5.4.6.</strong> A $2,400 loan at 9%, compounded monthly, is repaid in 6 monthly payments. Here <span class="math notranslate nohighlight">\(i = 0.0075\)</span>, and the payment is</p>
+<div class="math notranslate nohighlight">
+\[\dfrac{2400(0.0075)}{1 - (1.0075)^{-6}} \approx 410.57.\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Payment</p></th>
+<th class="head"><p>Amount</p></th>
+<th class="head"><p>Interest</p></th>
+<th class="head"><p>Principal paid</p></th>
+<th class="head"><p>Balance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>2,400.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>410.57</p></td>
+<td><p>18.00</p></td>
+<td><p>392.57</p></td>
+<td><p>2,007.43</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>410.57</p></td>
+<td><p>15.06</p></td>
+<td><p>395.51</p></td>
+<td><p>1,611.92</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>410.57</p></td>
+<td><p>12.09</p></td>
+<td><p>398.48</p></td>
+<td><p>1,213.44</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>410.57</p></td>
+<td><p>9.10</p></td>
+<td><p>401.47</p></td>
+<td><p>811.97</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>410.57</p></td>
+<td><p>6.09</p></td>
+<td><p>404.48</p></td>
+<td><p>407.49</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>410.55</p></td>
+<td><p>3.06</p></td>
+<td><p>407.49</p></td>
+<td><p>0.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the first row the interest is <span class="math notranslate nohighlight">\(2400(0.0075) = 18\)</span> dollars. Each month the balance is smaller, so the interest falls and the principal paid rises. The last payment is 2 cents lower than the others. It is adjusted so that the balance ends at exactly zero, because every amount was rounded to the cent.</p>
+<p><strong>Quick Check 2.</strong> You owe $1,000 at 1% per month and pay $88. How much of the payment is interest, and what is the new balance?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>The interest is $10. The other $78 reduces the debt, so the new balance is $922.</p>
+</div>
+</section>
+<section id="the-remaining-balance">
+<h2>5.4.5 The remaining balance<a class="headerlink" href="#the-remaining-balance" title="Link to this heading">#</a></h2>
+<p>You do not need all the earlier rows to find what is still owed. The balance is the present value of the payments that are <em>left</em>.</p>
+<div class="admonition-property-5-4-4-remaining-balance admonition">
+<p class="admonition-title">Property 5.4.4 (Remaining balance)</p>
+<p>After <span class="math notranslate nohighlight">\(x\)</span> of <span class="math notranslate nohighlight">\(n\)</span> payments, the remaining balance is approximately</p>
+<div class="math notranslate nohighlight">
+\[B = PMT\left[\frac{1 - (1 + i)^{-(n - x)}}{i}\right].\]</div>
+</div>
+<p>It is approximate only because real payments are rounded to the cent.</p>
+<p><strong>Example 5.4.7.</strong> Find the balance on the mortgage in Example 5.4.5 after 10 years.</p>
+<p><em>Solution.</em> 120 payments are made and 240 are left:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} B &amp;= 1{,}698.66\left[\frac{1 - \left(1 + \frac{0.0721}{12}\right)^{-240}}{\frac{0.0721}{12}}\right] \\[4pt] &amp;\approx 215{,}579. \end{aligned}\end{split}\]</div>
+<p>You have paid about $203,839 and still owe about $215,579. Only about $34,421 of the debt is gone. The other $169,418 was interest.</p>
+<p><img alt="Left, interest and principal in each year of the mortgage. Right, the balance over 30 years" src="../_images/fig_5_4_mortgage.png" /></p>
+<p><em>Figure 5.4. The mortgage in Example 5.4.5. Left: in year 1 most of each payment is interest, and by year 30 almost none is. Right: half of the debt is still unpaid after about 22 years.</em></p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Dividing the balance by time.</strong> After one third of the payments, you have <em>not</em> paid one third of the debt.</p>
+<p><strong>Using the payments already made.</strong> In the balance formula, the exponent counts the payments that are left.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>5.4.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IPMT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IPMT(rate,</span> <span class="pre">per,</span> <span class="pre">nper,</span> <span class="pre">pv)</span></code></p></td>
+<td><p>the interest part of payment number <code class="docutils literal notranslate"><span class="pre">per</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NPER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=NPER(rate,</span> <span class="pre">pmt,</span> <span class="pre">pv,</span> <span class="pre">[fv])</span></code></p></td>
+<td><p>the number of periods; money you pay in is negative</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PMT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=PMT(rate,</span> <span class="pre">nper,</span> <span class="pre">pv,</span> <span class="pre">[fv],</span> <span class="pre">[type])</span></code></p></td>
+<td><p>the payment each period; <code class="docutils literal notranslate"><span class="pre">pv</span></code> is the amount borrowed now, <code class="docutils literal notranslate"><span class="pre">fv</span></code> is the goal at the end</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PPMT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=PPMT(rate,</span> <span class="pre">per,</span> <span class="pre">nper,</span> <span class="pre">pv)</span></code></p></td>
+<td><p>the principal part of payment number <code class="docutils literal notranslate"><span class="pre">per</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PV</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=PV(rate,</span> <span class="pre">nper,</span> <span class="pre">pmt,</span> <span class="pre">[fv],</span> <span class="pre">[type])</span></code></p></td>
+<td><p>present value; <code class="docutils literal notranslate"><span class="pre">rate</span></code> for one period, <code class="docutils literal notranslate"><span class="pre">nper</span></code> periods, <code class="docutils literal notranslate"><span class="pre">pmt</span></code> each period, <code class="docutils literal notranslate"><span class="pre">fv</span></code> received at the end</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ROUND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=ROUND(number,</span> <span class="pre">digits)</span></code></p></td>
+<td><p>rounds to that many decimal places</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Present value and payment).</strong> <code class="docutils literal notranslate"><span class="pre">PV</span></code> and <code class="docutils literal notranslate"><span class="pre">PMT</span></code> use the same inputs as before. For a loan, the amount you receive is positive and the payments are negative. The minus sign in front makes the answer positive.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>To compute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Example 5.4.2, retirement</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-PV(5.4%/12,240,2000)</span></code></p></td>
+<td><p>293,146.99</p></td>
+</tr>
+<tr class="row-odd"><td><p>Example 5.4.3, bond</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-PV(4%/2,12,125,5000)</span></code></p></td>
+<td><p>5,264.38</p></td>
+</tr>
+<tr class="row-even"><td><p>Example 5.4.4, car loan</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-PMT(7.2%/12,60,18000)</span></code></p></td>
+<td><p>358.12</p></td>
+</tr>
+<tr class="row-odd"><td><p>Example 5.4.5, mortgage</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-PMT(7.21%/12,360,250000)</span></code></p></td>
+<td><p>1,698.66</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+Example 5.4.2, retirement	=-PV(5.4%/12,240,2000)
+Example 5.4.3, bond	=-PV(4%/2,12,125,5000)
+Example 5.4.4, car loan	=-PMT(7.2%/12,60,18000)
+Example 5.4.5, mortgage	=-PMT(7.21%/12,360,250000)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Build a schedule).</strong> Use the loan in Example 5.4.6.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">H1</span></code> type <code class="docutils literal notranslate"><span class="pre">2400</span></code>, in <code class="docutils literal notranslate"><span class="pre">H2</span></code> type <code class="docutils literal notranslate"><span class="pre">=9%/12</span></code>, and in <code class="docutils literal notranslate"><span class="pre">H3</span></code> type <code class="docutils literal notranslate"><span class="pre">=ROUND(-PMT(H2,6,H1),2)</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">A1:E1</span></code> type <code class="docutils literal notranslate"><span class="pre">Number</span></code>, <code class="docutils literal notranslate"><span class="pre">Payment</span></code>, <code class="docutils literal notranslate"><span class="pre">Interest</span></code>, <code class="docutils literal notranslate"><span class="pre">Principal</span></code>, <code class="docutils literal notranslate"><span class="pre">Balance</span></code>. In <code class="docutils literal notranslate"><span class="pre">A2</span></code> type <code class="docutils literal notranslate"><span class="pre">0</span></code> and in <code class="docutils literal notranslate"><span class="pre">E2</span></code> type <code class="docutils literal notranslate"><span class="pre">=H1</span></code>.</p></li>
+<li><p>In row 3 type <code class="docutils literal notranslate"><span class="pre">1</span></code> in <code class="docutils literal notranslate"><span class="pre">A3</span></code>, <code class="docutils literal notranslate"><span class="pre">=$H$3</span></code> in <code class="docutils literal notranslate"><span class="pre">B3</span></code>, <code class="docutils literal notranslate"><span class="pre">=ROUND(E2*$H$2,2)</span></code> in <code class="docutils literal notranslate"><span class="pre">C3</span></code>, <code class="docutils literal notranslate"><span class="pre">=B3-C3</span></code> in <code class="docutils literal notranslate"><span class="pre">D3</span></code> and <code class="docutils literal notranslate"><span class="pre">=E2-D3</span></code> in <code class="docutils literal notranslate"><span class="pre">E3</span></code>.</p></li>
+<li><p>Fill <code class="docutils literal notranslate"><span class="pre">A3:E3</span></code> down to row 8, and number the payments 1 to 6.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">E8</span></code> shows -0.02 in place of 0. That is the rounding. Correct the last payment by typing <code class="docutils literal notranslate"><span class="pre">=E7+C8</span></code> in <code class="docutils literal notranslate"><span class="pre">B8</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Number	Payment	Interest	Principal	Balance		Loan	2400
+0				=H1		Monthly rate	=9%/12
+1	=$H$3	=ROUND(E2*$H$2,2)	=B3-C3	=E2-D3		Payment	=ROUND(-PMT(H2,6,H1),2)
+2	=$H$3	=ROUND(E3*$H$2,2)	=B4-C4	=E3-D4
+3	=$H$3	=ROUND(E4*$H$2,2)	=B5-C5	=E4-D5
+4	=$H$3	=ROUND(E5*$H$2,2)	=B6-C6	=E5-D6
+5	=$H$3	=ROUND(E6*$H$2,2)	=B7-C7	=E6-D7
+6	=E7+C8	=ROUND(E7*$H$2,2)	=B8-C8	=E7-D8
+</pre></div>
+</div>
+<p>In this block <code class="docutils literal notranslate"><span class="pre">B8</span></code> already has the corrected last payment. To see the rounding, type <code class="docutils literal notranslate"><span class="pre">=$H$3</span></code> in <code class="docutils literal notranslate"><span class="pre">B8</span></code>: <code class="docutils literal notranslate"><span class="pre">E8</span></code> changes to -0.02.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (One row, without the table).</strong> <code class="docutils literal notranslate"><span class="pre">IPMT</span></code> gives the interest part of a payment, and <code class="docutils literal notranslate"><span class="pre">PPMT</span></code> gives the principal part. For the mortgage, payment number 1 is</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Interest</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-IPMT(7.21%/12,1,360,250000)</span></code></p></td>
+<td><p>1,502.08</p></td>
+</tr>
+<tr class="row-odd"><td><p>Principal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=-PPMT(7.21%/12,1,360,250000)</span></code></p></td>
+<td><p>196.58</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only about 12% of the first payment reduces the debt.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+Interest in payment 1	=-IPMT(7.21%/12,1,360,250000)
+Principal in payment 1	=-PPMT(7.21%/12,1,360,250000)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Remaining balance and time saved).</strong> For the mortgage after 120 payments, type <code class="docutils literal notranslate"><span class="pre">=PV(7.21%/12,240,PMT(7.21%/12,360,250000))</span></code>. It gives 215578.93, the amount still owed. Now suppose you pay $200 extra each month from the start. Type <code class="docutils literal notranslate"><span class="pre">=NPER(7.21%/12,PMT(7.21%/12,360,250000)-200,250000)</span></code>. The loan ends after about 261 months, not 360.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+Balance after 120 payments	=PV(7.21%/12,240,PMT(7.21%/12,360,250000))
+Months with $200 extra	=NPER(7.21%/12,PMT(7.21%/12,360,250000)-200,250000)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A payment larger than expected by a factor of about 10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rate</span></code> is yearly, but the payments are monthly</p></td>
+<td><p>Divide the rate by 12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#NUM!</span></code> from <code class="docutils literal notranslate"><span class="pre">NPER</span></code></p></td>
+<td><p>The payment does not cover the interest, so the loan never ends</p></td>
+<td><p>Check the payment and its sign</p></td>
+</tr>
+<tr class="row-even"><td><p>The interest column shows the same number in every row</p></td>
+<td><p>The formula points at the original loan, not at the previous balance</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">E2</span></code>, without dollar signs, for the balance</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>5.4.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>For a loan, you receive money today and pay it back. So <code class="docutils literal notranslate"><span class="pre">PV</span></code> is positive and <code class="docutils literal notranslate"><span class="pre">PMT</span></code> is negative. The last line of the <strong>TVM Solver</strong> must say <strong>END</strong>. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (A loan payment).</strong> In Example 5.4.4 you borrow $18,000 at 7.2%, compounded monthly, for 5 years. Press <kbd>apps</kbd> <kbd>1</kbd> <kbd>1</kbd>. Type <code class="docutils literal notranslate"><span class="pre">N=60</span></code>, <code class="docutils literal notranslate"><span class="pre">I%=7.2</span></code>, <code class="docutils literal notranslate"><span class="pre">PV=18000</span></code>, <code class="docutils literal notranslate"><span class="pre">PMT=0</span></code>, <code class="docutils literal notranslate"><span class="pre">FV=0</span></code>, <code class="docutils literal notranslate"><span class="pre">P/Y=12</span></code> and <code class="docutils literal notranslate"><span class="pre">C/Y=12</span></code>. Move to <code class="docutils literal notranslate"><span class="pre">PMT</span></code> and press <kbd>alpha</kbd> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Example 5.4.2: solve for PV" src="../_images/54-pv.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Example 5.4.4: solve for PMT" src="../_images/54-car.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Example 5.4.2: solve for <code class="docutils literal notranslate"><span class="pre">PV</span></code></p></td>
+<td class="text-center"><p>Example 5.4.4: solve for <code class="docutils literal notranslate"><span class="pre">PMT</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The car payment is $358.12. The first screen shows Example 5.4.2. The retiree <em>receives</em> $2,000 a month, so <code class="docutils literal notranslate"><span class="pre">PMT</span></code> is positive. The account needs $293,146.99 at the start.</p>
+<p><strong>TI-84 Example 2 (A bond in one step).</strong> The bond in Example 5.4.3 pays $125 every half year for 6 years, and then $5,000. The market rate is 4%. The solver adds the two present values for you: <code class="docutils literal notranslate"><span class="pre">N=12</span></code>, <code class="docutils literal notranslate"><span class="pre">I%=4</span></code>, <code class="docutils literal notranslate"><span class="pre">PMT=125</span></code>, <code class="docutils literal notranslate"><span class="pre">FV=5000</span></code>, <code class="docutils literal notranslate"><span class="pre">P/Y=2</span></code> and <code class="docutils literal notranslate"><span class="pre">C/Y=2</span></code>. Solve for <code class="docutils literal notranslate"><span class="pre">PV</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The fair price is ,264.38" src="../_images/54-bond.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The fair price is $5,264.38</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>It is negative because the buyer pays it.</p>
+<p><strong>TI-84 Example 3 (What do you still owe?).</strong> Take the mortgage of Example 5.4.5: $250,000 for 30 years at 7.21%.</p>
+<ol class="arabic simple">
+<li><p>In the TVM Solver type <code class="docutils literal notranslate"><span class="pre">N=360</span></code>, <code class="docutils literal notranslate"><span class="pre">I%=7.21</span></code>, <code class="docutils literal notranslate"><span class="pre">PV=250000</span></code>, <code class="docutils literal notranslate"><span class="pre">FV=0</span></code>, <code class="docutils literal notranslate"><span class="pre">P/Y=12</span></code> and <code class="docutils literal notranslate"><span class="pre">C/Y=12</span></code>, and solve for <code class="docutils literal notranslate"><span class="pre">PMT</span></code>.</p></li>
+<li><p>Quit. Press <kbd>apps</kbd> <kbd>1</kbd> <kbd>9</kbd> for <code class="docutils literal notranslate"><span class="pre">bal(</span></code>, and type <code class="docutils literal notranslate"><span class="pre">120)</span></code>. This is the balance after 120 payments.</p></li>
+<li><p>For the interest in payments 1 to 120, press <kbd>apps</kbd> <kbd>1</kbd>, choose <code class="docutils literal notranslate"><span class="pre">ΣInt(</span></code>, and type <code class="docutils literal notranslate"><span class="pre">1,120)</span></code>. For the principal use <code class="docutils literal notranslate"><span class="pre">ΣPrn(</span></code>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The mortgage payment is ,698.66" src="../_images/54-mort.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Balance, interest and principal after 10 years" src="../_images/54-bal.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The mortgage payment is $1,698.66</p></td>
+<td class="text-center"><p>Balance, interest and principal after 10 years</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>After 10 years you still owe about $215,579, as in Example 5.4.7. About $169,418 of your payments was interest, and only about $34,421 paid back the loan. The interest and the principal are negative because you pay them. These three commands use the numbers in the TVM Solver, so solve for the payment first.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bal(</span></code> gives a number that makes no sense</p></td>
+<td><p>The TVM Solver still holds another problem</p></td>
+<td><p>Fill in the loan and solve for <code class="docutils literal notranslate"><span class="pre">PMT</span></code> first</p></td>
+</tr>
+<tr class="row-odd"><td><p>The balance differs by a few cents or dollars</p></td>
+<td><p>A bank rounds the payment to the cent</p></td>
+<td><p>For whole dollars this does not matter</p></td>
+</tr>
+<tr class="row-even"><td><p>The payment is a little too small</p></td>
+<td><p>The last line is on <strong>BEGIN</strong></p></td>
+<td><p>Choose <strong>END</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">NO</span> <span class="pre">SIGN</span> <span class="pre">CHANGE</span></code></p></td>
+<td><p>All the money has the same sign</p></td>
+<td><p>A loan has <code class="docutils literal notranslate"><span class="pre">PV</span></code> positive and <code class="docutils literal notranslate"><span class="pre">PMT</span></code> negative</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> A $2,400 loan at 9%, compounded monthly, is repaid in 6 payments (Example 5.4.6). Use the calculator to find the payment and the balance after 3 payments.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><code class="docutils literal notranslate"><span class="pre">PMT</span></code> <span class="math notranslate nohighlight">\(\approx -410.57\)</span>, so the payment is $410.57. Then <code class="docutils literal notranslate"><span class="pre">bal(3)</span></code> gives about 1213.45, so $1,213.45. The schedule shows $1,213.44, because it uses the payment rounded to the cent.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-the-cost-of-a-student-loan">
+<h2>5.4.8 Explore real data: the cost of a student loan<a class="headerlink" href="#explore-real-data-the-cost-of-a-student-loan" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="The glass front and patio of a student center on a sunny day" src="../_images/dsu.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">The student center at Delaware State University. Many students borrow to pay for college. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Martin_Luther_King,_Jr._Student_Center_from_outdoor_patio_at_Delaware_State_University_2026.jpg">Jonathan Schilling</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>The government sets the interest rate on new federal student loans once a year. The rate then stays fixed for the life of the loan. For undergraduates it was 2.75% for loans made from July 2020 to June 2021, and 6.52% for loans made from July 2026 to June 2027.</p>
+<p>Suppose you borrow $10,000 and repay it in 120 equal monthly payments. Treat the rate as compounded monthly.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Loan made in</p></th>
+<th class="head"><p>Rate</p></th>
+<th class="head"><p>Monthly payment</p></th>
+<th class="head"><p>Total interest</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2020–21</p></td>
+<td><p>2.75%</p></td>
+<td><p>$95.41</p></td>
+<td><p>$1,449.20</p></td>
+</tr>
+<tr class="row-odd"><td><p>2026–27</p></td>
+<td><p>6.52%</p></td>
+<td><p>$113.65</p></td>
+<td><p>$3,638.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The payment is about 19% higher, but the interest is about 2.5 times as much.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/084bbf88283651aa093b0670e74de578/section_5_4_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_5_4_data.xlsx</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Student_loans</span></code> sheet has the undergraduate rate for each year since 2013–14.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=-PMT(B2/100/12,120,10000)</span></code> for the payment, and in <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=120*C2-10000</span></code> for the interest. Fill both down to row 15.</p></li>
+<li><p>Make a column chart of column D.</p></li>
+<li><p>Which year was the most expensive? Which was the cheapest?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">C1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Student_loans</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Payment	Total interest
+=-PMT(B2/100/12,120,10000)	=120*C2-10000
+=-PMT(B3/100/12,120,10000)	=120*C3-10000
+=-PMT(B4/100/12,120,10000)	=120*C4-10000
+=-PMT(B5/100/12,120,10000)	=120*C5-10000
+=-PMT(B6/100/12,120,10000)	=120*C6-10000
+=-PMT(B7/100/12,120,10000)	=120*C7-10000
+=-PMT(B8/100/12,120,10000)	=120*C8-10000
+=-PMT(B9/100/12,120,10000)	=120*C9-10000
+=-PMT(B10/100/12,120,10000)	=120*C10-10000
+=-PMT(B11/100/12,120,10000)	=120*C11-10000
+=-PMT(B12/100/12,120,10000)	=120*C12-10000
+=-PMT(B13/100/12,120,10000)	=120*C13-10000
+=-PMT(B14/100/12,120,10000)	=120*C14-10000
+=-PMT(B15/100/12,120,10000)	=120*C15-10000
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p>The 2024–25 rate, 6.53%, is the highest, with a payment of $113.70. The current rate, 6.52%, is almost the same. The 2020–21 rate, 2.75%, is the lowest, with a payment of $95.41. Two students with the same loan can pay very different amounts, depending on the year in which they borrowed.</p>
+</div>
+<p><strong>A caution.</strong> This is a model. Real federal loans add interest daily and take out a loan fee at the start (1.057% on these loans), and there are several repayment plans.</p>
+<p><em>Data sources:</em> Federal Student Aid, <a class="reference external" href="https://studentaid.gov/understand-aid/types/loans/interest-rates">Interest Rates and Fees for Federal Student Loans</a>, Direct Subsidized Loans for undergraduates. Freddie Mac, <a class="reference external" href="https://www.freddiemac.com/pmms">Primary Mortgage Market Survey</a>, December 24, 2026. Both accessed December 27, 2026. The payments are our own calculations.</p>
+</section>
+<section id="exercises">
+<h2>5.4.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>A loan of $5,000 has monthly payments at 6%. How much interest is in the first payment?</p></li>
+<li><p>For a loan, is the amount borrowed the present value or the future value of the payments?</p></li>
+<li><p>True or false: in an amortized loan, every payment pays the same amount of interest.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="4">
+<li><p>Find the present value of each ordinary annuity: (a) $1,500 a year for 8 years at 6%, compounded annually, (b) $400 a quarter for 5 years at 4.8%, compounded quarterly, (c) $250 a month for 10 years at 6.6%, compounded monthly.</p></li>
+<li><p>Find the payment for each loan: (a) $6,000 at 8%, 4 yearly payments, compounded annually, (b) $22,000 at 5.7%, monthly payments for 6 years, (c) $160,000 at 6.3%, monthly payments for 15 years.</p></li>
+<li><p>Find the total interest paid in each part of Exercise 5.</p></li>
+<li><p>Make an amortization schedule for $900 at 12%, compounded monthly, repaid in 3 monthly payments.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="8">
+<li><p>A contest offers $25,000 at the end of each year for 20 years, or $325,000 today. Money earns 5%, compounded annually. Which is worth more today?</p></li>
+<li><p>You can afford $280 a month for 4 years. A car loan costs 7.5%, compounded monthly. How much can you borrow?</p></li>
+<li><p>A $1,000 bond has a 6% coupon rate, paid semiannually, and 8 years left. Find its fair price when the market rate is (a) 7% and (b) 5%.</p></li>
+<li><p>A $295,000 house is bought with 10% down. The rest is a 30-year mortgage at 6.9%. Find (a) the loan amount, (b) the monthly payment and (c) the balance after 5 years.</p></li>
+<li><p>A borrower can repay $12,000 at 9%, compounded monthly, over 3 years or over 5 years. Find each payment and the total interest. What does the longer loan offer, and what does it cost?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p>Why is most of the first payment on a 30-year loan interest, while most of the last payment is principal?</p></li>
+<li><p><strong>Find the mistake.</strong> “I have made 180 of my 360 mortgage payments, so I owe half of the loan.”</p></li>
+<li><p><strong>Valid or invalid?</strong> “When market rates rise, the price of an existing bond falls.”</p></li>
+<li><p>You owe $10,000 at 1% per month and pay $100 a month. What happens to the balance?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p><strong>Check with functions.</strong> Use <code class="docutils literal notranslate"><span class="pre">PV</span></code> and <code class="docutils literal notranslate"><span class="pre">PMT</span></code> to check Exercises 4, 5 and 10.</p></li>
+<li><p><strong>A full schedule.</strong> Extend the table in Excel Example 2 to the car loan in Example 5.4.4, with 60 rows. In which month does the balance first fall below $9,000? Is that before or after month 30?</p></li>
+<li><p><strong>See the split.</strong> Add a line chart of the interest and principal columns from Exercise 18. What do the two lines add up to in each month?</p></li>
+<li><p><strong>Pay a little extra.</strong> For the car loan, find how many months it takes with $50 extra each month: <code class="docutils literal notranslate"><span class="pre">=NPER(7.2%/12,-(358.12+50),18000)</span></code>, using your own payment. About how much interest do you save?</p></li>
+<li><p><strong>How sensitive is a payment?</strong> For a $250,000, 30-year mortgage, put the rates 5%, 5.5%, …, 8% in column A and compute the payment. By about how much does the payment rise for each half point?</p></li>
+<li><p><strong>Student loans.</strong> In the <code class="docutils literal notranslate"><span class="pre">Student_loans</span></code> sheet, use a loan of $27,000 in place of $10,000. What is the monthly payment at the 2026–27 rate? How does it compare with 2.7 times the payment for $10,000? Why?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="23">
+<li><p>A lottery pays $50,000 at the <em>beginning</em> of each year for 20 years. Explain why its present value at rate <span class="math notranslate nohighlight">\(i\)</span> is <span class="math notranslate nohighlight">\(50000\left[\dfrac{1 - (1 + i)^{-20}}{i}\right](1 + i)\)</span>, and find it for <span class="math notranslate nohighlight">\(i = 5\%\)</span>.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(PV = PMT\left[\dfrac{1 - (1 + i)^{-n}}{i}\right]\)</span> for <span class="math notranslate nohighlight">\(n\)</span>. When does the answer fail to exist? Connect this with Exercise 16.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(5000\left(\frac{0.06}{12}\right) = 25\)</span>, so $25.</p></li>
+<li><p>The present value.</p></li>
+<li><p>False. The interest falls as the balance falls.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>4.</strong> (a) $9,314.69. (b) <span class="math notranslate nohighlight">\(i = 0.012\)</span>, <span class="math notranslate nohighlight">\(n = 20\)</span>: $7,074.92. (c) <span class="math notranslate nohighlight">\(i = 0.0055\)</span>, <span class="math notranslate nohighlight">\(n = 120\)</span>: $21,918.78.</p>
+<p><strong>5.</strong> (a) $1,811.52 a year. (b) <span class="math notranslate nohighlight">\(i = 0.00475\)</span>, <span class="math notranslate nohighlight">\(n = 72\)</span>: $361.50 a month. (c) <span class="math notranslate nohighlight">\(i = 0.00525\)</span>, <span class="math notranslate nohighlight">\(n = 180\)</span>: $1,376.24 a month.</p>
+<p><strong>6.</strong> Total paid minus the loan: (a) $1,246.08. (b) $4,028.00. (c) $87,723.20.</p>
+<p><strong>7.</strong> The payment is</p>
+<div class="math notranslate nohighlight">
+\[\frac{900(0.01)}{1 - (1.01)^{-3}} \approx 306.02.\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Payment</p></th>
+<th class="head"><p>Amount</p></th>
+<th class="head"><p>Interest</p></th>
+<th class="head"><p>Principal paid</p></th>
+<th class="head"><p>Balance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>900.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>306.02</p></td>
+<td><p>9.00</p></td>
+<td><p>297.02</p></td>
+<td><p>602.98</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>306.02</p></td>
+<td><p>6.03</p></td>
+<td><p>299.99</p></td>
+<td><p>302.99</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>306.02</p></td>
+<td><p>3.03</p></td>
+<td><p>302.99</p></td>
+<td><p>0.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>8.</strong> The payments are worth</p>
+<div class="math notranslate nohighlight">
+\[25000\left[\frac{1 - (1.05)^{-20}}{0.05}\right] \approx 311{,}555.26,\]</div>
+<p>or $311,555.26 today. That is less than $325,000, so the single amount is worth more.</p>
+<p><strong>9.</strong> <span class="math notranslate nohighlight">\(i = 0.00625\)</span>, <span class="math notranslate nohighlight">\(n = 48\)</span>: <span class="math notranslate nohighlight">\(PV \approx 11{,}580.34\)</span>, so about $11,580.34.</p>
+<p><strong>10.</strong> Each coupon is $30 and <span class="math notranslate nohighlight">\(n = 16\)</span>. (a) <span class="math notranslate nohighlight">\(i = 0.035\)</span>: $939.53. (b) <span class="math notranslate nohighlight">\(i = 0.025\)</span>: $1,065.28.</p>
+<p><strong>11.</strong> (a) $265,500. (b) <span class="math notranslate nohighlight">\(i = 0.00575\)</span>, <span class="math notranslate nohighlight">\(n = 360\)</span>: $1,748.58. (c) 300 payments are left, so the balance is about $249,650.</p>
+<p><strong>12.</strong> Three years: $381.60 a month and $1,737.60 interest. Five years: $249.10 a month and $2,946.00 interest. The longer loan lowers the payment by $132.50 a month and costs $1,208.40 more in all.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> Interest is charged on the balance. At the start the balance is the whole loan, so the interest is large. At the end almost nothing is owed, so there is almost no interest.</p>
+<p><strong>14.</strong> Early payments are mostly interest, so less than half of the debt has been paid. For the mortgage in Example 5.4.5, the balance after 180 payments is about $186,541 of $250,000, or 75%.</p>
+<p><strong>15.</strong> Valid. The bond’s payments are fixed. A higher market rate makes their present value smaller, as in Exercise 10.</p>
+<p><strong>16.</strong> The interest is $100, so the payment covers only the interest. The balance stays at $10,000 forever.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>17.</strong> For example, <code class="docutils literal notranslate"><span class="pre">=-PV(4.8%/4,20,400)</span></code> gives 7074.92, and <code class="docutils literal notranslate"><span class="pre">=-PMT(6.3%/12,180,160000)</span></code> gives 1376.24.</p>
+<p><strong>18.</strong> In month 33, when the balance is about $8,902. That is after month 30, because the early payments contain more interest.</p>
+<p><strong>19.</strong> They add up to the payment, $358.12, every month.</p>
+<p><strong>20.</strong> The formula gives about 51.4, so 52 months in place of 60. The total interest is about $2,971 in place of $3,487, a saving of about $516.</p>
+<p><strong>21.</strong> The payments run from $1,342.05 at 5% to $1,834.41 at 8%. Each half point adds between $77 and $86 a month.</p>
+<p><strong>22.</strong> $306.85, which is 2.7 times the payment for $10,000 ($113.65), apart from rounding. In <span class="math notranslate nohighlight">\(PMT = \frac{PV \cdot i}{1 - (1 + i)^{-n}}\)</span>, the payment is proportional to the amount borrowed.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> Each payment comes one period earlier, so its present value is larger by a factor of <span class="math notranslate nohighlight">\(1 + i\)</span>. For <span class="math notranslate nohighlight">\(i = 0.05\)</span> the value is about $654,266.04.</p>
+<p><strong>24.</strong> <span class="math notranslate nohighlight">\((1 + i)^{-n} = 1 - \dfrac{PV \cdot i}{PMT}\)</span>, so <span class="math notranslate nohighlight">\(n = -\dfrac{\ln\left(1 - \frac{PV \cdot i}{PMT}\right)}{\ln(1 + i)}\)</span>. This needs <span class="math notranslate nohighlight">\(PMT &gt; PV \cdot i\)</span>. If the payment is not more than the first month’s interest, the loan is never paid off. In Exercise 16 the two are equal.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>5.4.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The <strong>present value of an annuity</strong>, <span class="math notranslate nohighlight">\(PV = PMT\left[\frac{1 - (1 + i)^{-n}}{i}\right]\)</span>, is the single amount today that is worth the same as all its payments. A bond’s fair price is the present value of its coupons plus the present value of its face value, both at the market rate. To <strong>amortize</strong> a loan, solve for the payment: <span class="math notranslate nohighlight">\(PMT = \frac{PV \cdot i}{1 - (1 + i)^{-n}}\)</span>. Each payment covers the interest on the balance first, and the rest reduces the debt. The <strong>remaining balance</strong> is the present value of the payments that are left.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>You know</p></th>
+<th class="head"><p>You want</p></th>
+<th class="head"><p>Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>One deposit</p></td>
+<td><p>Its value later</p></td>
+<td><p><span class="math notranslate nohighlight">\(PV(1 + i)^n\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>One future amount</p></td>
+<td><p>Its value now</p></td>
+<td><p><span class="math notranslate nohighlight">\(FV(1 + i)^{-n}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Equal payments</p></td>
+<td><p>Their total value at the end</p></td>
+<td><p><span class="math notranslate nohighlight">\(FV\)</span>, Section 5.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>A savings goal</p></td>
+<td><p>The payment</p></td>
+<td><p>Sinking fund, Section 5.3</p></td>
+</tr>
+<tr class="row-even"><td><p>Equal payments</p></td>
+<td><p>Their value now</p></td>
+<td><p><span class="math notranslate nohighlight">\(PV\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>A loan</p></td>
+<td><p>The payment</p></td>
+<td><p>Amortization</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>After 10 years of mortgage payments, why do you still owe most of the loan?</em> Use the words <strong>balance</strong>, <strong>interest</strong> and <strong>principal</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Chapter 6 there will be more than one unknown at a time, and matrices will keep the work organized.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 5.4 (Annuities, Present Value, and Amortization).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch05"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-annuities-future-value-and-sinking-funds.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">5.3 Annuities, Future Value, and Sinking Funds</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch06/00-overview-module-3.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 6 · Systems of Linear Equations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#present-value-of-an-annuity">5.4.1 Present value of an annuity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pricing-a-bond">5.4.2 Pricing a bond</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loan-payments">5.4.3 Loan payments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-amortization-schedule">5.4.4 The amortization schedule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-remaining-balance">5.4.5 The remaining balance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">5.4.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">5.4.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-the-cost-of-a-student-loan">5.4.8 Explore real data: the cost of a student loan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.4.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.4.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1230 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.3 Logarithmic Functions &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/03-logarithmic-functions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.4 Logarithmic and Exponential Equations" href="04-logarithmic-and-exponential-equations.html" />
+    <link rel="prev" title="4.2 Applications of Exponential Functions" href="02-applications-of-exponential-functions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.3 Logarithmic Functions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-logarithm-is-an-exponent">4.3.1 A logarithm is an exponent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-of-logarithms">4.3.2 Properties of logarithms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#change-of-base">4.3.3 Change of base</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graphs-of-logarithmic-functions">4.3.4 Graphs of logarithmic functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-logarithmic-models">4.3.5 Using logarithmic models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">4.3.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">4.3.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-straighten-a-curve">4.3.8 Explore real data: straighten a curve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.3.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="logarithmic-functions">
+<h1>4.3 Logarithmic Functions<a class="headerlink" href="#logarithmic-functions" title="Link to this heading">#</a></h1>
+<p>In Section 4.2 you could answer “What is the population when <span class="math notranslate nohighlight">\(t = 12\)</span>?” The reverse question is harder: “For which <span class="math notranslate nohighlight">\(t\)</span> does the population reach 40 million?” Now the unknown is in the exponent. Even <span class="math notranslate nohighlight">\(2^x = 10\)</span> has no neat answer. Since <span class="math notranslate nohighlight">\(2^3 = 8\)</span> and <span class="math notranslate nohighlight">\(2^4 = 16\)</span>, the solution is between 3 and 4, but what is it? A <strong>logarithm</strong> is the name for that missing exponent.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="The lit towers of Austin at night" src="../_images/austin_night.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Austin, Texas, in December 2023. When will the state reach 40 million people? Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Austin_Texas_skyline,_December_2023_-_Night.jpg">Steve</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.3.1 A logarithm is an exponent</p></li>
+<li><p>4.3.2 Properties of logarithms</p></li>
+<li><p>4.3.3 Change of base</p></li>
+<li><p>4.3.4 Graphs of logarithmic functions</p></li>
+<li><p>4.3.5 Using logarithmic models</p></li>
+<li><p>4.3.6 Use Excel</p></li>
+<li><p>4.3.7 Use the TI-84 calculator</p></li>
+<li><p>4.3.8 Explore real data: straighten a curve</p></li>
+<li><p>4.3.9 Exercises</p></li>
+<li><p>4.3.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that <span class="math notranslate nohighlight">\(\log_a x\)</span> is the exponent that turns <span class="math notranslate nohighlight">\(a\)</span> into <span class="math notranslate nohighlight">\(x\)</span>;</p></li>
+<li><p>that the properties of logarithms come from the rules for exponents;</p></li>
+<li><p>why logarithms of zero and of negative numbers are undefined.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>change between exponential form and logarithmic form;</p></li>
+<li><p>evaluate logarithms by hand, and in any base with the change-of-base formula;</p></li>
+<li><p>expand and condense logarithmic expressions;</p></li>
+<li><p>graph a logarithmic function and state its domain, range and asymptote.</p></li>
+</ul>
+</div>
+<section id="a-logarithm-is-an-exponent">
+<h2>4.3.1 A logarithm is an exponent<a class="headerlink" href="#a-logarithm-is-an-exponent" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-4-3-1-logarithm admonition">
+<p class="admonition-title">Definition 4.3.1 (Logarithm)</p>
+<p>Let <span class="math notranslate nohighlight">\(a &gt; 0\)</span> with <span class="math notranslate nohighlight">\(a \neq 1\)</span>, and let <span class="math notranslate nohighlight">\(x &gt; 0\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[y = \log_a x \qquad \text{means} \qquad a^y = x.\]</div>
+<p>In words, <span class="math notranslate nohighlight">\(\log_a x\)</span> is the power to which <span class="math notranslate nohighlight">\(a\)</span> must be raised to get <span class="math notranslate nohighlight">\(x\)</span>.</p>
+</div>
+<p>Two bases have their own names.</p>
+<ul class="simple">
+<li><p>The <strong>common logarithm</strong>, <span class="math notranslate nohighlight">\(\log x\)</span>, has base 10.</p></li>
+<li><p>The <strong>natural logarithm</strong>, <span class="math notranslate nohighlight">\(\ln x\)</span>, has base <span class="math notranslate nohighlight">\(e\)</span>.</p></li>
+</ul>
+<p><strong>Example 4.3.1 (Evaluate by asking a question).</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Logarithm</p></th>
+<th class="head"><p>Ask</p></th>
+<th class="head"><p>Answer</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\log_2 8\)</span></p></td>
+<td><p>2 to what power is 8?</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\log 0.01\)</span></p></td>
+<td><p>10 to what power is 0.01?</p></td>
+<td><p><span class="math notranslate nohighlight">\(-2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\log_9 3\)</span></p></td>
+<td><p>9 to what power is 3?</p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac12\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\ln e^5\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(e\)</span> to what power is <span class="math notranslate nohighlight">\(e^5\)</span>?</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\log_7 1\)</span></p></td>
+<td><p>7 to what power is 1?</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 4.3.2 (Change form).</strong> The base stays the base, and the logarithm is the exponent.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Exponential form</p></th>
+<th class="head"><p>Logarithmic form</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(5^3 = 125\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\log_5 125 = 3\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(2^{-3} = \frac18\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\log_2 \frac18 = -3\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(10^0 = 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\log 1 = 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(e^y = 20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\ln 20 = y\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Why is <span class="math notranslate nohighlight">\(\log_2(-4)\)</span> undefined?</strong> It would have to be a power of 2 that equals <span class="math notranslate nohighlight">\(-4\)</span>, but every power of 2 is positive. For the same reason, <span class="math notranslate nohighlight">\(\log_2 0\)</span> is undefined.</p>
+<p><strong>Quick Check 1.</strong> Evaluate (a) <span class="math notranslate nohighlight">\(\log 1000\)</span>, (b) <span class="math notranslate nohighlight">\(\log_4 \frac{1}{16}\)</span>, (c) <span class="math notranslate nohighlight">\(\ln \sqrt{e}\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p>(a) 3, since <span class="math notranslate nohighlight">\(10^3 = 1000\)</span>. (b) <span class="math notranslate nohighlight">\(-2\)</span>, since <span class="math notranslate nohighlight">\(4^{-2} = \frac{1}{16}\)</span>. (c) <span class="math notranslate nohighlight">\(\frac12\)</span>, since <span class="math notranslate nohighlight">\(\sqrt{e} = e^{1/2}\)</span>.</p>
+</div>
+</section>
+<section id="properties-of-logarithms">
+<h2>4.3.2 Properties of logarithms<a class="headerlink" href="#properties-of-logarithms" title="Link to this heading">#</a></h2>
+<p>Raising <span class="math notranslate nohighlight">\(a\)</span> to a power and taking <span class="math notranslate nohighlight">\(\log_a\)</span> undo each other:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \log_a a^x &amp;= x \\ \text{and} \qquad a^{\log_a x} &amp;= x \ \text{ for } x &gt; 0. \end{aligned}\end{split}\]</div>
+<p>Since logarithms are exponents, the laws of exponents (Section 4.1.1) become rules for logarithms.</p>
+<div class="admonition-properties-4-3-2-product-quotient-and-power admonition">
+<p class="admonition-title">Properties 4.3.2 (Product, quotient and power)</p>
+<p>Let <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> be positive, let <span class="math notranslate nohighlight">\(a &gt; 0\)</span> with <span class="math notranslate nohighlight">\(a \neq 1\)</span>, and let <span class="math notranslate nohighlight">\(r\)</span> be any real number.</p>
+<ol class="arabic simple">
+<li><p><strong>Product:</strong> <span class="math notranslate nohighlight">\(\log_a (xy) = \log_a x + \log_a y\)</span></p></li>
+<li><p><strong>Quotient:</strong> <span class="math notranslate nohighlight">\(\log_a \dfrac{x}{y} = \log_a x - \log_a y\)</span></p></li>
+<li><p><strong>Power:</strong> <span class="math notranslate nohighlight">\(\log_a x^r = r \log_a x\)</span></p></li>
+</ol>
+</div>
+<p><em>Why the product property works.</em> Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} m &amp;= \log_a x \\ n &amp;= \log_a y \\ x &amp;= a^m \\ y &amp;= a^n \\ xy &amp;= a^m a^n = a^{m+n}, \end{aligned}\end{split}\]</div>
+<p>which says that <span class="math notranslate nohighlight">\(\log_a (xy) = m + n\)</span>.</p>
+<p><strong>Example 4.3.3 (Condense).</strong> Write each as a single logarithm.</p>
+<p>(a) <span class="math notranslate nohighlight">\(\log 6 + \log 10 - \log 3 = \log \dfrac{6 \cdot 10}{3} = \log 20\)</span></p>
+<p>(b) <span class="math notranslate nohighlight">\(3 \ln x - 2 \ln y = \ln x^3 - \ln y^2 = \ln \dfrac{x^3}{y^2}\)</span></p>
+<p><strong>Example 4.3.4 (Expand).</strong> For positive <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \log_2 \frac{8x^5}{y} &amp;= \log_2 8 + \log_2 x^5 - \log_2 y \\[4pt] &amp;= 3 + 5\log_2 x - \log_2 y. \end{aligned}\end{split}\]</div>
+<p><strong>Example 4.3.5 (Use known values).</strong> Given <span class="math notranslate nohighlight">\(\log 2 \approx 0.3010\)</span> and <span class="math notranslate nohighlight">\(\log 3 \approx 0.4771\)</span>, estimate <span class="math notranslate nohighlight">\(\log 12\)</span>.</p>
+<p><em>Solution.</em> Since <span class="math notranslate nohighlight">\(12 = 2^2 \cdot 3\)</span>, we have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \log 12 &amp;= 2\log 2 + \log 3 \\ &amp;\approx 2(0.3010) + 0.4771 \\ &amp;= 1.0791. \end{aligned}\end{split}\]</div>
+<p>A calculator gives 1.0792. The small difference comes from rounding.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Splitting the logarithm of a sum.</strong> <span class="math notranslate nohighlight">\(\log(x + y)\)</span> is <em>not</em> <span class="math notranslate nohighlight">\(\log x + \log y\)</span>. There is no rule for the logarithm of a sum.</p>
+<p><strong>Confusing two quotients.</strong> <span class="math notranslate nohighlight">\(\log \frac{100}{10} = \log 10 = 1\)</span>, but <span class="math notranslate nohighlight">\(\frac{\log 100}{\log 10} = \frac{2}{1} = 2\)</span>.</p>
+<p><strong>Moving an exponent that is outside.</strong> <span class="math notranslate nohighlight">\(\ln x^2 = 2 \ln x\)</span> for <span class="math notranslate nohighlight">\(x &gt; 0\)</span>, but <span class="math notranslate nohighlight">\((\ln x)^2\)</span> is not <span class="math notranslate nohighlight">\(2 \ln x\)</span>.</p>
+</div>
+</section>
+<section id="change-of-base">
+<h2>4.3.3 Change of base<a class="headerlink" href="#change-of-base" title="Link to this heading">#</a></h2>
+<div class="admonition-property-4-3-3-change-of-base admonition">
+<p class="admonition-title">Property 4.3.3 (Change of base)</p>
+<p>For positive numbers <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(x\)</span> with <span class="math notranslate nohighlight">\(a \neq 1\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\log_a x = \frac{\ln x}{\ln a}.\]</div>
+<p>Common logarithms work too: <span class="math notranslate nohighlight">\(\log_a x = \dfrac{\log x}{\log a}\)</span>.</p>
+</div>
+<p><strong>Example 4.3.6 (Answer the opening question).</strong> The solution of <span class="math notranslate nohighlight">\(2^x = 10\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x &amp;= \log_2 10 \\[4pt] &amp;= \frac{\ln 10}{\ln 2} \\[4pt] &amp;\approx \frac{2.3026}{0.6931} \\[4pt] &amp;\approx 3.3219. \end{aligned}\end{split}\]</div>
+<p>As expected, it is between 3 and 4.</p>
+<p><strong>Quick Check 2.</strong> Estimate <span class="math notranslate nohighlight">\(\log_5 40\)</span> to four decimal places. Between which two whole numbers must it lie?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p><span class="math notranslate nohighlight">\(5^2 = 25\)</span> and <span class="math notranslate nohighlight">\(5^3 = 125\)</span>, so it is between 2 and 3.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \log_5 40 &amp;= \frac{\ln 40}{\ln 5} \\[4pt] &amp;\approx \frac{3.6889}{1.6094} \\[4pt] &amp;\approx 2.2920. \end{aligned}\end{split}\]</div>
+</div>
+</section>
+<section id="graphs-of-logarithmic-functions">
+<h2>4.3.4 Graphs of logarithmic functions<a class="headerlink" href="#graphs-of-logarithmic-functions" title="Link to this heading">#</a></h2>
+<p>If <span class="math notranslate nohighlight">\((2, 4)\)</span> is on the graph of <span class="math notranslate nohighlight">\(y = 2^x\)</span>, then <span class="math notranslate nohighlight">\((4, 2)\)</span> is on the graph of <span class="math notranslate nohighlight">\(y = \log_2 x\)</span>. Swapping the coordinates of every point reflects the graph across the line <span class="math notranslate nohighlight">\(y = x\)</span>.</p>
+<p><img alt="Graph of a logarithm as a reflection, and three logarithms compared" src="../_images/fig_4_7_logs.png" /></p>
+<p><em>Figure 4.7. Left: <span class="math notranslate nohighlight">\(y = 2^x\)</span> and <span class="math notranslate nohighlight">\(y = \log_2 x\)</span> are mirror images. Right: every logarithm passes through <span class="math notranslate nohighlight">\((1, 0)\)</span>.</em></p>
+<div class="admonition-properties-4-3-4-the-graph-of-f-x-log-a-x admonition">
+<p class="admonition-title">Properties 4.3.4 (The graph of <span class="math notranslate nohighlight">\(f(x) = \log_a x\)</span>)</p>
+<ol class="arabic simple">
+<li><p>The <strong>domain</strong> is <span class="math notranslate nohighlight">\((0, \infty)\)</span>. Only positive numbers have logarithms.</p></li>
+<li><p>The <strong>range</strong> is all real numbers.</p></li>
+<li><p>The <strong><span class="math notranslate nohighlight">\(x\)</span>-intercept</strong> is <span class="math notranslate nohighlight">\((1, 0)\)</span>, because <span class="math notranslate nohighlight">\(a^0 = 1\)</span>. There is no <span class="math notranslate nohighlight">\(y\)</span>-intercept.</p></li>
+<li><p>The <span class="math notranslate nohighlight">\(y\)</span>-axis, <span class="math notranslate nohighlight">\(x = 0\)</span>, is a <strong>vertical asymptote</strong>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(a &gt; 1\)</span> the graph rises, more and more slowly. If <span class="math notranslate nohighlight">\(0 &lt; a &lt; 1\)</span> it falls.</p></li>
+</ol>
+</div>
+<p>Compare this with <span class="math notranslate nohighlight">\(y = a^x\)</span>: the domain and range trade places, and the horizontal asymptote becomes a vertical one.</p>
+<p><strong>Example 4.3.7 (A shift).</strong> Find the domain, asymptote and <span class="math notranslate nohighlight">\(x\)</span>-intercept of <span class="math notranslate nohighlight">\(f(x) = \ln(x - 2)\)</span>.</p>
+<p><em>Solution.</em> The input of the logarithm must be positive, so <span class="math notranslate nohighlight">\(x - 2 &gt; 0\)</span> and the domain is <span class="math notranslate nohighlight">\((2, \infty)\)</span>. The graph of <span class="math notranslate nohighlight">\(\ln x\)</span> has moved right 2 units, so the asymptote is <span class="math notranslate nohighlight">\(x = 2\)</span>. The <span class="math notranslate nohighlight">\(x\)</span>-intercept is where <span class="math notranslate nohighlight">\(x - 2 = 1\)</span>, at <span class="math notranslate nohighlight">\((3, 0)\)</span>.</p>
+</section>
+<section id="using-logarithmic-models">
+<h2>4.3.5 Using logarithmic models<a class="headerlink" href="#using-logarithmic-models" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.3.8 (Acidity).</strong> Chemists measure acidity with <span class="math notranslate nohighlight">\(\text{pH} = -\log h\)</span>, where <span class="math notranslate nohighlight">\(h\)</span> is the hydrogen ion concentration in moles per liter. If <span class="math notranslate nohighlight">\(h = 0.00032\)</span>, then <span class="math notranslate nohighlight">\(\text{pH} = -\log 0.00032 \approx 3.49\)</span>. Because the base is 10, a drop of 1 in pH means 10 times the concentration.</p>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="A gloved hand holds a pack of pH test strips with a color chart, next to a sample cup" src="../_images/ph.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text">Test strips show pH by color. Each step of 1 in pH is a factor of 10 in concentration. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:PH_Test_Strips.jpg">Ajay Kumar Chaurasiya</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Example 4.3.9 (Learning that slows down).</strong> Suppose a new typist’s speed after <span class="math notranslate nohighlight">\(n\)</span> weeks of practice is <span class="math notranslate nohighlight">\(W(n) = 20 + 12 \ln n\)</span> words per minute, for <span class="math notranslate nohighlight">\(n \ge 1\)</span>. (This is an illustration.)</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Week <span class="math notranslate nohighlight">\(n\)</span></p></th>
+<th class="head"><p>1</p></th>
+<th class="head"><p>10</p></th>
+<th class="head"><p>20</p></th>
+<th class="head"><p>40</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Speed <span class="math notranslate nohighlight">\(W(n)\)</span></p></td>
+<td><p>20.0</p></td>
+<td><p>47.6</p></td>
+<td><p>55.9</p></td>
+<td><p>64.3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Going from week 10 to week 20 adds about 8.3 words per minute, and so does going from week 20 to week 40. Each <em>doubling</em> of practice adds the same amount, <span class="math notranslate nohighlight">\(12 \ln 2 \approx 8.3\)</span>.</p>
+</section>
+<section id="use-excel">
+<h2>4.3.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LN(number)</span></code></p></td>
+<td><p>the natural logarithm; the number must be positive</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LOG</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LOG(number,</span> <span class="pre">[base])</span></code></p></td>
+<td><p>the number first, then the base; base 10 if you leave it out</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LOG10</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LOG10(number)</span></code></p></td>
+<td><p>the logarithm with base 10</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>To compute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\log 50\)</span> (base 10)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LOG10(50)</span></code></p></td>
+<td><p>1.6990</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\ln 40\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LN(40)</span></code></p></td>
+<td><p>3.6889</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\log_5 40\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LOG(40,5)</span></code></p></td>
+<td><p>2.2920</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\log_5 40\)</span> by change of base</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LN(40)/LN(5)</span></code></p></td>
+<td><p>2.2920</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the four logarithms in the table</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+log 50	=LOG10(50)
+ln 40	=LN(40)
+log base 5 of 40	=LOG(40,5)
+log base 5 of 40, change of base	=LN(40)/LN(5)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>In <code class="docutils literal notranslate"><span class="pre">LOG</span></code>, the number comes first and the base second. If you leave the base out, Excel uses 10.</p>
+<p><strong>Excel Example 1 (Undo an exponential).</strong> Put <span class="math notranslate nohighlight">\(x = -2, -1, 0, 1, 2, 3\)</span> in <code class="docutils literal notranslate"><span class="pre">A2:A7</span></code>. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=2^A2</span></code>, in <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=LOG(B2,2)</span></code>, and fill both down. Column C matches column A, because the logarithm undoes the power.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	2^x	log base 2
+-2	=2^A2	=LOG(B2,2)
+-1	=2^A3	=LOG(B3,2)
+0	=2^A4	=LOG(B4,2)
+1	=2^A5	=LOG(B5,2)
+2	=2^A6	=LOG(B6,2)
+3	=2^A7	=LOG(B7,2)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Draw the reflection).</strong> Use the same sheet. Select <code class="docutils literal notranslate"><span class="pre">A1:B7</span></code> and insert a scatter chart with smooth lines: this is <span class="math notranslate nohighlight">\(y = 2^x\)</span>. Now copy the values of column B into <code class="docutils literal notranslate"><span class="pre">E2:E7</span></code> and the values of column A into <code class="docutils literal notranslate"><span class="pre">F2:F7</span></code>, and make a second scatter chart from <code class="docutils literal notranslate"><span class="pre">E1:F7</span></code>: this is <span class="math notranslate nohighlight">\(y = \log_2 x\)</span>. You drew the logarithm by swapping <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	2^x	log base 2		x	y
+-2	=2^A2	=LOG(B2,2)		=B2	=A2
+-1	=2^A3	=LOG(B3,2)		=B3	=A3
+0	=2^A4	=LOG(B4,2)		=B4	=A4
+1	=2^A5	=LOG(B5,2)		=B5	=A5
+2	=2^A6	=LOG(B6,2)		=B6	=A6
+3	=2^A7	=LOG(B7,2)		=B7	=A7
+</pre></div>
+</div>
+<p>The first chart uses <code class="docutils literal notranslate"><span class="pre">A1:B7</span></code>. The second uses <code class="docutils literal notranslate"><span class="pre">E1:F7</span></code>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Test a property).</strong> Type <code class="docutils literal notranslate"><span class="pre">12</span></code> in <code class="docutils literal notranslate"><span class="pre">A2</span></code> and <code class="docutils literal notranslate"><span class="pre">5</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code>. Then compare these cells.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">=LN(A2*B2)</span></code></p></td>
+<td><p>4.0943</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">=LN(A2)+LN(B2)</span></code></p></td>
+<td><p>4.0943</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">=LN(A2+B2)</span></code></p></td>
+<td><p>2.8332</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">=LN(A2)*LN(B2)</span></code></p></td>
+<td><p>3.9993</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only the first two agree. Change the numbers in <code class="docutils literal notranslate"><span class="pre">A2</span></code> and <code class="docutils literal notranslate"><span class="pre">B2</span></code> and check again.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>First number	Second number
+12	5
+
+ln of the product	=LN(A2*B2)
+sum of the ln	=LN(A2)+LN(B2)
+ln of the sum	=LN(A2+B2)
+product of the ln	=LN(A2)*LN(B2)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#NUM!</span></code></p></td>
+<td><p>The logarithm of zero or of a negative number</p></td>
+<td><p>Check the input. The logarithm is undefined</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">=LOG(2,8)</span></code> gives 0.333</p></td>
+<td><p>The number and the base are in the wrong order</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">=LOG(8,2)</span></code>, which gives 3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">=LOG(40)</span></code> gives 1.602, not 3.689</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LOG</span></code> without a base uses base 10</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">=LN(40)</span></code> for the natural logarithm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>4.3.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The calculator has keys for the two common bases: <kbd>log</kbd> for base 10 and <kbd>ln</kbd> for base <span class="math notranslate nohighlight">\(e\)</span>. For any other base there is a menu command. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (Common and natural logarithms, and change of base).</strong> Find <span class="math notranslate nohighlight">\(\log 0.01\)</span> from Example 4.3.1, and solve <span class="math notranslate nohighlight">\(2^x = 10\)</span> as in Example 4.3.6.</p>
+<ul class="simple">
+<li><p>For <span class="math notranslate nohighlight">\(\log 0.01\)</span> press <kbd>log</kbd> <code class="docutils literal notranslate"><span class="pre">.01</span></code> <kbd>)</kbd> <kbd>enter</kbd>.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(\log_2 10 = \dfrac{\ln 10}{\ln 2}\)</span> press <kbd>ln</kbd> <code class="docutils literal notranslate"><span class="pre">10</span></code> <kbd>)</kbd> <kbd>÷</kbd> <kbd>ln</kbd> <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>)</kbd> <kbd>enter</kbd>.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: 0.01 = -2 and  10  3.3219" src="../_images/43-log.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(\log 0.01 = -2\)</span> and <span class="math notranslate nohighlight">\(\log_2 10 \approx 3.3219\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Close each parenthesis. <code class="docutils literal notranslate"><span class="pre">ln(10/ln(2))</span></code> is a different number.</p>
+<p><strong>TI-84 Example 2 (Any base directly).</strong> Press <kbd>math</kbd> <kbd>alpha</kbd> <kbd>math</kbd> for <code class="docutils literal notranslate"><span class="pre">logBASE(</span></code>. The screen shows a small box for the base and a larger one for the number. Type <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>▶</kbd> <code class="docutils literal notranslate"><span class="pre">10</span></code> <kbd>▶</kbd> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Type the base first" src="../_images/43-base0.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The same answer, 3.3219" src="../_images/43-base.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Type the base first</p></td>
+<td class="text-center"><p>The same answer, 3.3219</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 3 (A table of a logarithmic model).</strong> For the typist of Example 4.3.9, <span class="math notranslate nohighlight">\(W(n) = 20 + 12\ln n\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>y=</kbd>, <kbd>clear</kbd> any old function, and type <code class="docutils literal notranslate"><span class="pre">20</span></code> <kbd>+</kbd> <code class="docutils literal notranslate"><span class="pre">12</span></code> <kbd>ln</kbd> <kbd>X,T,θ,n</kbd> <kbd>)</kbd>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>window</kbd> (<strong>TBLSET</strong>), and set <code class="docutils literal notranslate"><span class="pre">TblStart=10</span></code> and <code class="docutils literal notranslate"><span class="pre">ΔTbl=10</span></code>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>graph</kbd> (<strong>TABLE</strong>).</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Weeks 10, 20, 30, ... and words per minute" src="../_images/43-typist.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Weeks 10, 20, 30, … and words per minute</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>From week 10 to week 20, and again from week 20 to week 40, the speed goes up by about 8.3. The speed still grows, but more and more slowly.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">NONREAL</span> <span class="pre">ANSWERS</span></code></p></td>
+<td><p>The logarithm of a negative number</p></td>
+<td><p>Check the input. It must be positive</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DOMAIN</span></code></p></td>
+<td><p>The logarithm of 0</p></td>
+<td><p>There is no such number</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR</span></code> in the table at <span class="math notranslate nohighlight">\(x = 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\ln 0\)</span> does not exist</p></td>
+<td><p>Start the table at a positive number</p></td>
+</tr>
+<tr class="row-odd"><td><p>A result that is off by a factor</p></td>
+<td><p><kbd>log</kbd> was used for one part and <kbd>ln</kbd> for the other</p></td>
+<td><p>Use the same key in both</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: What (-2) gives" src="../_images/44-nonreal.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>What <span class="math notranslate nohighlight">\(\log(-2)\)</span> gives</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Try it.</strong> Estimate (a) <span class="math notranslate nohighlight">\(\log_5 40\)</span>, in two ways, and (b) the pH when <span class="math notranslate nohighlight">\(h = 0.00032\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>(a) <span class="math notranslate nohighlight">\(\frac{\ln 40}{\ln 5} \approx 2.2920\)</span>, and <code class="docutils literal notranslate"><span class="pre">logBASE(</span></code> gives the same. (b) <span class="math notranslate nohighlight">\(-\log 0.00032 \approx 3.49\)</span>. Start with the <kbd>(−)</kbd> key.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-straighten-a-curve">
+<h2>4.3.8 Explore real data: straighten a curve<a class="headerlink" href="#explore-real-data-straighten-a-curve" title="Link to this heading">#</a></h2>
+<p>In Section 4.2, a note said that Excel fits an exponential trendline by using logarithms. Here is how. If <span class="math notranslate nohighlight">\(y = ae^{kt}\)</span>, take the natural logarithm of both sides:</p>
+<div class="math notranslate nohighlight">
+\[\ln y = \ln a + \ln e^{kt} = \ln a + kt.\]</div>
+<p>This is a straight line with slope <span class="math notranslate nohighlight">\(k\)</span> and intercept <span class="math notranslate nohighlight">\(\ln a\)</span>. <strong>Exponential data become a line when you take logarithms.</strong></p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/8655693ff9a7d6408804eaad3f5adef5/section_4_3_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_4_3_data.xlsx</span></code></a> and open the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">D1</span></code> type <code class="docutils literal notranslate"><span class="pre">ln(population)</span></code>. In <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=LN(C2)</span></code> and fill down.</p></li>
+<li><p>Hold Ctrl, select <code class="docutils literal notranslate"><span class="pre">B1:B13</span></code> and <code class="docutils literal notranslate"><span class="pre">D1:D13</span></code>, and insert a scatter chart.</p></li>
+<li><p>Add a <strong>Linear</strong> trendline and show its equation and <span class="math notranslate nohighlight">\(R^2\)</span> with 4 decimal places.</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">D1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ln(population)
+=LN(C2)
+=LN(C3)
+=LN(C4)
+=LN(C5)
+=LN(C6)
+=LN(C7)
+=LN(C8)
+=LN(C9)
+=LN(C10)
+=LN(C11)
+=LN(C12)
+=LN(C13)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><img alt="Texas population curve and the straight line of its logarithms" src="../_images/fig_4_8_straight.png" /></p>
+<p><em>Figure 4.8. Left: the population curves upward. Right: its logarithm is nearly a straight line.</em></p>
+<p>The line is <span class="math notranslate nohighlight">\(y = 0.1856x + 1.3425\)</span>. Its slope, 0.1856, is the <span class="math notranslate nohighlight">\(k\)</span> from Section 4.2, and <span class="math notranslate nohighlight">\(e^{1.3425} \approx 3.829\)</span> is the starting value. You have rebuilt Excel’s exponential trendline from a straight line.</p>
+<p><em>Data source:</em> U.S. Census Bureau, <a class="reference external" href="https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html">Historical Population Change Data (1910–2020)</a>, accessed December 27, 2026.</p>
+</section>
+<section id="exercises">
+<h2>4.3.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Evaluate without a calculator: (a) <span class="math notranslate nohighlight">\(\log 10{,}000\)</span>, (b) <span class="math notranslate nohighlight">\(\log_4 64\)</span>, (c) <span class="math notranslate nohighlight">\(\ln e^7\)</span>, (d) <span class="math notranslate nohighlight">\(\log_3 \frac19\)</span>, (e) <span class="math notranslate nohighlight">\(\log_{25} 5\)</span>.</p></li>
+<li><p>Write in logarithmic form: (a) <span class="math notranslate nohighlight">\(6^3 = 216\)</span>, (b) <span class="math notranslate nohighlight">\(10^{-1} = 0.1\)</span>. Write in exponential form: (c) <span class="math notranslate nohighlight">\(\log_3 81 = 4\)</span>, (d) <span class="math notranslate nohighlight">\(\ln 1 = 0\)</span>.</p></li>
+<li><p>True or false: <span class="math notranslate nohighlight">\(\log(x + y) = \log x + \log y\)</span> for all positive <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="4">
+<li><p>Write as a single logarithm: (a) <span class="math notranslate nohighlight">\(\log 4 + \log 15 - \log 6\)</span>, (b) <span class="math notranslate nohighlight">\(3\ln x - 2\ln y + \ln 5\)</span>.</p></li>
+<li><p>Expand: (a) <span class="math notranslate nohighlight">\(\log_2 (16x^3)\)</span>, (b) <span class="math notranslate nohighlight">\(\ln \dfrac{x^2}{7y}\)</span>.</p></li>
+<li><p>Use <span class="math notranslate nohighlight">\(\log 2 \approx 0.3010\)</span> and <span class="math notranslate nohighlight">\(\log 3 \approx 0.4771\)</span> to estimate (a) <span class="math notranslate nohighlight">\(\log 6\)</span>, (b) <span class="math notranslate nohighlight">\(\log 27\)</span>, (c) <span class="math notranslate nohighlight">\(\log \frac29\)</span>.</p></li>
+<li><p>Find to four decimal places: (a) <span class="math notranslate nohighlight">\(\log_3 50\)</span>, (b) <span class="math notranslate nohighlight">\(\log_7 2\)</span>, (c) <span class="math notranslate nohighlight">\(\log_{1/2} 10\)</span>.</p></li>
+<li><p>State the domain and the vertical asymptote: (a) <span class="math notranslate nohighlight">\(y = \ln(x - 4)\)</span>, (b) <span class="math notranslate nohighlight">\(y = \log_2 x + 3\)</span>, (c) <span class="math notranslate nohighlight">\(y = \ln(x + 1)\)</span>.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Find the pH when the hydrogen ion concentration is (a) <span class="math notranslate nohighlight">\(h = 0.0025\)</span>, (b) <span class="math notranslate nohighlight">\(h = 10^{-7}\)</span>.</p></li>
+<li><p>Liquid A has pH 4 and liquid B has pH 6. How many times as large is the hydrogen ion concentration in A?</p></li>
+<li><p>The loudness of a sound, in decibels, is <span class="math notranslate nohighlight">\(L = 10 \log R\)</span>, where <span class="math notranslate nohighlight">\(R\)</span> compares its intensity with that of the faintest sound people can hear. (a) Find <span class="math notranslate nohighlight">\(L\)</span> when <span class="math notranslate nohighlight">\(R = 10^6\)</span>. (b) How many decibels are added when the intensity doubles?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="12">
+<li><p>Without a calculator, decide which is larger: <span class="math notranslate nohighlight">\(\log_2 50\)</span> or <span class="math notranslate nohighlight">\(\log_3 50\)</span>. Explain.</p></li>
+<li><p><strong>Find the mistake.</strong> “<span class="math notranslate nohighlight">\(\dfrac{\log 1000}{\log 10} = \log \dfrac{1000}{10} = \log 100 = 2\)</span>.”</p></li>
+<li><p><strong>Valid or invalid?</strong> “The graph of <span class="math notranslate nohighlight">\(y = \ln x\)</span> rises so slowly that it must have a horizontal asymptote.”</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="15">
+<li><p><strong>Check your answers.</strong> Use Excel to check every part of Exercises 1, 6 and 7. Which answers in Exercise 6 differ slightly from Excel’s, and why?</p></li>
+<li><p><strong>One cell controls the base.</strong> Put <span class="math notranslate nohighlight">\(x = 0.25, 0.5, 1, 2, 4, 8\)</span> in column A and <code class="docutils literal notranslate"><span class="pre">2</span></code> in <code class="docutils literal notranslate"><span class="pre">E1</span></code>. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=LOG(A2,$E$1)</span></code>, fill down and graph. Change <code class="docutils literal notranslate"><span class="pre">E1</span></code> to <code class="docutils literal notranslate"><span class="pre">4</span></code>, <code class="docutils literal notranslate"><span class="pre">10</span></code> and <code class="docutils literal notranslate"><span class="pre">0.5</span></code>. What is the height at <span class="math notranslate nohighlight">\(x = 8\)</span> each time? Which point never moves?</p></li>
+<li><p><strong>How slowly does it grow?</strong> Put <span class="math notranslate nohighlight">\(x = 10, 100, 1000, \ldots, 1{,}000{,}000\)</span> in column A and <code class="docutils literal notranslate"><span class="pre">=LN(A2)</span></code> in column B. By how much does <span class="math notranslate nohighlight">\(\ln x\)</span> increase each time <span class="math notranslate nohighlight">\(x\)</span> is multiplied by 10? Which property explains this?</p></li>
+<li><p><strong>Test the power property.</strong> Type a positive number in <code class="docutils literal notranslate"><span class="pre">A2</span></code> and any number in <code class="docutils literal notranslate"><span class="pre">B2</span></code>. Write two formulas that should agree if <span class="math notranslate nohighlight">\(\ln x^r = r \ln x\)</span>. Then write a formula for <span class="math notranslate nohighlight">\((\ln x)^r\)</span>. Does it agree with them?</p></li>
+<li><p><strong>Straighten Delaware.</strong> In the <code class="docutils literal notranslate"><span class="pre">Delaware</span></code> sheet, graph <span class="math notranslate nohighlight">\(\ln(\text{population})\)</span> against <span class="math notranslate nohighlight">\(t\)</span> and add a linear trendline. Use its slope and intercept to write an exponential model <span class="math notranslate nohighlight">\(ab^t\)</span>. Compare it with the trendline model from Section 4.2, Exercise 13.</p></li>
+<li><p><strong>Compare two trendlines.</strong> For Texas, add a <em>linear</em> trendline to the original data (column C against column B). Its <span class="math notranslate nohighlight">\(R^2\)</span> is about 0.92. Compare this with <span class="math notranslate nohighlight">\(R^2\)</span> for the logarithms. What does the comparison tell you?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Use <span class="math notranslate nohighlight">\(x = a^m\)</span> and <span class="math notranslate nohighlight">\(y = a^n\)</span> to show why <span class="math notranslate nohighlight">\(\log_a \frac{x}{y} = \log_a x - \log_a y\)</span>.</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(\log_a b \cdot \log_b a = 1\)</span> for positive <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> not equal to 1. Check it in Excel with <span class="math notranslate nohighlight">\(a = 2\)</span> and <span class="math notranslate nohighlight">\(b = 8\)</span>.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) 4. (b) 3. (c) 7. (d) <span class="math notranslate nohighlight">\(-2\)</span>. (e) <span class="math notranslate nohighlight">\(\frac12\)</span>.</p></li>
+<li><p>(a) <span class="math notranslate nohighlight">\(\log_6 216 = 3\)</span>. (b) <span class="math notranslate nohighlight">\(\log 0.1 = -1\)</span>. (c) <span class="math notranslate nohighlight">\(3^4 = 81\)</span>. (d) <span class="math notranslate nohighlight">\(e^0 = 1\)</span>.</p></li>
+<li><p>False. For example, <span class="math notranslate nohighlight">\(\log(1 + 1) \approx 0.3010\)</span>, but <span class="math notranslate nohighlight">\(\log 1 + \log 1 = 0\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>4.</strong> (a) <span class="math notranslate nohighlight">\(\log \frac{4 \cdot 15}{6} = \log 10 = 1\)</span>. (b) <span class="math notranslate nohighlight">\(\ln \frac{5x^3}{y^2}\)</span>.</p>
+<p><strong>5.</strong> (a) <span class="math notranslate nohighlight">\(4 + 3\log_2 x\)</span>. (b) <span class="math notranslate nohighlight">\(2\ln x - \ln 7 - \ln y\)</span>.</p>
+<p><strong>6.</strong> (a) <span class="math notranslate nohighlight">\(0.3010 + 0.4771 = 0.7781\)</span>. (b) <span class="math notranslate nohighlight">\(3(0.4771) = 1.4313\)</span>. (c) <span class="math notranslate nohighlight">\(0.3010 - 2(0.4771) = -0.6532\)</span>.</p>
+<p><strong>7.</strong> (a) <span class="math notranslate nohighlight">\(\frac{\ln 50}{\ln 3} \approx 3.5609\)</span>. (b) <span class="math notranslate nohighlight">\(\frac{\ln 2}{\ln 7} \approx 0.3562\)</span>. (c) <span class="math notranslate nohighlight">\(\frac{\ln 10}{\ln 0.5} \approx -3.3219\)</span>.</p>
+<p><strong>8.</strong> (a) Domain <span class="math notranslate nohighlight">\((4, \infty)\)</span>, asymptote <span class="math notranslate nohighlight">\(x = 4\)</span>. (b) Domain <span class="math notranslate nohighlight">\((0, \infty)\)</span>, asymptote <span class="math notranslate nohighlight">\(x = 0\)</span>. (c) Domain <span class="math notranslate nohighlight">\((-1, \infty)\)</span>, asymptote <span class="math notranslate nohighlight">\(x = -1\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>9.</strong> (a) <span class="math notranslate nohighlight">\(-\log 0.0025 \approx 2.60\)</span>. (b) 7.</p>
+<p><strong>10.</strong> The concentrations are <span class="math notranslate nohighlight">\(10^{-4}\)</span> and <span class="math notranslate nohighlight">\(10^{-6}\)</span>, so A’s is <span class="math notranslate nohighlight">\(10^2 = 100\)</span> times as large.</p>
+<p><strong>11.</strong> (a) <span class="math notranslate nohighlight">\(10 \log 10^6 = 60\)</span> decibels. (b) <span class="math notranslate nohighlight">\(10\log(2R) - 10 \log R = 10 \log 2 \approx 3.01\)</span> decibels.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>12.</strong> <span class="math notranslate nohighlight">\(\log_2 50\)</span>. A smaller base needs a larger exponent to reach 50. Since <span class="math notranslate nohighlight">\(2^5 = 32\)</span>, <span class="math notranslate nohighlight">\(\log_2 50\)</span> is more than 5. Since <span class="math notranslate nohighlight">\(3^4 = 81\)</span>, <span class="math notranslate nohighlight">\(\log_3 50\)</span> is less than 4.</p>
+<p><strong>13.</strong> A quotient of logarithms is not the logarithm of a quotient. The correct value is <span class="math notranslate nohighlight">\(\frac{\log 1000}{\log 10} = \frac{3}{1} = 3\)</span>.</p>
+<p><strong>14.</strong> Invalid. The range is all real numbers, so the graph passes every height eventually. For example, <span class="math notranslate nohighlight">\(\ln x\)</span> reaches 100 when <span class="math notranslate nohighlight">\(x = e^{100}\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>15.</strong> Exercise 6 used values rounded to four decimal places. Excel gives <span class="math notranslate nohighlight">\(\log 6 \approx 0.7782\)</span> and <span class="math notranslate nohighlight">\(\log 27 \approx 1.4314\)</span>, each different in the last place. For <span class="math notranslate nohighlight">\(\log \frac29\)</span>, Excel gives <span class="math notranslate nohighlight">\(-0.6532\)</span>, the same.</p>
+<p><strong>16.</strong> The heights at <span class="math notranslate nohighlight">\(x = 8\)</span> are 3, 1.5, about 0.9031 and <span class="math notranslate nohighlight">\(-3\)</span>. The point <span class="math notranslate nohighlight">\((1, 0)\)</span> never moves. With base 0.5 the graph falls.</p>
+<p><strong>17.</strong> About 2.3026 each time. By the product property, <span class="math notranslate nohighlight">\(\ln(10x) = \ln 10 + \ln x\)</span>, and <span class="math notranslate nohighlight">\(\ln 10 \approx 2.3026\)</span>. Even at <span class="math notranslate nohighlight">\(x = 1{,}000{,}000\)</span>, <span class="math notranslate nohighlight">\(\ln x\)</span> is only about 13.8.</p>
+<p><strong>18.</strong> <code class="docutils literal notranslate"><span class="pre">=LN(A2^B2)</span></code> and <code class="docutils literal notranslate"><span class="pre">=B2*LN(A2)</span></code> agree. <code class="docutils literal notranslate"><span class="pre">=LN(A2)^B2</span></code> usually does not.</p>
+<p><strong>19.</strong> The line is <span class="math notranslate nohighlight">\(y = 0.1573x + 5.2345\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} R^2 &amp;= 0.9815 \\ e^{5.2345} &amp;\approx 187.6 \\ e^{0.1573} &amp;\approx 1.1703, \end{aligned}\end{split}\]</div>
+<p>so the model is about <span class="math notranslate nohighlight">\(187.6(1.1703)^t\)</span> thousand people. This is the same model as the exponential trendline.</p>
+<p><strong>20.</strong> For the logarithms, <span class="math notranslate nohighlight">\(R^2\)</span> is about 0.998, which is closer to 1. The logarithms follow a line much more closely than the original data do, which supports an exponential model over a linear one.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>21.</strong> <span class="math notranslate nohighlight">\(\frac{x}{y} = \frac{a^m}{a^n} = a^{m-n}\)</span>, so <span class="math notranslate nohighlight">\(\log_a \frac{x}{y} = m - n = \log_a x - \log_a y\)</span>.</p>
+<p><strong>22.</strong> By change of base, <span class="math notranslate nohighlight">\(\frac{\ln b}{\ln a} \cdot \frac{\ln a}{\ln b} = 1\)</span>. With <span class="math notranslate nohighlight">\(a = 2\)</span> and <span class="math notranslate nohighlight">\(b = 8\)</span>, the two factors are 3 and <span class="math notranslate nohighlight">\(\frac13\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.3.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A <strong>logarithm</strong> is an exponent: <span class="math notranslate nohighlight">\(y = \log_a x\)</span> means <span class="math notranslate nohighlight">\(a^y = x\)</span>. The common logarithm has base 10 and the natural logarithm has base <span class="math notranslate nohighlight">\(e\)</span>. Products become sums, quotients become differences, and powers become multiples. There is no rule for the logarithm of a sum. Any base can be computed with <span class="math notranslate nohighlight">\(\log_a x = \frac{\ln x}{\ln a}\)</span>. The graph of <span class="math notranslate nohighlight">\(y = \log_a x\)</span> reflects <span class="math notranslate nohighlight">\(y = a^x\)</span> across <span class="math notranslate nohighlight">\(y = x\)</span>, so it has domain <span class="math notranslate nohighlight">\((0, \infty)\)</span>, range all real numbers, <span class="math notranslate nohighlight">\(x\)</span>-intercept <span class="math notranslate nohighlight">\((1, 0)\)</span> and the <span class="math notranslate nohighlight">\(y\)</span>-axis as a vertical asymptote. Taking logarithms turns exponential data into a straight line.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>What question does <span class="math notranslate nohighlight">\(\log_2 10\)</span> answer, and how do you know it is between 3 and 4 without a calculator?</em> Use the words <strong>base</strong> and <strong>exponent</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Section 4.4 you will use logarithms to solve equations with the unknown in the exponent, including the 40 million question that opened this section.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 4.3 (Logarithmic Functions).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-applications-of-exponential-functions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.2 Applications of Exponential Functions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04-logarithmic-and-exponential-equations.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4.4 Logarithmic and Exponential Equations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-logarithm-is-an-exponent">4.3.1 A logarithm is an exponent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-of-logarithms">4.3.2 Properties of logarithms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#change-of-base">4.3.3 Change of base</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graphs-of-logarithmic-functions">4.3.4 Graphs of logarithmic functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-logarithmic-models">4.3.5 Using logarithmic models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">4.3.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">4.3.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-straighten-a-curve">4.3.8 Explore real data: straighten a curve</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.3.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

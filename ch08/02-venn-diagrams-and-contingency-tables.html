@@ -1,0 +1,1331 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.2 Applications of Venn Diagrams and Contingency Tables &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch08/02-venn-diagrams-and-contingency-tables';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.3 Introduction to Probability" href="03-introduction-to-probability.html" />
+    <link rel="prev" title="8.1 Sets" href="01-sets.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8.2 Applications of Venn Diagrams and Contingency Tables</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-regions-of-a-venn-diagram">8.2.1 The regions of a Venn diagram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-addition-rule-for-counting">8.2.2 The addition rule for counting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surveys-with-two-sets">8.2.3 Surveys with two sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surveys-with-three-sets">8.2.4 Surveys with three sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contingency-tables">8.2.5 Contingency tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.2.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.2.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-who-is-working">8.2.8 Explore real data: who is working?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.2.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="applications-of-venn-diagrams-and-contingency-tables">
+<h1>8.2 Applications of Venn Diagrams and Contingency Tables<a class="headerlink" href="#applications-of-venn-diagrams-and-contingency-tables" title="Link to this heading">#</a></h1>
+<p>In a survey of 120 students, 70 get news from social media and 55 from video sites. Does that mean <span class="math notranslate nohighlight">\(70 + 55 = 125\)</span> students? There are only 120. Some students use both, and the sum counts them twice. Good counting puts each person in exactly one place. In this section you will use two tools that do this: the Venn diagram and the contingency table.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A hand holds a phone and taps the screen" src="../_images/phone.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 32 </span><span class="caption-text">Many students get news on a phone, and often from more than one place. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Smartphone_Use.jpg">Océanos y dados</a>, <a class="reference external" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>8.2.1 The regions of a Venn diagram</p></li>
+<li><p>8.2.2 The addition rule for counting</p></li>
+<li><p>8.2.3 Surveys with two sets</p></li>
+<li><p>8.2.4 Surveys with three sets</p></li>
+<li><p>8.2.5 Contingency tables</p></li>
+<li><p>8.2.6 Use Excel</p></li>
+<li><p>8.2.7 Use the TI-84 calculator</p></li>
+<li><p>8.2.8 Explore real data: who is working?</p></li>
+<li><p>8.2.9 Exercises</p></li>
+<li><p>8.2.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>why <span class="math notranslate nohighlight">\(n(A \cup B)\)</span> is usually not <span class="math notranslate nohighlight">\(n(A) + n(B)\)</span>;</p></li>
+<li><p>why a three-set survey is solved from the middle outward;</p></li>
+<li><p>how a Venn diagram and a contingency table show the same counts.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>shade a Venn diagram for a set expression;</p></li>
+<li><p>use the addition rule for counting to find a missing number;</p></li>
+<li><p>fill in a diagram with two or three sets from survey facts;</p></li>
+<li><p>read counts, intersections and unions from a contingency table;</p></li>
+<li><p>build a contingency table in Excel.</p></li>
+</ul>
+</div>
+<section id="the-regions-of-a-venn-diagram">
+<h2>8.2.1 The regions of a Venn diagram<a class="headerlink" href="#the-regions-of-a-venn-diagram" title="Link to this heading">#</a></h2>
+<p>Two sets divide <span class="math notranslate nohighlight">\(U\)</span> into 4 regions. Three sets divide it into 8. Every element of <span class="math notranslate nohighlight">\(U\)</span> is in exactly one region.</p>
+<p><img alt="Left, two circles with the four regions labeled. Right, three circles with the eight regions numbered 1 to 8" src="../_images/fig_8_2_regions.png" /></p>
+<p><em>Figure 8.2. The regions for two sets and for three sets.</em></p>
+<p><strong>Example 8.2.1.</strong> Use the numbers in Figure 8.2, right. Which regions form each set?</p>
+<p>(a) <span class="math notranslate nohighlight">\(A \cap B \cap C\)</span> (b) <span class="math notranslate nohighlight">\(A \cap B \cap C'\)</span> (c) <span class="math notranslate nohighlight">\(A \cup B\)</span> (d) <span class="math notranslate nohighlight">\((A \cup B) \cap C'\)</span> (e) <span class="math notranslate nohighlight">\((A \cup B \cup C)'\)</span></p>
+<p><em>Solution.</em></p>
+<p>(a) Region 5, the middle.</p>
+<p>(b) Region 2: in <span class="math notranslate nohighlight">\(A\)</span> and in <span class="math notranslate nohighlight">\(B\)</span>, but not in <span class="math notranslate nohighlight">\(C\)</span>.</p>
+<p>(c) Regions 1, 2, 3, 4, 5 and 6: everything in <span class="math notranslate nohighlight">\(A\)</span> or in <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>(d) Take the regions of part (c) and remove those in <span class="math notranslate nohighlight">\(C\)</span>, which are 4, 5 and 6. This leaves 1, 2 and 3.</p>
+<p>(e) Region 8.</p>
+<p><img alt="Left, the shaded set A union B complement. Right, the shaded set of A union B without C" src="../_images/fig_8_3_shading.png" /></p>
+<p><em>Figure 8.3. Left: <span class="math notranslate nohighlight">\(A \cup B'\)</span>. Right: <span class="math notranslate nohighlight">\((A \cup B) \cap C'\)</span> from Example 8.2.1.</em></p>
+<p>To shade a union, shade each part. To shade an intersection, shade each part lightly and keep only the area with both shadings.</p>
+</section>
+<section id="the-addition-rule-for-counting">
+<h2>8.2.2 The addition rule for counting<a class="headerlink" href="#the-addition-rule-for-counting" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-8-2-1-addition-rule-for-counting admonition">
+<p class="admonition-title">Theorem 8.2.1 (Addition rule for counting)</p>
+<p>For finite sets <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[n(A \cup B) = n(A) + n(B) - n(A \cap B).\]</div>
+<p>If <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> are <strong>disjoint</strong>, then <span class="math notranslate nohighlight">\(n(A \cup B) = n(A) + n(B)\)</span>.</p>
+</div>
+<p><em>Why?</em> The sum <span class="math notranslate nohighlight">\(n(A) + n(B)\)</span> counts the elements of the overlap twice. Subtracting <span class="math notranslate nohighlight">\(n(A \cap B)\)</span> once corrects this.</p>
+<p><strong>Example 8.2.2.</strong> In a class, 18 students play a sport, 11 play an instrument, and 24 do at least one of these. How many do both?</p>
+<p><em>Solution.</em> Put the known numbers in the rule:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 24 &amp;= 18 + 11 - n(S \cap I), \\ n(S \cap I) &amp;= 29 - 24 = 5. \end{aligned}\end{split}\]</div>
+<p>Five students do both.</p>
+<p><strong>Quick Check 1.</strong> If <span class="math notranslate nohighlight">\(n(A) = 30\)</span>, <span class="math notranslate nohighlight">\(n(B) = 45\)</span> and <span class="math notranslate nohighlight">\(n(A \cap B) = 12\)</span>, find <span class="math notranslate nohighlight">\(n(A \cup B)\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(30 + 45 - 12 = 63\)</span>.</p>
+</div>
+</section>
+<section id="surveys-with-two-sets">
+<h2>8.2.3 Surveys with two sets<a class="headerlink" href="#surveys-with-two-sets" title="Link to this heading">#</a></h2>
+<div class="admonition-method-8-2-2-fill-in-a-venn-diagram admonition">
+<p class="admonition-title">Method 8.2.2 (Fill in a Venn diagram)</p>
+<ol class="arabic simple">
+<li><p>Draw the circles in a rectangle, and name the sets.</p></li>
+<li><p>Start with the <strong>overlap</strong> (with three sets, the <strong>middle</strong>).</p></li>
+<li><p>Work <strong>outward</strong>. In each region write only the elements that are <em>not yet placed</em>.</p></li>
+<li><p>Subtract the sum of the regions from <span class="math notranslate nohighlight">\(n(U)\)</span> to find how many are <strong>outside</strong>.</p></li>
+<li><p>Check: all the regions must add to <span class="math notranslate nohighlight">\(n(U)\)</span>.</p></li>
+</ol>
+</div>
+<p><strong>Example 8.2.3.</strong> A gym asks 80 members which classes they take. It finds that 34 take yoga, 41 take cycling, and 13 take both.</p>
+<p>(a) How many take only yoga? (b) How many take at least one? (c) How many take neither?</p>
+<p><em>Solution.</em> Write 13 in the overlap. Then yoga only is <span class="math notranslate nohighlight">\(34 - 13 = 21\)</span>, and cycling only is <span class="math notranslate nohighlight">\(41 - 13 = 28\)</span>.</p>
+<p>(a) 21</p>
+<p>(b) <span class="math notranslate nohighlight">\(21 + 13 + 28 = 62\)</span>. The addition rule agrees: <span class="math notranslate nohighlight">\(34 + 41 - 13 = 62\)</span>.</p>
+<p>(c) <span class="math notranslate nohighlight">\(80 - 62 = 18\)</span></p>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(21 + 13 + 28 + 18 = 80\)</span>.</p>
+</section>
+<section id="surveys-with-three-sets">
+<h2>8.2.4 Surveys with three sets<a class="headerlink" href="#surveys-with-three-sets" title="Link to this heading">#</a></h2>
+<p><strong>Example 8.2.4 (Where do students get news?).</strong> A survey of 120 students found:</p>
+<ul class="simple">
+<li><p>70 use social media (<span class="math notranslate nohighlight">\(S\)</span>), 55 use video sites (<span class="math notranslate nohighlight">\(V\)</span>), and 40 use news sites (<span class="math notranslate nohighlight">\(N\)</span>);</p></li>
+<li><p>30 use social media and video, 22 use social media and news sites, and 18 use video and news sites;</p></li>
+<li><p>10 use all three.</p></li>
+</ul>
+<p>Fill in the Venn diagram. How many use exactly one source? How many use none?</p>
+<p><em>Solution.</em> Start in the middle, and work outward.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Region</p></th>
+<th class="head"><p>Work</p></th>
+<th class="head"><p>Count</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>All three</p></td>
+<td><p>given</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(S\)</span> and <span class="math notranslate nohighlight">\(V\)</span> only</p></td>
+<td><p><span class="math notranslate nohighlight">\(30 - 10\)</span></p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S\)</span> and <span class="math notranslate nohighlight">\(N\)</span> only</p></td>
+<td><p><span class="math notranslate nohighlight">\(22 - 10\)</span></p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(V\)</span> and <span class="math notranslate nohighlight">\(N\)</span> only</p></td>
+<td><p><span class="math notranslate nohighlight">\(18 - 10\)</span></p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S\)</span> only</p></td>
+<td><p><span class="math notranslate nohighlight">\(70 - (10 + 20 + 12)\)</span></p></td>
+<td><p>28</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(V\)</span> only</p></td>
+<td><p><span class="math notranslate nohighlight">\(55 - (10 + 20 + 8)\)</span></p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N\)</span> only</p></td>
+<td><p><span class="math notranslate nohighlight">\(40 - (10 + 12 + 8)\)</span></p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>None</p></td>
+<td><p><span class="math notranslate nohighlight">\(120 - 105\)</span></p></td>
+<td><p>15</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="A Venn diagram with S only 28, V only 17, N only 10, S and V 20, S and N 12, V and N 8, all three 10, and 15 outside" src="../_images/fig_8_4_news.png" /></p>
+<p><em>Figure 8.4. The finished diagram. The eight numbers add to 120.</em></p>
+<p>The seven regions inside the circles add to 105. So 105 students use at least one source, and 15 use none. Exactly one source: <span class="math notranslate nohighlight">\(28 + 17 + 10 = 55\)</span> students.</p>
+<p><em>Why is “S and V only” not 30?</em> The 30 students who use social media and video include the 10 who use all three.</p>
+<p><strong>Quick Check 2.</strong> In Example 8.2.4, how many students use social media or video, but not news sites?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>This is <span class="math notranslate nohighlight">\((S \cup V) \cap N'\)</span>: <span class="math notranslate nohighlight">\(28 + 20 + 17 = 65\)</span>.</p>
+</div>
+</section>
+<section id="contingency-tables">
+<h2>8.2.5 Contingency tables<a class="headerlink" href="#contingency-tables" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-8-2-3-contingency-table admonition">
+<p class="admonition-title">Definition 8.2.3 (Contingency table)</p>
+<p>A <strong>contingency table</strong> counts a group in two ways at once. The rows are the categories of one question, and the columns are the categories of another. Each person is in exactly one cell. The row totals and column totals are in the margins.</p>
+</div>
+<p><strong>Example 8.2.5.</strong> A clinic counts its 200 patients by age group and by type of visit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>In person, <span class="math notranslate nohighlight">\(I\)</span></p></th>
+<th class="head"><p>Video, <span class="math notranslate nohighlight">\(V\)</span></p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Under 40, <span class="math notranslate nohighlight">\(Y\)</span></p></td>
+<td><p>48</p></td>
+<td><p>42</p></td>
+<td><p>90</p></td>
+</tr>
+<tr class="row-odd"><td><p>40 and over, <span class="math notranslate nohighlight">\(Y'\)</span></p></td>
+<td><p>83</p></td>
+<td><p>27</p></td>
+<td><p>110</p></td>
+</tr>
+<tr class="row-even"><td><p>Total</p></td>
+<td><p>131</p></td>
+<td><p>69</p></td>
+<td><p>200</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Find and interpret (a) <span class="math notranslate nohighlight">\(n(V)\)</span>, (b) <span class="math notranslate nohighlight">\(n(Y \cap V)\)</span>, (c) <span class="math notranslate nohighlight">\(n(Y \cup V)\)</span>, (d) <span class="math notranslate nohighlight">\(n(Y' \cap I)\)</span>.</p>
+<p><em>Solution.</em></p>
+<p>(a) <span class="math notranslate nohighlight">\(n(V) = 69\)</span>: the column total. 69 patients had a video visit.</p>
+<p>(b) <span class="math notranslate nohighlight">\(n(Y \cap V) = 42\)</span>: one cell. 42 patients are under 40 <em>and</em> had a video visit.</p>
+<p>(c) <span class="math notranslate nohighlight">\(n(Y \cup V) = 90 + 69 - 42 = 117\)</span>. This many are under 40 <em>or</em> had a video visit, or both. <em>Check with cells:</em> <span class="math notranslate nohighlight">\(48 + 42 + 27 = 117\)</span>.</p>
+<p>(d) <span class="math notranslate nohighlight">\(n(Y' \cap I) = 83\)</span>. These patients are 40 or over and came in person.</p>
+<p>An <em>and</em> is one cell. An <em>or</em> is a whole row and a whole column, with the cell where they cross counted once.</p>
+<p><strong>Quick Check 3.</strong> In Example 8.2.5, find <span class="math notranslate nohighlight">\(n(Y \cup I)\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p><span class="math notranslate nohighlight">\(90 + 131 - 48 = 173\)</span>. The only patients left out are the 27 who are 40 or over with a video visit: <span class="math notranslate nohighlight">\(200 - 27 = 173\)</span>.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Adding without subtracting the overlap.</strong> Use <span class="math notranslate nohighlight">\(n(A) + n(B) - n(A \cap B)\)</span>.</p>
+<p><strong>Writing the given pair number in a region.</strong> “30 use social media and video” includes those who use all three. Subtract the middle first.</p>
+<p><strong>Starting from the outside.</strong> You cannot find “only <span class="math notranslate nohighlight">\(S\)</span>” before you know the overlaps.</p>
+<p><strong>Reading “only”.</strong> “18 play a sport” includes those who also play an instrument. “18 play <em>only</em> a sport” does not.</p>
+<p><strong>Adding a total to the cells.</strong> In a contingency table, never add a margin to the cells of its own row or column.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>8.2.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNTIF(range,</span> <span class="pre">criterion)</span></code></p></td>
+<td><p>how many cells in the range match; put words and comparisons in quotes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNTIFS(range1,</span> <span class="pre">criterion1,</span> <span class="pre">[range2,</span> <span class="pre">criterion2],</span> <span class="pre">...)</span></code></p></td>
+<td><p>how many rows match every criterion; the ranges must have the same length</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IF(test,</span> <span class="pre">value_if_true,</span> <span class="pre">value_if_false)</span></code></p></td>
+<td><p>chooses one of two results</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MIN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MIN(range)</span></code></p></td>
+<td><p>the smallest number</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUM(range)</span></code></p></td>
+<td><p>adds the numbers in the range</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Two sets).</strong> In a new sheet type the labels <code class="docutils literal notranslate"><span class="pre">n(U)</span></code>, <code class="docutils literal notranslate"><span class="pre">n(A)</span></code>, <code class="docutils literal notranslate"><span class="pre">n(B)</span></code>, <code class="docutils literal notranslate"><span class="pre">n(A</span> <span class="pre">and</span> <span class="pre">B)</span></code> in <code class="docutils literal notranslate"><span class="pre">A1:A4</span></code> and the numbers of Example 8.2.3, <code class="docutils literal notranslate"><span class="pre">80</span></code>, <code class="docutils literal notranslate"><span class="pre">34</span></code>, <code class="docutils literal notranslate"><span class="pre">41</span></code>, <code class="docutils literal notranslate"><span class="pre">13</span></code>, in <code class="docutils literal notranslate"><span class="pre">B1:B4</span></code>. In <code class="docutils literal notranslate"><span class="pre">A6:A9</span></code> type <code class="docutils literal notranslate"><span class="pre">only</span> <span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">only</span> <span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">or</span> <span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">neither</span></code>. Type the formulas:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">B6</span></code>: <code class="docutils literal notranslate"><span class="pre">=B2-B4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B7</span></code>: <code class="docutils literal notranslate"><span class="pre">=B3-B4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B8</span></code>: <code class="docutils literal notranslate"><span class="pre">=B2+B3-B4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B9</span></code>: <code class="docutils literal notranslate"><span class="pre">=B1-B8</span></code></p></li>
+</ul>
+<p>You should see 21, 28, 62 and 18. Change the four numbers to solve any two-set survey.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n(U)	80
+n(A)	34
+n(B)	41
+n(A and B)	13
+
+only A	=B2-B4
+only B	=B3-B4
+A or B	=B2+B3-B4
+neither	=B1-B8
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Three sets).</strong> In a new sheet type the eight facts of Example 8.2.4 in <code class="docutils literal notranslate"><span class="pre">B1:B8</span></code>, with labels in column A:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>A</p></th>
+<th class="head"><p>B</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>n(U)</p></td>
+<td><p>120</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>n(S)</p></td>
+<td><p>70</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>n(V)</p></td>
+<td><p>55</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>n(N)</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>n(S and V)</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>n(S and N)</p></td>
+<td><p>22</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>n(V and N)</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>n(all three)</p></td>
+<td><p>10</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In column D find the regions: <code class="docutils literal notranslate"><span class="pre">D1</span></code> is <code class="docutils literal notranslate"><span class="pre">=B8</span></code>, <code class="docutils literal notranslate"><span class="pre">D2</span></code> is <code class="docutils literal notranslate"><span class="pre">=B5-B8</span></code>, <code class="docutils literal notranslate"><span class="pre">D3</span></code> is <code class="docutils literal notranslate"><span class="pre">=B6-B8</span></code>, <code class="docutils literal notranslate"><span class="pre">D4</span></code> is <code class="docutils literal notranslate"><span class="pre">=B7-B8</span></code>, <code class="docutils literal notranslate"><span class="pre">D5</span></code> is <code class="docutils literal notranslate"><span class="pre">=B2-D1-D2-D3</span></code>, <code class="docutils literal notranslate"><span class="pre">D6</span></code> is <code class="docutils literal notranslate"><span class="pre">=B3-D1-D2-D4</span></code>, <code class="docutils literal notranslate"><span class="pre">D7</span></code> is <code class="docutils literal notranslate"><span class="pre">=B4-D1-D3-D4</span></code>, and <code class="docutils literal notranslate"><span class="pre">D8</span></code> is <code class="docutils literal notranslate"><span class="pre">=B1-SUM(D1:D7)</span></code>. You should see 10, 20, 12, 8, 28, 17, 10 and 15. In <code class="docutils literal notranslate"><span class="pre">D10</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(MIN(D1:D8)&lt;0,&quot;impossible&quot;,&quot;ok&quot;)</span></code>. A negative region means that the facts cannot all be true.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n(U)	120	all three	=B8
+n(S)	70	S and V only	=B5-B8
+n(V)	55	S and N only	=B6-B8
+n(N)	40	V and N only	=B7-B8
+n(S and V)	30	only S	=B2-D1-D2-D3
+n(S and N)	22	only V	=B3-D1-D2-D4
+n(V and N)	18	only N	=B4-D1-D3-D4
+n(all three)	10	none	=B1-SUM(D1:D7)
+
+		Check	=IF(MIN(D1:D8)&lt;0,"impossible","ok")
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Totals of a contingency table).</strong> Type the four counts of Example 8.2.5 in <code class="docutils literal notranslate"><span class="pre">B2:C3</span></code> of a new sheet, with labels around them. In <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(B2:C2)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">D3</span></code>. In <code class="docutils literal notranslate"><span class="pre">B4</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(B2:B3)</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">D4</span></code>. For <span class="math notranslate nohighlight">\(n(Y \cup V)\)</span> type <code class="docutils literal notranslate"><span class="pre">=D2+C4-C2</span></code> in a blank cell. You should see 117.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Counts	In person	Video	Total
+Under 40	48	42	=SUM(B2:C2)
+40 and over	83	27	=SUM(B3:C3)
+Total	=SUM(B2:B3)	=SUM(C2:C3)	=SUM(D2:D3)
+
+n(Y or V)	=D2+C4-C2
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (From a list to a table).</strong> Real surveys arrive as a list with one row for each person. Download <a class="reference download internal" download="" href="../_downloads/75434f1a3c0964594238fcdcd3f639e9/section_8_2_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_8_2_data.xlsx</span></code></a> and open the <code class="docutils literal notranslate"><span class="pre">Survey</span></code> sheet. It has 120 rows, one for each student in Example 8.2.4 (we made the list from the numbers in the example). Columns B, C and D say <code class="docutils literal notranslate"><span class="pre">yes</span></code> or <code class="docutils literal notranslate"><span class="pre">no</span></code> for social media, video and news sites.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">F2</span></code> type <code class="docutils literal notranslate"><span class="pre">=COUNTIF(B2:B121,&quot;yes&quot;)</span></code>. You should see 70.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">F3</span></code> type <code class="docutils literal notranslate"><span class="pre">=COUNTIFS(B2:B121,&quot;yes&quot;,C2:C121,&quot;yes&quot;)</span></code>. This is <span class="math notranslate nohighlight">\(n(S \cap V) = 30\)</span>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">F4</span></code> type <code class="docutils literal notranslate"><span class="pre">=COUNTIFS(B2:B121,&quot;yes&quot;,C2:C121,&quot;no&quot;,D2:D121,&quot;no&quot;)</span></code>. This is “only social media”, 28.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">F5</span></code> count the students who use none.</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">F1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Survey</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Count	Meaning
+=COUNTIF(B2:B121,"yes")	social media
+=COUNTIFS(B2:B121,"yes",C2:C121,"yes")	social media and video
+=COUNTIFS(B2:B121,"yes",C2:C121,"no",D2:D121,"no")	only social media
+=COUNTIFS(B2:B121,"no",C2:C121,"no",D2:D121,"no")	none
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A negative region</p></td>
+<td><p>A number is in the wrong cell, or the facts disagree</p></td>
+<td><p>Compare each number with the survey</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D8</span></code> is larger than expected</p></td>
+<td><p>One region is missing in the sum</p></td>
+<td><p>The sum must include all seven regions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> gives <code class="docutils literal notranslate"><span class="pre">#VALUE!</span></code></p></td>
+<td><p>The ranges have different lengths</p></td>
+<td><p>Every range must have the same rows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> gives 0</p></td>
+<td><p>The word in quotes is not the word in the list</p></td>
+<td><p>Copy the word from a cell</p></td>
+</tr>
+<tr class="row-even"><td><p>The grand total is twice what it should be</p></td>
+<td><p>The totals were added again</p></td>
+<td><p>Sum only the cells inside the table</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> for “or” is too small</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> means <em>and</em></p></td>
+<td><p>Use the addition rule for <em>or</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>8.2.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>Draw the diagram by hand first. Then use the calculator for the subtractions and for the check. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The “only” regions).</strong> In Example 8.2.4 the middle is 10, and the three overlaps are 20, 12 and 8. Now find the “only” regions. Subtract the <em>sum</em> of the regions that are already placed, and use parentheses:</p>
+<ul class="simple">
+<li><p>only <span class="math notranslate nohighlight">\(S\)</span>: <code class="docutils literal notranslate"><span class="pre">70-(10+20+12)</span></code></p></li>
+<li><p>only <span class="math notranslate nohighlight">\(V\)</span>: <code class="docutils literal notranslate"><span class="pre">55-(10+20+8)</span></code></p></li>
+<li><p>only <span class="math notranslate nohighlight">\(N\)</span>: <code class="docutils literal notranslate"><span class="pre">40-(10+12+8)</span></code></p></li>
+</ul>
+<p><strong>TI-84 Example 2 (The check).</strong> All the regions inside the circles go in one sum. Type <code class="docutils literal notranslate"><span class="pre">28+17+10+20+12+8+10</span></code> <kbd>enter</kbd>, and then <code class="docutils literal notranslate"><span class="pre">120-</span></code> <kbd>2nd</kbd> <kbd>(−)</kbd> <kbd>enter</kbd>. The keys <kbd>2nd</kbd> <kbd>(−)</kbd> type <strong>Ans</strong>, the last answer.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: 28, 17 and 10 students" src="../_images/82-only.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: 105 students are inside, and 15 are outside" src="../_images/82-sum.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>28, 17 and 10 students</p></td>
+<td class="text-center"><p>105 students are inside, and 15 are outside</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 3 (“Or” in a contingency table).</strong> In Example 8.2.5, find <span class="math notranslate nohighlight">\(n(Y \cup V)\)</span> in two ways: add the cells, <code class="docutils literal notranslate"><span class="pre">48+42+27</span></code>, or use the addition rule, <code class="docutils literal notranslate"><span class="pre">90+69-42</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Both ways give 117. The other 83 patients are in neither set" src="../_images/82-or.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Both ways give 117. The other 83 patients are in neither set</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A negative number in a region</p></td>
+<td><p>You subtracted an overlap twice</p></td>
+<td><p>Start again from the middle</p></td>
+</tr>
+<tr class="row-odd"><td><p>72 in place of 28</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">70-10+20+12</span></code> has no parentheses</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">70-(10+20+12)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>More people inside than in the survey</p></td>
+<td><p>A pair such as 30 was not reduced by the middle</p></td>
+<td><p>Write <span class="math notranslate nohighlight">\(30 - 10 = 20\)</span> in the “only two” region</p></td>
+</tr>
+<tr class="row-odd"><td><p>A wrong <strong>Ans</strong></p></td>
+<td><p>You made another calculation in between</p></td>
+<td><p>Type the number again</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> In a group of 90 people, 52 have a cat, 40 have a dog, and 15 have both. How many have neither? Write one line for the calculator.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><code class="docutils literal notranslate"><span class="pre">90-(52+40-15)</span></code> gives 13.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-who-is-working">
+<h2>8.2.8 Explore real data: who is working?<a class="headerlink" href="#explore-real-data-who-is-working" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="A welder in a hard hat works on a steel frame against the sky" src="../_images/welder.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 33 </span><span class="caption-text">Each month a survey asks who is working and who is looking for work. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Baliwagenyo_welder_with_green_hard_hat_working_atop_a_petrol_station_metal_structure_03.jpg">FBenjr123</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>Each month the Bureau of Labor Statistics estimates how many people work. The table is for November 2026, in <strong>thousands</strong> of people. It covers people aged 16 and over, not in the military and not in institutions such as prisons.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Employed, <span class="math notranslate nohighlight">\(E\)</span></p></th>
+<th class="head"><p>Unemployed, <span class="math notranslate nohighlight">\(J\)</span></p></th>
+<th class="head"><p>Not in the labor force, <span class="math notranslate nohighlight">\(O\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Men, <span class="math notranslate nohighlight">\(M\)</span></p></td>
+<td><p>85,898</p></td>
+<td><p>3,352</p></td>
+<td><p>43,798</p></td>
+</tr>
+<tr class="row-odd"><td><p>Women, <span class="math notranslate nohighlight">\(W\)</span></p></td>
+<td><p>78,096</p></td>
+<td><p>3,095</p></td>
+<td><p>61,560</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Unemployed</em> means without a job, available, and looking for work. People who are <em>not in the labor force</em> are not working and not looking. Many are students or retired, or take care of family.</p>
+<p><strong>Before you compute.</strong> Which group do you think is larger: women who are employed, or everybody who is not in the labor force?</p>
+<p><strong>Try it.</strong> Open the <code class="docutils literal notranslate"><span class="pre">Work</span></code> sheet of <a class="reference download internal" download="" href="../_downloads/75434f1a3c0964594238fcdcd3f639e9/section_8_2_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_8_2_data.xlsx</span></code></a>. The counts are in <code class="docutils literal notranslate"><span class="pre">B2:D3</span></code>.</p>
+<ol class="arabic simple">
+<li><p>Add the row totals in column E and the column totals in row 4.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(n(O)\)</span>, <span class="math notranslate nohighlight">\(n(W \cap E)\)</span> and <span class="math notranslate nohighlight">\(n(M \cup J)\)</span>. Say each in words, with units.</p></li>
+<li><p>Find the number of adults who are not employed, <span class="math notranslate nohighlight">\(n(E')\)</span>, in two ways.</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the row totals</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">E1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Work</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>total
+=SUM(B2:D2)
+=SUM(B3:D3)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the column totals and the counts</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A4</span></code> in the <code class="docutils literal notranslate"><span class="pre">Work</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>total	=SUM(B2:B3)	=SUM(C2:C3)	=SUM(D2:D3)	=SUM(E2:E3)
+
+n(O)	=D4
+n(W and E)	=B3
+n(M or J)	=E2+C4-C2
+n(not E), by subtraction	=E4-B4
+n(not E), by adding	=C4+D4
+</pre></div>
+</div>
+<p>Paste the row totals first, because these formulas use column E.</p>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<ul>
+<li><p>The grand total is 275,799 thousand, about 276 million people.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n(O) = 105{,}358\)</span> thousand, and <span class="math notranslate nohighlight">\(n(W \cap E) = 78{,}096\)</span> thousand. More people are out of the labor force than there are women with jobs.</p></li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} n(M \cup J) &amp;= 133{,}048 + 6{,}447 - 3{,}352 \\ &amp;= 136{,}143 \end{aligned}\end{split}\]</div>
+<p>thousand. These people are men, or unemployed, or both.</p>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} n(E') &amp;= 275{,}799 - 163{,}994 \\ &amp;= 111{,}805, \end{aligned}\end{split}\]</div>
+<p>and also <span class="math notranslate nohighlight">\(6{,}447 + 105{,}358 = 111{,}805\)</span>.</p>
+</li>
+</ul>
+</div>
+<p><strong>What the data leaves out.</strong> The numbers are estimates from a sample survey, so they are not exact. They do not show hours, pay, or unpaid work at home.</p>
+<p><em>Data source:</em> U.S. Bureau of Labor Statistics, Current Population Survey, November 2026, not seasonally adjusted, from FRED: employed <a class="reference external" href="https://fred.stlouisfed.org/data/LNU02000001">men</a> and <a class="reference external" href="https://fred.stlouisfed.org/data/LNU02000002">women</a>, unemployed <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03000001">men</a> and <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03000002">women</a>, not in the labor force <a class="reference external" href="https://fred.stlouisfed.org/data/LNU05000001">men</a> and <a class="reference external" href="https://fred.stlouisfed.org/data/LNU05000002">women</a>. Accessed December 28, 2026.</p>
+</section>
+<section id="exercises">
+<h2>8.2.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(n(A) = 14\)</span>, <span class="math notranslate nohighlight">\(n(B) = 9\)</span>, and <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> are disjoint. Find <span class="math notranslate nohighlight">\(n(A \cup B)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n(A \cup B) = 50\)</span>, <span class="math notranslate nohighlight">\(n(A) = 35\)</span> and <span class="math notranslate nohighlight">\(n(B) = 28\)</span>. Find <span class="math notranslate nohighlight">\(n(A \cap B)\)</span>.</p></li>
+<li><p>In Figure 8.2, right, which regions form <span class="math notranslate nohighlight">\(B \cap C\)</span>? Which form <span class="math notranslate nohighlight">\(C'\)</span>?</p></li>
+<li><p>In Example 8.2.5, what does 110 count?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="5">
+<li><p>Draw a Venn diagram with two sets and shade (a) <span class="math notranslate nohighlight">\(A' \cap B\)</span>, (b) <span class="math notranslate nohighlight">\((A \cap B)'\)</span>.</p></li>
+<li><p>Draw a Venn diagram with three sets and shade (a) <span class="math notranslate nohighlight">\(A \cap (B \cup C)\)</span>, (b) <span class="math notranslate nohighlight">\(A' \cap B' \cap C\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n(U) = 60\)</span>, <span class="math notranslate nohighlight">\(n(A) = 27\)</span>, <span class="math notranslate nohighlight">\(n(B) = 32\)</span> and <span class="math notranslate nohighlight">\(n(A \cap B) = 11\)</span>. Find the number in each of the four regions.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n(U) = 90\)</span>, <span class="math notranslate nohighlight">\(n(A) = 40\)</span>, <span class="math notranslate nohighlight">\(n(B) = 35\)</span>, <span class="math notranslate nohighlight">\(n(C) = 30\)</span>, <span class="math notranslate nohighlight">\(n(A \cap B) = 15\)</span>, <span class="math notranslate nohighlight">\(n(A \cap C) = 12\)</span>, <span class="math notranslate nohighlight">\(n(B \cap C) = 10\)</span> and <span class="math notranslate nohighlight">\(n(A \cap B \cap C) = 6\)</span>. Fill in all eight regions.</p></li>
+<li><p>Copy and complete the table. Then find <span class="math notranslate nohighlight">\(n(A \cap D)\)</span>, <span class="math notranslate nohighlight">\(n(A \cup D)\)</span> and <span class="math notranslate nohighlight">\(n(B \cap C)\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(C\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(D\)</span></p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span></p></td>
+<td><p>25</p></td>
+<td><p></p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(B\)</span></p></td>
+<td><p></p></td>
+<td><p>30</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Total</p></td>
+<td><p>70</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="10">
+<li><p>A café records 150 orders. Of these, 96 include coffee, 60 include food, and 38 include both. How many include only coffee? How many include neither?</p></li>
+<li><p>Of 45 students in a language club, each speaks Spanish or French or both. There are 31 Spanish speakers and 22 French speakers. How many speak both?</p></li>
+<li><p>A survey of 200 commuters found that 110 drive, 75 take a bus, and 60 ride a bicycle at least once a week. Also, 30 drive and take a bus, 20 drive and ride a bicycle, 25 take a bus and ride a bicycle, and 8 do all three. How many use exactly two ways? How many use none of these?</p></li>
+<li><p>A health screening finds that of 100 adults, 38 have high blood pressure, 29 have high cholesterol, and 45 have neither. How many have both? How many have exactly one?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="14">
+<li><p><strong>Find the mistake.</strong> “In a group of 50 people, 30 like tea and 26 like coffee. So 56 people like tea or coffee.”</p></li>
+<li><p>In Exercise 14, what is the smallest possible number of people who like both? What is the largest?</p></li>
+<li><p><strong>True or false?</strong> <span class="math notranslate nohighlight">\(n(A \cup B) = n(A) + n(B)\)</span> only when <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> are disjoint.</p></li>
+<li><p>Turn Example 8.2.3 into a contingency table with rows “yoga” and “no yoga” and columns “cycling” and “no cycling”. Which tool do you prefer for two sets, and why? Which do you prefer for three sets?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="18">
+<li><p><strong>Check your work.</strong> Use Excel Example 2 for Exercises 8 and 12.</p></li>
+<li><p><strong>Impossible facts.</strong> A report says that of 100 people, 40 read <span class="math notranslate nohighlight">\(A\)</span>, 30 read <span class="math notranslate nohighlight">\(B\)</span>, 35 read <span class="math notranslate nohighlight">\(C\)</span>, 25 read <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>, 28 read <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(C\)</span>, 10 read <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(C\)</span>, and 5 read all three. Use Excel Example 2 to show that the report is wrong.</p></li>
+<li><p><strong>From the list.</strong> On the <code class="docutils literal notranslate"><span class="pre">Survey</span></code> sheet, use <code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> to make a contingency table with social media (yes, no) in the rows and news sites (yes, no) in the columns. Check the total.</p></li>
+<li><p><strong>Real data.</strong> On the <code class="docutils literal notranslate"><span class="pre">Work</span></code> sheet, find <span class="math notranslate nohighlight">\(n(M \cap E')\)</span> and <span class="math notranslate nohighlight">\(n(W \cap E')\)</span>. How many more women than men are not employed?</p></li>
+<li><p><strong>Real data.</strong> Find <span class="math notranslate nohighlight">\(n(W \cup O)\)</span> with one Excel formula. Who is <em>not</em> in this set?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="23">
+<li><p>Find a rule for <span class="math notranslate nohighlight">\(n(A \cup B \cup C)\)</span>. Start with <span class="math notranslate nohighlight">\(n(A) + n(B) + n(C)\)</span>, and see how many times each region of Figure 8.2 is counted. Check your rule with Example 8.2.4.</p></li>
+<li><p>In a group of 100 people, 80 have a phone, 75 have a laptop, and 60 have a tablet. What is the smallest possible number of people who have all three?</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(14 + 9 = 23\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(35 + 28 - 50 = 13\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(B \cap C\)</span> is regions 5 and 6. <span class="math notranslate nohighlight">\(C'\)</span> is regions 1, 2, 3 and 8.</p></li>
+<li><p>All the patients who are 40 or over, with either type of visit.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> (a) The part of <span class="math notranslate nohighlight">\(B\)</span> outside <span class="math notranslate nohighlight">\(A\)</span>. (b) Everything except the overlap.</p>
+<p><strong>6.</strong> (a) The three overlaps inside <span class="math notranslate nohighlight">\(A\)</span>: regions 2, 4 and 5. (b) Region 7, the part of <span class="math notranslate nohighlight">\(C\)</span> outside the other two.</p>
+<p><strong>7.</strong> Overlap 11, only <span class="math notranslate nohighlight">\(A\)</span> 16, only <span class="math notranslate nohighlight">\(B\)</span> 21, outside <span class="math notranslate nohighlight">\(60 - 48 = 12\)</span>.</p>
+<p><strong>8.</strong> All three 6, <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> only 9, <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(C\)</span> only 6, <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(C\)</span> only 4, <span class="math notranslate nohighlight">\(A\)</span> only 19, <span class="math notranslate nohighlight">\(B\)</span> only 16, <span class="math notranslate nohighlight">\(C\)</span> only 14, none 16. The total is 90.</p>
+<p><strong>9.</strong> The missing numbers are <span class="math notranslate nohighlight">\(A \cap D = 35\)</span>, <span class="math notranslate nohighlight">\(B \cap C = 45\)</span>, the total of <span class="math notranslate nohighlight">\(B\)</span> is 75, the total of <span class="math notranslate nohighlight">\(D\)</span> is 65, and the grand total is 135. So <span class="math notranslate nohighlight">\(n(A \cap D) = 35\)</span>, <span class="math notranslate nohighlight">\(n(A \cup D) = 60 + 65 - 35 = 90\)</span>, and <span class="math notranslate nohighlight">\(n(B \cap C) = 45\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>10.</strong> Only coffee: <span class="math notranslate nohighlight">\(96 - 38 = 58\)</span>. At least one: <span class="math notranslate nohighlight">\(96 + 60 - 38 = 118\)</span>. Neither: 32.</p>
+<p><strong>11.</strong> <span class="math notranslate nohighlight">\(31 + 22 - 45 = 8\)</span>.</p>
+<p><strong>12.</strong> With <span class="math notranslate nohighlight">\(D\)</span> for drive, <span class="math notranslate nohighlight">\(B\)</span> for bus and <span class="math notranslate nohighlight">\(C\)</span> for bicycle: All three 8, <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(B\)</span> only 22, <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(C\)</span> only 12, <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(C\)</span> only 17, <span class="math notranslate nohighlight">\(D\)</span> only 68, <span class="math notranslate nohighlight">\(B\)</span> only 28, <span class="math notranslate nohighlight">\(C\)</span> only 23, none 22. Exactly two ways: <span class="math notranslate nohighlight">\(22 + 12 + 17 = 51\)</span>. None: 22.</p>
+<p><strong>13.</strong> At least one: <span class="math notranslate nohighlight">\(100 - 45 = 55\)</span>. Both: <span class="math notranslate nohighlight">\(38 + 29 - 55 = 12\)</span>. Exactly one: <span class="math notranslate nohighlight">\(55 - 12 = 43\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>14.</strong> There are only 50 people. The people who like both were counted twice.</p>
+<p><strong>15.</strong> At least <span class="math notranslate nohighlight">\(30 + 26 - 50 = 6\)</span> like both. At most 26, when every coffee drinker also likes tea.</p>
+<p><strong>16.</strong> True. The two sides differ by <span class="math notranslate nohighlight">\(n(A \cap B)\)</span>, which is 0 only when the sets are disjoint.</p>
+<p><strong>17.</strong> The table is</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Cycling</p></th>
+<th class="head"><p>No cycling</p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Yoga</p></td>
+<td><p>13</p></td>
+<td><p>21</p></td>
+<td><p>34</p></td>
+</tr>
+<tr class="row-odd"><td><p>No yoga</p></td>
+<td><p>28</p></td>
+<td><p>18</p></td>
+<td><p>46</p></td>
+</tr>
+<tr class="row-even"><td><p>Total</p></td>
+<td><p>41</p></td>
+<td><p>39</p></td>
+<td><p>80</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For two sets both work well, and the table shows the totals. For three sets a table needs three directions, so the Venn diagram is easier. This is our opinion.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>18.</strong> The regions agree with the solutions above.</p>
+<p><strong>19.</strong> “Only <span class="math notranslate nohighlight">\(A\)</span>” is <span class="math notranslate nohighlight">\(40 - 5 - 20 - 23 = -8\)</span>. A region cannot be negative.</p>
+<p><strong>20.</strong> Yes and yes: 22. Yes and no: 48. No and yes: 18. No and no: 32. The total is 120.</p>
+<p><strong>21.</strong> Men: <span class="math notranslate nohighlight">\(133{,}048 - 85{,}898 = 47{,}150\)</span> thousand. Women: <span class="math notranslate nohighlight">\(142{,}751 - 78{,}096 = 64{,}655\)</span> thousand. The difference is 17,505 thousand, about 17.5 million.</p>
+<p><strong>22.</strong> With the totals in row 4 and column E, <code class="docutils literal notranslate"><span class="pre">=E3+D4-D3</span></code> gives 186,549 thousand. The people not in this set are the men in the labor force: 85,898 employed and 3,352 unemployed.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> The sum counts regions 2, 4 and 6 twice and region 5 three times. Subtracting the three pairs removes region 5 three times, so add it back once:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} n(A \cup B \cup C) &amp;= n(A) + n(B) + n(C) \\ &amp;\quad - n(A \cap B) - n(A \cap C) - n(B \cap C) \\ &amp;\quad + n(A \cap B \cap C). \end{aligned}\end{split}\]</div>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(70 + 55 + 40 - 30 - 22 - 18 + 10 = 105\)</span>.</p>
+<p><strong>24.</strong> Count the people <em>without</em> each item: <span class="math notranslate nohighlight">\(20 + 25 + 40 = 85\)</span>. At most 85 people lack something, so at least 15 have all three.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>8.2.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A Venn diagram puts each element in one region. The <strong>addition rule for counting</strong> is <span class="math notranslate nohighlight">\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\)</span>. For a survey, start in the middle and work outward, and find “none” last. A <strong>contingency table</strong> shows the same kind of information in rows and columns. <em>And</em> is a cell. <em>Or</em> is a row and a column, with their common cell counted once.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>Why do we start in the middle of a Venn diagram?</em> Use the words <strong>only</strong>, <strong>overlap</strong> and <strong>subtract</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Section 8.3 you divide counts like these by a total, and the result is a probability.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 8.2 (Applications of Venn Diagrams and Contingency Tables).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch08"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-sets.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">8.1 Sets</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-introduction-to-probability.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">8.3 Introduction to Probability</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-regions-of-a-venn-diagram">8.2.1 The regions of a Venn diagram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-addition-rule-for-counting">8.2.2 The addition rule for counting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surveys-with-two-sets">8.2.3 Surveys with two sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surveys-with-three-sets">8.2.4 Surveys with three sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contingency-tables">8.2.5 Contingency tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.2.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.2.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-who-is-working">8.2.8 Explore real data: who is working?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.2.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

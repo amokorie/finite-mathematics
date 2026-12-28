@@ -1,0 +1,1337 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.2 Linear Programming: The Graphical Method &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/02-the-graphical-method';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7.3 Applications of Linear Programming" href="03-applications-of-linear-programming.html" />
+    <link rel="prev" title="7.1 Graphing Linear Inequalities in Two Variables" href="01-graphing-linear-inequalities.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-5.html">Chapter 7 · Linear Programming</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.2 Linear Programming: The Graphical Method</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-words-of-linear-programming">7.2.1 The words of linear programming</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-corners-matter">7.2.2 Why the corners matter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-corner-points">7.2.3 Finding the corner points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-graphical-method">7.2.4 The graphical method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unbounded-regions">7.2.5 Unbounded regions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-one-best-answer-or-none">7.2.6 More than one best answer, or none</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.2.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.2.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-corn-or-soybeans">7.2.9 Explore real data: corn or soybeans?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.2.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.2.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="linear-programming-the-graphical-method">
+<h1>7.2 Linear Programming: The Graphical Method<a class="headerlink" href="#linear-programming-the-graphical-method" title="Link to this heading">#</a></h1>
+<p>A pottery studio makes mugs and bowls. It has 40 hours of labor and 60 pounds of clay each week. It earns $12 on a mug and $16 on a bowl. Bowls earn more, so should the studio make only bowls? It could make 20 bowls and earn $320. In this section you will see that a mix does better, and you will learn how to find the <em>best</em> mix without testing every plan.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="Hands shape wet clay on a turning potter's wheel" src="../_images/potter.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 25 </span><span class="caption-text">Each mug or bowl uses up some clay and some hours of work. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Potter-helen-dixon-at-work3.jpg">Whippetsgalore</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.2.1 The words of linear programming</p></li>
+<li><p>7.2.2 Why the corners matter</p></li>
+<li><p>7.2.3 Finding the corner points</p></li>
+<li><p>7.2.4 The graphical method</p></li>
+<li><p>7.2.5 Unbounded regions</p></li>
+<li><p>7.2.6 More than one best answer, or none</p></li>
+<li><p>7.2.7 Use Excel</p></li>
+<li><p>7.2.8 Use the TI-84 calculator</p></li>
+<li><p>7.2.9 Explore real data: corn or soybeans?</p></li>
+<li><p>7.2.10 Exercises</p></li>
+<li><p>7.2.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>what an objective function and its constraints are;</p></li>
+<li><p>why the best value of a linear objective function is at a corner point;</p></li>
+<li><p>why an unbounded region may have a minimum but no maximum.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>find every corner point of a feasible region with algebra;</p></li>
+<li><p>evaluate the objective function at the corner points and choose the best;</p></li>
+<li><p>solve a complete linear programming problem from its description;</p></li>
+<li><p>recognize problems with many best answers or with none;</p></li>
+<li><p>check a solution in Excel, with a table, a grid and Solver.</p></li>
+</ul>
+</div>
+<section id="the-words-of-linear-programming">
+<h2>7.2.1 The words of linear programming<a class="headerlink" href="#the-words-of-linear-programming" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-7-2-1-linear-programming-problem admonition">
+<p class="admonition-title">Definition 7.2.1 (Linear programming problem)</p>
+<p>A <strong>linear programming problem</strong> asks for the largest or the smallest value of a linear function</p>
+<div class="math notranslate nohighlight">
+\[z = px + qy,\]</div>
+<p>called the <strong>objective function</strong>, when <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> must satisfy a system of linear inequalities, called the <strong>constraints</strong>.</p>
+<p>A point that satisfies every constraint is a <strong>feasible solution</strong>. A feasible solution with the best value of <span class="math notranslate nohighlight">\(z\)</span> is an <strong>optimal solution</strong>.</p>
+</div>
+<p><strong>Example 7.2.1 (Write the problem).</strong> A mug takes 1 hour of labor and 3 pounds of clay. A bowl takes 2 hours and 2 pounds. The studio has 40 hours and 60 pounds a week. It earns $12 on a mug and $16 on a bowl. Write the linear programming problem.</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> be the number of mugs and <span class="math notranslate nohighlight">\(y\)</span> the number of bowls in a week.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Mugs, <span class="math notranslate nohighlight">\(x\)</span></p></th>
+<th class="head"><p>Bowls, <span class="math notranslate nohighlight">\(y\)</span></p></th>
+<th class="head"><p>Available</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Labor (hours)</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-odd"><td><p>Clay (pounds)</p></td>
+<td><p>3</p></td>
+<td><p>2</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-even"><td><p>Profit (dollars)</p></td>
+<td><p>12</p></td>
+<td><p>16</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 12x + 16y \\ \text{subject to} \quad x + 2y &amp;\le 40 \\ 3x + 2y &amp;\le 60 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+</section>
+<section id="why-the-corners-matter">
+<h2>7.2.2 Why the corners matter<a class="headerlink" href="#why-the-corners-matter" title="Link to this heading">#</a></h2>
+<p>All the plans with the same profit lie on a line. For example, the plans that earn $160 satisfy <span class="math notranslate nohighlight">\(12x + 16y = 160\)</span>. The plans that earn $240 satisfy <span class="math notranslate nohighlight">\(12x + 16y = 240\)</span>. These lines have the same slope, <span class="math notranslate nohighlight">\(-\frac34\)</span>, so they are parallel. A higher profit is a line farther from the origin.</p>
+<p>Slide the line outward as far as you can while it still touches the feasible region. The last place it touches is a corner.</p>
+<p><img alt="The feasible region of the pottery studio with parallel dashed lines for profits of 160, 240 and 360 dollars. The last line touches the region only at the corner (10, 15)" src="../_images/fig_7_5_sliding.png" /></p>
+<p><em>Figure 7.5. Profit lines for the pottery studio. The line for $360 touches the region only at <span class="math notranslate nohighlight">\((10, 15)\)</span>.</em></p>
+<div class="admonition-theorem-7-2-2-corner-point-theorem admonition">
+<p class="admonition-title">Theorem 7.2.2 (Corner point theorem)</p>
+<ul class="simple">
+<li><p>If the feasible region is <strong>bounded</strong> and not empty, the objective function has both a maximum and a minimum, and each one occurs at a corner point.</p></li>
+<li><p>If the feasible region is <strong>unbounded</strong>, the objective function may not have a maximum or a minimum. When the region has corner points, any maximum or minimum that does exist occurs at a corner point.</p></li>
+</ul>
+</div>
+<p>This is a big saving. The region has infinitely many points, but only a few corners.</p>
+</section>
+<section id="finding-the-corner-points">
+<h2>7.2.3 Finding the corner points<a class="headerlink" href="#finding-the-corner-points" title="Link to this heading">#</a></h2>
+<div class="admonition-method-7-2-3-corner-points admonition">
+<p class="admonition-title">Method 7.2.3 (Corner points)</p>
+<ol class="arabic simple">
+<li><p>Graph the region. The graph shows <em>which</em> pairs of lines meet at a corner.</p></li>
+<li><p>Solve each pair of boundary equations with algebra, as in Section 6.1.</p></li>
+<li><p>Check each point in <em>all</em> the constraints. Keep only the points that satisfy every one.</p></li>
+</ol>
+</div>
+<p><strong>Example 7.2.2.</strong> Find the maximum and minimum of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} z &amp;= 3x - 2y \\ \text{subject to} \quad x + y &amp;\le 8 \\ y &amp;\le 2x + 2 \\ y &amp;\ge 1 \\ x &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><em>Solution.</em> The graph shows four corners.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Lines</p></th>
+<th class="head"><p>Work</p></th>
+<th class="head"><p>Corner point</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x = 0\)</span> and <span class="math notranslate nohighlight">\(y = 1\)</span></p></td>
+<td><p>read from the graph</p></td>
+<td><p><span class="math notranslate nohighlight">\((0, 1)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x = 0\)</span> and <span class="math notranslate nohighlight">\(y = 2x + 2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(y = 2(0) + 2 = 2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((0, 2)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(x + y = 8\)</span> and <span class="math notranslate nohighlight">\(y = 2x + 2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x + 2x + 2 = 8\)</span>, so <span class="math notranslate nohighlight">\(x = 2\)</span>, <span class="math notranslate nohighlight">\(y = 6\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((2, 6)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(x + y = 8\)</span> and <span class="math notranslate nohighlight">\(y = 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x = 8 - 1 = 7\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((7, 1)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The lines <span class="math notranslate nohighlight">\(x + y = 8\)</span> and <span class="math notranslate nohighlight">\(x = 0\)</span> also cross, at <span class="math notranslate nohighlight">\((0, 8)\)</span>. That point breaks <span class="math notranslate nohighlight">\(y \le 2x + 2\)</span>, because <span class="math notranslate nohighlight">\(8 \le 2\)</span> is false. It is not a corner of the region.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Corner point</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z = 3x - 2y\)</span></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, 1)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0 - 2 = -2\)</span></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((0, 2)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0 - 4 = -4\)</span></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((2, 6)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(6 - 12 = -6\)</span></p></td>
+<td><p>minimum</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((7, 1)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(21 - 2 = 19\)</span></p></td>
+<td><p>maximum</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The maximum is 19 at <span class="math notranslate nohighlight">\((7, 1)\)</span>, and the minimum is <span class="math notranslate nohighlight">\(-6\)</span> at <span class="math notranslate nohighlight">\((2, 6)\)</span>.</p>
+<p><img alt="Left, the region of Example 7.2.2 with corners (0, 1), (0, 2), (2, 6) and (7, 1). Right, the unbounded region of Example 7.2.4 with corners (0, 10), (3, 4) and (15, 0)" src="../_images/fig_7_6_two_regions.png" /></p>
+<p><em>Figure 7.6. Left: Example 7.2.2. Right: Example 7.2.4, an unbounded region.</em></p>
+<p><strong>Quick Check 1.</strong> The corner points of a region are <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((5, 0)\)</span>, <span class="math notranslate nohighlight">\((3, 4)\)</span> and <span class="math notranslate nohighlight">\((0, 6)\)</span>. Find the maximum of <span class="math notranslate nohighlight">\(z = 2x + 3y\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p>The values are 0, 10, 18 and 18. The maximum is 18. It occurs at both <span class="math notranslate nohighlight">\((3, 4)\)</span> and <span class="math notranslate nohighlight">\((0, 6)\)</span>. Section 7.2.6 explains what this means.</p>
+</div>
+</section>
+<section id="the-graphical-method">
+<h2>7.2.4 The graphical method<a class="headerlink" href="#the-graphical-method" title="Link to this heading">#</a></h2>
+<div class="admonition-method-7-2-4-graphical-method admonition">
+<p class="admonition-title">Method 7.2.4 (Graphical method)</p>
+<ol class="arabic simple">
+<li><p><strong>Define</strong> <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>, and write the objective function and the constraints.</p></li>
+<li><p><strong>Graph</strong> the feasible region. Is it bounded?</p></li>
+<li><p><strong>Find</strong> the corner points.</p></li>
+<li><p><strong>Evaluate</strong> the objective function at each corner point.</p></li>
+<li><p><strong>Choose</strong> the largest or smallest value, and answer in a sentence with units.</p></li>
+</ol>
+</div>
+<p><strong>Example 7.2.3 (The pottery studio).</strong> How many mugs and bowls should the studio make to earn the most?</p>
+<p><em>Solution.</em> Example 7.2.1 has the problem. Solve each constraint for <span class="math notranslate nohighlight">\(y\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;\le -\frac12x + 20 \\[4pt] y &amp;\le -\frac32x + 30. \end{aligned}\end{split}\]</div>
+<p>The lines cross where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} -\frac12x + 20 &amp;= -\frac32x + 30, \\[4pt] x &amp;= 10, \\[4pt] y &amp;= 15. \end{aligned}\end{split}\]</div>
+<p>The region is bounded (Figure 7.5), so there is a maximum.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Corner point</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z = 12x + 16y\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, 0)\)</span></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((20, 0)\)</span></p></td>
+<td><p>240</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((10, 15)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(120 + 240 = \mathbf{360}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((0, 20)\)</span></p></td>
+<td><p>320</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The studio should make 10 mugs and 15 bowls a week. The profit is $360.</p>
+<p><em>Check:</em> labor <span class="math notranslate nohighlight">\(10 + 2(15) = 40\)</span> hours, and clay <span class="math notranslate nohighlight">\(3(10) + 2(15) = 60\)</span> pounds. Everything is used. Making only bowls uses all the hours but leaves <span class="math notranslate nohighlight">\(60 - 2(20) = 20\)</span> pounds of clay unused.</p>
+</section>
+<section id="unbounded-regions">
+<h2>7.2.5 Unbounded regions<a class="headerlink" href="#unbounded-regions" title="Link to this heading">#</a></h2>
+<p><strong>Example 7.2.4.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 4x + 5y \\ \text{subject to} \quad 2x + y &amp;\ge 10 \\ x + 3y &amp;\ge 15 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>Is there a maximum?</p>
+<p><em>Solution.</em> Shade above both lines. They cross where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;= 10 - 2x \\ x + 3(10 - 2x) &amp;= 15 \\ x &amp;= 3 \\ y &amp;= 4. \end{aligned}\end{split}\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Corner point</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(z = 4x + 5y\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, 10)\)</span></p></td>
+<td><p>50</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((3, 4)\)</span></p></td>
+<td><p><strong>32</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((15, 0)\)</span></p></td>
+<td><p>60</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The minimum is 32 at <span class="math notranslate nohighlight">\((3, 4)\)</span>. There is <em>no maximum</em>. You can go up and to the right forever, and <span class="math notranslate nohighlight">\(z\)</span> keeps growing. For example, <span class="math notranslate nohighlight">\((100, 100)\)</span> is feasible and gives <span class="math notranslate nohighlight">\(z = 900\)</span>.</p>
+<div class="admonition-property-7-2-5-unbounded-regions-in-the-first-quadrant admonition">
+<p class="admonition-title">Property 7.2.5 (Unbounded regions in the first quadrant)</p>
+<p>Suppose the region is unbounded and lies in the first quadrant, and both coefficients of the objective function are positive. Then there is a minimum at a corner point, and there is no maximum.</p>
+</div>
+<p>This is the usual situation in cost problems. You ask for the lowest cost, and the constraints say “at least”.</p>
+<p><strong>Quick Check 2.</strong> In Example 7.2.4, what is the smallest value of <span class="math notranslate nohighlight">\(z = x + y\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>The values at the corners are 10, 7 and 15. The minimum is 7, at <span class="math notranslate nohighlight">\((3, 4)\)</span>.</p>
+</div>
+</section>
+<section id="more-than-one-best-answer-or-none">
+<h2>7.2.6 More than one best answer, or none<a class="headerlink" href="#more-than-one-best-answer-or-none" title="Link to this heading">#</a></h2>
+<p><strong>Example 7.2.5 (Many optimal solutions).</strong> Suppose the studio earns $15 on a mug and $10 on a bowl. What should it make?</p>
+<p><em>Solution.</em> The region is the same, with <span class="math notranslate nohighlight">\(z = 15x + 10y\)</span>. The values at <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((20, 0)\)</span>, <span class="math notranslate nohighlight">\((10, 15)\)</span> and <span class="math notranslate nohighlight">\((0, 20)\)</span> are 0, 300, 300 and 200. Two corners tie for the maximum.</p>
+<p>When two corners tie, <em>every point on the edge between them</em> is also optimal. The profit lines are parallel to that edge: both have slope <span class="math notranslate nohighlight">\(-\frac32\)</span>. For example, <span class="math notranslate nohighlight">\((14, 9)\)</span> is on the edge and earns <span class="math notranslate nohighlight">\(15(14) + 10(9) = \$300\)</span>. The studio can choose the plan it likes for other reasons.</p>
+<p>A problem can also have <strong>no solution</strong>. If the constraints are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y &amp;\le 3 \\ x + y &amp;\ge 5, \end{aligned}\end{split}\]</div>
+<p>the region is empty and there is nothing to choose.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using a crossing point that is not feasible.</strong> Check every point in <em>all</em> the constraints.</p>
+<p><strong>Forgetting corners on the axes.</strong> <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((20, 0)\)</span> and <span class="math notranslate nohighlight">\((0, 20)\)</span> are corners too.</p>
+<p><strong>Reading corners from a rough graph.</strong> The graph tells you which lines to use. Algebra gives the exact point.</p>
+<p><strong>Answering with the wrong thing.</strong> The solution is the <em>point</em>, such as 10 mugs and 15 bowls. The optimal value is $360. Give both.</p>
+<p><strong>Looking for a maximum that does not exist.</strong> If the region is unbounded, think before you choose the largest corner value.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>7.2.7 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=AND(test1,</span> <span class="pre">[test2],</span> <span class="pre">...)</span></code></p></td>
+<td><p>TRUE when every test is true</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COUNT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNT(range)</span></code></p></td>
+<td><p>how many cells in the range hold a number</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IF(test,</span> <span class="pre">value_if_true,</span> <span class="pre">value_if_false)</span></code></p></td>
+<td><p>chooses one of two results</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">INDEX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=INDEX(block,</span> <span class="pre">row,</span> <span class="pre">[column])</span></code></p></td>
+<td><p>one entry of a block</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MAX(range)</span></code></p></td>
+<td><p>the largest number</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MINVERSE(matrix)</span></code></p></td>
+<td><p>the inverse of a square matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MMULT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MMULT(matrix1,</span> <span class="pre">matrix2)</span></code></p></td>
+<td><p>the matrix product; the columns of the first must match the rows of the second</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (A corner table).</strong> Type the headings <code class="docutils literal notranslate"><span class="pre">Mugs</span></code>, <code class="docutils literal notranslate"><span class="pre">Bowls</span></code> and <code class="docutils literal notranslate"><span class="pre">Profit</span></code> in row 1. Put the four corner points of Example 7.2.3 in <code class="docutils literal notranslate"><span class="pre">A2:B5</span></code>: <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">0</span></code>, then <code class="docutils literal notranslate"><span class="pre">20,</span> <span class="pre">0</span></code>, then <code class="docutils literal notranslate"><span class="pre">10,</span> <span class="pre">15</span></code>, then <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">20</span></code>. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=12*A2+16*B2</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">C5</span></code>. In <code class="docutils literal notranslate"><span class="pre">C7</span></code> type <code class="docutils literal notranslate"><span class="pre">=MAX(C2:C5)</span></code>. You should see 360.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Mugs	Bowls	Profit
+0	0	=12*A2+16*B2
+20	0	=12*A3+16*B3
+10	15	=12*A4+16*B4
+0	20	=12*A5+16*B5
+
+	Largest	=MAX(C2:C5)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Find a corner with a matrix).</strong> The corner <span class="math notranslate nohighlight">\((10, 15)\)</span> solves</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + 2y &amp;= 40 \\ 3x + 2y &amp;= 60. \end{aligned}\end{split}\]</div>
+<p>In a new sheet type 1, 2, 40 in <code class="docutils literal notranslate"><span class="pre">A1:C1</span></code> and 3, 2, 60 in <code class="docutils literal notranslate"><span class="pre">A2:C2</span></code>. Select <code class="docutils literal notranslate"><span class="pre">E1:E2</span></code>, type <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(A1:B2),C1:C2)</span></code> and press <strong>Ctrl+Shift+Enter</strong> (in Microsoft 365, just Enter). You should see 10 and 15. Section 6.5 explains why this works.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	2	40		=INDEX(MMULT(MINVERSE(A1:B2),C1:C2),1)
+3	2	60		=INDEX(MMULT(MINVERSE(A1:B2),C1:C2),2)
+</pre></div>
+</div>
+<p>These formulas pick out one entry of the answer at a time, so they work in every version of Excel and you do not need <strong>Ctrl+Shift+Enter</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Test every whole-number plan).</strong> In a new sheet put 0 to 20 across <code class="docutils literal notranslate"><span class="pre">B1:V1</span></code> for mugs. Put 20 down to 0 in <code class="docutils literal notranslate"><span class="pre">A2:A22</span></code> for bowls. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type</p>
+<p><code class="docutils literal notranslate"><span class="pre">=IF(AND(B$1+2*$A2&lt;=40,3*B$1+2*$A2&lt;=60),12*B$1+16*$A2,&quot;&quot;)</span></code></p>
+<p>Fill right to <code class="docutils literal notranslate"><span class="pre">V2</span></code>, then down to row 22. A plan that works shows its profit, and the others are blank. In a blank cell type <code class="docutils literal notranslate"><span class="pre">=MAX(B2:V22)</span></code>. It shows 360. In another type <code class="docutils literal notranslate"><span class="pre">=COUNT(B2:V22)</span></code>. It shows 276. Excel had to test 276 feasible plans to find what four corners told you.</p>
+<!-- paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bowls down, mugs across	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16	17	18	19	20		Largest profit	=MAX(B2:V22)
+20																							Plans that work	=COUNT(B2:V22)
+19
+18
+17
+16
+15
+14
+13
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0
+</pre></div>
+</div>
+<p>Then fill <code class="docutils literal notranslate"><span class="pre">B2:V22</span></code>: type <code class="docutils literal notranslate"><span class="pre">B2:V22</span></code> in the <strong>Name Box</strong> (the small box to the left of the formula bar) and press Enter. Click in the formula bar, paste the formula below, and press <strong>Ctrl+Enter</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=IF(AND(B$1+2*$A2&lt;=40,3*B$1+2*$A2&lt;=60),12*B$1+16*$A2,"")
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Solver).</strong> Solver is an add-in that solves these problems. If <strong>Data &gt; Solver</strong> is missing, choose <strong>File &gt; Options &gt; Add-ins &gt; Go</strong> and check <strong>Solver Add-in</strong>.</p>
+<ol class="arabic simple">
+<li><p>In a new sheet put <code class="docutils literal notranslate"><span class="pre">0</span></code> in <code class="docutils literal notranslate"><span class="pre">B1</span></code> (mugs) and <code class="docutils literal notranslate"><span class="pre">0</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code> (bowls).</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">B4</span></code> type <code class="docutils literal notranslate"><span class="pre">=12*B1+16*B2</span></code>. In <code class="docutils literal notranslate"><span class="pre">B6</span></code> type <code class="docutils literal notranslate"><span class="pre">=B1+2*B2</span></code>. In <code class="docutils literal notranslate"><span class="pre">B7</span></code> type <code class="docutils literal notranslate"><span class="pre">=3*B1+2*B2</span></code>.</p></li>
+<li><p>Open Solver. Set Objective: <code class="docutils literal notranslate"><span class="pre">B4</span></code>, <strong>Max</strong>. By Changing Variable Cells: <code class="docutils literal notranslate"><span class="pre">B1:B2</span></code>.</p></li>
+<li><p>Add the constraints <code class="docutils literal notranslate"><span class="pre">B6</span> <span class="pre">&lt;=</span> <span class="pre">40</span></code> and <code class="docutils literal notranslate"><span class="pre">B7</span> <span class="pre">&lt;=</span> <span class="pre">60</span></code>.</p></li>
+<li><p>Check <strong>Make Unconstrained Variables Non-Negative</strong>, choose <strong>Simplex LP</strong>, and click <strong>Solve</strong>.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">B1</span></code> becomes 10, <code class="docutils literal notranslate"><span class="pre">B2</span></code> becomes 15 and <code class="docutils literal notranslate"><span class="pre">B4</span></code> becomes 360. The name <em>Simplex</em> is the method of Section 7.4. Microsoft has a <a class="reference external" href="https://support.microsoft.com/en-us/excel/define-and-solve-a-problem-by-using-solver">guide to Solver</a>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Mugs	0
+Bowls	0
+
+Profit	=12*B1+16*B2
+
+Clay	=B1+2*B2
+Hours	=3*B1+2*B2
+</pre></div>
+</div>
+<p>The sheet is ready. Continue with step 3, Solver.</p>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Solver says the cells do not converge</p></td>
+<td><p>The region is unbounded in the direction you want, or a constraint is missing</p></td>
+<td><p>Check Max or Min, and check your constraints</p></td>
+</tr>
+<tr class="row-odd"><td><p>Solver says it could not find a feasible solution</p></td>
+<td><p>The region is empty, or a symbol is reversed</p></td>
+<td><p>Compare each <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> with the problem</p></td>
+</tr>
+<tr class="row-even"><td><p>A negative number of items</p></td>
+<td><p>The non-negative box is not checked</p></td>
+<td><p>Check it, or add <code class="docutils literal notranslate"><span class="pre">B1:B2</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">9.9999999</span></code> in place of 10</p></td>
+<td><p>Rounding inside the computer</p></td>
+<td><p>Read it as 10</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAX</span></code> is larger than your best corner</p></td>
+<td><p>A constraint is missing in the grid formula</p></td>
+<td><p>Compare the <code class="docutils literal notranslate"><span class="pre">AND</span></code> with your constraints</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>7.2.8 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The calculator helps with two steps of the graphical method: finding a corner, and comparing the values of <span class="math notranslate nohighlight">\(z\)</span>. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (Find the corner where two lines cross).</strong> In Example 7.2.3 the boundary lines are <span class="math notranslate nohighlight">\(y = -\frac12x + 20\)</span> and <span class="math notranslate nohighlight">\(y = -\frac32x + 30\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>y=</kbd>. Type <code class="docutils literal notranslate"><span class="pre">-X/2+20</span></code> in <code class="docutils literal notranslate"><span class="pre">Y1</span></code> and <code class="docutils literal notranslate"><span class="pre">-3X/2+30</span></code> in <code class="docutils literal notranslate"><span class="pre">Y2</span></code>. Use <kbd>(−)</kbd> for the first sign.</p></li>
+<li><p>Press <kbd>window</kbd>. Use <span class="math notranslate nohighlight">\(x\)</span> from 0 to 30 and <span class="math notranslate nohighlight">\(y\)</span> from 0 to 35. The negative sides are not needed, because <span class="math notranslate nohighlight">\(x \ge 0\)</span> and <span class="math notranslate nohighlight">\(y \ge 0\)</span>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>trace</kbd> <kbd>5</kbd> for <code class="docutils literal notranslate"><span class="pre">intersect</span></code>, and <kbd>enter</kbd> three times.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The window" src="../_images/72-win.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The corner is (10, 15)" src="../_images/72-inter.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The window</p></td>
+<td class="text-center"><p>The corner is <span class="math notranslate nohighlight">\((10, 15)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 2 (The table of corner points).</strong> The studio earns <span class="math notranslate nohighlight">\(z = 12x + 16y\)</span>. The corners are <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((20, 0)\)</span>, <span class="math notranslate nohighlight">\((10, 15)\)</span> and <span class="math notranslate nohighlight">\((0, 20)\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>stat</kbd> <kbd>1</kbd>. Type the <span class="math notranslate nohighlight">\(x\)</span>-values in <code class="docutils literal notranslate"><span class="pre">L1</span></code> and the <span class="math notranslate nohighlight">\(y\)</span>-values in <code class="docutils literal notranslate"><span class="pre">L2</span></code>, in the same order.</p></li>
+<li><p>Move to the <em>name</em> <code class="docutils literal notranslate"><span class="pre">L3</span></code> at the top of the third column. Type <code class="docutils literal notranslate"><span class="pre">12</span></code> <kbd>2nd</kbd> <kbd>1</kbd> <kbd>+</kbd> <code class="docutils literal notranslate"><span class="pre">16</span></code> <kbd>2nd</kbd> <kbd>2</kbd>. The keys <kbd>2nd</kbd> <kbd>1</kbd> type <code class="docutils literal notranslate"><span class="pre">L1</span></code>.</p></li>
+<li><p>Press <kbd>enter</kbd>. The calculator fills the whole column.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The formula goes in the name of the list" src="../_images/72-formula.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: L3 is the profit at each corner" src="../_images/72-list.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The formula goes in the name of the list</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">L3</span></code> is the profit at each corner</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The largest value is 360, in the row with 10 and 15. The studio should make 10 mugs and 15 bowls.</p>
+<p>If the profits change, only the formula changes. The corners stay the same.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">intersect</span></code> gives a point that is not a corner</p></td>
+<td><p>It crosses outside the region</p></td>
+<td><p>Test the point in <em>every</em> constraint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DIMENSION</span> <span class="pre">MISMATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L1</span></code> and <code class="docutils literal notranslate"><span class="pre">L2</span></code> have different lengths</p></td>
+<td><p>One <span class="math notranslate nohighlight">\(x\)</span> and one <span class="math notranslate nohighlight">\(y\)</span> for each corner</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DATA</span> <span class="pre">TYPE</span></code></p></td>
+<td><p>The cursor was in the first row of <code class="docutils literal notranslate"><span class="pre">L3</span></code>, not on the name</p></td>
+<td><p>Move up to <code class="docutils literal notranslate"><span class="pre">L3</span></code>, then type the formula</p></td>
+</tr>
+<tr class="row-odd"><td><p>No lines on the graph</p></td>
+<td><p>The window is too small</p></td>
+<td><p>Use the intercepts to choose <code class="docutils literal notranslate"><span class="pre">Xmax</span></code> and <code class="docutils literal notranslate"><span class="pre">Ymax</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> In Example 7.2.4, the corners are <span class="math notranslate nohighlight">\((0, 10)\)</span>, <span class="math notranslate nohighlight">\((3, 4)\)</span> and <span class="math notranslate nohighlight">\((15, 0)\)</span>. Use lists to find the minimum of <span class="math notranslate nohighlight">\(z = 4x + 5y\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><code class="docutils literal notranslate"><span class="pre">L3</span> <span class="pre">=</span> <span class="pre">4L1+5L2</span></code> shows 50, 32 and 60. The minimum is 32 at <span class="math notranslate nohighlight">\((3, 4)\)</span>. The calculator does not know that the region is unbounded. You see from the graph that there is no maximum.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-corn-or-soybeans">
+<h2>7.2.9 Explore real data: corn or soybeans?<a class="headerlink" href="#explore-real-data-corn-or-soybeans" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="Low soybean plants on the left and tall corn on the right of a dirt track" src="../_images/cornsoy.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Soybeans (left) and corn (right) in Michigan. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Corn_and_Soybeans_Growing_in_a_Field,_Morgan_Road,_Pittsfield_Township,_Michigan.JPG">Dwight Burdette</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>The U.S. Department of Agriculture estimates what American farms spend and earn on each acre. These are national averages for 2025, in dollars for one planted acre. <em>Operating costs</em> are seed, fertilizer, fuel and similar costs.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Corn</p></th>
+<th class="head"><p>Soybeans</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Operating costs</p></td>
+<td><p>455.80</p></td>
+<td><p>250.88</p></td>
+</tr>
+<tr class="row-odd"><td><p>Value of the crop less operating costs</p></td>
+<td><p>326.64</p></td>
+<td><p>311.27</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A farmer has 300 acres and $100,000 for operating costs. How many acres of each crop earn the most? Let <span class="math notranslate nohighlight">\(x\)</span> be the acres of corn and <span class="math notranslate nohighlight">\(y\)</span> the acres of soybeans.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 326.64x + 311.27y \\ \text{subject to} \quad x + y &amp;\le 300 \\ 455.80x + 250.88y &amp;\le 100000 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/854bbd6dcfd01e402b4522922fe87784/section_7_2_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_7_2_data.xlsx</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Crops</span></code> sheet has the numbers in the table, for 2024 and 2025.</p>
+<ol class="arabic simple">
+<li><p>In a new sheet, find where the two boundary lines cross, as in Excel Example 2.</p></li>
+<li><p>Make a corner table, as in Excel Example 1.</p></li>
+<li><p>Which plan is best? How much better is it than all soybeans?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">H1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Crops</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Corner: corn acres	Soybean acres	Value
+0	0	=$D$2*H2+$D$3*I2
+=100000/C2	0	=$D$2*H3+$D$3*I3
+=(100000-C3*300)/(C2-C3)	=300-H4	=$D$2*H4+$D$3*I4
+0	300	=$D$2*H5+$D$3*I5
+
+	Best	=MAX(J2:J5)
+</pre></div>
+</div>
+<p>Row 4 is the corner where the two boundary lines cross. From <span class="math notranslate nohighlight">\(y = 300 - x\)</span> we get <span class="math notranslate nohighlight">\(455.80x + 250.88(300 - x) = 100000\)</span>, and the formula in <code class="docutils literal notranslate"><span class="pre">H4</span></code> solves this for <span class="math notranslate nohighlight">\(x\)</span>.</p>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p>The lines cross at about <span class="math notranslate nohighlight">\(x = 120.7\)</span> and <span class="math notranslate nohighlight">\(y = 179.3\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Corner point</p></th>
+<th class="head"><p>Value less operating costs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((0, 0)\)</span></p></td>
+<td><p>$0</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((219.4, 0)\)</span></p></td>
+<td><p>$71,663</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((120.7, 179.3)\)</span></p></td>
+<td><p>$95,236</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((0, 300)\)</span></p></td>
+<td><p>$93,381</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The best plan is about 121 acres of corn and 179 of soybeans. It is about $1,855 better than all soybeans. Corn earns more on each acre, but the money runs out: with $100,000 the farmer can plant only about 219 acres of corn.</p>
+</div>
+<p><strong>What the model leaves out.</strong> Land, machinery and labor also have a cost, even when the farmer owns the land and does the work. When the Department includes these, the costs of an average acre in 2025 were more than the value of the crop, by $118.08 for corn and $98.47 for soybeans. Our objective function compares two plans for land and machines that the farmer already has.</p>
+<p><em>Data source:</em> U.S. Department of Agriculture, Economic Research Service, <a class="reference external" href="https://www.ers.usda.gov/data-products/commodity-costs-and-returns">Commodity Costs and Returns</a>, corn and soybeans, U.S. total, accessed December 28, 2026. The 300 acres and $100,000 are our own example.</p>
+</section>
+<section id="exercises">
+<h2>7.2.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>The corner points of a region are <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((8, 0)\)</span>, <span class="math notranslate nohighlight">\((5, 5)\)</span> and <span class="math notranslate nohighlight">\((0, 7)\)</span>. Find the maximum of (a) <span class="math notranslate nohighlight">\(z = x + y\)</span>, (b) <span class="math notranslate nohighlight">\(z = x + 4y\)</span>, (c) <span class="math notranslate nohighlight">\(z = 5x + y\)</span>.</p></li>
+<li><p>For the same region, what is the minimum of <span class="math notranslate nohighlight">\(z = 5x + y\)</span>?</p></li>
+<li><p>A region in the first quadrant is unbounded, and <span class="math notranslate nohighlight">\(z = 3x + 2y\)</span>. Is there a maximum? Is there a minimum?</p></li>
+<li><p>What is the difference between an optimal solution and the optimal value?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="5">
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 5x + 4y \\ \text{subject to} \quad x + y &amp;\le 7 \\ x + 3y &amp;\le 15 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Maximize <span class="math notranslate nohighlight">\(z = 2x + 7y\)</span> subject to the constraints of Exercise 5.</p></li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 3x + 4y \\ \text{subject to} \quad 3x + y &amp;\ge 9 \\ x + 2y &amp;\ge 8 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Find the maximum and minimum of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} z &amp;= 2x - y \\ \text{subject to} \quad x + y &amp;\le 9 \\ y &amp;\le x + 3 \\ x &amp;\ge 1 \\ y &amp;\ge 2. \end{aligned}\end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 6x + 3y \\ \text{subject to} \quad 2x + y &amp;\le 8 \\ x + 2y &amp;\le 10 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>How many optimal solutions are there?</p>
+</li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="10">
+<li><p>A shop makes scarves and hats. A scarf takes 2 hours of knitting and 1 hour of finishing. A hat takes 1 hour of knitting and 1 hour of finishing. There are 30 hours of knitting and 20 of finishing. The profit is $14 on a scarf and $9 on a hat. How many of each should the shop make?</p></li>
+<li><p>A theater sells posters and programs. It can order at most 500 items. A poster costs $2 and a program costs $1, and the theater has $800. It earns $5 on a poster and $3 on a program. How many of each should it order?</p></li>
+<li><p>A gardener needs at least 16 pounds of nitrogen and 12 pounds of potash. A bag of Brand A has 2 pounds of nitrogen and 1 of potash and costs $9. A bag of Brand B has 1 pound of nitrogen and 1 of potash and costs $6. How many bags of each give the lowest cost?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Find the mistake.</strong> “The maximum in Example 7.2.4 is 60, because 60 is the largest value in the table.”</p></li>
+<li><p><strong>True or false?</strong> In a bounded region, the maximum can occur only at one point.</p></li>
+<li><p>The studio’s owner says, “Bowls earn more than mugs, so we should make only bowls.” Explain why this is wrong.</p></li>
+<li><p>In Example 7.2.3 the best plan does not change if the profit on a mug goes from $12 to $13. Use slopes to explain why.</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p><strong>Check your work.</strong> Make corner tables for Exercises 5, 7 and 10.</p></li>
+<li><p><strong>Test every plan.</strong> Make a grid for Exercise 10 with scarves from 0 to 15 and hats from 0 to 20. What does <code class="docutils literal notranslate"><span class="pre">MAX</span></code> show? How many plans are feasible?</p></li>
+<li><p><strong>A better price.</strong> In Excel Example 1, put the two profits in cells <code class="docutils literal notranslate"><span class="pre">E1</span></code> and <code class="docutils literal notranslate"><span class="pre">E2</span></code> and use them in the formula. Keep $16 for a bowl. For which whole-dollar profits on a mug is <span class="math notranslate nohighlight">\((10, 15)\)</span> the best corner?</p></li>
+<li><p><strong>More clay.</strong> In Excel Example 2, change 60 pounds of clay to 64. What is the new corner, and what is the new profit? How much is each extra pound worth?</p></li>
+<li><p><strong>Real data.</strong> Repeat the corn and soybean problem with the 2024 numbers. Does the best plan change much?</p></li>
+<li><p><strong>Real data.</strong> What if the farmer has $140,000 for operating costs? What is the best plan now, and why?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="23">
+<li><p>Find numbers <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> so that <span class="math notranslate nohighlight">\(z = px + qy\)</span> has its maximum at <em>every</em> point of the edge from <span class="math notranslate nohighlight">\((10, 15)\)</span> to <span class="math notranslate nohighlight">\((0, 20)\)</span> in the pottery problem.</p></li>
+<li><p>Explain why a linear function on a line segment is largest at an end of the segment. Then use Figure 7.5 to explain why the maximum on a bounded region is at a corner.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) 10 at <span class="math notranslate nohighlight">\((5, 5)\)</span>. (b) 28 at <span class="math notranslate nohighlight">\((0, 7)\)</span>. (c) 40 at <span class="math notranslate nohighlight">\((8, 0)\)</span>.</p></li>
+<li><p>0, at <span class="math notranslate nohighlight">\((0, 0)\)</span>.</p></li>
+<li><p>No maximum. There is a minimum, at a corner.</p></li>
+<li><p>The solution is the point <span class="math notranslate nohighlight">\((x, y)\)</span>. The value is the number <span class="math notranslate nohighlight">\(z\)</span> at that point.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> The corners <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((7, 0)\)</span>, <span class="math notranslate nohighlight">\((3, 4)\)</span> and <span class="math notranslate nohighlight">\((0, 5)\)</span> give 0, 35, 31 and 20. The maximum is 35 at <span class="math notranslate nohighlight">\((7, 0)\)</span>.</p>
+<p><strong>6.</strong> The values are 0, 14, 34 and 35. The maximum is 35 at <span class="math notranslate nohighlight">\((0, 5)\)</span>. The region is the same, but the objective function chose a different corner.</p>
+<p><strong>7.</strong> The corners <span class="math notranslate nohighlight">\((0, 9)\)</span>, <span class="math notranslate nohighlight">\((2, 3)\)</span> and <span class="math notranslate nohighlight">\((8, 0)\)</span> give 36, 18 and 24. The minimum is 18 at <span class="math notranslate nohighlight">\((2, 3)\)</span>.</p>
+<p><strong>8.</strong> The corners are <span class="math notranslate nohighlight">\((1, 2)\)</span>, <span class="math notranslate nohighlight">\((1, 4)\)</span>, <span class="math notranslate nohighlight">\((3, 6)\)</span> and <span class="math notranslate nohighlight">\((7, 2)\)</span>. The values are 0, <span class="math notranslate nohighlight">\(-2\)</span>, 0 and 12. The maximum is 12 at <span class="math notranslate nohighlight">\((7, 2)\)</span>, and the minimum is <span class="math notranslate nohighlight">\(-2\)</span> at <span class="math notranslate nohighlight">\((1, 4)\)</span>.</p>
+<p><strong>9.</strong> The corners <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((4, 0)\)</span>, <span class="math notranslate nohighlight">\((2, 4)\)</span> and <span class="math notranslate nohighlight">\((0, 5)\)</span> give 0, 24, 24 and 15. The maximum is 24. Every point on the edge from <span class="math notranslate nohighlight">\((4, 0)\)</span> to <span class="math notranslate nohighlight">\((2, 4)\)</span> is optimal, so there are infinitely many.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>10.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 14x + 9y \\ \text{subject to} \quad 2x + y &amp;\le 30 \\ x + y &amp;\le 20 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The corners <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((15, 0)\)</span>, <span class="math notranslate nohighlight">\((10, 10)\)</span> and <span class="math notranslate nohighlight">\((0, 20)\)</span> give 0, 210, 230 and 180. Make 10 scarves and 10 hats, for $230.</p>
+<p><strong>11.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Maximize} \quad z &amp;= 5x + 3y \\ \text{subject to} \quad x + y &amp;\le 500 \\ 2x + y &amp;\le 800 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The corners <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((400, 0)\)</span>, <span class="math notranslate nohighlight">\((300, 200)\)</span> and <span class="math notranslate nohighlight">\((0, 500)\)</span> give 0, 2000, 2100 and 1500. Order 300 posters and 200 programs, for $2,100.</p>
+<p><strong>12.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \text{Minimize} \quad z &amp;= 9x + 6y \\ \text{subject to} \quad 2x + y &amp;\ge 16 \\ x + y &amp;\ge 12 \\ x \ge 0, \quad y &amp;\ge 0. \end{aligned}\end{split}\]</div>
+<p>The corners <span class="math notranslate nohighlight">\((0, 16)\)</span>, <span class="math notranslate nohighlight">\((4, 8)\)</span> and <span class="math notranslate nohighlight">\((12, 0)\)</span> give 96, 84 and 108. Buy 4 bags of Brand A and 8 of Brand B, for $84.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> The region is unbounded, so there is no maximum. The point <span class="math notranslate nohighlight">\((100, 100)\)</span> is feasible and gives 900.</p>
+<p><strong>14.</strong> False. If two corners tie, every point on the edge between them is optimal.</p>
+<p><strong>15.</strong> A bowl earns $16, but it takes 2 hours of labor. Labor runs out at 20 bowls, and clay is left over. Trading some bowls for mugs uses the clay.</p>
+<p><strong>16.</strong> The profit lines <span class="math notranslate nohighlight">\(13x + 16y = k\)</span> have slope <span class="math notranslate nohighlight">\(-\frac{13}{16}\)</span>. This is still between the slopes of the two edges that meet at <span class="math notranslate nohighlight">\((10, 15)\)</span>, which are <span class="math notranslate nohighlight">\(-\frac12\)</span> and <span class="math notranslate nohighlight">\(-\frac32\)</span>. So the last point the line touches is the same corner.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>17.</strong> The tables match the solutions above.</p>
+<p><strong>18.</strong> <code class="docutils literal notranslate"><span class="pre">MAX</span></code> shows 230. There are 201 feasible plans. A formula is <code class="docutils literal notranslate"><span class="pre">=IF(AND(2*B$1+$A2&lt;=30,B$1+$A2&lt;=20),14*B$1+9*$A2,&quot;&quot;)</span></code>.</p>
+<p><strong>19.</strong> From $8 to $24. At $8 the corner <span class="math notranslate nohighlight">\((0, 20)\)</span> ties with it, and at $24 the corner <span class="math notranslate nohighlight">\((20, 0)\)</span> ties with it.</p>
+<p><strong>20.</strong> The new corner is <span class="math notranslate nohighlight">\((12, 14)\)</span>, and the profit is <span class="math notranslate nohighlight">\(12(12) + 16(14) = \$368\)</span>. Four more pounds add $8, so each pound is worth $2.</p>
+<p><strong>21.</strong> With the 2024 numbers the lines cross at about <span class="math notranslate nohighlight">\((140.9, 159.1)\)</span>, and that is still the best corner. The plan has about 20 more acres of corn, because corn cost less to grow in 2024.</p>
+<p><strong>22.</strong> All corn: <span class="math notranslate nohighlight">\((300, 0)\)</span>, for $97,992. Corn on 300 acres costs $136,740, so $140,000 is enough. Now only the land limits the farmer, and corn earns more on each acre.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> The edge is on <span class="math notranslate nohighlight">\(x + 2y = 40\)</span>. Choose <span class="math notranslate nohighlight">\(q = 2p\)</span> with <span class="math notranslate nohighlight">\(p &gt; 0\)</span>, such as <span class="math notranslate nohighlight">\(z = 10x + 20y\)</span>. Every point on the edge gives <span class="math notranslate nohighlight">\(10(x + 2y) = 400\)</span>, and the corner <span class="math notranslate nohighlight">\((20, 0)\)</span> gives only 200.</p>
+<p><strong>24.</strong> Along a segment, a linear function either stays the same or changes at a constant rate. If it changes, it is largest at one end. For any point inside the region, draw a line through it. The function is at least as large at one of the two places where the line leaves the region, which are on edges. Along an edge, it is at least as large at one of the two ends, which are corners.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.2.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A <strong>linear programming problem</strong> has an <strong>objective function</strong> to maximize or minimize and linear <strong>constraints</strong>. The <strong>corner point theorem</strong> says that a best value, when there is one, is at a corner of the feasible region. So graph the region, find the corners with algebra, evaluate <span class="math notranslate nohighlight">\(z\)</span> at each one, and choose. A bounded region always has a maximum and a minimum. An unbounded one may not. If two corners tie, every point between them is a solution.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>Why is it enough to check the corners, when the region has infinitely many points?</em> Use the words <strong>objective function</strong>, <strong>parallel lines</strong> and <strong>corner point</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Section 7.3 you build the whole model from a story: costs, nutrition and investments.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 7.2 (Linear Programming: The Graphical Method).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-graphing-linear-inequalities.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7.1 Graphing Linear Inequalities in Two Variables</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-applications-of-linear-programming.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7.3 Applications of Linear Programming</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-words-of-linear-programming">7.2.1 The words of linear programming</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-corners-matter">7.2.2 Why the corners matter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-corner-points">7.2.3 Finding the corner points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-graphical-method">7.2.4 The graphical method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unbounded-regions">7.2.5 Unbounded regions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-one-best-answer-or-none">7.2.6 More than one best answer, or none</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">7.2.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">7.2.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-corn-or-soybeans">7.2.9 Explore real data: corn or soybeans?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.2.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.2.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

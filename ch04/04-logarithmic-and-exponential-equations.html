@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.4 Logarithmic and Exponential Equations &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/04-logarithmic-and-exponential-equations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 5 · Mathematics of Finance" href="../ch05/00-overview.html" />
+    <link rel="prev" title="4.3 Logarithmic Functions" href="03-logarithmic-functions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.4 Logarithmic and Exponential Equations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-logarithmic-equations">4.4.1 Solving logarithmic equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-equations-with-a-common-base">4.4.2 Exponential equations with a common base</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-equations-that-need-logarithms">4.4.3 Exponential equations that need logarithms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#doubling-time-and-half-life">4.4.4 Doubling time and half-life</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">4.4.5 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">4.4.6 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-when-will-it-happen">4.4.7 Explore real data: when will it happen?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#logarithmic-equations">Logarithmic equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-equations">Exponential equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.4.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="logarithmic-and-exponential-equations">
+<h1>4.4 Logarithmic and Exponential Equations<a class="headerlink" href="#logarithmic-and-exponential-equations" title="Link to this heading">#</a></h1>
+<p>When will Texas reach 40 million people, if it keeps growing as the model in Section 4.2 says? When is a car worth a quarter of its price? How old is a piece of wood that has lost 30% of its carbon-14? In each question, the unknown is a <em>time</em>, and time is in the exponent. Logarithms bring it down.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="Hundreds of thin growth rings in a cut piece of cypress wood" src="../_images/rings.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Growth rings in bald cypress. Carbon-14 is one way to find the age of old wood. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Tree_rings_in_Taxodium_distichum_wood_%28bald_cypress%29_4_%2824518375307%29.jpg">James St. John</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.4.1 Solving logarithmic equations</p></li>
+<li><p>4.4.2 Exponential equations with a common base</p></li>
+<li><p>4.4.3 Exponential equations that need logarithms</p></li>
+<li><p>4.4.4 Doubling time and half-life</p></li>
+<li><p>4.4.5 Use Excel</p></li>
+<li><p>4.4.6 Use the TI-84 calculator</p></li>
+<li><p>4.4.7 Explore real data: when will it happen?</p></li>
+<li><p>4.4.8 Exercises</p></li>
+<li><p>4.4.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>why every solution of a logarithmic equation must be checked in the original equation;</p></li>
+<li><p>why taking logarithms of both sides lets you solve for an exponent;</p></li>
+<li><p>that a predicted time is only as reliable as the model behind it.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>solve logarithmic equations and reject extraneous solutions;</p></li>
+<li><p>solve exponential equations with a common base, or with logarithms;</p></li>
+<li><p>find doubling times, half-lives and ages from exponential models;</p></li>
+<li><p>check a solution in Excel.</p></li>
+</ul>
+</div>
+<section id="solving-logarithmic-equations">
+<h2>4.4.1 Solving logarithmic equations<a class="headerlink" href="#solving-logarithmic-equations" title="Link to this heading">#</a></h2>
+<p>There are two main patterns.</p>
+<div class="admonition-method-4-4-1-logarithmic-equations admonition">
+<p class="admonition-title">Method 4.4.1 (Logarithmic equations)</p>
+<ol class="arabic simple">
+<li><p>Use the properties of logarithms to write each side with at most one logarithm.</p></li>
+<li><p><strong>One logarithm equal to a number:</strong> change to exponential form. If <span class="math notranslate nohighlight">\(\log_a u = c\)</span>, then <span class="math notranslate nohighlight">\(u = a^c\)</span>.</p></li>
+<li><p><strong>One logarithm on each side, same base:</strong> if <span class="math notranslate nohighlight">\(\log_a u = \log_a v\)</span>, then <span class="math notranslate nohighlight">\(u = v\)</span>.</p></li>
+<li><p><strong>Check every answer in the original equation.</strong> Reject any value that gives the logarithm of zero or of a negative number.</p></li>
+</ol>
+</div>
+<p><strong>Example 4.4.1.</strong> Solve <span class="math notranslate nohighlight">\(\log_3(2x + 1) = 2\)</span>.</p>
+<p><em>Solution.</em> Change to exponential form: <span class="math notranslate nohighlight">\(2x + 1 = 3^2 = 9\)</span>, so <span class="math notranslate nohighlight">\(x = 4\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(\log_3 9 = 2\)</span>.</p>
+<p><strong>Example 4.4.2 (An extraneous solution).</strong> Solve <span class="math notranslate nohighlight">\(\log x + \log(x - 3) = 1\)</span>.</p>
+<p><em>Solution.</em> Combine the logarithms, then change form:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \log[x(x - 3)] &amp;= 1 \\ x(x - 3) &amp;= 10 \\ x^2 - 3x - 10 &amp;= 0 \\ (x - 5)(x + 2) &amp;= 0. \end{aligned}\end{split}\]</div>
+<p>The candidates are <span class="math notranslate nohighlight">\(x = 5\)</span> and <span class="math notranslate nohighlight">\(x = -2\)</span>.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(x = 5\)</span>: <span class="math notranslate nohighlight">\(\log 5 + \log 2 = \log 10 = 1\)</span>. It works.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x = -2\)</span>: <span class="math notranslate nohighlight">\(\log(-2)\)</span> is undefined, so reject it.</p></li>
+</ul>
+<p>The only solution is <span class="math notranslate nohighlight">\(x = 5\)</span>. The value <span class="math notranslate nohighlight">\(-2\)</span> is called an <strong>extraneous solution</strong>. It satisfies the quadratic equation but not the original one.</p>
+<p><strong>Example 4.4.3.</strong> Solve <span class="math notranslate nohighlight">\(\ln(x + 6) - \ln x = \ln 4\)</span>.</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \ln \dfrac{x + 6}{x} &amp;= \ln 4 \\[4pt] \dfrac{x + 6}{x} &amp;= 4 \\[4pt] x + 6 &amp;= 4x \\[4pt] x &amp;= 2. \end{aligned}\end{split}\]</div>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(\ln 8 - \ln 2 = \ln 4\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Rejecting every negative answer.</strong> What matters is the <em>input of each logarithm</em>, not the sign of <span class="math notranslate nohighlight">\(x\)</span>. In <span class="math notranslate nohighlight">\(\ln(x + 5) = \ln 2\)</span>, the solution <span class="math notranslate nohighlight">\(x = -3\)</span> is correct, because <span class="math notranslate nohighlight">\(x + 5 = 2\)</span> is positive.</p>
+<p><strong>Dropping the logarithms too early.</strong> From <span class="math notranslate nohighlight">\(\log x + \log(x - 3) = 1\)</span> you cannot write <span class="math notranslate nohighlight">\(x + (x - 3) = 1\)</span>. Combine into one logarithm first.</p>
+</div>
+</section>
+<section id="exponential-equations-with-a-common-base">
+<h2>4.4.2 Exponential equations with a common base<a class="headerlink" href="#exponential-equations-with-a-common-base" title="Link to this heading">#</a></h2>
+<p>If both sides are powers of the same base, the exponents must be equal: if <span class="math notranslate nohighlight">\(a^u = a^v\)</span>, then <span class="math notranslate nohighlight">\(u = v\)</span>.</p>
+<p><strong>Example 4.4.4.</strong> Solve (a) <span class="math notranslate nohighlight">\(4^x = 32\)</span> and (b) <span class="math notranslate nohighlight">\(9^{x+1} = 27^x\)</span>.</p>
+<p><em>Solution.</em> (a) Write both sides as powers of 2: <span class="math notranslate nohighlight">\(2^{2x} = 2^5\)</span>, so <span class="math notranslate nohighlight">\(2x = 5\)</span> and <span class="math notranslate nohighlight">\(x = \frac52\)</span>.</p>
+<p>(b) Write both sides as powers of 3:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 3^{2(x+1)} &amp;= 3^{3x} \\ 2x + 2 &amp;= 3x \\ x &amp;= 2. \end{aligned}\end{split}\]</div>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(9^3 = 729 = 27^2\)</span>.</p>
+<p><strong>Quick Check 1.</strong> Solve <span class="math notranslate nohighlight">\(8^x = 4\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(2^{3x} = 2^2\)</span>, so <span class="math notranslate nohighlight">\(x = \frac23\)</span>.</p>
+</div>
+</section>
+<section id="exponential-equations-that-need-logarithms">
+<h2>4.4.3 Exponential equations that need logarithms<a class="headerlink" href="#exponential-equations-that-need-logarithms" title="Link to this heading">#</a></h2>
+<div class="admonition-method-4-4-2-exponential-equations admonition">
+<p class="admonition-title">Method 4.4.2 (Exponential equations)</p>
+<ol class="arabic simple">
+<li><p><strong>Isolate</strong> the power, so that the equation looks like <span class="math notranslate nohighlight">\(a^u = c\)</span> with <span class="math notranslate nohighlight">\(c &gt; 0\)</span>.</p></li>
+<li><p>Take the <strong>natural logarithm</strong> of both sides.</p></li>
+<li><p>Use the <strong>power property</strong> to bring the exponent down: <span class="math notranslate nohighlight">\(u \ln a = \ln c\)</span>.</p></li>
+<li><p>Solve for the unknown, and check.</p></li>
+</ol>
+</div>
+<p><strong>Example 4.4.5.</strong> Solve <span class="math notranslate nohighlight">\(5^x = 60\)</span>.</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\ln 5^x = \ln 60 \quad\Longrightarrow\quad x \ln 5 = \ln 60 \quad\Longrightarrow\quad x = \frac{\ln 60}{\ln 5} \approx 2.5440.\]</div>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(5^{2.5440} \approx 60.0\)</span>.</p>
+<p><strong>Example 4.4.6 (An expression in the exponent).</strong> Solve <span class="math notranslate nohighlight">\(3^{2x - 1} = 20\)</span>.</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} (2x - 1)\ln 3 &amp;= \ln 20 \\[4pt] 2x - 1 &amp;= \dfrac{\ln 20}{\ln 3} \approx 2.7268 \\[4pt] x &amp;\approx 1.8634. \end{aligned}\end{split}\]</div>
+<p><strong>Example 4.4.7 (Caffeine, solved exactly).</strong> In Section 4.1 you found by trial that <span class="math notranslate nohighlight">\(200e^{-0.139t} = 50\)</span> just before <span class="math notranslate nohighlight">\(t = 10\)</span>. Now solve it.</p>
+<p><em>Solution.</em> Isolate the power first: <span class="math notranslate nohighlight">\(e^{-0.139t} = 0.25\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} -0.139t &amp;= \ln 0.25 \\[4pt] t &amp;= \frac{\ln 0.25}{-0.139} \approx 9.97 \text{ hours}. \end{aligned}\end{split}\]</div>
+<p><strong>Example 4.4.8 (The unknown on both sides).</strong> Solve <span class="math notranslate nohighlight">\(2^x = 3^{x-1}\)</span>.</p>
+<p><em>Solution.</em> Take logarithms and collect the terms with <span class="math notranslate nohighlight">\(x\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x \ln 2 &amp;= (x - 1)\ln 3 \\[4pt] \ln 3 &amp;= x(\ln 3 - \ln 2) \\[4pt] x &amp;= \frac{\ln 3}{\ln 3 - \ln 2} \approx 2.7095. \end{aligned}\end{split}\]</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Taking logarithms before isolating the power.</strong> For <span class="math notranslate nohighlight">\(200e^{-0.139t} = 50\)</span>, divide by 200 first. <span class="math notranslate nohighlight">\(\ln(200e^{-0.139t})\)</span> is not <span class="math notranslate nohighlight">\(-0.139t\)</span>.</p>
+<p><strong>Dividing the numbers instead of the logarithms.</strong> <span class="math notranslate nohighlight">\(\dfrac{\ln 60}{\ln 5} \approx 2.5440\)</span>, but <span class="math notranslate nohighlight">\(\ln \dfrac{60}{5} = \ln 12 \approx 2.4849\)</span>.</p>
+</div>
+</section>
+<section id="doubling-time-and-half-life">
+<h2>4.4.4 Doubling time and half-life<a class="headerlink" href="#doubling-time-and-half-life" title="Link to this heading">#</a></h2>
+<p>How long does it take <span class="math notranslate nohighlight">\(y = y_0 b^t\)</span> to double? Set <span class="math notranslate nohighlight">\(y_0 b^t = 2y_0\)</span>. The starting amount cancels, leaving <span class="math notranslate nohighlight">\(b^t = 2\)</span>.</p>
+<div class="admonition-property-4-4-3-doubling-time-and-half-life admonition">
+<p class="admonition-title">Property 4.4.3 (Doubling time and half-life)</p>
+<ul class="simple">
+<li><p>If <span class="math notranslate nohighlight">\(b &gt; 1\)</span>, the <strong>doubling time</strong> of <span class="math notranslate nohighlight">\(y_0 b^t\)</span> is <span class="math notranslate nohighlight">\(t = \dfrac{\ln 2}{\ln b}\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(0 &lt; b &lt; 1\)</span>, the <strong>half-life</strong> of <span class="math notranslate nohighlight">\(y_0 b^t\)</span> is <span class="math notranslate nohighlight">\(t = \dfrac{\ln 0.5}{\ln b}\)</span>.</p></li>
+</ul>
+<p>Neither depends on the starting amount.</p>
+</div>
+<p><strong>Example 4.4.9 (Money that doubles).</strong> An investment grows 6% per year. Its doubling time is <span class="math notranslate nohighlight">\(\dfrac{\ln 2}{\ln 1.06} \approx 11.90\)</span> years, whether it starts at $100 or $1,000,000.</p>
+<p><strong>Example 4.4.10 (Radiocarbon dating).</strong> Living things contain carbon-14. After death, half of it decays about every 5,730 years, so the fraction left after <span class="math notranslate nohighlight">\(t\)</span> years is <span class="math notranslate nohighlight">\((0.5)^{t/5730}\)</span>. A piece of wood has lost 30% of its carbon-14. About how old is it?</p>
+<p><em>Solution.</em> If 30% is lost, 70% is left:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} (0.5)^{t/5730} &amp;= 0.70 \\[4pt] \frac{t}{5730} \ln 0.5 &amp;= \ln 0.70 \\[4pt] t &amp;= \frac{5730 \ln 0.70}{\ln 0.5} \approx 2949 \text{ years}. \end{aligned}\end{split}\]</div>
+<p><strong>Quick Check 2.</strong> In Example 4.4.10, why is the right side 0.70 and not 0.30?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>The model gives the fraction that is <em>left</em>. If 30% has been lost, then <span class="math notranslate nohighlight">\(1 - 0.30 = 0.70\)</span> is left.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>4.4.5 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EXP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=EXP(number)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(e\)</span> raised to the power <code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LN(number)</span></code></p></td>
+<td><p>the natural logarithm; the number must be positive</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Evaluate a solution).</strong> Put parentheses around each part.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Solution</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\dfrac{\ln 60}{\ln 5}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LN(60)/LN(5)</span></code></p></td>
+<td><p>2.5440</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\dfrac{1}{2}\left(\dfrac{\ln 20}{\ln 3} + 1\right)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=(LN(20)/LN(3)+1)/2</span></code></p></td>
+<td><p>1.8634</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\dfrac{\ln 0.25}{-0.139}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=LN(0.25)/(-0.139)</span></code></p></td>
+<td><p>9.97</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\dfrac{5730 \ln 0.70}{\ln 0.5}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=5730*LN(0.7)/LN(0.5)</span></code></p></td>
+<td><p>2949</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To compute	Result
+ln 60 / ln 5	=LN(60)/LN(5)
+(ln 20 / ln 3 + 1) / 2	=(LN(20)/LN(3)+1)/2
+ln 0.25 / (-0.139)	=LN(0.25)/(-0.139)
+5730 ln 0.70 / ln 0.5	=5730*LN(0.7)/LN(0.5)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (See the solution on a graph).</strong> Put <span class="math notranslate nohighlight">\(t = 0, 1, \ldots, 15\)</span> in column A. In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=200*EXP(-0.139*A2)</span></code> and in <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=50</span></code>. Fill both down and insert a scatter chart with smooth lines. The curves cross at the solution, near <span class="math notranslate nohighlight">\(t = 10\)</span>, as in the left side of Figure 4.9.</p>
+<!-- paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t (hours)	Caffeine (mg)	50 mg line
+0	=200*EXP(-0.139*A2)	50
+1	=200*EXP(-0.139*A3)	50
+2	=200*EXP(-0.139*A4)	50
+3	=200*EXP(-0.139*A5)	50
+4	=200*EXP(-0.139*A6)	50
+5	=200*EXP(-0.139*A7)	50
+6	=200*EXP(-0.139*A8)	50
+7	=200*EXP(-0.139*A9)	50
+8	=200*EXP(-0.139*A10)	50
+9	=200*EXP(-0.139*A11)	50
+10	=200*EXP(-0.139*A12)	50
+11	=200*EXP(-0.139*A13)	50
+12	=200*EXP(-0.139*A14)	50
+13	=200*EXP(-0.139*A15)	50
+14	=200*EXP(-0.139*A16)	50
+15	=200*EXP(-0.139*A17)	50
+</pre></div>
+</div>
+<p>To draw the graph, select <code class="docutils literal notranslate"><span class="pre">A1:C17</span></code> and choose <strong>Insert &gt; Scatter &gt; Scatter with Smooth Lines</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Goal Seek).</strong> Excel can also search for a solution, which is a good way to check your algebra.</p>
+<ol class="arabic simple">
+<li><p>On a blank sheet, type a first guess, <code class="docutils literal notranslate"><span class="pre">1</span></code>, in <code class="docutils literal notranslate"><span class="pre">A2</span></code> and type <code class="docutils literal notranslate"><span class="pre">=5^A2</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code>.</p></li>
+<li><p>Choose <strong>Data &gt; What-If Analysis &gt; Goal Seek</strong>.</p></li>
+<li><p>Set cell <code class="docutils literal notranslate"><span class="pre">B2</span></code> to value <code class="docutils literal notranslate"><span class="pre">60</span></code> by changing cell <code class="docutils literal notranslate"><span class="pre">A2</span></code>, and choose <strong>OK</strong>.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">A2</span></code> changes to about 2.544, which agrees with Example 4.4.5. Goal Seek stops when it is close, so the last digits may differ.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	5^x
+1	=5^A2
+</pre></div>
+</div>
+<p>Now use Goal Seek as in steps 2 and 3.</p>
+</div>
+<!-- /paste-ready -->
+<p><img alt="Solving equations by finding where two graphs cross" src="../_images/fig_4_9_solve.png" /></p>
+<p><em>Figure 4.9. Each solution is the place where the curve meets the horizontal line.</em></p>
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#NUM!</span></code></p></td>
+<td><p>The logarithm of zero or of a negative number</p></td>
+<td><p>Check whether you isolated the power first</p></td>
+</tr>
+<tr class="row-odd"><td><p>A negative time</p></td>
+<td><p>A sign error, or a percentage <em>lost</em> used in place of the percentage <em>left</em></p></td>
+<td><p>Check the equation before the arithmetic</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">=LN(60/5)</span></code> gives 2.485, not 2.544</p></td>
+<td><p>A quotient of logarithms is not the logarithm of a quotient</p></td>
+<td><p>Type <code class="docutils literal notranslate"><span class="pre">=LN(60)/LN(5)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>4.4.6 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>Solve the equation by hand first. Then use the calculator for the last step, and to check the answer with a graph. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The last step of a solution).</strong> In Example 4.4.5, <span class="math notranslate nohighlight">\(x = \dfrac{\ln 60}{\ln 5}\)</span>. In Example 4.4.7, <span class="math notranslate nohighlight">\(t = \dfrac{\ln 0.25}{-0.139}\)</span>. Press</p>
+<ul class="simple">
+<li><p><kbd>ln</kbd> <code class="docutils literal notranslate"><span class="pre">60</span></code> <kbd>)</kbd> <kbd>÷</kbd> <kbd>ln</kbd> <code class="docutils literal notranslate"><span class="pre">5</span></code> <kbd>)</kbd> <kbd>enter</kbd></p></li>
+<li><p><kbd>ln</kbd> <code class="docutils literal notranslate"><span class="pre">.25</span></code> <kbd>)</kbd> <kbd>÷</kbd> <kbd>(−)</kbd> <code class="docutils literal notranslate"><span class="pre">.139</span></code> <kbd>enter</kbd></p></li>
+</ul>
+<p>In the same way you get the doubling time <span class="math notranslate nohighlight">\(\dfrac{\ln 2}{\ln 1.06}\)</span> of Example 4.4.9 and the age <span class="math notranslate nohighlight">\(\dfrac{5730\ln 0.7}{\ln 0.5}\)</span> of Example 4.4.10.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: x  2.5440 and t  9.97 hours" src="../_images/44-ln.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: About 11.90 years, and about 2949 years" src="../_images/44-half.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(x \approx 2.5440\)</span> and <span class="math notranslate nohighlight">\(t \approx 9.97\)</span> hours</p></td>
+<td class="text-center"><p>About 11.90 years, and about 2949 years</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 2 (Check with a graph).</strong> The solution of <span class="math notranslate nohighlight">\(5^x = 60\)</span> is where the graph of <span class="math notranslate nohighlight">\(y = 5^x\)</span> meets the line <span class="math notranslate nohighlight">\(y = 60\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>y=</kbd>. Type <code class="docutils literal notranslate"><span class="pre">5</span></code> <kbd>^</kbd> <kbd>X,T,θ,n</kbd> in <code class="docutils literal notranslate"><span class="pre">Y1</span></code> and <code class="docutils literal notranslate"><span class="pre">60</span></code> in <code class="docutils literal notranslate"><span class="pre">Y2</span></code>.</p></li>
+<li><p>Press <kbd>window</kbd> and choose numbers that show the crossing: <span class="math notranslate nohighlight">\(x\)</span> from 0 to 4 and <span class="math notranslate nohighlight">\(y\)</span> from 0 to 80. You know that <span class="math notranslate nohighlight">\(5^2 = 25\)</span> and <span class="math notranslate nohighlight">\(5^3 = 125\)</span>, so the solution is between 2 and 3.</p></li>
+<li><p>Press <kbd>graph</kbd>. Then press <kbd>2nd</kbd> <kbd>trace</kbd> (<strong>CALC</strong>) and <kbd>5</kbd> for <code class="docutils literal notranslate"><span class="pre">intersect</span></code>.</p></li>
+<li><p>The calculator asks for the first curve, the second curve and a guess. Press <kbd>enter</kbd> three times.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The window" src="../_images/44-window.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: After enter twice: &quot;Guess?&quot;" src="../_images/44-guess.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The intersection" src="../_images/44-inter.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The window</p></td>
+<td class="text-center"><p>After <code class="docutils literal notranslate"><span class="pre">enter</span></code> twice: “Guess?”</p></td>
+<td class="text-center"><p>The intersection</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The intersection is at <span class="math notranslate nohighlight">\(x \approx 2.5440\)</span>, the same as by hand.</p>
+<p><strong>TI-84 Example 3 (The unknown on both sides).</strong> For <span class="math notranslate nohighlight">\(2^x = 3^{x-1}\)</span> in Example 4.4.8, put <span class="math notranslate nohighlight">\(2^x\)</span> in <code class="docutils literal notranslate"><span class="pre">Y1</span></code> and <span class="math notranslate nohighlight">\(3^{x-1}\)</span> in <code class="docutils literal notranslate"><span class="pre">Y2</span></code>. Keep all of <span class="math notranslate nohighlight">\(x - 1\)</span> in the exponent. Use <span class="math notranslate nohighlight">\(x\)</span> from 0 to 5 and <span class="math notranslate nohighlight">\(y\)</span> from 0 to 15, and find the intersection as before.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The two sides of the equation" src="../_images/44-y2.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: They are equal at x  2.7095" src="../_images/44-inter2.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The two sides of the equation</p></td>
+<td class="text-center"><p>They are equal at <span class="math notranslate nohighlight">\(x \approx 2.7095\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A graph can also give an approximate solution when algebra does not work.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">NO</span> <span class="pre">SIGN</span> <span class="pre">CHANGE</span></code></p></td>
+<td><p>The curves do not cross in the window</p></td>
+<td><p>Change <kbd>window</kbd> so that you see the crossing</p></td>
+</tr>
+<tr class="row-odd"><td><p>Only one curve on the graph</p></td>
+<td><p>The other one is outside the window</p></td>
+<td><p>Raise <code class="docutils literal notranslate"><span class="pre">Ymax</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">NONREAL</span> <span class="pre">ANSWERS</span></code></p></td>
+<td><p>The logarithm of a negative number</p></td>
+<td><p>An extraneous solution, or a typing mistake</p></td>
+</tr>
+<tr class="row-odd"><td><p>A result that is too large</p></td>
+<td><p>A parenthesis is missing after <kbd>ln</kbd></p></td>
+<td><p>Close each logarithm with <kbd>)</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Solve <span class="math notranslate nohighlight">\(3^{2x-1} = 20\)</span> with <code class="docutils literal notranslate"><span class="pre">intersect</span></code>, and compare with Example 4.4.6.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">Y1</span></code> <span class="math notranslate nohighlight">\(= 3^{2x-1}\)</span>, <code class="docutils literal notranslate"><span class="pre">Y2</span></code> <span class="math notranslate nohighlight">\(= 20\)</span>, <span class="math notranslate nohighlight">\(x\)</span> from 0 to 4 and <span class="math notranslate nohighlight">\(y\)</span> from 0 to 30, the intersection is at <span class="math notranslate nohighlight">\(x \approx 1.8634\)</span>.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-when-will-it-happen">
+<h2>4.4.7 Explore real data: when will it happen?<a class="headerlink" href="#explore-real-data-when-will-it-happen" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="The towers of Dallas against an orange evening sky" src="../_images/dallas.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Dallas, Texas. The model says when the state may reach 40 million people. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Dallas_Skyline_at_Dusk.jpg">Matthew T Rader</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>When does the Texas model reach 40 million?</strong> Use the trendline from Section 4.2, <span class="math notranslate nohighlight">\(E(t) = 3.8285e^{0.1856t}\)</span> million, with <span class="math notranslate nohighlight">\(t\)</span> in decades since 1910.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 3.8285e^{0.1856t} &amp;= 40 \\[4pt] t &amp;= \frac{\ln(40/3.8285)}{0.1856} \approx 12.64. \end{aligned}\end{split}\]</div>
+<p>That is about 126 years after 1910, or around the year 2036. The hand-fitted model, <span class="math notranslate nohighlight">\(3.897(1.2007)^t\)</span>, gives <span class="math notranslate nohighlight">\(t \approx 12.73\)</span>, or around 2037.</p>
+<p>The doubling time is <span class="math notranslate nohighlight">\(\dfrac{\ln 2}{0.1856} \approx 3.73\)</span> decades, or about 37 years.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the two times and the doubling time</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Decades to 40 million, Excel model	=LN(40/3.8285)/0.1856
+Decades to 40 million, hand model	=LN(40/3.897)/LN(1.2007)
+Doubling time in decades	=LN(2)/0.1856
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/05e1b21bb1da0eb55eba02911aefd94b/section_4_4_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_4_4_data.xlsx</span></code></a>. In the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet, find how long the population really took to double from the 1910 count of 3.897 million, and then to double again. Compare your answers with 37 years.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">What the census shows</p>
+<p>Doubling 3.897 gives 7.794. The count was 7.711 million in 1950 and 9.580 million in 1960, so the first doubling took just over 40 years. Doubling again gives 15.588. The count passed that between 1980 (14.229) and 1990 (16.987), roughly 35 years later. The model’s 37 years is a reasonable average.</p>
+</div>
+<p><strong>A caution.</strong> The answer 2036 assumes that growth stays at about 20.4% per decade. From 2010 to 2020 it was about 15.9%. If growth stays slower, 40 million will come later.</p>
+<p><em>Data sources:</em> U.S. Census Bureau, <a class="reference external" href="https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html">Historical Population Change Data (1910–2020)</a>. World Bank, <a class="reference external" href="https://api.worldbank.org/v2/country/WLD/indicator/SH.DYN.MORT?format=json&amp;amp;per_page=100">Mortality rate, under-5 (per 1,000 live births), World, SH.DYN.MORT</a>, updated December 16, 2026. Both accessed December 27, 2026. The models are our own.</p>
+</section>
+<section id="exercises">
+<h2>4.4.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Solve: (a) <span class="math notranslate nohighlight">\(\log_2 x = 5\)</span>, (b) <span class="math notranslate nohighlight">\(\ln x = 0\)</span>, (c) <span class="math notranslate nohighlight">\(2^x = \frac{1}{16}\)</span>.</p></li>
+<li><p>True or false: every value that satisfies the final algebra also satisfies the original logarithmic equation.</p></li>
+<li><p>What is the first step in solving <span class="math notranslate nohighlight">\(10 \cdot 3^x = 85\)</span>?</p></li>
+</ol>
+</section>
+<section id="logarithmic-equations">
+<h3>Logarithmic equations<a class="headerlink" href="#logarithmic-equations" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="4">
+<li><p><span class="math notranslate nohighlight">\(\log_4(3x - 2) = 2\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\log_2 x + \log_2(x - 2) = 3\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\ln(x + 8) - \ln x = \ln 3\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\log(x + 2) + \log(x - 1) = 1\)</span></p></li>
+</ol>
+</section>
+<section id="exponential-equations">
+<h3>Exponential equations<a class="headerlink" href="#exponential-equations" title="Link to this heading">#</a></h3>
+<p>Give exact answers where you can, and four decimal places otherwise.</p>
+<ol class="arabic simple" start="8">
+<li><p><span class="math notranslate nohighlight">\(25^x = 5^{x+3}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(6^x = 45\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(e^{2x} = 9\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(10 \cdot 3^x = 85\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(5^{x-1} = 2^x\)</span></p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p>You put $2,500 in an account that grows 5% per year. After how many whole years does it first hold at least $4,000?</p></li>
+<li><p>A $28,000 car keeps 85% of its value each year. When is it worth $7,000?</p></li>
+<li><p>A medicine has a half-life of 6 hours. How long until 10% of it is left?</p></li>
+<li><p>A bone has 40% of its carbon-14 left. About how old is it?</p></li>
+<li><p>In Section 4.2, <span class="math notranslate nohighlight">\(N(t) = \dfrac{1200}{1 + 59e^{-0.8t}}\)</span> students have heard a piece of news after <span class="math notranslate nohighlight">\(t\)</span> days. When have 600 students heard it?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="18">
+<li><p>Explain why <span class="math notranslate nohighlight">\(3^x = -4\)</span> has no solution.</p></li>
+<li><p><strong>Find the mistake.</strong> “<span class="math notranslate nohighlight">\(5^x = 60\)</span>, so <span class="math notranslate nohighlight">\(x = \dfrac{\ln 60}{\ln 5} = \ln 12 \approx 2.48\)</span>.”</p></li>
+<li><p><strong>Valid or invalid?</strong> “The solution of <span class="math notranslate nohighlight">\(\ln(x + 5) = \ln 2\)</span> is <span class="math notranslate nohighlight">\(x = -3\)</span>. A logarithm cannot take a negative number, so there is no solution.”</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p><strong>The rule of 70.</strong> A quick estimate says that money growing <span class="math notranslate nohighlight">\(r\%\)</span> per year doubles in about <span class="math notranslate nohighlight">\(\frac{70}{r}\)</span> years. Put <span class="math notranslate nohighlight">\(r = 1, 2, \ldots, 10\)</span> in column A. Compute the exact doubling time with <code class="docutils literal notranslate"><span class="pre">=LN(2)/LN(1+A2/100)</span></code> in column B and the estimate with <code class="docutils literal notranslate"><span class="pre">=70/A2</span></code> in column C. For which rates is the estimate closest?</p></li>
+<li><p><strong>See the crossing.</strong> Make a table of <span class="math notranslate nohighlight">\(2^x\)</span> and <span class="math notranslate nohighlight">\(3^{x-1}\)</span> for <span class="math notranslate nohighlight">\(x = 0, 0.5, \ldots, 4\)</span> and graph both. Read the crossing from the graph and compare it with Example 4.4.8.</p></li>
+<li><p><strong>Check with Goal Seek.</strong> Use Goal Seek to check your answers to Exercises 9 and 11.</p></li>
+<li><p><strong>Delaware.</strong> A trendline for Delaware’s population is <span class="math notranslate nohighlight">\(187.6278e^{0.1573t}\)</span> thousand, and a hand-fitted model is <span class="math notranslate nohighlight">\(202.322(1.1553)^t\)</span> thousand, with <span class="math notranslate nohighlight">\(t\)</span> in decades since 1910. In about what year does each reach 1.5 million? Why are the answers so different, when both models came from the same data?</p></li>
+<li><p><strong>Children’s survival.</strong> Trendline for worldwide deaths before age 5, per 1,000 live births: <span class="math notranslate nohighlight">\(99.0584e^{-0.1589t}\)</span>, with <span class="math notranslate nohighlight">\(t\)</span> in 5-year periods since 1990. Sustainable Development Goal target 3.2 asks every country to reach 25 or lower by 2030 (<a class="reference external" href="https://sdgs.un.org/goals/goal3">United Nations</a>). When does the <em>world</em> model reach 25? Is that before 2030?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="26">
+<li><p>Show that <span class="math notranslate nohighlight">\(y_0 e^{kt}\)</span> with <span class="math notranslate nohighlight">\(k &gt; 0\)</span> has doubling time <span class="math notranslate nohighlight">\(\dfrac{\ln 2}{k}\)</span>.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(e^{2x} - 5e^x + 6 = 0\)</span>. <em>Hint:</em> let <span class="math notranslate nohighlight">\(u = e^x\)</span>.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) <span class="math notranslate nohighlight">\(x = 2^5 = 32\)</span>. (b) <span class="math notranslate nohighlight">\(x = 1\)</span>. (c) <span class="math notranslate nohighlight">\(x = -4\)</span>.</p></li>
+<li><p>False. It may be extraneous, so check it in the original equation.</p></li>
+<li><p>Divide both sides by 10 to isolate <span class="math notranslate nohighlight">\(3^x\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Logarithmic equations</p>
+<p><strong>4.</strong> <span class="math notranslate nohighlight">\(3x - 2 = 16\)</span>, so <span class="math notranslate nohighlight">\(x = 6\)</span>.</p>
+<p><strong>5.</strong> <span class="math notranslate nohighlight">\(x(x - 2) = 8\)</span>, so <span class="math notranslate nohighlight">\(x^2 - 2x - 8 = 0\)</span> and <span class="math notranslate nohighlight">\(x = 4\)</span> or <span class="math notranslate nohighlight">\(x = -2\)</span>. Reject <span class="math notranslate nohighlight">\(-2\)</span>, because <span class="math notranslate nohighlight">\(\log_2(-2)\)</span> is undefined. The solution is <span class="math notranslate nohighlight">\(x = 4\)</span>.</p>
+<p><strong>6.</strong> <span class="math notranslate nohighlight">\(\frac{x + 8}{x} = 3\)</span>, so <span class="math notranslate nohighlight">\(x + 8 = 3x\)</span> and <span class="math notranslate nohighlight">\(x = 4\)</span>.</p>
+<p><strong>7.</strong> <span class="math notranslate nohighlight">\((x + 2)(x - 1) = 10\)</span>, so <span class="math notranslate nohighlight">\(x^2 + x - 12 = 0\)</span> and <span class="math notranslate nohighlight">\(x = 3\)</span> or <span class="math notranslate nohighlight">\(x = -4\)</span>. Reject <span class="math notranslate nohighlight">\(-4\)</span>. The solution is <span class="math notranslate nohighlight">\(x = 3\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Exponential equations</p>
+<p><strong>8.</strong> <span class="math notranslate nohighlight">\(5^{2x} = 5^{x+3}\)</span>, so <span class="math notranslate nohighlight">\(x = 3\)</span>.</p>
+<p><strong>9.</strong> <span class="math notranslate nohighlight">\(x = \frac{\ln 45}{\ln 6} \approx 2.1245\)</span>.</p>
+<p><strong>10.</strong> <span class="math notranslate nohighlight">\(2x = \ln 9\)</span>, so <span class="math notranslate nohighlight">\(x = \frac{\ln 9}{2} = \ln 3 \approx 1.0986\)</span>.</p>
+<p><strong>11.</strong> <span class="math notranslate nohighlight">\(3^x = 8.5\)</span>, so <span class="math notranslate nohighlight">\(x = \frac{\ln 8.5}{\ln 3} \approx 1.9480\)</span>.</p>
+<p><strong>12.</strong> <span class="math notranslate nohighlight">\((x - 1)\ln 5 = x \ln 2\)</span>, so <span class="math notranslate nohighlight">\(x = \frac{\ln 5}{\ln 5 - \ln 2} \approx 1.7565\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>13.</strong> <span class="math notranslate nohighlight">\(2500(1.05)^t = 4000\)</span> gives <span class="math notranslate nohighlight">\(t = \frac{\ln 1.6}{\ln 1.05} \approx 9.63\)</span>, so after 10 whole years. <em>Check:</em> $3,878.32 after 9 years and $4,072.24 after 10.</p>
+<p><strong>14.</strong> <span class="math notranslate nohighlight">\((0.85)^t = 0.25\)</span>, so <span class="math notranslate nohighlight">\(t = \frac{\ln 0.25}{\ln 0.85} \approx 8.53\)</span> years.</p>
+<p><strong>15.</strong> <span class="math notranslate nohighlight">\((0.5)^{t/6} = 0.10\)</span>, so <span class="math notranslate nohighlight">\(t = \frac{6 \ln 0.10}{\ln 0.5} \approx 19.9\)</span> hours.</p>
+<p><strong>16.</strong> <span class="math notranslate nohighlight">\(t = \frac{5730 \ln 0.40}{\ln 0.5} \approx 7575\)</span> years.</p>
+<p><strong>17.</strong> <span class="math notranslate nohighlight">\(1 + 59e^{-0.8t} = 2\)</span>, so <span class="math notranslate nohighlight">\(e^{-0.8t} = \frac{1}{59}\)</span> and <span class="math notranslate nohighlight">\(t = \frac{\ln 59}{0.8} \approx 5.10\)</span> days.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>18.</strong> <span class="math notranslate nohighlight">\(3^x\)</span> is positive for every <span class="math notranslate nohighlight">\(x\)</span>, so it can never equal <span class="math notranslate nohighlight">\(-4\)</span>.</p>
+<p><strong>19.</strong> <span class="math notranslate nohighlight">\(\frac{\ln 60}{\ln 5}\)</span> is a quotient of logarithms, not <span class="math notranslate nohighlight">\(\ln \frac{60}{5}\)</span>. The correct value is about 2.5440.</p>
+<p><strong>20.</strong> Invalid. The input of the logarithm is <span class="math notranslate nohighlight">\(x + 5\)</span>, not <span class="math notranslate nohighlight">\(x\)</span>. When <span class="math notranslate nohighlight">\(x = -3\)</span> the input is 2, which is positive, so <span class="math notranslate nohighlight">\(-3\)</span> is a solution.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>21.</strong> The estimate is closest at 2%: 35.00 years, against an estimate of 35. At 1% the exact time is 69.66 (estimate 70), at 5% it is 14.21 (estimate 14), at 7% it is 10.24 (estimate 10), and at 10% it is 7.27 (estimate 7).</p>
+<p><strong>22.</strong> The graphs cross near <span class="math notranslate nohighlight">\(x = 2.7\)</span>, where both are about 6.5. The exact solution is about 2.7095.</p>
+<p><strong>23.</strong> Set <code class="docutils literal notranslate"><span class="pre">=6^A2</span></code> to 45, which gives about 2.1245. Set <code class="docutils literal notranslate"><span class="pre">=10*3^A2</span></code> to 85, which gives about 1.9480.</p>
+<p><strong>24.</strong> Trendline:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} t &amp;= \frac{\ln(1500/187.6278)}{0.1573} \\[4pt] &amp;\approx 13.2, \end{aligned}\end{split}\]</div>
+<p>or about 2042. Hand-fitted:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} t &amp;= \frac{\ln(1500/202.322)}{\ln 1.1553} \\[4pt] &amp;\approx 13.9, \end{aligned}\end{split}\]</div>
+<p>or about 2049. The growth rates, 17.0% and 15.5% per decade, are close, but the trendline is already above the actual count in 2020. A small difference in a model becomes a difference of about 7 years in the answer.</p>
+<p><strong>25.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} t &amp;= \frac{\ln(25/99.0584)}{-0.1589} \\[4pt] &amp;\approx 8.66 \end{aligned}\end{split}\]</div>
+<p>five-year periods, which is about 43 years after 1990, or around 2033. That is after 2030. The target is set for each country, so a world average does not show which countries will meet it.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>26.</strong> <span class="math notranslate nohighlight">\(y_0 e^{kt} = 2y_0\)</span> gives <span class="math notranslate nohighlight">\(e^{kt} = 2\)</span>, so <span class="math notranslate nohighlight">\(kt = \ln 2\)</span> and <span class="math notranslate nohighlight">\(t = \frac{\ln 2}{k}\)</span>.</p>
+<p><strong>27.</strong> <span class="math notranslate nohighlight">\(u^2 - 5u + 6 = (u - 2)(u - 3) = 0\)</span>, so <span class="math notranslate nohighlight">\(e^x = 2\)</span> or <span class="math notranslate nohighlight">\(e^x = 3\)</span>. The solutions are <span class="math notranslate nohighlight">\(x = \ln 2 \approx 0.6931\)</span> and <span class="math notranslate nohighlight">\(x = \ln 3 \approx 1.0986\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.4.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>To solve a <strong>logarithmic equation</strong>, combine the logarithms, change to exponential form or match the inputs, and check for extraneous solutions. To solve an <strong>exponential equation</strong>, match the bases if you can. Otherwise isolate the power, take logarithms of both sides and bring the exponent down. The <strong>doubling time</strong> of <span class="math notranslate nohighlight">\(y_0 b^t\)</span> is <span class="math notranslate nohighlight">\(\frac{\ln 2}{\ln b}\)</span> and the <strong>half-life</strong> is <span class="math notranslate nohighlight">\(\frac{\ln 0.5}{\ln b}\)</span>. A graph or Goal Seek is a good check. A predicted date depends on the model, so say what you assumed.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>Two people model the same population and predict different years for the same milestone. How can both have done the mathematics correctly?</em> Use the words <strong>model</strong>, <strong>growth rate</strong> and <strong>assumption</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Chapter 5, exponential functions become the mathematics of money: compound interest, annuities and loans.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 4.4 (Logarithmic and Exponential Equations).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-logarithmic-functions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.3 Logarithmic Functions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch05/00-overview.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 5 · Mathematics of Finance</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-logarithmic-equations">4.4.1 Solving logarithmic equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-equations-with-a-common-base">4.4.2 Exponential equations with a common base</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-equations-that-need-logarithms">4.4.3 Exponential equations that need logarithms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#doubling-time-and-half-life">4.4.4 Doubling time and half-life</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">4.4.5 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">4.4.6 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-when-will-it-happen">4.4.7 Explore real data: when will it happen?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#logarithmic-equations">Logarithmic equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-equations">Exponential equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.4.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

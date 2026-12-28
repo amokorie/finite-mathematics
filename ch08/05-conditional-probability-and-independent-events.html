@@ -1,0 +1,1340 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.5 Conditional Probability and Independent Events &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch08/05-conditional-probability-and-independent-events';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="8.4 Basic Concepts of Probability" href="04-basic-concepts-of-probability.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8.5 Conditional Probability and Independent Events</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conditional-probability">8.5.1 Conditional probability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-formula">8.5.2 The formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-event-is-given">8.5.3 Which event is given?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-product-rule">8.5.4 The product rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-trees">8.5.5 Probability trees</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#independent-events">8.5.6 Independent events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disjoint-is-not-independent">8.5.7 Disjoint is not independent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.5.8 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.5.9 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-education-and-unemployment">8.5.10 Explore real data: education and unemployment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.5.11 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.5.12 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="conditional-probability-and-independent-events">
+<h1>8.5 Conditional Probability and Independent Events<a class="headerlink" href="#conditional-probability-and-independent-events" title="Link to this heading">#</a></h1>
+<p>You choose one of the penguins in Section 8.4 at random. The probability that it is heavier than 4,000 grams is about one half. Now someone tells you that it is a Gentoo. The probability jumps to 99%. Nothing about the penguin changed. What changed is what you <em>know</em>. A probability that uses such information is called conditional.</p>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="An Adélie penguin on ice: black head, white ring around the eye" src="../_images/adelie_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A Chinstrap penguin: white face with a thin black line under the chin" src="../_images/chinstrap_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A Gentoo penguin: white patch above the eye and an orange bill" src="../_images/gentoo_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Adelie</p></td>
+<td class="text-center"><p>Chinstrap</p></td>
+<td class="text-center"><p>Gentoo</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Hope_Bay-2016-Trinity_Peninsula%E2%80%93Ad%C3%A9lie_penguin_%28Pygoscelis_adeliae%29_02.jpg">Godot13</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:2019-03-03_Chinstrap_penguin_on_Barrientos_Island,_Antarctica.jpg">Gordon Leggett</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Brown_Bluff-2016-Tabarin_Peninsula%E2%80%93Gentoo_penguin_%28Pygoscelis_papua%29_03.jpg">Godot13</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>8.5.1 Conditional probability</p></li>
+<li><p>8.5.2 The formula</p></li>
+<li><p>8.5.3 Which event is given?</p></li>
+<li><p>8.5.4 The product rule</p></li>
+<li><p>8.5.5 Probability trees</p></li>
+<li><p>8.5.6 Independent events</p></li>
+<li><p>8.5.7 Disjoint is not independent</p></li>
+<li><p>8.5.8 Use Excel</p></li>
+<li><p>8.5.9 Use the TI-84 calculator</p></li>
+<li><p>8.5.10 Explore real data: education and unemployment</p></li>
+<li><p>8.5.11 Exercises</p></li>
+<li><p>8.5.12 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a condition makes the sample space smaller;</p></li>
+<li><p>why <span class="math notranslate nohighlight">\(P(E \mid F)\)</span> and <span class="math notranslate nohighlight">\(P(F \mid E)\)</span> are usually different;</p></li>
+<li><p>what it means for two events to be independent.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>find conditional probabilities from a table and from the formula;</p></li>
+<li><p>use the product rule, also without replacement;</p></li>
+<li><p>draw and use a probability tree;</p></li>
+<li><p>test whether two events are independent;</p></li>
+<li><p>compare conditional probabilities in Excel.</p></li>
+</ul>
+</div>
+<section id="conditional-probability">
+<h2>8.5.1 Conditional probability<a class="headerlink" href="#conditional-probability" title="Link to this heading">#</a></h2>
+<p><strong>Example 8.5.1.</strong> Choose one patient at random from the clinic in Section 8.2.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>In person, <span class="math notranslate nohighlight">\(I\)</span></p></th>
+<th class="head"><p>Video, <span class="math notranslate nohighlight">\(V\)</span></p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Under 40, <span class="math notranslate nohighlight">\(Y\)</span></p></td>
+<td><p>48</p></td>
+<td><p>42</p></td>
+<td><p>90</p></td>
+</tr>
+<tr class="row-odd"><td><p>40 and over, <span class="math notranslate nohighlight">\(Y'\)</span></p></td>
+<td><p>83</p></td>
+<td><p>27</p></td>
+<td><p>110</p></td>
+</tr>
+<tr class="row-even"><td><p>Total</p></td>
+<td><p>131</p></td>
+<td><p>69</p></td>
+<td><p>200</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(a) Find the probability of a video visit.</p>
+<p>(b) The patient is under 40. Now find the probability of a video visit.</p>
+<p><em>Solution.</em></p>
+<p>(a) <span class="math notranslate nohighlight">\(P(V) = \frac{69}{200} = 0.345\)</span></p>
+<p>(b) Only the 90 patients under 40 are possible now. Of these, 42 had a video visit: <span class="math notranslate nohighlight">\(\frac{42}{90} \approx 0.467\)</span>.</p>
+<p>We write part (b) as <span class="math notranslate nohighlight">\(P(V \mid Y) = \frac{42}{90}\)</span>, and read it “the probability of <span class="math notranslate nohighlight">\(V\)</span> <strong>given</strong> <span class="math notranslate nohighlight">\(Y\)</span>”. The event after the bar is what you know. It is the new, smaller sample space.</p>
+<p>In a table, the condition chooses <em>one row or one column</em>, and you ignore the rest.</p>
+<p><strong>Quick Check 1.</strong> For the clinic, find <span class="math notranslate nohighlight">\(P(Y' \mid I)\)</span> and say it in words.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p>Use the “in person” column: <span class="math notranslate nohighlight">\(\frac{83}{131} \approx 0.634\)</span>. Of the patients who came in person, about 63% were 40 or over.</p>
+</div>
+</section>
+<section id="the-formula">
+<h2>8.5.2 The formula<a class="headerlink" href="#the-formula" title="Link to this heading">#</a></h2>
+<p>In part (b) above, divide the top and the bottom by 200:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{42}{90} &amp;= \frac{42/200}{90/200} \\[4pt] &amp;= \frac{P(V \cap Y)}{P(Y)}. \end{aligned}\end{split}\]</div>
+<div class="admonition-definition-8-5-1-conditional-probability admonition">
+<p class="admonition-title">Definition 8.5.1 (Conditional probability)</p>
+<p>The probability of <span class="math notranslate nohighlight">\(E\)</span> given <span class="math notranslate nohighlight">\(F\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[P(E \mid F) = \frac{P(E \cap F)}{P(F)}, \qquad \text{where } P(F) \ne 0.\]</div>
+<p>If the outcomes are equally likely, this is <span class="math notranslate nohighlight">\(\dfrac{n(E \cap F)}{n(F)}\)</span>.</p>
+</div>
+<p><strong>Example 8.5.2.</strong> A family has two children. Assume that boys and girls are equally likely. Find the probability that both are girls, given that at least one is a girl.</p>
+<p><em>Solution.</em> The sample space is <span class="math notranslate nohighlight">\(\{bb, bg, gb, gg\}\)</span>. The condition leaves <span class="math notranslate nohighlight">\(\{bg, gb, gg\}\)</span>. One of these three is <span class="math notranslate nohighlight">\(gg\)</span>, so the probability is <span class="math notranslate nohighlight">\(\frac13\)</span>.</p>
+<p>With the formula,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{P(\text{both girls})}{P(\text{at least one girl})} &amp;= \frac{1/4}{3/4} \\[4pt] &amp;= \frac13. \end{aligned}\end{split}\]</div>
+<p>Many people say <span class="math notranslate nohighlight">\(\frac12\)</span>. They forget that <span class="math notranslate nohighlight">\(bg\)</span> and <span class="math notranslate nohighlight">\(gb\)</span> are two different outcomes.</p>
+<p><strong>Example 8.5.3.</strong> For the campus app in Section 8.4, <span class="math notranslate nohighlight">\(P(B) = 0.45\)</span>, <span class="math notranslate nohighlight">\(P(L) = 0.35\)</span> and <span class="math notranslate nohighlight">\(P(B \cap L) = 0.20\)</span>. A student uses the app for the library. What is the probability that the student also uses it for the bus?</p>
+<p><em>Solution.</em> The library is given: <span class="math notranslate nohighlight">\(P(B \mid L) = \frac{0.20}{0.35} \approx 0.571\)</span>.</p>
+<p><strong>Quick Check 2.</strong> Roll a die. Find the probability of a 6, given that the number is even.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>The condition leaves <span class="math notranslate nohighlight">\(\{2, 4, 6\}\)</span>. The probability is <span class="math notranslate nohighlight">\(\frac13\)</span>.</p>
+</div>
+</section>
+<section id="which-event-is-given">
+<h2>8.5.3 Which event is given?<a class="headerlink" href="#which-event-is-given" title="Link to this heading">#</a></h2>
+<p><span class="math notranslate nohighlight">\(P(E \mid F)\)</span> and <span class="math notranslate nohighlight">\(P(F \mid E)\)</span> have the same top, <span class="math notranslate nohighlight">\(P(E \cap F)\)</span>, but different bottoms. They can be very different.</p>
+<p><strong>Example 8.5.4 (A medical test).</strong> Suppose that 1,000 people take a test for a disease. The numbers are ours, for practice.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Positive test, <span class="math notranslate nohighlight">\(T\)</span></p></th>
+<th class="head"><p>Negative test, <span class="math notranslate nohighlight">\(T'\)</span></p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Has the disease, <span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td><p>45</p></td>
+<td><p>5</p></td>
+<td><p>50</p></td>
+</tr>
+<tr class="row-odd"><td><p>Does not, <span class="math notranslate nohighlight">\(D'\)</span></p></td>
+<td><p>95</p></td>
+<td><p>855</p></td>
+<td><p>950</p></td>
+</tr>
+<tr class="row-even"><td><p>Total</p></td>
+<td><p>140</p></td>
+<td><p>860</p></td>
+<td><p>1,000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Find <span class="math notranslate nohighlight">\(P(T \mid D)\)</span> and <span class="math notranslate nohighlight">\(P(D \mid T)\)</span>. What does each one say?</p>
+<p><em>Solution.</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(T \mid D) &amp;= \frac{45}{50} = 0.90, \\[4pt] P(D \mid T) &amp;= \frac{45}{140} \approx 0.32 \end{aligned}\end{split}\]</div>
+<p>The test finds 90% of the people who have the disease. But of the people with a positive test, only about 32% have it. The disease is rare, so most of the positive tests come from the large healthy group.</p>
+<p>Taking one of these numbers for the other is called <strong>confusing the inverse</strong>. Before you compute, ask: <em>of whom?</em> The answer is the bottom of the fraction.</p>
+</section>
+<section id="the-product-rule">
+<h2>8.5.4 The product rule<a class="headerlink" href="#the-product-rule" title="Link to this heading">#</a></h2>
+<p>Multiply both sides of the formula by <span class="math notranslate nohighlight">\(P(F)\)</span>:</p>
+<div class="admonition-theorem-8-5-2-product-rule admonition">
+<p class="admonition-title">Theorem 8.5.2 (Product rule)</p>
+<div class="math notranslate nohighlight">
+\[P(E \cap F) = P(F) \cdot P(E \mid F)\]</div>
+</div>
+<p>In words: the probability that both happen is the probability of the first, times the probability of the second <em>given the first</em>.</p>
+<p><strong>Example 8.5.5.</strong> A box holds 10 phones, and 3 of them do not work. You take two at random, without putting the first one back. Find the probability that neither works.</p>
+<p><em>Solution.</em> For the first phone, <span class="math notranslate nohighlight">\(\frac{3}{10}\)</span>. If it does not work, 9 phones are left and 2 of them do not work.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(\text{neither works}) &amp;= \frac{3}{10} \cdot \frac{2}{9} \\[4pt] &amp;= \frac{6}{90} \\[4pt] &amp;= \frac{1}{15} \end{aligned}\end{split}\]</div>
+<p><strong>Example 8.5.6.</strong> In a college, 60% of students live off campus. Of these, 75% drive to class. What percent of all students live off campus and drive?</p>
+<p><em>Solution.</em> “Of these” tells you that 75% is conditional: <span class="math notranslate nohighlight">\(P(D \mid O) = 0.75\)</span>. So <span class="math notranslate nohighlight">\(P(O \cap D) = 0.60 \times 0.75 = 0.45\)</span>, or 45%.</p>
+</section>
+<section id="probability-trees">
+<h2>8.5.5 Probability trees<a class="headerlink" href="#probability-trees" title="Link to this heading">#</a></h2>
+<div class="admonition-method-8-5-3-probability-tree admonition">
+<p class="admonition-title">Method 8.5.3 (Probability tree)</p>
+<ol class="arabic simple">
+<li><p>Draw one branch for each result of the first stage, and write its probability on it.</p></li>
+<li><p>From each result, draw the branches for the second stage. Write <em>conditional</em> probabilities on them.</p></li>
+<li><p><strong>Check:</strong> the branches from each point add to 1.</p></li>
+<li><p><strong>Multiply</strong> along a path to find the probability of that path.</p></li>
+<li><p><strong>Add</strong> the paths that belong to the event.</p></li>
+</ol>
+</div>
+<p><strong>Example 8.5.7.</strong> Draw a tree for the two phones of Example 8.5.5. Find the probability that exactly one works.</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(W\)</span> be “works” and <span class="math notranslate nohighlight">\(N\)</span> be “does not work”.</p>
+<p><img alt="A tree with four paths. W then W has probability 42 over 90, W then N 21 over 90, N then W 21 over 90, and N then N 6 over 90" src="../_images/fig_8_8_phones.png" /></p>
+<p><em>Figure 8.8. The numbers on the second branches depend on the first phone.</em></p>
+<p>Two paths have exactly one phone that works:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P &amp;= \frac{21}{90} + \frac{21}{90} \\[4pt] &amp;= \frac{42}{90} \\[4pt] &amp;= \frac{7}{15}. \end{aligned}\end{split}\]</div>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(42 + 21 + 21 + 6 = 90\)</span>.</p>
+<p><strong>Example 8.5.8 (Two suppliers).</strong> A store buys 70% of its lamps from supplier <span class="math notranslate nohighlight">\(A\)</span> and 30% from supplier <span class="math notranslate nohighlight">\(B\)</span>. Of the lamps from <span class="math notranslate nohighlight">\(A\)</span>, 2% are broken. Of the lamps from <span class="math notranslate nohighlight">\(B\)</span>, 6% are broken. What is the probability that a lamp is broken?</p>
+<p><em>Solution.</em> A broken lamp comes from <span class="math notranslate nohighlight">\(A\)</span> <em>or</em> from <span class="math notranslate nohighlight">\(B\)</span>, so two paths end in “broken”:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P &amp;= 0.70(0.02) + 0.30(0.06) \\ &amp;= 0.014 + 0.018 \\ &amp;= 0.032. \end{aligned}\end{split}\]</div>
+<p>About 3.2% of all the lamps are broken.</p>
+<p><strong>Quick Check 3.</strong> In Example 8.5.8, a lamp is broken. What is the probability that it came from <span class="math notranslate nohighlight">\(B\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(B \mid \text{broken}) &amp;= \frac{0.018}{0.032} \\[4pt] &amp;= 0.5625. \end{aligned}\end{split}\]</div>
+<p>Supplier <span class="math notranslate nohighlight">\(B\)</span> sends fewer lamps, but more than half of the broken ones.</p>
+</div>
+</section>
+<section id="independent-events">
+<h2>8.5.6 Independent events<a class="headerlink" href="#independent-events" title="Link to this heading">#</a></h2>
+<p>Sometimes the information does not matter. A coin does not remember its first toss.</p>
+<div class="admonition-definition-8-5-4-independent-events admonition">
+<p class="admonition-title">Definition 8.5.4 (Independent events)</p>
+<p><span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are <strong>independent</strong> if knowing that one happened does not change the probability of the other:</p>
+<div class="math notranslate nohighlight">
+\[P(E \mid F) = P(E).\]</div>
+<p>If they are not independent, they are <strong>dependent</strong>.</p>
+</div>
+<div class="admonition-theorem-8-5-5-product-rule-for-independent-events admonition">
+<p class="admonition-title">Theorem 8.5.5 (Product rule for independent events)</p>
+<p><span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are independent exactly when</p>
+<div class="math notranslate nohighlight">
+\[P(E \cap F) = P(E) \cdot P(F).\]</div>
+</div>
+<p>This gives you a test. Find both sides, and compare.</p>
+<p><strong>Example 8.5.9.</strong> Draw one card. Are “a heart” and “a king” independent? Are “a red card” and “a heart” independent?</p>
+<p><em>Solution.</em> For a heart and a king, <span class="math notranslate nohighlight">\(P(H) \cdot P(K) = \frac14 \cdot \frac{1}{13} = \frac{1}{52}\)</span>, and <span class="math notranslate nohighlight">\(P(H \cap K) = \frac{1}{52}\)</span>. They are equal, so the events are independent.</p>
+<p>For a red card and a heart, <span class="math notranslate nohighlight">\(P(R) \cdot P(H) = \frac12 \cdot \frac14 = \frac18\)</span>. But every heart is red, so <span class="math notranslate nohighlight">\(P(R \cap H) = \frac14\)</span>. The events are dependent.</p>
+<p><strong>Example 8.5.10.</strong> A smoke alarm works with probability 0.9. A house has three alarms that work independently. Find the probability that at least one works.</p>
+<p><em>Solution.</em> The complement is “none works”. Each one fails with probability 0.1.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(\text{at least one}) &amp;= 1 - (0.1)^3 \\ &amp;= 1 - 0.001 \\ &amp;= 0.999 \end{aligned}\end{split}\]</div>
+<p>Is it safe to assume independence? If all three alarms use the same power line, one problem can stop them all. Then the true probability can be much lower.</p>
+<p><strong>Quick Check 4.</strong> <span class="math notranslate nohighlight">\(P(E) = 0.4\)</span>, <span class="math notranslate nohighlight">\(P(F) = 0.5\)</span> and <span class="math notranslate nohighlight">\(P(E \cap F) = 0.25\)</span>. Are <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> independent?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 4</p>
+<p><span class="math notranslate nohighlight">\(0.4 \times 0.5 = 0.20\)</span>, which is not 0.25. They are dependent.</p>
+</div>
+</section>
+<section id="disjoint-is-not-independent">
+<h2>8.5.7 Disjoint is not independent<a class="headerlink" href="#disjoint-is-not-independent" title="Link to this heading">#</a></h2>
+<p>These two words are often mixed up.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Disjoint</p></th>
+<th class="head"><p>Independent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Meaning</p></td>
+<td><p>They cannot both happen</p></td>
+<td><p>One does not change the chance of the other</p></td>
+</tr>
+<tr class="row-odd"><td><p>Test</p></td>
+<td><p><span class="math notranslate nohighlight">\(P(E \cap F) = 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(P(E \cap F) = P(E) \cdot P(F)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Use it to</p></td>
+<td><p>add: <span class="math notranslate nohighlight">\(P(E \cup F) = P(E) + P(F)\)</span></p></td>
+<td><p>multiply: <span class="math notranslate nohighlight">\(P(E \cap F) = P(E) \cdot P(F)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If two events with positive probabilities are disjoint, they are <strong>dependent</strong>. When one happens, the other becomes impossible.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using the grand total.</strong> For <span class="math notranslate nohighlight">\(P(E \mid F)\)</span> the bottom is the total of <span class="math notranslate nohighlight">\(F\)</span>, not of everybody.</p>
+<p><strong>Confusing the inverse.</strong> “90% of sick people test positive” is not “90% of positive people are sick”.</p>
+<p><strong>Forgetting that something was removed.</strong> Without replacement, the second fraction has a smaller bottom.</p>
+<p><strong>Multiplying <span class="math notranslate nohighlight">\(P(E) \cdot P(F)\)</span> without checking.</strong> This is correct only for independent events.</p>
+<p><strong>Mixing up disjoint and independent.</strong> Disjoint events with positive probabilities are never independent.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>8.5.8 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ABS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=ABS(number)</span></code></p></td>
+<td><p>the size of a number, without its sign</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUM(range)</span></code></p></td>
+<td><p>adds the numbers in the range</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Row percentages).</strong> In a new sheet type the four counts of Example 8.5.1 in <code class="docutils literal notranslate"><span class="pre">B2:C3</span></code>. In <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(B2:C2)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">D3</span></code>. In <code class="docutils literal notranslate"><span class="pre">B6</span></code> type <code class="docutils literal notranslate"><span class="pre">=B2/$D2</span></code>, fill right to <code class="docutils literal notranslate"><span class="pre">C6</span></code> and down to row 7. Each row now adds to 1. <code class="docutils literal notranslate"><span class="pre">C6</span></code> is <span class="math notranslate nohighlight">\(P(V \mid Y)\)</span>, about 0.4667, and <code class="docutils literal notranslate"><span class="pre">C7</span></code> is <span class="math notranslate nohighlight">\(P(V \mid Y')\)</span>, about 0.2455.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Counts	In person	Video	Total
+Under 40	48	42	=SUM(B2:C2)
+40 and over	83	27	=SUM(B3:C3)
+Total	=SUM(B2:B3)	=SUM(C2:C3)	=SUM(D2:D3)
+Row shares	In person	Video
+Under 40	=B2/$D2	=C2/$D2
+40 and over	=B3/$D3	=C3/$D3
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Column percentages).</strong> On the same sheet type <code class="docutils literal notranslate"><span class="pre">=SUM(B2:B3)</span></code> in <code class="docutils literal notranslate"><span class="pre">B4</span></code> and fill right. In <code class="docutils literal notranslate"><span class="pre">B10</span></code> type <code class="docutils literal notranslate"><span class="pre">=B2/B$4</span></code>, fill right to <code class="docutils literal notranslate"><span class="pre">C10</span></code> and down to row 11. Each <em>column</em> now adds to 1. <code class="docutils literal notranslate"><span class="pre">C10</span></code> is <span class="math notranslate nohighlight">\(P(Y \mid V)\)</span>, about 0.6087. Compare it with <code class="docutils literal notranslate"><span class="pre">C6</span></code>. The two are inverses, and they are not equal.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Counts	In person	Video	Total
+Under 40	48	42	=SUM(B2:C2)
+40 and over	83	27	=SUM(B3:C3)
+Total	=SUM(B2:B3)	=SUM(C2:C3)	=SUM(D2:D3)
+Row shares	In person	Video
+Under 40	=B2/$D2	=C2/$D2
+40 and over	=B3/$D3	=C3/$D3
+
+Column shares	In person	Video
+Under 40	=B2/B$4	=C2/C$4
+40 and over	=B3/B$4	=C3/C$4
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (A test for independence).</strong> In a blank cell find <span class="math notranslate nohighlight">\(P(Y) \cdot P(V)\)</span> with <code class="docutils literal notranslate"><span class="pre">=(D2/200)*(C4/200)</span></code>, and in the next one <span class="math notranslate nohighlight">\(P(Y \cap V)\)</span> with <code class="docutils literal notranslate"><span class="pre">=C2/200</span></code>. You should see 0.15525 and 0.21. They are different, so age and type of visit are dependent.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Counts	In person	Video	Total
+Under 40	48	42	=SUM(B2:C2)
+40 and over	83	27	=SUM(B3:C3)
+Total	=SUM(B2:B3)	=SUM(C2:C3)	=SUM(D2:D3)
+
+P(Y) times P(V)	=(D2/D4)*(C4/D4)
+P(Y and V)	=C2/D4
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (A tree).</strong> In a new sheet type <code class="docutils literal notranslate"><span class="pre">0.7</span></code> in <code class="docutils literal notranslate"><span class="pre">A1</span></code>, <code class="docutils literal notranslate"><span class="pre">0.02</span></code> in <code class="docutils literal notranslate"><span class="pre">B1</span></code>, <code class="docutils literal notranslate"><span class="pre">0.3</span></code> in <code class="docutils literal notranslate"><span class="pre">A2</span></code> and <code class="docutils literal notranslate"><span class="pre">0.06</span></code> in <code class="docutils literal notranslate"><span class="pre">B2</span></code>. In <code class="docutils literal notranslate"><span class="pre">C1</span></code> type <code class="docutils literal notranslate"><span class="pre">=A1*B1</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">C2</span></code>. In <code class="docutils literal notranslate"><span class="pre">C3</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(C1:C2)</span></code>, and in <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=C2/C3</span></code>. You should see 0.014, 0.018, 0.032 and 0.5625. These are the numbers of Example 8.5.8 and Quick Check 3.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.7	0.02	=A1*B1
+0.3	0.06	=A2*B2	=C2/C3
+	Total	=SUM(C1:C2)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rows that do not add to 1</p></td>
+<td><p>You divided by the column total or the grand total</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">$D2</span></code> for rows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#DIV/0!</span></code> after you fill right</p></td>
+<td><p>The total moved to an empty column</p></td>
+<td><p>Put <code class="docutils literal notranslate"><span class="pre">$</span></code> before the letter: <code class="docutils literal notranslate"><span class="pre">$D2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#DIV/0!</span></code> after you fill down</p></td>
+<td><p>The total moved to an empty row</p></td>
+<td><p>Put <code class="docutils literal notranslate"><span class="pre">$</span></code> before the number: <code class="docutils literal notranslate"><span class="pre">B$4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>“Not equal” for events that should be independent</p></td>
+<td><p>Rounding in the last digits</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">=ABS(x-y)&lt;0.000001</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A conditional probability larger than 1</p></td>
+<td><p>Top and bottom are exchanged</p></td>
+<td><p>The given event goes on the bottom</p></td>
+</tr>
+<tr class="row-odd"><td><p>Percents that look like 0 or 1</p></td>
+<td><p>The cell shows no decimals</p></td>
+<td><p><strong>Home &gt; Increase Decimal</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>8.5.9 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>In this section the calculator does the division, and you choose the bottom of the fraction. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The condition changes the bottom).</strong> Type each fraction as you read it:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">69/200</span></code>: a video visit, among all the patients (Example 8.5.1);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">42/90</span></code>: a video visit, given that the patient is under 40;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">45/50</span></code>: a positive test, given the disease (Example 8.5.4);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">45/140</span></code>: the disease, given a positive test.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: 0.345, 0.467, 0.9 and 0.321" src="../_images/85-cond.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0.345, 0.467, 0.9 and 0.321</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 2 (The product rule).</strong> In Example 8.5.5, the probability that neither phone works is <code class="docutils literal notranslate"><span class="pre">(3/10)(2/9)</span></code>. Use <code class="docutils literal notranslate"><span class="pre">▶Frac</span></code> (<kbd>math</kbd> <kbd>1</kbd>) for the exact answer. In Example 8.5.6, type <code class="docutils literal notranslate"><span class="pre">.6*.75</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: {1}{15}, and 45% of all students" src="../_images/85-prod.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(\frac{1}{15}\)</span>, and 45% of all students</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 3 (A tree, forward and backward).</strong> For the lamps of Example 8.5.8, multiply along each path and add: <code class="docutils literal notranslate"><span class="pre">.7*.02+.3*.06</span></code> <kbd>enter</kbd>. For Quick Check 3, divide one path by this total: <code class="docutils literal notranslate"><span class="pre">.3*.06/</span></code> <kbd>2nd</kbd> <kbd>(−)</kbd> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: 3.2% of the lamps are broken, and 56.25% of these came from B" src="../_images/85-tree.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>3.2% of the lamps are broken, and 56.25% of these came from <span class="math notranslate nohighlight">\(B\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>TI-84 Example 4 (At least one).</strong> For the alarms of Example 8.5.10, type <code class="docutils literal notranslate"><span class="pre">1-.1</span></code> <kbd>^</kbd> <code class="docutils literal notranslate"><span class="pre">3</span></code> <kbd>enter</kbd>. To test for independence in Quick Check 4, type <code class="docutils literal notranslate"><span class="pre">.4*.5</span></code> and compare with 0.25.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: 0.999, and then 0.2, which is not 0.25" src="../_images/85-least.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0.999, and then 0.2, which is not 0.25</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A conditional probability that is too small</p></td>
+<td><p>You divided by the grand total</p></td>
+<td><p>Divide by the total of the condition</p></td>
+</tr>
+<tr class="row-odd"><td><p>A product larger than one of its factors</p></td>
+<td><p>You added in place of multiplying</p></td>
+<td><p><em>And</em> along a path: multiply. <em>Or</em> between paths: add</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">1E-3</span></code> or a similar number</p></td>
+<td><p>Scientific notation: <span class="math notranslate nohighlight">\(1 \times 10^{-3} = 0.001\)</span></p></td>
+<td><p>Move the decimal point</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.729 for “at least one”</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9^3\)</span> is the probability that <em>all</em> work</p></td>
+<td><p>Use the complement, <span class="math notranslate nohighlight">\(1 - 0.1^3\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> A bag has 5 red and 7 blue marbles. You take two without putting the first one back. Find the probability that both are blue, as a fraction.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><code class="docutils literal notranslate"><span class="pre">(7/12)(6/11)</span></code> with <code class="docutils literal notranslate"><span class="pre">▶Frac</span></code> gives <span class="math notranslate nohighlight">\(\frac{7}{22}\)</span>, or about 0.318.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-education-and-unemployment">
+<h2>8.5.10 Explore real data: education and unemployment<a class="headerlink" href="#explore-real-data-education-and-unemployment" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A graduate in cap and gown, seen from behind" src="../_images/graduate.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 35 </span><span class="caption-text">Does more education go with less unemployment? Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Unacademic_graduate_HEC_Paris.jpg">Jebulon</a>, <a class="reference external" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>The <em>labor force</em> is everybody who has a job or is looking for one. The table shows the labor force aged 25 and over in the United States in November 2026, in thousands.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Highest education</p></th>
+<th class="head"><p>Employed</p></th>
+<th class="head"><p>Unemployed, <span class="math notranslate nohighlight">\(J\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Less than high school</p></td>
+<td><p>7,660</p></td>
+<td><p>362</p></td>
+</tr>
+<tr class="row-odd"><td><p>High school</p></td>
+<td><p>34,873</p></td>
+<td><p>1,347</p></td>
+</tr>
+<tr class="row-even"><td><p>Some college or associate degree</p></td>
+<td><p>33,695</p></td>
+<td><p>1,215</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bachelor’s degree or higher, <span class="math notranslate nohighlight">\(B\)</span></p></td>
+<td><p>67,729</p></td>
+<td><p>1,607</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Before you compute.</strong> Which group has the most unemployed people? Does this mean that a person in that group has the highest chance of being unemployed?</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/273c5cc7947f29a0aed58519e1c5799a/section_8_5_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_8_5_data.xlsx</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Education</span></code> sheet has the counts in <code class="docutils literal notranslate"><span class="pre">B2:C5</span></code>.</p>
+<ol class="arabic simple">
+<li><p>Add the row totals in column D and the column totals in row 6.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(P(J)\)</span> for the whole labor force.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">E2</span></code> type <code class="docutils literal notranslate"><span class="pre">=C2/D2</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">E5</span></code>. What conditional probability is this?</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">F2</span></code> type <code class="docutils literal notranslate"><span class="pre">=C2/C$6</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">F5</span></code>. What conditional probability is this?</p></li>
+<li><p>Are “unemployed” and “bachelor’s degree or higher” independent?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the row totals and the two conditional probabilities</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">D1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Education</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>total	P(J | education)	P(education | J)
+=B2+C2	=C2/D2	=C2/SUM(C$2:C$5)
+=B3+C3	=C3/D3	=C3/SUM(C$2:C$5)
+=B4+C4	=C4/D4	=C4/SUM(C$2:C$5)
+=B5+C5	=C5/D5	=C5/SUM(C$2:C$5)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the column totals and P(J)</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A6</span></code> in the <code class="docutils literal notranslate"><span class="pre">Education</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>total	=SUM(B2:B5)	=SUM(C2:C5)
+
+P(J)	=C6/(B6+C6)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Education</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(P(J \mid \text{education})\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(P(\text{education} \mid J)\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Less than high school</p></td>
+<td><p>4.5%</p></td>
+<td><p>8.0%</p></td>
+</tr>
+<tr class="row-odd"><td><p>High school</p></td>
+<td><p>3.7%</p></td>
+<td><p>29.7%</p></td>
+</tr>
+<tr class="row-even"><td><p>Some college or associate degree</p></td>
+<td><p>3.5%</p></td>
+<td><p>26.8%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bachelor’s degree or higher</p></td>
+<td><p>2.3%</p></td>
+<td><p>35.5%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>For the whole group, <span class="math notranslate nohighlight">\(P(J) = \frac{4{,}531}{148{,}488}\)</span>, about 3.1%.</p></li>
+<li><p>People with a bachelor’s degree or higher are the <em>largest</em> group among the unemployed (35.5%). But they have the <em>lowest</em> chance of being unemployed (2.3%). The group is large, so even a small percent of it is many people.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P(J \mid B)\)</span> is not equal to <span class="math notranslate nohighlight">\(P(J)\)</span>, so the events are dependent.</p></li>
+</ul>
+</div>
+<p><img alt="Two bar charts. Left, the chance of unemployment falls from the lowest to the highest education group. Right, the share of all unemployed people is largest for the highest education group" src="../_images/fig_8_9_education.png" /></p>
+<p><em>Figure 8.9. The same counts, with two different conditions.</em></p>
+<p><strong>What the data leaves out.</strong> Dependent does not mean that one thing <em>causes</em> the other. Age, place and type of work also differ among these groups. The counts are estimates from a sample survey, and they cover one month.</p>
+<p><em>Data source:</em> U.S. Bureau of Labor Statistics, Current Population Survey, November 2026, not seasonally adjusted, from FRED. Employed: <a class="reference external" href="https://fred.stlouisfed.org/data/LNU02027659">less than high school</a>, <a class="reference external" href="https://fred.stlouisfed.org/data/LNU02027660">high school</a>, <a class="reference external" href="https://fred.stlouisfed.org/data/LNU02027689">some college or associate degree</a>, <a class="reference external" href="https://fred.stlouisfed.org/data/LNU02027662">bachelor’s or higher</a>. Unemployed: <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03027659">less than high school</a>, <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03027660">high school</a>, <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03027689">some college or associate degree</a>, <a class="reference external" href="https://fred.stlouisfed.org/data/LNU03027662">bachelor’s or higher</a>. Accessed December 28, 2026.</p>
+</section>
+<section id="exercises">
+<h2>8.5.11 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(P(E \cap F) = 0.12\)</span> and <span class="math notranslate nohighlight">\(P(F) = 0.3\)</span>. Find <span class="math notranslate nohighlight">\(P(E \mid F)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are independent, with <span class="math notranslate nohighlight">\(P(E) = 0.6\)</span> and <span class="math notranslate nohighlight">\(P(F) = 0.5\)</span>. Find <span class="math notranslate nohighlight">\(P(E \cap F)\)</span> and <span class="math notranslate nohighlight">\(P(E \mid F)\)</span>.</p></li>
+<li><p>“Of the students who passed, 80% did the homework.” Which event is given?</p></li>
+<li><p><span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are disjoint, and <span class="math notranslate nohighlight">\(P(F) = 0.3\)</span>. Find <span class="math notranslate nohighlight">\(P(E \mid F)\)</span>.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Roll a die. Find the probability of (a) a number less than 4, given that it is odd, (b) an odd number, given that it is less than 4, (c) a 5, given that it is even.</p></li>
+<li><p>Draw one card. Find the probability of (a) a queen, given a face card, (b) a face card, given a queen, (c) a spade, given a black card.</p></li>
+<li><p>Draw two cards without replacement. Find the probability of (a) two aces, (b) two hearts, (c) a heart and then a club.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P(E) = 0.5\)</span>, <span class="math notranslate nohighlight">\(P(F) = 0.6\)</span> and <span class="math notranslate nohighlight">\(P(E \cup F) = 0.8\)</span>. Find <span class="math notranslate nohighlight">\(P(E \cap F)\)</span>, <span class="math notranslate nohighlight">\(P(E \mid F)\)</span> and <span class="math notranslate nohighlight">\(P(F \mid E)\)</span>. Are <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> independent?</p></li>
+<li><p>A bag has 4 red and 6 blue chips. You take two without replacement. Draw the tree, and find the probability of (a) two of the same color, (b) at least one red.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="10">
+<li><p>A survey asked 400 adults if they exercise and if they sleep at least 7 hours.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Sleeps 7+ hours, <span class="math notranslate nohighlight">\(H\)</span></p></th>
+<th class="head"><p>Less, <span class="math notranslate nohighlight">\(H'\)</span></p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Exercises, <span class="math notranslate nohighlight">\(X\)</span></p></td>
+<td><p>132</p></td>
+<td><p>68</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-odd"><td><p>Does not, <span class="math notranslate nohighlight">\(X'\)</span></p></td>
+<td><p>94</p></td>
+<td><p>106</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-even"><td><p>Total</p></td>
+<td><p>226</p></td>
+<td><p>174</p></td>
+<td><p>400</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Find (a) <span class="math notranslate nohighlight">\(P(H)\)</span>, (b) <span class="math notranslate nohighlight">\(P(H \mid X)\)</span>, (c) <span class="math notranslate nohighlight">\(P(H \mid X')\)</span>, (d) <span class="math notranslate nohighlight">\(P(X \mid H)\)</span>. (e) Are <span class="math notranslate nohighlight">\(H\)</span> and <span class="math notranslate nohighlight">\(X\)</span> independent?</p>
+</li>
+<li><p>An email filter sees that 40% of messages are spam. It marks 95% of the spam, and by mistake 2% of the good messages. (a) What is the probability that a message is marked? (b) A message is marked. What is the probability that it is spam?</p></li>
+<li><p>A machine has two parts that fail independently, with probabilities 0.05 and 0.08. Find the probability that (a) both fail, (b) neither fails, (c) at least one fails.</p></li>
+<li><p>A basketball player makes 70% of free throws. Assume that the shots are independent. Find the probability that the player makes (a) three in a row, (b) at least one of three.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="14">
+<li><p><strong>Find the mistake.</strong> “In a survey, 60% of the coffee drinkers were women. So 60% of women drink coffee.”</p></li>
+<li><p><strong>True or false?</strong> If <span class="math notranslate nohighlight">\(P(E \mid F) = P(E)\)</span>, then <span class="math notranslate nohighlight">\(P(F \mid E) = P(F)\)</span>, when both probabilities are positive.</p></li>
+<li><p>For each pair, say whether you expect the events to be disjoint, independent, or neither: (a) a 6 on the first die and a 6 on the second, (b) a 5 and a 6 on the same roll, (c) a person is tall and the person’s sister is tall.</p></li>
+<li><p>A test is “99% accurate”. What two questions should you ask before you decide what a positive result means?</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="18">
+<li><p><strong>Check your work.</strong> Use Excel Examples 1 to 3 for Exercise 10.</p></li>
+<li><p><strong>How rare is it?</strong> Build the table of Example 8.5.4 with formulas for 1,000 people. Let the percent with the disease be in one cell. The test finds 90% of the sick people and is positive for 10% of the healthy ones. Find <span class="math notranslate nohighlight">\(P(D \mid T)\)</span> when 1%, 5%, 20% and 50% have the disease. What do you see?</p></li>
+<li><p><strong>Real data.</strong> On the <code class="docutils literal notranslate"><span class="pre">Education</span></code> sheet, find <span class="math notranslate nohighlight">\(P(J \mid B')\)</span>: the chance of unemployment for people <em>without</em> a bachelor’s degree. Divide it by <span class="math notranslate nohighlight">\(P(J \mid B)\)</span>. Say what the result means.</p></li>
+<li><p><strong>Real data.</strong> On the <code class="docutils literal notranslate"><span class="pre">Education</span></code> sheet, how many thousand people with a bachelor’s degree or higher would be unemployed if the two events were independent? Compare with the true count.</p></li>
+<li><p><strong>Penguins.</strong> Use the workbook from Section 8.4. Find <span class="math notranslate nohighlight">\(P(\text{Adelie} \mid \text{Dream})\)</span> and <span class="math notranslate nohighlight">\(P(\text{Dream} \mid \text{Adelie})\)</span> with <code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> and <code class="docutils literal notranslate"><span class="pre">COUNTIF</span></code>.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="23">
+<li><p>Show that if <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> are independent, then <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F'\)</span> are independent.</p></li>
+<li><p>In a room with 23 people, what is the probability that at least two have the same birthday? Assume 365 equally likely days. <em>Hint:</em> find the probability that all the birthdays are different, with a product of 23 fractions in Excel.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\frac{0.12}{0.3} = 0.4\)</span></p></li>
+<li><p>0.3 and 0.6</p></li>
+<li><p>“Passed” is given.</p></li>
+<li><p>0</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> (a) <span class="math notranslate nohighlight">\(\frac23\)</span> (b) <span class="math notranslate nohighlight">\(\frac23\)</span> (c) 0</p>
+<p><strong>6.</strong> (a) <span class="math notranslate nohighlight">\(\frac{4}{12} = \frac13\)</span> (b) 1 (c) <span class="math notranslate nohighlight">\(\frac{13}{26} = \frac12\)</span></p>
+<p><strong>7.</strong> (a) <span class="math notranslate nohighlight">\(\frac{4}{52} \cdot \frac{3}{51} = \frac{1}{221}\)</span> (b) <span class="math notranslate nohighlight">\(\frac{13}{52} \cdot \frac{12}{51} = \frac{1}{17}\)</span> (c) <span class="math notranslate nohighlight">\(\frac{13}{52} \cdot \frac{13}{51} = \frac{13}{204}\)</span></p>
+<p><strong>8.</strong> <span class="math notranslate nohighlight">\(P(E \cap F) = 0.5 + 0.6 - 0.8 = 0.3\)</span>, <span class="math notranslate nohighlight">\(P(E \mid F) = 0.5\)</span> and <span class="math notranslate nohighlight">\(P(F \mid E) = 0.6\)</span>. They are independent, because <span class="math notranslate nohighlight">\(0.5 \times 0.6 = 0.3\)</span>.</p>
+<p><strong>9.</strong> The first branches are <span class="math notranslate nohighlight">\(\frac{4}{10}\)</span> (red) and <span class="math notranslate nohighlight">\(\frac{6}{10}\)</span> (blue). After red, they are <span class="math notranslate nohighlight">\(\frac39\)</span> and <span class="math notranslate nohighlight">\(\frac69\)</span>. After blue, they are <span class="math notranslate nohighlight">\(\frac49\)</span> and <span class="math notranslate nohighlight">\(\frac59\)</span>. (a) <span class="math notranslate nohighlight">\(\frac{12}{90} + \frac{30}{90} = \frac{42}{90} = \frac{7}{15}\)</span> (b) <span class="math notranslate nohighlight">\(1 - \frac{30}{90} = \frac23\)</span></p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>10.</strong> (a) <span class="math notranslate nohighlight">\(\frac{226}{400} = 0.565\)</span> (b) <span class="math notranslate nohighlight">\(\frac{132}{200} = 0.66\)</span> (c) <span class="math notranslate nohighlight">\(\frac{94}{200} = 0.47\)</span> (d) <span class="math notranslate nohighlight">\(\frac{132}{226} \approx 0.584\)</span> (e) No. <span class="math notranslate nohighlight">\(P(H \mid X) \ne P(H)\)</span>.</p>
+<p><strong>11.</strong> (a)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 0.40(0.95) + 0.60(0.02) &amp;= 0.38 + 0.012 \\ &amp;= 0.392 \end{aligned}\end{split}\]</div>
+<p>(b) <span class="math notranslate nohighlight">\(\frac{0.38}{0.392} \approx 0.969\)</span></p>
+<p><strong>12.</strong> (a) <span class="math notranslate nohighlight">\(0.05 \times 0.08 = 0.004\)</span> (b) <span class="math notranslate nohighlight">\(0.95 \times 0.92 = 0.874\)</span> (c) <span class="math notranslate nohighlight">\(1 - 0.874 = 0.126\)</span></p>
+<p><strong>13.</strong> (a) <span class="math notranslate nohighlight">\(0.7^3 = 0.343\)</span> (b) <span class="math notranslate nohighlight">\(1 - 0.3^3 = 0.973\)</span></p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>14.</strong> This confuses the inverse. The survey gives <span class="math notranslate nohighlight">\(P(\text{woman} \mid \text{coffee})\)</span>, not <span class="math notranslate nohighlight">\(P(\text{coffee} \mid \text{woman})\)</span>.</p>
+<p><strong>15.</strong> True. Both say that <span class="math notranslate nohighlight">\(P(E \cap F) = P(E) \cdot P(F)\)</span>.</p>
+<p><strong>16.</strong> (a) Independent. (b) Disjoint. (c) Neither. Sisters share genes and often the same food, so the events are dependent, and both can happen.</p>
+<p><strong>17.</strong> For example: how many of the sick people does it find, and how many healthy people test positive? You also need to know how common the disease is.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>18.</strong> The results agree with the solutions above.</p>
+<p><strong>19.</strong> <span class="math notranslate nohighlight">\(P(D \mid T)\)</span> is about 0.08, 0.32, 0.69 and 0.90. When the disease is rare, most positive tests are false alarms.</p>
+<p><strong>20.</strong> <span class="math notranslate nohighlight">\(P(J \mid B') = \frac{2{,}924}{79{,}152}\)</span>, about 3.7%. Divided by 2.3% this is about 1.6. In this month, people without a bachelor’s degree were about 1.6 times as likely to be unemployed.</p>
+<p><strong>21.</strong> About <span class="math notranslate nohighlight">\(69{,}336 \times \frac{4{,}531}{148{,}488} \approx 2{,}116\)</span> thousand. The true count is 1,607 thousand, which is lower.</p>
+<p><strong>22.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(\text{Adelie} \mid \text{Dream}) &amp;= \frac{56}{124} \\[4pt] &amp;\approx 0.452 \end{aligned}\end{split}\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(\text{Dream} \mid \text{Adelie}) &amp;= \frac{56}{152} \\[4pt] &amp;\approx 0.368. \end{aligned}\end{split}\]</div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(E\)</span> is made of two disjoint parts, <span class="math notranslate nohighlight">\(E \cap F\)</span> and <span class="math notranslate nohighlight">\(E \cap F'\)</span>. So</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P(E \cap F') &amp;= P(E) - P(E \cap F) \\ &amp;= P(E) - P(E) \cdot P(F) \\ &amp;= P(E) \cdot (1 - P(F)) \\ &amp;= P(E) \cdot P(F'). \end{aligned}\end{split}\]</div>
+<p><strong>24.</strong> All different: <span class="math notranslate nohighlight">\(\frac{365}{365} \cdot \frac{364}{365} \cdots \frac{343}{365} \approx 0.493\)</span>. At least two the same: about 0.507. In Excel, <code class="docutils literal notranslate"><span class="pre">=1-PERMUT(365,23)/365^23</span></code> gives the same number.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>8.5.12 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A <strong>conditional probability</strong> uses information: <span class="math notranslate nohighlight">\(P(E \mid F) = \frac{P(E \cap F)}{P(F)}\)</span>. The given event is the new sample space. The <strong>product rule</strong> <span class="math notranslate nohighlight">\(P(E \cap F) = P(F) \cdot P(E \mid F)\)</span> gives the numbers on a <strong>probability tree</strong>: multiply along a path, and add the paths. Events are <strong>independent</strong> when <span class="math notranslate nohighlight">\(P(E \cap F) = P(E) \cdot P(F)\)</span>. Always check which event is given, because <span class="math notranslate nohighlight">\(P(E \mid F)\)</span> and <span class="math notranslate nohighlight">\(P(F \mid E)\)</span> answer different questions.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a friend who got a positive test for a rare disease: <em>Why does it not mean that you are probably sick?</em> Use the words <strong>given</strong>, <strong>rare</strong> and <strong>healthy</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> You have finished the new material of the course. In Module 8 you review all the chapters and use them together in one project.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 8.5 (Conditional Probability and Independent Events).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch08"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04-basic-concepts-of-probability.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">8.4 Basic Concepts of Probability</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conditional-probability">8.5.1 Conditional probability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-formula">8.5.2 The formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-event-is-given">8.5.3 Which event is given?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-product-rule">8.5.4 The product rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-trees">8.5.5 Probability trees</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#independent-events">8.5.6 Independent events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disjoint-is-not-independent">8.5.7 Disjoint is not independent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.5.8 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.5.9 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-education-and-unemployment">8.5.10 Explore real data: education and unemployment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.5.11 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.5.12 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

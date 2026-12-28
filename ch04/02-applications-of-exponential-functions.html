@@ -1,0 +1,1262 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.2 Applications of Exponential Functions &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/02-applications-of-exponential-functions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.3 Logarithmic Functions" href="03-logarithmic-functions.html" />
+    <link rel="prev" title="4.1 Exponential Functions" href="01-exponential-functions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.2 Applications of Exponential Functions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-ways-to-write-a-model">4.2.1 Two ways to write a model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-model-by-hand-from-two-points">4.2.2 Fit a model by hand from two points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-dataset-by-hand-from-its-two-end-points">4.2.3 Fit a dataset by hand from its two end points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-dataset-with-an-excel-trendline">4.2.4 Fit a dataset with an Excel trendline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-the-two-models">4.2.5 Compare the two models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#growth-that-levels-off">4.2.6 Growth that levels off</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">4.2.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.2.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-by-hand-from-points">Fit by hand from points</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-with-excel-and-compare">Fit with Excel and compare</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#leveling-off">Leveling off</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.2.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="applications-of-exponential-functions">
+<h1>4.2 Applications of Exponential Functions<a class="headerlink" href="#applications-of-exponential-functions" title="Link to this heading">#</a></h1>
+<p>In Section 4.1 the model for Texas, <span class="math notranslate nohighlight">\(P(t) = 3.9(1.2)^t\)</span>, was handed to you. Where did it come from? This section shows how to <strong>build</strong> an exponential model: by hand from two points, and in Excel from a whole dataset. Then you will compare the two and decide which one you trust.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="Downtown Austin from the air, with many towers beside a river" src="../_images/austin.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Austin, the capital of Texas. What model fits the state’s growth? Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Skyline_of_Austin,_Texas.jpg">Quintin Soloviev</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.2.1 Two ways to write a model</p></li>
+<li><p>4.2.2 Fit a model by hand from two points</p></li>
+<li><p>4.2.3 Fit a dataset by hand from its two end points</p></li>
+<li><p>4.2.4 Fit a dataset with an Excel trendline</p></li>
+<li><p>4.2.5 Compare the two models</p></li>
+<li><p>4.2.6 Growth that levels off</p></li>
+<li><p>4.2.7 Use the TI-84 calculator</p></li>
+<li><p>4.2.8 Exercises</p></li>
+<li><p>4.2.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that two points determine one exponential model <span class="math notranslate nohighlight">\(y = y_0 b^t\)</span> when both <span class="math notranslate nohighlight">\(y\)</span>-values are positive;</p></li>
+<li><p>that a two-point model uses two data values, while a trendline uses all of them;</p></li>
+<li><p>why a close fit to past data does not guarantee a good prediction.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>find <span class="math notranslate nohighlight">\(y_0\)</span> and <span class="math notranslate nohighlight">\(b\)</span> by hand from two points;</p></li>
+<li><p>fit an exponential trendline in Excel and rewrite <span class="math notranslate nohighlight">\(y = ae^{kt}\)</span> as <span class="math notranslate nohighlight">\(y = ab^t\)</span>;</p></li>
+<li><p>compare two models using a graph and the average error;</p></li>
+<li><p>evaluate a leveling-off model and state its limit.</p></li>
+</ul>
+</div>
+<section id="two-ways-to-write-a-model">
+<h2>4.2.1 Two ways to write a model<a class="headerlink" href="#two-ways-to-write-a-model" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-4-2-1-exponential-growth-and-decay-model admonition">
+<p class="admonition-title">Definition 4.2.1 (Exponential growth and decay model)</p>
+<p>Let <span class="math notranslate nohighlight">\(y_0\)</span> be the amount at time <span class="math notranslate nohighlight">\(t = 0\)</span>. An exponential model can be written in either form:</p>
+<div class="math notranslate nohighlight">
+\[y = y_0\,b^t \qquad \text{or} \qquad y = y_0\,e^{kt}, \qquad \text{where } b = e^k.\]</div>
+<p>It shows growth when <span class="math notranslate nohighlight">\(b &gt; 1\)</span> (so <span class="math notranslate nohighlight">\(k &gt; 0\)</span>) and decay when <span class="math notranslate nohighlight">\(0 &lt; b &lt; 1\)</span> (so <span class="math notranslate nohighlight">\(k &lt; 0\)</span>).</p>
+</div>
+<p>The first form shows the percentage change directly. The second is the form Excel gives you. To go from the second form to the first, compute <span class="math notranslate nohighlight">\(b = e^k\)</span>.</p>
+<p><strong>Example 4.2.1.</strong> Rewrite <span class="math notranslate nohighlight">\(y = 40e^{0.05t}\)</span> in the form <span class="math notranslate nohighlight">\(y_0 b^t\)</span>.</p>
+<p><em>Solution.</em> <span class="math notranslate nohighlight">\(b = e^{0.05} \approx 1.0513\)</span>, so <span class="math notranslate nohighlight">\(y \approx 40(1.0513)^t\)</span>. The amount starts at 40 and grows about 5.13% per time period.</p>
+</section>
+<section id="fit-a-model-by-hand-from-two-points">
+<h2>4.2.2 Fit a model by hand from two points<a class="headerlink" href="#fit-a-model-by-hand-from-two-points" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.2.2 (One point is at <span class="math notranslate nohighlight">\(t = 0\)</span>).</strong> Find the exponential model through <span class="math notranslate nohighlight">\((0, 5)\)</span> and <span class="math notranslate nohighlight">\((3, 40)\)</span>.</p>
+<p><em>Solution.</em> The first point gives <span class="math notranslate nohighlight">\(y_0 = 5\)</span>. Substitute the second point into <span class="math notranslate nohighlight">\(y = 5b^t\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[5b^3 = 40 \quad\Longrightarrow\quad b^3 = 8 \quad\Longrightarrow\quad b = \sqrt[3]{8} = 2.\]</div>
+<p>The model is <span class="math notranslate nohighlight">\(y = 5 \cdot 2^t\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(5 \cdot 2^3 = 40\)</span>.</p>
+<p><strong>Example 4.2.3 (Neither point is at <span class="math notranslate nohighlight">\(t = 0\)</span>).</strong> Find the exponential model through <span class="math notranslate nohighlight">\((1, 6)\)</span> and <span class="math notranslate nohighlight">\((3, 54)\)</span>.</p>
+<p><em>Solution.</em> The points give <span class="math notranslate nohighlight">\(y_0 b = 6\)</span> and <span class="math notranslate nohighlight">\(y_0 b^3 = 54\)</span>. Divide the second equation by the first, so that <span class="math notranslate nohighlight">\(y_0\)</span> cancels:</p>
+<div class="math notranslate nohighlight">
+\[\frac{y_0 b^3}{y_0 b} = \frac{54}{6} \quad\Longrightarrow\quad b^2 = 9 \quad\Longrightarrow\quad b = 3.\]</div>
+<p>We keep only the positive root because a base must be positive. Then <span class="math notranslate nohighlight">\(y_0 \cdot 3 = 6\)</span>, so <span class="math notranslate nohighlight">\(y_0 = 2\)</span>. The model is <span class="math notranslate nohighlight">\(y = 2 \cdot 3^t\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(2 \cdot 3^3 = 54\)</span>.</p>
+<div class="admonition-property-4-2-2-two-point-formula admonition">
+<p class="admonition-title">Property 4.2.2 (Two-point formula)</p>
+<p>If an exponential model passes through <span class="math notranslate nohighlight">\((t_1, y_1)\)</span> and <span class="math notranslate nohighlight">\((t_2, y_2)\)</span>, with <span class="math notranslate nohighlight">\(t_1 \neq t_2\)</span> and both <span class="math notranslate nohighlight">\(y\)</span>-values positive, then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} b &amp;= \left(\frac{y_2}{y_1}\right)^{1/(t_2 - t_1)} \\[4pt] \text{and} \qquad y_0 &amp;= \frac{y_1}{b^{t_1}}. \end{aligned}\end{split}\]</div>
+</div>
+<p><strong>Quick Check 1.</strong> Find the exponential model through <span class="math notranslate nohighlight">\((0, 80)\)</span> and <span class="math notranslate nohighlight">\((4, 5)\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y_0 &amp;= 80 \\[4pt] 80b^4 &amp;= 5 \\[4pt] b^4 &amp;= \frac{1}{16} \\[4pt] b &amp;= \frac12. \end{aligned}\end{split}\]</div>
+<p>The model is <span class="math notranslate nohighlight">\(y = 80\left(\frac12\right)^t\)</span>, which is decay.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Dividing by the number of steps instead of taking a root.</strong> If a quantity becomes 8 times as large in 3 steps, the factor for one step is <span class="math notranslate nohighlight">\(\sqrt[3]{8} = 2\)</span>, not <span class="math notranslate nohighlight">\(\frac83\)</span>.</p>
+<p><strong>Counting data values instead of steps.</strong> From 1910 to 2020 there are 12 census counts but only 11 decades. The exponent is <span class="math notranslate nohighlight">\(\frac{1}{11}\)</span>.</p>
+</div>
+</section>
+<section id="fit-a-dataset-by-hand-from-its-two-end-points">
+<h2>4.2.3 Fit a dataset by hand from its two end points<a class="headerlink" href="#fit-a-dataset-by-hand-from-its-two-end-points" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="An old black and white photo of low buildings and a few taller ones in Dallas" src="../_images/dallas1912.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Dallas around 1912, near the start of the data. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Dallas_skyline_1912c.jpg">Johnson &amp; Rogers</a>, public domain.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>A dataset has many points, but the simplest hand method uses only the first and the last.</p>
+<p><strong>Example 4.2.4 (Texas, by hand).</strong> The census counted about 3.897 million people in Texas in 1910 and 29.146 million in 2020. Find an exponential model, with <span class="math notranslate nohighlight">\(t\)</span> in decades since 1910.</p>
+<p><em>Solution.</em> The end points are <span class="math notranslate nohighlight">\((0, 3.897)\)</span> and <span class="math notranslate nohighlight">\((11, 29.146)\)</span>, so <span class="math notranslate nohighlight">\(y_0 = 3.897\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} b &amp;= \left(\frac{29.146}{3.897}\right)^{1/11} \\[4pt] &amp;\approx (7.4791)^{1/11} \\[4pt] &amp;\approx 1.2007. \end{aligned}\end{split}\]</div>
+<p>The model is <span class="math notranslate nohighlight">\(H(t) = 3.897(1.2007)^t\)</span> million people (<span class="math notranslate nohighlight">\(H\)</span> for <em>by hand</em>). It describes growth of about 20.07% per decade. Rounded, this is the model from Section 4.1.</p>
+<p>On a calculator or in Excel, put the exponent in parentheses: <code class="docutils literal notranslate"><span class="pre">=(29.146/3.897)^(1/11)</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the hand model for Texas</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>First count	3.897
+Last count	29.146
+Number of decades	11
+Base b	=(B2/B1)^(1/B3)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+</section>
+<section id="fit-a-dataset-with-an-excel-trendline">
+<h2>4.2.4 Fit a dataset with an Excel trendline<a class="headerlink" href="#fit-a-dataset-with-an-excel-trendline" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ABS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=ABS(number)</span></code></p></td>
+<td><p>the size of a number, without its sign</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AVERAGE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=AVERAGE(range)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">range</span></code> is the block of numbers to average</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EXP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=EXP(number)</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(e\)</span> raised to the power <code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>The hand method ignores the ten counts in the middle. An Excel <strong>trendline</strong> uses all twelve.</p>
+<p>Download <a class="reference download internal" download="" href="../_downloads/40803af564a2feaccadee758b479cb0d/section_4_2_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_4_2_data.xlsx</span></code></a> and open the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet. Column A has the year, column B has <span class="math notranslate nohighlight">\(t\)</span> and column C has the population in millions.</p>
+<ol class="arabic simple">
+<li><p><strong>Plot the points.</strong> Select <code class="docutils literal notranslate"><span class="pre">B1:C13</span></code> and choose <strong>Insert &gt; Scatter</strong>. Use the chart with markers only.</p></li>
+<li><p><strong>Add the trendline.</strong> Right-click any point and choose <strong>Add Trendline</strong>.</p></li>
+<li><p><strong>Choose the type.</strong> In the pane that opens, select <strong>Exponential</strong>.</p></li>
+<li><p><strong>Show the results.</strong> Tick <strong>Display Equation on chart</strong> and <strong>Display R-squared value on chart</strong>.</p></li>
+<li><p><strong>Show more digits.</strong> Right-click the equation, choose <strong>Format Trendline Label</strong>, select <strong>Number</strong> and set 4 decimal places.</p></li>
+</ol>
+<p>The chart should show about</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} y &amp;= 3.8285e^{0.1856x}, \\ R^2 &amp;= 0.9981. \end{aligned}\end{split}\]</div>
+<p><img alt="Texas counts with an exponential trendline and its equation" src="../_images/fig_4_5_trendline.png" /></p>
+<p><em>Figure 4.5. The Texas counts with their exponential trendline.</em></p>
+<p><strong>Read the result.</strong> Here <span class="math notranslate nohighlight">\(x\)</span> is our <span class="math notranslate nohighlight">\(t\)</span>. Since <span class="math notranslate nohighlight">\(b = e^{0.1856} \approx 1.2039\)</span> (type <code class="docutils literal notranslate"><span class="pre">=EXP(0.1856)</span></code>), the model is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} E(t) &amp;= 3.8285e^{0.1856t} \\ &amp;\approx 3.8285(1.2039)^t, \end{aligned}\end{split}\]</div>
+<p>with <span class="math notranslate nohighlight">\(E\)</span> for <em>Excel</em>. It describes growth of about 20.4% per decade.</p>
+<p><strong>What <span class="math notranslate nohighlight">\(R^2\)</span> says.</strong> The number <span class="math notranslate nohighlight">\(R^2\)</span> is between 0 and 1. A value close to 1 means that the points lie close to an exponential curve. It does not say that the pattern will continue.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using the year as <span class="math notranslate nohighlight">\(x\)</span>.</strong> If you plot 1910, 1920 and so on, Excel’s starting value describes the year 0. For Texas it is about 0.0000000000000015, which is useless. Use <span class="math notranslate nohighlight">\(t\)</span>, counted from the first year.</p>
+<p><strong>Choosing a Line chart.</strong> A Line chart numbers the points 1, 2, 3 and so on, whatever is in your <span class="math notranslate nohighlight">\(t\)</span> column. Choose <strong>Scatter</strong>.</p>
+<p><strong>Rounding <span class="math notranslate nohighlight">\(k\)</span> too much.</strong> With <span class="math notranslate nohighlight">\(k \approx 0.2\)</span> in place of 0.1856, the model gives about 34.6 million for 2020 in place of 29.5 million.</p>
+<p><strong>Data that are zero or negative.</strong> An exponential trendline needs every <span class="math notranslate nohighlight">\(y\)</span>-value to be positive. Otherwise Excel cannot fit one.</p>
+</div>
+</section>
+<section id="compare-the-two-models">
+<h2>4.2.5 Compare the two models<a class="headerlink" href="#compare-the-two-models" title="Link to this heading">#</a></h2>
+<p>In the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet, compute both models beside the data.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=3.897*1.2007^B2</span></code></p></td>
+<td><p>Hand model, <span class="math notranslate nohighlight">\(H(t)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=3.8285*EXP(0.1856*B2)</span></code></p></td>
+<td><p>Excel model, <span class="math notranslate nohighlight">\(E(t)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">F2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=ABS(D2-C2)</span></code></p></td>
+<td><p>Size of the hand model’s error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">G2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=ABS(E2-C2)</span></code></p></td>
+<td><p>Size of the Excel model’s error</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Select <code class="docutils literal notranslate"><span class="pre">D2:G2</span></code> and fill down to row 13. Then type <code class="docutils literal notranslate"><span class="pre">=AVERAGE(F2:F13)</span></code> in <code class="docutils literal notranslate"><span class="pre">F14</span></code> and <code class="docutils literal notranslate"><span class="pre">=AVERAGE(G2:G13)</span></code> in <code class="docutils literal notranslate"><span class="pre">G14</span></code>. <code class="docutils literal notranslate"><span class="pre">ABS</span></code> drops the minus sign, so errors above and below the data do not cancel.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Year</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(t\)</span></p></th>
+<th class="head"><p>Count (millions)</p></th>
+<th class="head"><p>Hand model <span class="math notranslate nohighlight">\(H(t)\)</span></p></th>
+<th class="head"><p>Excel model <span class="math notranslate nohighlight">\(E(t)\)</span></p></th>
+<th class="head"><p>Hand error</p></th>
+<th class="head"><p>Excel error</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1910</p></td>
+<td><p>0</p></td>
+<td><p>3.897</p></td>
+<td><p>3.897</p></td>
+<td><p>3.829</p></td>
+<td><p>0.000</p></td>
+<td><p>0.068</p></td>
+</tr>
+<tr class="row-odd"><td><p>1920</p></td>
+<td><p>1</p></td>
+<td><p>4.663</p></td>
+<td><p>4.679</p></td>
+<td><p>4.609</p></td>
+<td><p>0.016</p></td>
+<td><p>0.054</p></td>
+</tr>
+<tr class="row-even"><td><p>1930</p></td>
+<td><p>2</p></td>
+<td><p>5.825</p></td>
+<td><p>5.618</p></td>
+<td><p>5.549</p></td>
+<td><p>0.207</p></td>
+<td><p>0.276</p></td>
+</tr>
+<tr class="row-odd"><td><p>1940</p></td>
+<td><p>3</p></td>
+<td><p>6.415</p></td>
+<td><p>6.746</p></td>
+<td><p>6.681</p></td>
+<td><p>0.331</p></td>
+<td><p>0.266</p></td>
+</tr>
+<tr class="row-even"><td><p>1950</p></td>
+<td><p>4</p></td>
+<td><p>7.711</p></td>
+<td><p>8.100</p></td>
+<td><p>8.044</p></td>
+<td><p>0.389</p></td>
+<td><p>0.333</p></td>
+</tr>
+<tr class="row-odd"><td><p>1960</p></td>
+<td><p>5</p></td>
+<td><p>9.580</p></td>
+<td><p>9.725</p></td>
+<td><p>9.684</p></td>
+<td><p>0.145</p></td>
+<td><p>0.104</p></td>
+</tr>
+<tr class="row-even"><td><p>1970</p></td>
+<td><p>6</p></td>
+<td><p>11.197</p></td>
+<td><p>11.677</p></td>
+<td><p>11.659</p></td>
+<td><p>0.480</p></td>
+<td><p>0.462</p></td>
+</tr>
+<tr class="row-odd"><td><p>1980</p></td>
+<td><p>7</p></td>
+<td><p>14.229</p></td>
+<td><p>14.021</p></td>
+<td><p>14.037</p></td>
+<td><p>0.208</p></td>
+<td><p>0.192</p></td>
+</tr>
+<tr class="row-even"><td><p>1990</p></td>
+<td><p>8</p></td>
+<td><p>16.987</p></td>
+<td><p>16.835</p></td>
+<td><p>16.899</p></td>
+<td><p>0.152</p></td>
+<td><p>0.088</p></td>
+</tr>
+<tr class="row-odd"><td><p>2000</p></td>
+<td><p>9</p></td>
+<td><p>20.852</p></td>
+<td><p>20.213</p></td>
+<td><p>20.346</p></td>
+<td><p>0.639</p></td>
+<td><p>0.506</p></td>
+</tr>
+<tr class="row-even"><td><p>2010</p></td>
+<td><p>10</p></td>
+<td><p>25.146</p></td>
+<td><p>24.270</p></td>
+<td><p>24.495</p></td>
+<td><p>0.876</p></td>
+<td><p>0.651</p></td>
+</tr>
+<tr class="row-odd"><td><p>2020</p></td>
+<td><p>11</p></td>
+<td><p>29.146</p></td>
+<td><p>29.141</p></td>
+<td><p>29.491</p></td>
+<td><p>0.005</p></td>
+<td><p>0.345</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Average</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p><strong>0.287</strong></p></td>
+<td><p><strong>0.279</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: both models and their errors</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">D1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Texas</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Hand model	Excel model	Hand error	Excel error
+=3.897*1.2007^B2	=3.8285*EXP(0.1856*B2)	=ABS(D2-C2)	=ABS(E2-C2)
+=3.897*1.2007^B3	=3.8285*EXP(0.1856*B3)	=ABS(D3-C3)	=ABS(E3-C3)
+=3.897*1.2007^B4	=3.8285*EXP(0.1856*B4)	=ABS(D4-C4)	=ABS(E4-C4)
+=3.897*1.2007^B5	=3.8285*EXP(0.1856*B5)	=ABS(D5-C5)	=ABS(E5-C5)
+=3.897*1.2007^B6	=3.8285*EXP(0.1856*B6)	=ABS(D6-C6)	=ABS(E6-C6)
+=3.897*1.2007^B7	=3.8285*EXP(0.1856*B7)	=ABS(D7-C7)	=ABS(E7-C7)
+=3.897*1.2007^B8	=3.8285*EXP(0.1856*B8)	=ABS(D8-C8)	=ABS(E8-C8)
+=3.897*1.2007^B9	=3.8285*EXP(0.1856*B9)	=ABS(D9-C9)	=ABS(E9-C9)
+=3.897*1.2007^B10	=3.8285*EXP(0.1856*B10)	=ABS(D10-C10)	=ABS(E10-C10)
+=3.897*1.2007^B11	=3.8285*EXP(0.1856*B11)	=ABS(D11-C11)	=ABS(E11-C11)
+=3.897*1.2007^B12	=3.8285*EXP(0.1856*B12)	=ABS(D12-C12)	=ABS(E12-C12)
+=3.897*1.2007^B13	=3.8285*EXP(0.1856*B13)	=ABS(D13-C13)	=ABS(E13-C13)
+	Average	=AVERAGE(F2:F13)	=AVERAGE(G2:G13)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><img alt="Both models with the Texas counts, and the size of each error" src="../_images/fig_4_6_compare.png" /></p>
+<p><em>Figure 4.6. Left: the two models are hard to tell apart. Right: the size of each model’s error in each census year.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>By hand, from two end points</p></th>
+<th class="head"><p>Excel trendline</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Model</p></td>
+<td><p><span class="math notranslate nohighlight">\(3.897(1.2007)^t\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.8285(1.2039)^t\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Growth per decade</p></td>
+<td><p>about 20.07%</p></td>
+<td><p>about 20.4%</p></td>
+</tr>
+<tr class="row-even"><td><p>Data values used</p></td>
+<td><p>2</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>Passes through the first and last points?</p></td>
+<td><p>Yes, apart from rounding</p></td>
+<td><p>Not usually</p></td>
+</tr>
+<tr class="row-even"><td><p>Average error, 1910 to 2020</p></td>
+<td><p>about 0.29 million</p></td>
+<td><p>about 0.28 million</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimate for 2030 (<span class="math notranslate nohighlight">\(t = 12\)</span>)</p></td>
+<td><p>about 35.0 million</p></td>
+<td><p>about 35.5 million</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>What the comparison shows.</strong> For Texas the two methods nearly agree, because the counts follow an exponential pattern closely from beginning to end. The hand model matches 1910 and 2020 but has its largest error in 2010. The trendline spreads its errors out and misses the last count by about 0.345 million.</p>
+<p><strong>Which one should you use?</strong></p>
+<ul class="simple">
+<li><p>Use <strong>two points</strong> when you have only two values, or when you need a quick estimate you can check by hand. Its weakness is that one unusual end point changes the whole model.</p></li>
+<li><p>Use a <strong>trendline</strong> when you have several values. It uses all of them, so one unusual value has less influence.</p></li>
+<li><p>Always <strong>look at the graph</strong>. If the points do not bend like an exponential curve, neither method gives a good model.</p></li>
+</ul>
+<div class="note admonition">
+<p class="admonition-title">A technical note</p>
+<p>Excel does not choose the curve with the smallest average error. It fits a straight line to the logarithms of the <span class="math notranslate nohighlight">\(y\)</span>-values, which treats errors as percentages. This is why a two-point model can sometimes have a smaller average error. You will meet logarithms in Section 4.3.</p>
+</div>
+<p><strong>Quick Check 2.</strong> Excel shows <span class="math notranslate nohighlight">\(y = 12.5e^{-0.223x}\)</span> for a dataset. Write the model in the form <span class="math notranslate nohighlight">\(ab^x\)</span> and give the percentage change per step.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p><span class="math notranslate nohighlight">\(b = e^{-0.223} \approx 0.8001\)</span>, so <span class="math notranslate nohighlight">\(y \approx 12.5(0.80)^x\)</span>. The quantity falls by about 20% per step.</p>
+</div>
+<p><em>Data source:</em> U.S. Census Bureau, <a class="reference external" href="https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html">Historical Population Change Data (1910–2020)</a>, accessed December 27, 2026. Counts are rounded to the nearest thousand. The models are our own.</p>
+</section>
+<section id="growth-that-levels-off">
+<h2>4.2.6 Growth that levels off<a class="headerlink" href="#growth-that-levels-off" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id3">
+<img alt="Students walk across a large brick square on a campus" src="../_images/campus.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">News spreads quickly on a campus, until almost everyone has heard it. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:NCSU_brickyard.jpg">Dennis Ludlow (Sharkshock)</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>Many quantities cannot grow forever. A rumor runs out of people to reach, and a population runs out of space.</p>
+<div class="admonition-definition-4-2-3-leveling-off-model admonition">
+<p class="admonition-title">Definition 4.2.3 (Leveling-off model)</p>
+<p>A <strong>logistic</strong> model has the form</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} f(t) &amp;= \frac{c}{1 + ae^{kt}}, \\[4pt] a &amp;&gt; 0,\ c &gt; 0,\ k &lt; 0. \end{aligned}\end{split}\]</div>
+<p>As <span class="math notranslate nohighlight">\(t\)</span> grows, <span class="math notranslate nohighlight">\(e^{kt}\)</span> approaches 0, so <span class="math notranslate nohighlight">\(f(t)\)</span> approaches the limit <span class="math notranslate nohighlight">\(c\)</span>.</p>
+</div>
+<p><strong>Example 4.2.5 (News on a campus).</strong> Suppose the number of students who have heard a piece of news after <span class="math notranslate nohighlight">\(t\)</span> days is <span class="math notranslate nohighlight">\(N(t) = \dfrac{1200}{1 + 59e^{-0.8t}}\)</span>. (This is an illustration.)</p>
+<ul class="simple">
+<li><p>At the start: <span class="math notranslate nohighlight">\(N(0) = \frac{1200}{1 + 59} = 20\)</span> students.</p></li>
+<li><p>After 5 days: <span class="math notranslate nohighlight">\(N(5) = \frac{1200}{1 + 59e^{-4}} \approx 577\)</span> students.</p></li>
+<li><p>After 10 days: <span class="math notranslate nohighlight">\(N(10) = \frac{1200}{1 + 59e^{-8}} \approx 1177\)</span> students.</p></li>
+</ul>
+<p>The number approaches 1,200, which might be everyone on campus. In Excel, type <code class="docutils literal notranslate"><span class="pre">=1200/(1+59*EXP(-0.8*A2))</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the news on a campus</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t (days)	N(t)
+0	=1200/(1+59*EXP(-0.8*A2))
+1	=1200/(1+59*EXP(-0.8*A3))
+2	=1200/(1+59*EXP(-0.8*A4))
+3	=1200/(1+59*EXP(-0.8*A5))
+4	=1200/(1+59*EXP(-0.8*A6))
+5	=1200/(1+59*EXP(-0.8*A7))
+6	=1200/(1+59*EXP(-0.8*A8))
+7	=1200/(1+59*EXP(-0.8*A9))
+8	=1200/(1+59*EXP(-0.8*A10))
+9	=1200/(1+59*EXP(-0.8*A11))
+10	=1200/(1+59*EXP(-0.8*A12))
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>4.2.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>The calculator can do both parts of this section: the hand method from two points, and the fit to a whole dataset. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The growth factor from two points).</strong> In Example 4.2.4, <span class="math notranslate nohighlight">\(b = \left(\dfrac{29.146}{3.897}\right)^{1/11}\)</span>. Press</p>
+<p><kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">29.146</span></code> <kbd>÷</kbd> <code class="docutils literal notranslate"><span class="pre">3.897</span></code> <kbd>)</kbd> <kbd>^</kbd> <kbd>(</kbd> <code class="docutils literal notranslate"><span class="pre">1</span></code> <kbd>÷</kbd> <code class="docutils literal notranslate"><span class="pre">11</span></code> <kbd>)</kbd> <kbd>▶</kbd> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The growth factor is about 1.2007" src="../_images/42-b.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The growth factor is about 1.2007</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both pairs of parentheses matter. The first one keeps the fraction together, and the second one keeps the exponent together.</p>
+<p><strong>TI-84 Example 2 (Fit an exponential model to all twelve counts).</strong> This is what the Excel trendline does.</p>
+<p><em>Step 1. Type the data.</em> Press <kbd>stat</kbd> <kbd>1</kbd> (<strong>Edit</strong>). If a list is not empty, move up to its name, and press <kbd>clear</kbd> <kbd>enter</kbd>. Type the <span class="math notranslate nohighlight">\(t\)</span>-values 0, 1, 2, …, 11 in <code class="docutils literal notranslate"><span class="pre">L1</span></code> and the populations in <code class="docutils literal notranslate"><span class="pre">L2</span></code>, with <kbd>enter</kbd> after each number. The two lists must have the same length.</p>
+<p><em>Step 2. Choose the model.</em> Press <kbd>stat</kbd> <kbd>▶</kbd> for <strong>CALC</strong>, then <kbd>0</kbd> for <code class="docutils literal notranslate"><span class="pre">ExpReg</span></code>. Check that <code class="docutils literal notranslate"><span class="pre">Xlist</span></code> is <code class="docutils literal notranslate"><span class="pre">L1</span></code> and <code class="docutils literal notranslate"><span class="pre">Ylist</span></code> is <code class="docutils literal notranslate"><span class="pre">L2</span></code>.</p>
+<p><em>Step 3. Save the equation as <code class="docutils literal notranslate"><span class="pre">Y1</span></code>.</em> Move down to <code class="docutils literal notranslate"><span class="pre">Store</span> <span class="pre">RegEQ</span></code> and press <kbd>vars</kbd> <kbd>▶</kbd> <kbd>1</kbd> <kbd>1</kbd>. Then move to <code class="docutils literal notranslate"><span class="pre">Calculate</span></code> and press <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Step 1: the end of the lists" src="../_images/42-lists.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Steps 2 and 3" src="../_images/42-form.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The result" src="../_images/42-expreg.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Step 1: the end of the lists</p></td>
+<td class="text-center"><p>Steps 2 and 3</p></td>
+<td class="text-center"><p>The result</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The calculator gives <span class="math notranslate nohighlight">\(y \approx 3.8285(1.2040)^t\)</span>. Excel showed <span class="math notranslate nohighlight">\(y = 3.8285e^{0.1856x}\)</span>, and <span class="math notranslate nohighlight">\(e^{0.1856} \approx 1.2039\)</span>. It is the same model. The last digit differs because Excel’s exponent was rounded. Excel gives <span class="math notranslate nohighlight">\(k\)</span>, and the calculator gives <span class="math notranslate nohighlight">\(b\)</span> directly.</p>
+<p><strong>TI-84 Example 3 (See both models with the data).</strong></p>
+<ol class="arabic simple">
+<li><p>Press <kbd>y=</kbd>. The fitted model is already in <code class="docutils literal notranslate"><span class="pre">Y1</span></code>. In <code class="docutils literal notranslate"><span class="pre">Y2</span></code> type the hand model, <code class="docutils literal notranslate"><span class="pre">3.897</span></code> <kbd>×</kbd> <code class="docutils literal notranslate"><span class="pre">1.2007</span></code> <kbd>^</kbd> <kbd>X,T,θ,n</kbd>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>y=</kbd> <kbd>1</kbd> and then <kbd>enter</kbd> to turn on <strong>Plot1</strong>. The type is a scatter plot of <code class="docutils literal notranslate"><span class="pre">L1</span></code> and <code class="docutils literal notranslate"><span class="pre">L2</span></code>.</p></li>
+<li><p>Press <kbd>zoom</kbd> <kbd>9</kbd> (<strong>ZoomStat</strong>), which fits the window to the data.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>graph</kbd> for a table of both models.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: Plot1 is still off. Press enter on On" src="../_images/42-plot.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The counts and both models" src="../_images/42-graph.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: Y1 is the fit, Y2 is the hand model" src="../_images/42-table.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Plot1 is still off. Press <kbd>enter</kbd> on <code class="docutils literal notranslate"><span class="pre">On</span></code></p></td>
+<td class="text-center"><p>The counts and both models</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">Y1</span></code> is the fit, <code class="docutils literal notranslate"><span class="pre">Y2</span></code> is the hand model</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two curves are so close that the red one covers the blue one. The table shows the small differences. When you finish, turn the plot off: press <kbd>2nd</kbd> <kbd>y=</kbd> <kbd>4</kbd> <kbd>enter</kbd> (<strong>PlotsOff</strong>).</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DIMENSION</span> <span class="pre">MISMATCH</span></code></p></td>
+<td><p>The lists have different lengths</p></td>
+<td><p>Compare the last rows of <code class="docutils literal notranslate"><span class="pre">L1</span></code> and <code class="docutils literal notranslate"><span class="pre">L2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DOMAIN</span></code> from <code class="docutils literal notranslate"><span class="pre">ExpReg</span></code></p></td>
+<td><p>A <span class="math notranslate nohighlight">\(y\)</span>-value is 0 or negative</p></td>
+<td><p>An exponential model needs positive values</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span></code> is almost 0</p></td>
+<td><p>You typed the years as <span class="math notranslate nohighlight">\(t\)</span></p></td>
+<td><p>Count from the first year: 0, 1, 2, …</p></td>
+</tr>
+<tr class="row-odd"><td><p>No points on the graph</p></td>
+<td><p>Plot1 is off</p></td>
+<td><p><kbd>2nd</kbd> <kbd>y=</kbd> <kbd>1</kbd> <kbd>enter</kbd></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Use <code class="docutils literal notranslate"><span class="pre">ExpReg</span></code> on the points <span class="math notranslate nohighlight">\((0, 3.1)\)</span>, <span class="math notranslate nohighlight">\((1, 5.8)\)</span>, <span class="math notranslate nohighlight">\((2, 12.4)\)</span>, <span class="math notranslate nohighlight">\((3, 23.7)\)</span> and <span class="math notranslate nohighlight">\((4, 49.1)\)</span>. What is the growth factor?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><span class="math notranslate nohighlight">\(y \approx 3.0245(2.0002)^t\)</span>. The growth factor is about 2, so the values nearly double at each step.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="exercises">
+<h2>4.2.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Give the starting value and the percentage change per step: (a) <span class="math notranslate nohighlight">\(y = 250(1.06)^t\)</span>, (b) <span class="math notranslate nohighlight">\(y = 90(0.88)^t\)</span>, (c) <span class="math notranslate nohighlight">\(y = 40e^{-0.1t}\)</span>.</p></li>
+<li><p>The values of <span class="math notranslate nohighlight">\(y\)</span> at <span class="math notranslate nohighlight">\(t = 0, 1, 2, 3\)</span> are given. Which set is exactly exponential? (a) 3, 6, 12, 24. (b) 5, 9, 13, 17.</p></li>
+<li><p>True or false: an exponential trendline must pass through the first and last data points.</p></li>
+</ol>
+</section>
+<section id="fit-by-hand-from-points">
+<h3>Fit by hand from points<a class="headerlink" href="#fit-by-hand-from-points" title="Link to this heading">#</a></h3>
+<p>Find the model <span class="math notranslate nohighlight">\(y = y_0 b^t\)</span> through each pair of points.</p>
+<ol class="arabic simple" start="4">
+<li><p><span class="math notranslate nohighlight">\((0, 7)\)</span> and <span class="math notranslate nohighlight">\((2, 63)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((0, 160)\)</span> and <span class="math notranslate nohighlight">\((3, 20)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((2, 12)\)</span> and <span class="math notranslate nohighlight">\((5, 96)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((1, 50)\)</span> and <span class="math notranslate nohighlight">\((3, 18)\)</span></p></li>
+<li><p>A channel has 2,000 subscribers at the start and 3,380 after 2 months. Find an exponential model and use it to estimate the number after 5 months.</p></li>
+</ol>
+</section>
+<section id="fit-with-excel-and-compare">
+<h3>Fit with Excel and compare<a class="headerlink" href="#fit-with-excel-and-compare" title="Link to this heading">#</a></h3>
+<p>Exercises 9 to 14 use <a class="reference download internal" download="" href="../_downloads/40803af564a2feaccadee758b479cb0d/section_4_2_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_4_2_data.xlsx</span></code></a>. In each comparison, find the average error as in Section 4.2.5.</p>
+<ol class="arabic simple" start="9">
+<li><p><strong>A test of Excel.</strong> On a blank sheet enter <span class="math notranslate nohighlight">\(t = 0, 1, 2, 3, 4\)</span> and <span class="math notranslate nohighlight">\(y = 5, 10, 20, 40, 80\)</span>. Find the exact model by hand. Then add an exponential trendline. What are its equation and <span class="math notranslate nohighlight">\(R^2\)</span>? Use <code class="docutils literal notranslate"><span class="pre">=EXP(</span> <span class="pre">)</span></code> to show that the two models agree.</p></li>
+<li><p><strong>Points that are not perfect.</strong> Open the <code class="docutils literal notranslate"><span class="pre">Points</span></code> sheet, which has <span class="math notranslate nohighlight">\((0, 3.1)\)</span>, <span class="math notranslate nohighlight">\((1, 5.8)\)</span>, <span class="math notranslate nohighlight">\((2, 12.4)\)</span>, <span class="math notranslate nohighlight">\((3, 23.7)\)</span> and <span class="math notranslate nohighlight">\((4, 49.1)\)</span>. These are made-up numbers.</p>
+<ul class="simple">
+<li><p>(a) Fit a model by hand from the two end points.</p></li>
+<li><p>(b) Fit an exponential trendline and write it as <span class="math notranslate nohighlight">\(ab^t\)</span>.</p></li>
+<li><p>(c) Find the average error of each model. Which is smaller here?</p></li>
+</ul>
+</li>
+<li><p><strong>One unusual end point.</strong> In the <code class="docutils literal notranslate"><span class="pre">Points</span></code> sheet, change the last value from 49.1 to 36. Fit both models again. Which base changed more? What does this tell you about the two methods?</p></li>
+<li><p><strong>Children’s survival.</strong> The <code class="docutils literal notranslate"><span class="pre">Child_mortality</span></code> sheet gives deaths before age 5 per 1,000 live births, worldwide, every 5 years from 1990 to 2020. Here <span class="math notranslate nohighlight">\(t\)</span> counts 5-year periods.</p>
+<ul class="simple">
+<li><p>(a) Fit a decay model by hand from the end points. By about what percentage does the rate fall every 5 years?</p></li>
+<li><p>(b) Fit an exponential trendline and write it as <span class="math notranslate nohighlight">\(ab^t\)</span>.</p></li>
+<li><p>(c) Compare the average errors. Then compare how well each model matches 1990.</p></li>
+</ul>
+</li>
+<li><p><strong>Delaware.</strong> Use the <code class="docutils literal notranslate"><span class="pre">Delaware</span></code> sheet (population in thousands, <span class="math notranslate nohighlight">\(t\)</span> in decades since 1910).</p>
+<ul class="simple">
+<li><p>(a) Fit both models and compare their average errors.</p></li>
+<li><p>(b) Which model is closer to the 2020 count of 989.948 thousand?</p></li>
+<li><p>(c) Give each model’s estimate for 2030. Which would you report, and why?</p></li>
+</ul>
+</li>
+<li><p><strong>Different points, different model.</strong> For Texas, fit a hand model using 1910 and <strong>1960</strong> in place of 1910 and 2020. What does it give for 2020? How far is that from the count of 29.146 million?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="15">
+<li><p><strong>Valid or invalid?</strong> “The trendline has <span class="math notranslate nohighlight">\(R^2 = 0.998\)</span>, so its prediction for 2100 must be accurate.”</p></li>
+<li><p><strong>Valid or invalid?</strong> “The trendline misses the first data point, so I must have made a mistake.”</p></li>
+<li><p><strong>Find the mistake.</strong> For the points <span class="math notranslate nohighlight">\((0, 10)\)</span> and <span class="math notranslate nohighlight">\((4, 160)\)</span>, a student writes <span class="math notranslate nohighlight">\(b = \frac{160}{10} \div 4 = 4\)</span>. Find the correct base.</p></li>
+<li><p>A student’s trendline for 1990 to 2020 has a starting value of about <span class="math notranslate nohighlight">\(10^{30}\)</span>. What probably went wrong?</p></li>
+</ol>
+</section>
+<section id="leveling-off">
+<h3>Leveling off<a class="headerlink" href="#leveling-off" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="19">
+<li><p>For <span class="math notranslate nohighlight">\(N(t) = \dfrac{900}{1 + 44e^{-0.5t}}\)</span>, find <span class="math notranslate nohighlight">\(N(0)\)</span>, <span class="math notranslate nohighlight">\(N(8)\)</span> and the limit as <span class="math notranslate nohighlight">\(t\)</span> grows.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Show that the two-point formula for <span class="math notranslate nohighlight">\(b\)</span> is correct by dividing <span class="math notranslate nohighlight">\(y_2 = y_0 b^{t_2}\)</span> by <span class="math notranslate nohighlight">\(y_1 = y_0 b^{t_1}\)</span>.</p></li>
+<li><p>For Texas, choose any two census years that you think will give a better hand model than 1910 and 2020. Fit the model and find its average error over all twelve counts. Can you get below 0.28 million?</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>(a) 250, up 6%. (b) 90, down 12%. (c) 40, and <span class="math notranslate nohighlight">\(e^{-0.1} \approx 0.9048\)</span>, so down about 9.52%.</p></li>
+<li><p>Set (a): each value is 2 times the one before. Set (b) adds 4 each time, so it is linear.</p></li>
+<li><p>False. A trendline follows the overall pattern and usually misses individual points.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Fit by hand from points</p>
+<p><strong>4.</strong> <span class="math notranslate nohighlight">\(7b^2 = 63\)</span>, so <span class="math notranslate nohighlight">\(b = 3\)</span> and <span class="math notranslate nohighlight">\(y = 7 \cdot 3^t\)</span>.</p>
+<p><strong>5.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 160b^3 &amp;= 20 \\[4pt] b^3 &amp;= \frac18 \\[4pt] b &amp;= \frac12 \\[4pt] y &amp;= 160\left(\frac12\right)^t. \end{aligned}\end{split}\]</div>
+<p><strong>6.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} b^3 &amp;= \frac{96}{12} = 8 \\[4pt] b &amp;= 2 \\[4pt] y_0 &amp;= \frac{12}{2^2} = 3 \\[4pt] y &amp;= 3 \cdot 2^t. \end{aligned}\end{split}\]</div>
+<p><strong>7.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} b^2 &amp;= \frac{18}{50} = 0.36 \\[4pt] b &amp;= 0.6 \\[4pt] y_0 &amp;= \frac{50}{0.6} \approx 83.33 \\[4pt] y &amp;\approx 83.33(0.6)^t. \end{aligned}\end{split}\]</div>
+<p><strong>8.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} b^2 &amp;= \frac{3380}{2000} = 1.69 \\[4pt] b &amp;= 1.3 \\[4pt] y &amp;= 2000(1.3)^t. \end{aligned}\end{split}\]</div>
+<p>After 5 months, <span class="math notranslate nohighlight">\(y \approx 7426\)</span> subscribers.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Fit with Excel and compare</p>
+<p>Your last digits may differ slightly, depending on rounding.</p>
+<p><strong>9.</strong> By hand, <span class="math notranslate nohighlight">\(y = 5 \cdot 2^t\)</span>. Excel shows <span class="math notranslate nohighlight">\(y = 5e^{0.6931x}\)</span> with <span class="math notranslate nohighlight">\(R^2 = 1\)</span>. Since <span class="math notranslate nohighlight">\(e^{0.6931} \approx 2.0\)</span>, the models agree. When points are exactly exponential, both methods find the same curve.</p>
+<p><strong>10.</strong> (a) <span class="math notranslate nohighlight">\(b = \left(\frac{49.1}{3.1}\right)^{1/4} \approx 1.9949\)</span>, so <span class="math notranslate nohighlight">\(y \approx 3.1(1.9949)^t\)</span>. (b) <span class="math notranslate nohighlight">\(y = 3.0245e^{0.6933x}\)</span> with <span class="math notranslate nohighlight">\(R^2 = 0.9992\)</span>, or about <span class="math notranslate nohighlight">\(3.0245(2.0003)^t\)</span>. (c) About 0.27 by hand and 0.36 for the trendline. The hand model is smaller here, mostly because it matches the largest value, 49.1.</p>
+<p><strong>11.</strong> By hand, <span class="math notranslate nohighlight">\(b = \left(\frac{36}{3.1}\right)^{1/4} \approx 1.8460\)</span>, a drop of about 0.149. The trendline becomes <span class="math notranslate nohighlight">\(y = 3.2182e^{0.6312x}\)</span>, so <span class="math notranslate nohighlight">\(b \approx 1.8799\)</span>, a drop of about 0.120. The two-point base changed more, because an unusual end point is half of the information that method uses.</p>
+<p><strong>12.</strong> (a) <span class="math notranslate nohighlight">\(b = \left(\frac{39.2}{93.5}\right)^{1/6} \approx 0.8651\)</span>, so <span class="math notranslate nohighlight">\(y \approx 93.5(0.8651)^t\)</span>, a fall of about 13.5% every 5 years. (b) <span class="math notranslate nohighlight">\(y = 99.0584e^{-0.1589x}\)</span> with <span class="math notranslate nohighlight">\(R^2 = 0.9828\)</span>, or about <span class="math notranslate nohighlight">\(99.06(0.8531)^t\)</span>. (c) The average errors are close: about 2.75 by hand and 2.67 for the trendline. The hand model matches 1990 exactly. The trendline gives about 99.1 there, which is about 5.6 too high.</p>
+<p><strong>13.</strong> (a) By hand: <span class="math notranslate nohighlight">\(202.322(1.1553)^t\)</span>, with average error about 31.1 thousand. Trendline: <span class="math notranslate nohighlight">\(187.6278e^{0.1573x}\)</span> with <span class="math notranslate nohighlight">\(R^2 = 0.9815\)</span>, or about <span class="math notranslate nohighlight">\(187.63(1.1703)^t\)</span>, with average error about 27.3 thousand. (b) The hand model, which was built to pass through 2020. The trendline gives about 1,059 thousand, about 69 thousand too high. (c) About 1,144 thousand by hand and 1,239 thousand from the trendline. Answers vary. One good argument is that the trendline is already well above the count in 2020, so its 2030 estimate is probably too high.</p>
+<p><strong>14.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} b &amp;= \left(\frac{9.580}{3.897}\right)^{1/5} \\[4pt] &amp;\approx 1.1971, \end{aligned}\end{split}\]</div>
+<p>so the model gives about 28.19 million for 2020. That is about 0.95 million below the count. A hand model depends on which two points you choose.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding, Leveling off and Challenge</p>
+<p><strong>15.</strong> Invalid. <span class="math notranslate nohighlight">\(R^2\)</span> describes how well the curve fits the data you have. It says nothing about whether the growth rate will stay the same for 80 more years.</p>
+<p><strong>16.</strong> Invalid. A trendline balances all of the points, so it usually misses each one by a little.</p>
+<p><strong>17.</strong> The factor for one step is a fourth root, not a quotient by 4:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} b &amp;= \left(\frac{160}{10}\right)^{1/4} \\[4pt] &amp;= 16^{1/4} \\[4pt] &amp;= 2. \end{aligned}\end{split}\]</div>
+<p><strong>18.</strong> The student probably used the year as <span class="math notranslate nohighlight">\(x\)</span>, so the starting value describes the year 0. Use <span class="math notranslate nohighlight">\(t\)</span> = years since 1990.</p>
+<p><strong>19.</strong> <span class="math notranslate nohighlight">\(N(0) = \frac{900}{45} = 20\)</span>. <span class="math notranslate nohighlight">\(N(8) = \frac{900}{1 + 44e^{-4}} \approx 498\)</span>. The limit is 900.</p>
+<p><strong>20.</strong> Dividing gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \frac{y_2}{y_1} &amp;= \frac{y_0 b^{t_2}}{y_0 b^{t_1}} \\[4pt] &amp;= b^{t_2 - t_1}. \end{aligned}\end{split}\]</div>
+<p>Raise both sides to the power <span class="math notranslate nohighlight">\(\frac{1}{t_2 - t_1}\)</span>.</p>
+<p><strong>21.</strong> Answers vary. It is possible: 5 of the 66 pairs do. The best pair is 1920 and 1990, which gives about <span class="math notranslate nohighlight">\(3.8767(1.2028)^t\)</span> and an average error of about 0.27 million.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.2.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>An exponential model can be written as <span class="math notranslate nohighlight">\(y_0 b^t\)</span> or <span class="math notranslate nohighlight">\(y_0 e^{kt}\)</span>, with <span class="math notranslate nohighlight">\(b = e^k\)</span>. <strong>By hand</strong>, two points give the model: take a root of the ratio of the <span class="math notranslate nohighlight">\(y\)</span>-values to find <span class="math notranslate nohighlight">\(b\)</span>, then solve for <span class="math notranslate nohighlight">\(y_0\)</span>. <strong>In Excel</strong>, an exponential trendline on a scatter chart uses every point. To compare models, look at both graphs and find each model’s <strong>average error</strong>. The two-point model matches its two points and ignores the rest. The trendline follows the overall pattern and usually misses individual points. When growth has a limit <span class="math notranslate nohighlight">\(c\)</span>, use <span class="math notranslate nohighlight">\(\frac{c}{1 + ae^{kt}}\)</span>.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>You fitted the same data by hand and with Excel, and got two different models. Is one of them wrong?</em> Use the words <strong>two points</strong>, <strong>trendline</strong> and <strong>average error</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> You can now find <span class="math notranslate nohighlight">\(y\)</span> when you know <span class="math notranslate nohighlight">\(t\)</span>. To find <span class="math notranslate nohighlight">\(t\)</span> when you know <span class="math notranslate nohighlight">\(y\)</span>, you need logarithms, which are the subject of Section 4.3.</p>
+<p><em>Data source for <code class="docutils literal notranslate"><span class="pre">Child_mortality</span></code>:</em> World Bank, <a class="reference external" href="https://api.worldbank.org/v2/country/WLD/indicator/SH.DYN.MORT?format=json&amp;amp;per_page=100">Mortality rate, under-5 (per 1,000 live births), World, SH.DYN.MORT</a>, updated December 16, 2026, accessed December 27, 2026. <code class="docutils literal notranslate"><span class="pre">Texas</span></code> and <code class="docutils literal notranslate"><span class="pre">Delaware</span></code> are from the U.S. Census Bureau page linked in Section 4.2.5.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 4.2 (Applications of Exponential Functions).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-exponential-functions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.1 Exponential Functions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-logarithmic-functions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4.3 Logarithmic Functions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-ways-to-write-a-model">4.2.1 Two ways to write a model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-model-by-hand-from-two-points">4.2.2 Fit a model by hand from two points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-dataset-by-hand-from-its-two-end-points">4.2.3 Fit a dataset by hand from its two end points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-dataset-with-an-excel-trendline">4.2.4 Fit a dataset with an Excel trendline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-the-two-models">4.2.5 Compare the two models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#growth-that-levels-off">4.2.6 Growth that levels off</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">4.2.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.2.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-by-hand-from-points">Fit by hand from points</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-with-excel-and-compare">Fit with Excel and compare</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#leveling-off">Leveling off</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.2.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

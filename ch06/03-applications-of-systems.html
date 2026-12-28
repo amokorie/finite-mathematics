@@ -1,0 +1,1359 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.3 Applications of Systems of Linear Equations &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/03-applications-of-systems';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 6, continued · Matrices" href="00-overview-module-4.html" />
+    <link rel="prev" title="6.2 Larger Systems of Linear Equations" href="02-larger-systems-of-linear-equations.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch08/00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/01-sets.html">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.3 Applications of Systems of Linear Equations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-words-to-equations">6.3.1 From words to equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orders-and-budgets">6.3.2 Orders and budgets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#investments">6.3.3 Investments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mixtures">6.3.4 Mixtures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answers-that-must-be-whole-numbers">6.3.5 Answers that must be whole numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-parabola-through-three-points">6.3.6 A parabola through three points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.3.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.3.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-a-balanced-breakfast">6.3.9 Explore real data: a balanced breakfast</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.3.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.3.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="applications-of-systems-of-linear-equations">
+<h1>6.3 Applications of Systems of Linear Equations<a class="headerlink" href="#applications-of-systems-of-linear-equations" title="Link to this heading">#</a></h1>
+<p>You want a breakfast of oats, milk and almonds with 25 grams of protein, 72 grams of carbohydrate and 28 grams of fat. How much of each food should you use? No single food gives those amounts, and changing one food changes all three totals. Three unknown amounts and three conditions make a system of three equations. In this section you learn to write such systems yourself.</p>
+<!-- photo -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Dry rolled oats in a blue bowl" src="../_images/oats_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="A glass of milk on a blue background" src="../_images/milk_s.jpg" /></p></th>
+<th class="head text-center"><p><img alt="Whole almonds in a white bowl" src="../_images/almonds_s.jpg" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Oats</p></td>
+<td class="text-center"><p>Milk</p></td>
+<td class="text-center"><p>Almonds</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Photos, cropped:</em> <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Rolled_oats_in_bowl_2.jpg">Bodhi Peace</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Glass_of_Milk_%2833657535532%29.jpg">NIAID</a>, <a class="reference external" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Raw_almonds_in_a_bowl.jpg">HaJunkiyada</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.3.1 From words to equations</p></li>
+<li><p>6.3.2 Orders and budgets</p></li>
+<li><p>6.3.3 Investments</p></li>
+<li><p>6.3.4 Mixtures</p></li>
+<li><p>6.3.5 Answers that must be whole numbers</p></li>
+<li><p>6.3.6 A parabola through three points</p></li>
+<li><p>6.3.7 Use Excel</p></li>
+<li><p>6.3.8 Use the TI-84 calculator</p></li>
+<li><p>6.3.9 Explore real data: a balanced breakfast</p></li>
+<li><p>6.3.10 Exercises</p></li>
+<li><p>6.3.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that solving an applied problem has two parts: writing the system and solving it;</p></li>
+<li><p>that you need as many independent facts as unknowns to get a single answer;</p></li>
+<li><p>that an answer must also make sense in the situation.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>define unknowns and write one equation for each fact;</p></li>
+<li><p>solve budget, investment and mixture problems;</p></li>
+<li><p>choose the sensible solutions of a dependent system;</p></li>
+<li><p>find the quadratic function through three points;</p></li>
+<li><p>solve an applied system in Excel.</p></li>
+</ul>
+</div>
+<section id="from-words-to-equations">
+<h2>6.3.1 From words to equations<a class="headerlink" href="#from-words-to-equations" title="Link to this heading">#</a></h2>
+<div class="admonition-method-6-3-1-setting-up-a-system admonition">
+<p class="admonition-title">Method 6.3.1 (Setting up a system)</p>
+<ol class="arabic simple">
+<li><p><strong>Name the unknowns</strong>, with units. The question usually tells you what they are.</p></li>
+<li><p><strong>Write one equation for each fact.</strong> Look for a total count, a total cost or value, and a comparison.</p></li>
+<li><p><strong>Line up the variables</strong> on the left and the constants on the right.</p></li>
+<li><p><strong>Solve</strong> with a matrix.</p></li>
+<li><p><strong>Check</strong> the answer against the words of the problem, and answer in a sentence.</p></li>
+</ol>
+</div>
+<p>Comparisons cause the most trouble. “There are twice as many gloves as wipes” means that the number of gloves is the larger one: <span class="math notranslate nohighlight">\(g = 2w\)</span>. Test your equation with easy numbers. If there are 10 boxes of wipes, there are 20 boxes of gloves, and <span class="math notranslate nohighlight">\(20 = 2(10)\)</span> is true.</p>
+<p><strong>Quick Check 1.</strong> Write an equation: “There are three times as many students, <span class="math notranslate nohighlight">\(s\)</span>, as teachers, <span class="math notranslate nohighlight">\(t\)</span>.”</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(s = 3t\)</span>. For example, 10 teachers and 30 students.</p>
+</div>
+</section>
+<section id="orders-and-budgets">
+<h2>6.3.2 Orders and budgets<a class="headerlink" href="#orders-and-budgets" title="Link to this heading">#</a></h2>
+<p><strong>Example 6.3.1 (A clinic order).</strong> A clinic orders 60 boxes of supplies for $375. Gloves cost $6 a box, masks $9 and wipes $4. It orders twice as many boxes of gloves as masks. How many boxes of each does it order?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> be the numbers of boxes of gloves, masks and wipes.</p>
+<ul class="simple">
+<li><p>Number of boxes: <span class="math notranslate nohighlight">\(x + y + z = 60\)</span>.</p></li>
+<li><p>Cost: <span class="math notranslate nohighlight">\(6x + 9y + 4z = 375\)</span>.</p></li>
+<li><p>Comparison: <span class="math notranslate nohighlight">\(x = 2y\)</span>, or <span class="math notranslate nohighlight">\(x - 2y = 0\)</span>.</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 60 \\[6pt] \enclose{box}{6} &amp; 9 &amp; 4 &amp; 375 \\[6pt] \enclose{box}{1} &amp; -2 &amp; 0 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-6R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-6R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -6R_1: &amp; -6 &amp; -6 &amp; -6 &amp; -360 \\ +\,R_2: &amp; 6 &amp; 9 &amp; 4 &amp; 375 \\ \hline \text{new } R_2: &amp; 0 &amp; 3 &amp; -2 &amp; 15 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 60 \\[6pt] \mathbf{0} &amp; \mathbf{3} &amp; \mathbf{-2} &amp; \mathbf{15} \\[6pt] \enclose{box}{1} &amp; -2 &amp; 0 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_1: &amp; -1 &amp; -1 &amp; -1 &amp; -60 \\ +\,R_3: &amp; 1 &amp; -2 &amp; 0 &amp; 0 \\ \hline \text{new } R_3: &amp; 0 &amp; -3 &amp; -1 &amp; -60 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 60 \\[6pt] 0 &amp; \enclose{circle}{3} &amp; -2 &amp; 15 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{-3}} &amp; \mathbf{-1} &amp; \mathbf{-60} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(\frac{1}{3}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{3}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_2: &amp; 0 &amp; 3 &amp; -2 &amp; 15 \\[3pt] \frac{1}{3}R_2: &amp; 0 &amp; 1 &amp; -\frac{2}{3} &amp; 5 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 60 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{-\frac{2}{3}} &amp; \mathbf{5} \\[6pt] 0 &amp; \enclose{box}{-3} &amp; -1 &amp; -60 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(3R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((3R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} 3R_2: &amp; 0 &amp; 3 &amp; -2 &amp; 15 \\[3pt] +\,R_3: &amp; 0 &amp; -3 &amp; -1 &amp; -60 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; -3 &amp; -45 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 60 \\[6pt] 0 &amp; 1 &amp; -\frac{2}{3} &amp; 5 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{-3}} &amp; \mathbf{-45} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(-\frac{1}{3}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{3}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; -3 &amp; -45 \\ -\frac{1}{3}R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 15 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 60 \\[3pt] 0 &amp; 1 &amp; -\frac{2}{3} &amp; 5 \\[3pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{15} \end{array}\right]\end{split}\]</div>
+<p>Now use back substitution. Row 3 says <span class="math notranslate nohighlight">\(z = 15\)</span>. Row 2 says <span class="math notranslate nohighlight">\(y - \frac23(15) = 5\)</span>, so <span class="math notranslate nohighlight">\(y = 15\)</span>. Row 1 says <span class="math notranslate nohighlight">\(x = 60 - 15 - 15 = 30\)</span>.</p>
+<p>The clinic orders 30 boxes of gloves, 15 of masks and 15 of wipes.</p>
+<p><em>Check:</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 6(30) + 9(15) + 4(15) &amp;= 180 + 135 + 60 \\ &amp;= 375, \end{aligned}\end{split}\]</div>
+<p>and 30 is twice 15.</p>
+</section>
+<section id="investments">
+<h2>6.3.3 Investments<a class="headerlink" href="#investments" title="Link to this heading">#</a></h2>
+<p><strong>Example 6.3.2.</strong> You have $30,000 to divide among a savings account, a bond fund and a stock fund. You expect them to return 3%, 5% and 8% in one year. You want $1,500 in total, and you want as much in savings as in the two funds together. How much goes in each?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(s\)</span>, <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(f\)</span> be the dollars in savings, bonds and stocks.</p>
+<ul class="simple">
+<li><p>Total: <span class="math notranslate nohighlight">\(s + b + f = 30000\)</span>.</p></li>
+<li><p>Return: <span class="math notranslate nohighlight">\(0.03s + 0.05b + 0.08f = 1500\)</span>. Multiply by 100 to clear the decimals: <span class="math notranslate nohighlight">\(3s + 5b + 8f = 150000\)</span>.</p></li>
+<li><p>Comparison: <span class="math notranslate nohighlight">\(s = b + f\)</span>, or <span class="math notranslate nohighlight">\(s - b - f = 0\)</span>.</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 30000 \\[6pt] \enclose{box}{3} &amp; 5 &amp; 8 &amp; 150000 \\[6pt] \enclose{box}{1} &amp; -1 &amp; -1 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-3R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-3R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -3R_1: &amp; -3 &amp; -3 &amp; -3 &amp; -90000 \\ +\,R_2: &amp; 3 &amp; 5 &amp; 8 &amp; 150000 \\ \hline \text{new } R_2: &amp; 0 &amp; 2 &amp; 5 &amp; 60000 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 30000 \\[6pt] \mathbf{0} &amp; \mathbf{2} &amp; \mathbf{5} &amp; \mathbf{60000} \\[6pt] \enclose{box}{1} &amp; -1 &amp; -1 &amp; 0 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_1: &amp; -1 &amp; -1 &amp; -1 &amp; -30000 \\ +\,R_3: &amp; 1 &amp; -1 &amp; -1 &amp; 0 \\ \hline \text{new } R_3: &amp; 0 &amp; -2 &amp; -2 &amp; -30000 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 30000 \\[6pt] 0 &amp; 2 &amp; 5 &amp; 60000 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{-2}} &amp; \mathbf{-2} &amp; \mathbf{-30000} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-\frac{1}{2}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; -2 &amp; -2 &amp; -30000 \\ -\frac{1}{2}R_3: &amp; 0 &amp; 1 &amp; 1 &amp; 15000 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 30000 \\ 0 &amp; 2 &amp; 5 &amp; 60000 \\ \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{1} &amp; \mathbf{15000} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> interchange <span class="math notranslate nohighlight">\(R_2\)</span> and <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((R_2 \leftrightarrow R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 30000 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{1} &amp; \mathbf{15000} \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{2}} &amp; \mathbf{5} &amp; \mathbf{60000} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(-2R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-2R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_2: &amp; 0 &amp; -2 &amp; -2 &amp; -30000 \\ +\,R_3: &amp; 0 &amp; 2 &amp; 5 &amp; 60000 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 3 &amp; 30000 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 30000 \\[6pt] 0 &amp; 1 &amp; 1 &amp; 15000 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{3}} &amp; \mathbf{30000} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 6:</em> <span class="math notranslate nohighlight">\(\frac{1}{3}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{3}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 3 &amp; 30000 \\ \frac{1}{3}R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 10000 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 30000 \\ 0 &amp; 1 &amp; 1 &amp; 15000 \\ \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{10000} \end{array}\right]\end{split}\]</div>
+<p>Row 3 says <span class="math notranslate nohighlight">\(f = 10000\)</span>. Row 2 says <span class="math notranslate nohighlight">\(b + 10000 = 15000\)</span>, so <span class="math notranslate nohighlight">\(b = 5000\)</span>. Row 1 says <span class="math notranslate nohighlight">\(s = 15000\)</span>. Put $15,000 in savings, $5,000 in bonds and $10,000 in stocks.</p>
+<p><em>Check:</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 0.03(15000) + 0.05(5000) + 0.08(10000) &amp;= 450 + 250 + 800 \\ &amp;= 1500. \end{aligned}\end{split}\]</div>
+<p>The returns in this example are assumed. Real returns on bonds and stocks are not guaranteed, and this is not financial advice.</p>
+</section>
+<section id="mixtures">
+<h2>6.3.4 Mixtures<a class="headerlink" href="#mixtures" title="Link to this heading">#</a></h2>
+<p>In a mixture, one equation counts the <em>amount</em> and another counts the <em>value</em>.</p>
+<p><strong>Example 6.3.3 (A coffee blend).</strong> A shop blends three coffees that cost $8, $10 and $15 a pound. It wants 50 pounds that cost $10.20 a pound. It uses equal amounts of the two cheaper coffees. How much of each does it use?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> be the pounds of the $8, $10 and $15 coffees.</p>
+<ul>
+<li><p>Amount: <span class="math notranslate nohighlight">\(x + y + z = 50\)</span>.</p></li>
+<li><p>Value:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 8x + 10y + 15z &amp;= 50(10.20) \\ &amp;= 510. \end{aligned}\end{split}\]</div>
+</li>
+<li><p>Comparison: <span class="math notranslate nohighlight">\(x - y = 0\)</span>.</p></li>
+</ul>
+<p>Since <span class="math notranslate nohighlight">\(y = x\)</span>, the first equation gives <span class="math notranslate nohighlight">\(z = 50 - 2x\)</span>. Substitute in the second:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 18x + 15(50 - 2x) &amp;= 510 \\ 750 - 12x &amp;= 510 \\ x &amp;= 20. \end{aligned}\end{split}\]</div>
+<p>The shop uses 20 pounds of the $8 coffee, 20 pounds of the $10 coffee and 10 pounds of the $15 coffee.</p>
+<p><em>Does it make sense?</em> Most of the blend is the cheaper coffee, and $10.20 is between $8 and $15.</p>
+<p>A matrix gives the same answer. When one equation is as simple as <span class="math notranslate nohighlight">\(x = y\)</span>, substitution is quicker.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Reversing a comparison.</strong> “Twice as many gloves as masks” is <span class="math notranslate nohighlight">\(x = 2y\)</span>, not <span class="math notranslate nohighlight">\(2x = y\)</span>. Test it with easy numbers.</p>
+<p><strong>Adding prices to pounds.</strong> Every term in an equation must have the same units. In Example 6.3.3 one equation is in pounds and the other is in dollars.</p>
+<p><strong>Forgetting to multiply the total.</strong> The value of 50 pounds at $10.20 a pound is $510, not $10.20.</p>
+<p><strong>Answering with letters.</strong> Finish with a sentence that says how many of what.</p>
+</div>
+</section>
+<section id="answers-that-must-be-whole-numbers">
+<h2>6.3.5 Answers that must be whole numbers<a class="headerlink" href="#answers-that-must-be-whole-numbers" title="Link to this heading">#</a></h2>
+<p>Sometimes there are fewer facts than unknowns. The system is dependent, but the situation may leave only a few answers.</p>
+<p><strong>Example 6.3.4 (Choosing vans).</strong> A team of 66 people will travel in 10 vans. Small vans seat 5, medium vans seat 7 and large vans seat 9. Every seat must be filled. What are the choices?</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> be the numbers of small, medium and large vans. There are only two facts:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y + z &amp;= 10 \\ 5x + 7y + 9z &amp;= 66. \end{aligned}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 10 \\[6pt] \enclose{box}{5} &amp; 7 &amp; 9 &amp; 66 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-5R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-5R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -5R_1: &amp; -5 &amp; -5 &amp; -5 &amp; -50 \\ +\,R_2: &amp; 5 &amp; 7 &amp; 9 &amp; 66 \\ \hline \text{new } R_2: &amp; 0 &amp; 2 &amp; 4 &amp; 16 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{1} &amp; 1 &amp; 10 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{2}} &amp; \mathbf{4} &amp; \mathbf{16} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_2: &amp; 0 &amp; 2 &amp; 4 &amp; 16 \\ \frac{1}{2}R_2: &amp; 0 &amp; 1 &amp; 2 &amp; 8 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{1} &amp; 1 &amp; 10 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{2} &amp; \mathbf{8} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_2: &amp; 0 &amp; -1 &amp; -2 &amp; -8 \\ +\,R_1: &amp; 1 &amp; 1 &amp; 1 &amp; 10 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; -1 &amp; 2 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{-1} &amp; \mathbf{2} \\ 0 &amp; 1 &amp; 2 &amp; 8 \end{array}\right]\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(x = 2 + z\)</span> and <span class="math notranslate nohighlight">\(y = 8 - 2z\)</span>, where <span class="math notranslate nohighlight">\(z\)</span> is the parameter. In algebra <span class="math notranslate nohighlight">\(z\)</span> can be any number. Here <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> count vans, so they must be whole numbers and cannot be negative. From <span class="math notranslate nohighlight">\(8 - 2z \ge 0\)</span> we get <span class="math notranslate nohighlight">\(z \le 4\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Large, <span class="math notranslate nohighlight">\(z\)</span></p></th>
+<th class="head"><p>Small, <span class="math notranslate nohighlight">\(x = 2 + z\)</span></p></th>
+<th class="head"><p>Medium, <span class="math notranslate nohighlight">\(y = 8 - 2z\)</span></p></th>
+<th class="head"><p>Seats</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>2</p></td>
+<td><p>8</p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>3</p></td>
+<td><p>6</p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>4</p></td>
+<td><p>4</p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>5</p></td>
+<td><p>2</p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>6</p></td>
+<td><p>0</p></td>
+<td><p>66</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>There are five choices. To pick one, you need another fact, such as the cost. If the vans rent for $60, $85 and $120, the total is</p>
+<div class="math notranslate nohighlight">
+\[60(2 + z) + 85(8 - 2z) + 120z = 800 + 10z,\]</div>
+<p>so the cheapest choice is <span class="math notranslate nohighlight">\(z = 0\)</span>: 2 small vans and 8 medium vans, for $800.</p>
+<p><strong>Quick Check 2.</strong> Could the team use exactly 5 large vans?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p>No. Then <span class="math notranslate nohighlight">\(y = 8 - 10 = -2\)</span>, and a number of vans cannot be negative.</p>
+</div>
+</section>
+<section id="a-parabola-through-three-points">
+<h2>6.3.6 A parabola through three points<a class="headerlink" href="#a-parabola-through-three-points" title="Link to this heading">#</a></h2>
+<p>Two points determine a line. Three points that are not on one line, with different <span class="math notranslate nohighlight">\(x\)</span>-values, determine a <strong>quadratic function</strong> <span class="math notranslate nohighlight">\(f(x) = ax^2 + bx + c\)</span>. Its graph is a parabola. The unknowns are <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span>, and each point gives one <em>linear</em> equation.</p>
+<p><strong>Example 6.3.5 (Price and profit).</strong> A food stand tried three prices for a sandwich. At $1 the daily profit was $9 hundred, at $2 it was $12 hundred, and at $4 it was $12 hundred. Find the quadratic function through the three points, and estimate the profit at $3.</p>
+<p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(x\)</span> be the price and <span class="math notranslate nohighlight">\(f(x)\)</span> the profit in hundreds of dollars. Substitute each point in <span class="math notranslate nohighlight">\(ax^2 + bx + c\)</span>:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(f(1) = 9\)</span> gives <span class="math notranslate nohighlight">\(a + b + c = 9\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(f(2) = 12\)</span> gives <span class="math notranslate nohighlight">\(4a + 2b + c = 12\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(f(4) = 12\)</span> gives <span class="math notranslate nohighlight">\(16a + 4b + c = 12\)</span>.</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 9 \\[6pt] \enclose{box}{4} &amp; 2 &amp; 1 &amp; 12 \\[6pt] \enclose{box}{16} &amp; 4 &amp; 1 &amp; 12 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-4R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-4R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -4R_1: &amp; -4 &amp; -4 &amp; -4 &amp; -36 \\ +\,R_2: &amp; 4 &amp; 2 &amp; 1 &amp; 12 \\ \hline \text{new } R_2: &amp; 0 &amp; -2 &amp; -3 &amp; -24 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 9 \\[6pt] \mathbf{0} &amp; \mathbf{-2} &amp; \mathbf{-3} &amp; \mathbf{-24} \\[6pt] \enclose{box}{16} &amp; 4 &amp; 1 &amp; 12 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-16R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-16R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -16R_1: &amp; -16 &amp; -16 &amp; -16 &amp; -144 \\ +\,R_3: &amp; 16 &amp; 4 &amp; 1 &amp; 12 \\ \hline \text{new } R_3: &amp; 0 &amp; -12 &amp; -15 &amp; -132 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 9 \\[6pt] 0 &amp; \enclose{circle}{-2} &amp; -3 &amp; -24 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{-12}} &amp; \mathbf{-15} &amp; \mathbf{-132} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-\frac{1}{2}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_2: &amp; 0 &amp; -2 &amp; -3 &amp; -24 \\[3pt] -\frac{1}{2}R_2: &amp; 0 &amp; 1 &amp; \frac{3}{2} &amp; 12 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 9 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{\frac{3}{2}} &amp; \mathbf{12} \\[6pt] 0 &amp; \enclose{box}{-12} &amp; -15 &amp; -132 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(12R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((12R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} 12R_2: &amp; 0 &amp; 12 &amp; 18 &amp; 144 \\[3pt] +\,R_3: &amp; 0 &amp; -12 &amp; -15 &amp; -132 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 3 &amp; 12 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 9 \\[6pt] 0 &amp; 1 &amp; \frac{3}{2} &amp; 12 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \enclose{circle}{\mathbf{3}} &amp; \mathbf{12} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(\frac{1}{3}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{3}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 3 &amp; 12 \\ \frac{1}{3}R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 4 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 9 \\[3pt] 0 &amp; 1 &amp; \frac{3}{2} &amp; 12 \\[3pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{4} \end{array}\right]\end{split}\]</div>
+<p>Row 3 says <span class="math notranslate nohighlight">\(c = 4\)</span>. Row 2 says <span class="math notranslate nohighlight">\(b + \frac32(4) = 12\)</span>, so <span class="math notranslate nohighlight">\(b = 6\)</span>. Row 1 says <span class="math notranslate nohighlight">\(a = 9 - 6 - 4 = -1\)</span>. The function is</p>
+<div class="math notranslate nohighlight">
+\[f(x) = -x^2 + 6x + 4.\]</div>
+<p>At $3 the model gives <span class="math notranslate nohighlight">\(f(3) = -9 + 18 + 4 = 13\)</span>, or a profit of about $1,300 a day.</p>
+<p><img alt="Left, the parabola through the three points of the sandwich example. Right, a parabola through three Delaware census counts and the count for 2020" src="../_images/fig_6_4_parabolas.png" /></p>
+<p><em>Figure 6.4. Left: Example 6.3.5. Right: Example 6.3.6.</em></p>
+<p><strong>Example 6.3.6 (Test a model).</strong> Delaware had 666.2 thousand people in 1990, 783.6 thousand in 2000 and 897.9 thousand in 2010. Let <span class="math notranslate nohighlight">\(x\)</span> be the decades since 1990. The quadratic function through these points (Exercise 20) is about</p>
+<div class="math notranslate nohighlight">
+\[f(x) = -1.55x^2 + 118.98x + 666.17.\]</div>
+<p>It passes through all three points <em>exactly</em>. Does it predict well? For 2020, <span class="math notranslate nohighlight">\(x = 3\)</span> and <span class="math notranslate nohighlight">\(f(3) \approx 1{,}009.2\)</span> thousand. The census counted 989.9 thousand, so the model is about 1.9% too high.</p>
+<p>A perfect fit to three points is not proof of a good model. Every set of three such points has a parabola through it. Test a model with data that you did not use to build it.</p>
+</section>
+<section id="use-excel">
+<h2>6.3.7 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INDEX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=INDEX(block,</span> <span class="pre">row,</span> <span class="pre">[column])</span></code></p></td>
+<td><p>one entry of a block</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MINVERSE(matrix)</span></code></p></td>
+<td><p>the inverse of a square matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MMULT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MMULT(matrix1,</span> <span class="pre">matrix2)</span></code></p></td>
+<td><p>the matrix product; the columns of the first must match the rows of the second</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUM(range)</span></code></p></td>
+<td><p>adds the numbers in the range</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 1 (Solve the clinic order).</strong> Type the coefficients in <code class="docutils literal notranslate"><span class="pre">A1:C3</span></code> and the constants in <code class="docutils literal notranslate"><span class="pre">D1:D3</span></code>. Select <code class="docutils literal notranslate"><span class="pre">F1:F3</span></code>, type <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(A1:C3),D1:D3)</span></code> and press <strong>Ctrl+Shift+Enter</strong> (in Microsoft 365, just Enter). The cells show 30, 15 and 15. This is the shortcut from Section 6.2, and Section 6.5 explains it.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	1	1	60		=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),1)
+6	9	4	375		=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),2)
+1	-2	0	0		=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),3)
+</pre></div>
+</div>
+<p>These formulas pick out one entry of the answer at a time, so they work in every version of Excel and you do not need <strong>Ctrl+Shift+Enter</strong>.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (Check it in words).</strong> In <code class="docutils literal notranslate"><span class="pre">G1</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(F1:F3)</span></code>. In <code class="docutils literal notranslate"><span class="pre">G2</span></code> type <code class="docutils literal notranslate"><span class="pre">=6*F1+9*F2+4*F3</span></code>. In <code class="docutils literal notranslate"><span class="pre">G3</span></code> type <code class="docutils literal notranslate"><span class="pre">=F1/F2</span></code>. You should see 60 boxes, $375 and 2.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	1	1	60		=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),1)	=SUM(F1:F3)
+6	9	4	375		=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),2)	=6*F1+9*F2+4*F3
+1	-2	0	0		=INDEX(MMULT(MINVERSE(A1:C3),D1:D3),3)	=F1/F2
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (List the choices).</strong> In a new sheet, type the headings <code class="docutils literal notranslate"><span class="pre">Large</span></code>, <code class="docutils literal notranslate"><span class="pre">Small</span></code>, <code class="docutils literal notranslate"><span class="pre">Medium</span></code>, <code class="docutils literal notranslate"><span class="pre">Seats</span></code> and <code class="docutils literal notranslate"><span class="pre">Cost</span></code> in <code class="docutils literal notranslate"><span class="pre">A1:E1</span></code>, and put 0 to 5 in <code class="docutils literal notranslate"><span class="pre">A2:A7</span></code>. In row 2 type these formulas and fill down:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">B2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=2+A2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">C2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=8-2*A2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=5*B2+7*C2+9*A2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=60*B2+85*C2+120*A2</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every row has 66 seats, but the row with 5 large vans has <span class="math notranslate nohighlight">\(-2\)</span> medium vans. Cross out rows that do not make sense.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Large	Small	Medium	Seats	Cost
+0	=2+A2	=8-2*A2	=5*B2+7*C2+9*A2	=60*B2+85*C2+120*A2
+1	=2+A3	=8-2*A3	=5*B3+7*C3+9*A3	=60*B3+85*C3+120*A3
+2	=2+A4	=8-2*A4	=5*B4+7*C4+9*A4	=60*B4+85*C4+120*A4
+3	=2+A5	=8-2*A5	=5*B5+7*C5+9*A5	=60*B5+85*C5+120*A5
+4	=2+A6	=8-2*A6	=5*B6+7*C6+9*A6	=60*B6+85*C6+120*A6
+5	=2+A7	=8-2*A7	=5*B7+7*C7+9*A7	=60*B7+85*C7+120*A7
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Let the trendline find the parabola).</strong> Type the points of Example 6.3.5: <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">4</span></code> in <code class="docutils literal notranslate"><span class="pre">A1:A3</span></code> and <code class="docutils literal notranslate"><span class="pre">9</span></code>, <code class="docutils literal notranslate"><span class="pre">12</span></code>, <code class="docutils literal notranslate"><span class="pre">12</span></code> in <code class="docutils literal notranslate"><span class="pre">B1:B3</span></code>. Insert a scatter chart of the points only. Right-click a point and choose <strong>Add Trendline &gt; Polynomial, Order 2</strong>. Check <strong>Display Equation on chart</strong>. Excel shows <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">-x²</span> <span class="pre">+</span> <span class="pre">6x</span> <span class="pre">+</span> <span class="pre">4</span></code>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	9
+2	12
+4	12
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#NUM!</span></code></p></td>
+<td><p>Two of your facts say the same thing</p></td>
+<td><p>Look for an equation that is a multiple or a sum of the others</p></td>
+</tr>
+<tr class="row-odd"><td><p>A negative number of boxes</p></td>
+<td><p>A comparison is reversed, or the request is impossible</p></td>
+<td><p>Test each equation with easy numbers</p></td>
+</tr>
+<tr class="row-even"><td><p>An answer such as 14.7 vans</p></td>
+<td><p>The facts do not allow whole numbers</p></td>
+<td><p>List whole number choices, as in Excel Example 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>A trendline equation with rounded numbers</p></td>
+<td><p>The chart shows only a few digits</p></td>
+<td><p>Right-click the equation, choose <strong>Format Trendline Label</strong>, and show more decimal places</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>6.3.8 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>In an application, the calculator does the row operations. Your work is to write the equations and to explain the answer. The steps for <code class="docutils literal notranslate"><span class="pre">rref(</span></code> are in Section 6.2. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (The clinic order).</strong> The system of Example 6.3.1 is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y + z &amp;= 60 \\ 6x + 9y + 4z &amp;= 375 \\ x - 2y &amp;= 0. \end{aligned}\end{split}\]</div>
+<p>The last equation has no <span class="math notranslate nohighlight">\(z\)</span>, so type 0 for it.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd> <kbd>▶</kbd> <kbd>1</kbd>. Type <code class="docutils literal notranslate"><span class="pre">3</span></code> <kbd>enter</kbd> <code class="docutils literal notranslate"><span class="pre">4</span></code> <kbd>enter</kbd> and the twelve numbers. Press <kbd>2nd</kbd> <kbd>mode</kbd>.</p></li>
+<li><p>Press <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>▶</kbd>, move <kbd>▲</kbd> to <code class="docutils literal notranslate"><span class="pre">rref(</span></code> and press <kbd>enter</kbd>. Then <kbd>2nd</kbd> <kbd>x<sup>−1</sup></kbd> <kbd>1</kbd> <kbd>)</kbd> <kbd>enter</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The matrix" src="../_images/63-clinic0.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The solution" src="../_images/63-clinic.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The matrix</p></td>
+<td class="text-center"><p>The solution</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The clinic orders 30 boxes of gloves, 15 boxes of masks and 15 boxes of wipes. The calculator shows only numbers. You add the words and the units.</p>
+<p><strong>TI-84 Example 2 (Infinitely many solutions, but few that make sense).</strong> For the vans of Example 6.3.4 there are two equations and three unknowns, so the matrix is 2 by 4.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The vans: x - z = 2 and y + 2z = 8" src="../_images/63-vans.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The vans: <span class="math notranslate nohighlight">\(x - z = 2\)</span> and <span class="math notranslate nohighlight">\(y + 2z = 8\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The rows say <span class="math notranslate nohighlight">\(x = z + 2\)</span> and <span class="math notranslate nohighlight">\(y = 8 - 2z\)</span>. The calculator stops here. <em>You</em> decide which values of <span class="math notranslate nohighlight">\(z\)</span> make sense: whole numbers from 0 to 4, so that <span class="math notranslate nohighlight">\(y\)</span> is not negative.</p>
+<p><strong>TI-84 Example 3 (A parabola through three points).</strong> In Example 6.3.5 the points are <span class="math notranslate nohighlight">\((1, 9)\)</span>, <span class="math notranslate nohighlight">\((2, 12)\)</span> and <span class="math notranslate nohighlight">\((4, 12)\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Press <kbd>stat</kbd> <kbd>1</kbd>. Type 1, 2, 4 in <code class="docutils literal notranslate"><span class="pre">L1</span></code> and 9, 12, 12 in <code class="docutils literal notranslate"><span class="pre">L2</span></code>. (To empty a list, move up to its name and press <kbd>clear</kbd> <kbd>enter</kbd>.)</p></li>
+<li><p>Press <kbd>stat</kbd> <kbd>▶</kbd> <kbd>5</kbd> for <code class="docutils literal notranslate"><span class="pre">QuadReg</span></code>. Check the lists, move to <code class="docutils literal notranslate"><span class="pre">Calculate</span></code>, and press <kbd>enter</kbd>.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: The three points" src="../_images/63-lists.png" /></p></th>
+<th class="head text-center"><p><img alt="Calculator screen: The coefficients a, b and c" src="../_images/63-quad.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>The three points</p></td>
+<td class="text-center"><p>The coefficients <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The function is <span class="math notranslate nohighlight">\(f(x) = -x^2 + 6x + 4\)</span>, the same as with the matrix. With exactly three points, the parabola passes through all of them.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The solution has negative or fractional boxes</p></td>
+<td><p>An equation is wrong, or the story has no solution</p></td>
+<td><p>Read the comparison again: which is twice which?</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">INVALID</span> <span class="pre">DIMENSION</span></code></p></td>
+<td><p>The matrix has more rows than columns</p></td>
+<td><p>Check the size, rows first</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">DIMENSION</span> <span class="pre">MISMATCH</span></code> in <code class="docutils literal notranslate"><span class="pre">QuadReg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">L1</span></code> and <code class="docutils literal notranslate"><span class="pre">L2</span></code> have different lengths</p></td>
+<td><p>Empty both lists and type again</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1E-12</span></code> or a similar number</p></td>
+<td><p>Rounding inside the calculator</p></td>
+<td><p>Read it as 0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> Solve the investment problem of Example 6.3.2:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} s + b + f &amp;= 30000 \\ 3s + 5b + 8f &amp;= 150000 \\ s - b - f &amp;= 0. \end{aligned}\end{split}\]</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p>$15,000 in savings, $5,000 in bonds and $10,000 in stocks.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-a-balanced-breakfast">
+<h2>6.3.9 Explore real data: a balanced breakfast<a class="headerlink" href="#explore-real-data-a-balanced-breakfast" title="Link to this heading">#</a></h2>
+<p>The U.S. Department of Agriculture publishes what is in common foods. These are the grams of each nutrient in 100 grams of food.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Oats, dry</p></th>
+<th class="head"><p>Whole milk</p></th>
+<th class="head"><p>Almonds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Protein</p></td>
+<td><p>13.2</p></td>
+<td><p>3.15</p></td>
+<td><p>21.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Carbohydrate</p></td>
+<td><p>67.7</p></td>
+<td><p>4.80</p></td>
+<td><p>21.6</p></td>
+</tr>
+<tr class="row-even"><td><p>Fat</p></td>
+<td><p>6.52</p></td>
+<td><p>3.25</p></td>
+<td><p>49.9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Let <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> be the amounts of oats, milk and almonds, in <em>hundreds</em> of grams. For 25 grams of protein, 72 of carbohydrate and 28 of fat:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 13.2x + 3.15y + 21.2z &amp;= 25 \\ 67.7x + 4.80y + 21.6z &amp;= 72 \\ 6.52x + 3.25y + 49.9z &amp;= 28. \end{aligned}\end{split}\]</div>
+<p>You <em>could</em> do the row operations by hand, but these decimals are a good reason to use Excel.</p>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/774f2feb9cac83765d7498e610daa7f1/section_6_3_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_6_3_data.xlsx</span></code></a>. On the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet the coefficients are in <code class="docutils literal notranslate"><span class="pre">B2:D4</span></code> and the targets are in <code class="docutils literal notranslate"><span class="pre">E2:E4</span></code>. Select <code class="docutils literal notranslate"><span class="pre">F2:F4</span></code> and enter <code class="docutils literal notranslate"><span class="pre">=MMULT(MINVERSE(B2:D4),E2:E4)</span></code>.</p>
+<p>The result is about <span class="math notranslate nohighlight">\(x = 0.774\)</span>, <span class="math notranslate nohighlight">\(y = 2.842\)</span> and <span class="math notranslate nohighlight">\(z = 0.275\)</span>. That is about 77 grams of oats, 284 grams of milk and 27 grams of almonds. According to the same tables, a cup of oats weighs 81 grams, a cup of milk weighs 244 grams, and an ounce of almonds, about 23 nuts, weighs 28 grams. So this is roughly one cup of oats, a little more than a cup of milk and an ounce of almonds.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">F1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Food	Hundreds of grams
+oats	=INDEX(MMULT(MINVERSE(B2:D4),E2:E4),1)
+milk	=INDEX(MMULT(MINVERSE(B2:D4),E2:E4),2)
+almonds	=INDEX(MMULT(MINVERSE(B2:D4),E2:E4),3)
+</pre></div>
+</div>
+<p>These formulas pick out one entry of the answer at a time, so they work in every version of Excel and you do not need <strong>Ctrl+Shift+Enter</strong>. The three answers are in column G.</p>
+</div>
+<!-- /paste-ready -->
+<p><strong>Now ask for too much.</strong> Change the protein target from 25 to 40 and keep the other two. What does Excel say, and what does it mean?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<p>Excel gives about 0.13, 15.10 and -0.44. The mathematics has a solution, but you cannot eat a negative amount of food. With these three foods the request is impossible. You would need a food with more protein.</p>
+</div>
+<p><em>Data source:</em> U.S. Department of Agriculture, FoodData Central, SR Legacy: <a class="reference external" href="https://fdc.nal.usda.gov/food-details/173904/nutrients">oats</a>, <a class="reference external" href="https://fdc.nal.usda.gov/food-details/171265/nutrients">whole milk</a> and <a class="reference external" href="https://fdc.nal.usda.gov/food-details/170567/nutrients">almonds</a>, accessed December 28, 2026. The targets are our own example and not nutrition advice.</p>
+</section>
+<section id="exercises">
+<h2>6.3.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write an equation: “The bond fund gets half as much as the savings account.”</p></li>
+<li><p>A jar has <span class="math notranslate nohighlight">\(n\)</span> nickels, <span class="math notranslate nohighlight">\(d\)</span> dimes and <span class="math notranslate nohighlight">\(q\)</span> quarters worth $4.35. Write the equation for the value, in cents.</p></li>
+<li><p>A problem has three unknowns and only two facts. How many solutions can the system have?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="4">
+<li><p>The sum of three numbers is 40. The second is twice the first. The third is 5 more than the second. Find the numbers.</p></li>
+<li><p>Find the quadratic function through <span class="math notranslate nohighlight">\((0, 3)\)</span>, <span class="math notranslate nohighlight">\((1, 6)\)</span> and <span class="math notranslate nohighlight">\((2, 13)\)</span>.</p></li>
+<li><p>Find the quadratic function through <span class="math notranslate nohighlight">\((1, 2)\)</span>, <span class="math notranslate nohighlight">\((2, 3)\)</span> and <span class="math notranslate nohighlight">\((3, 8)\)</span>.</p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="7">
+<li><p>A garden center sells 100 plants for $1,310. Trees cost $40, shrubs $15 and flowers $4. It sells four times as many flowers as trees. How many of each does it sell?</p></li>
+<li><p>A workshop makes three products. The table shows the hours needed for one of each. The workshop uses 70 hours of cutting, 160 of sewing and 130 of finishing. How many of each product does it make?</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>A</p></th>
+<th class="head"><p>B</p></th>
+<th class="head"><p>C</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Cutting</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sewing</p></td>
+<td><p>2</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>Finishing</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li><p>You divide $24,000 among accounts that pay 4%, 6% and 9% simple interest. The interest for one year is $1,320. The 4% account holds as much as the other two together. How much is in each?</p></li>
+<li><p>You have 12 coins, all nickels, dimes and quarters, worth $1.65. List every possibility.</p></li>
+<li><p>At noon the temperature is 20 degrees. At 2 p.m. it is 24 degrees, and at 4 p.m. it is 20 degrees again. Find the quadratic function through these points, with <span class="math notranslate nohighlight">\(x\)</span> in hours after noon. Estimate the temperature at 3 p.m.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic" start="12">
+<li><p>You solve for numbers of boxes and get <span class="math notranslate nohighlight">\(x = 25\)</span>, <span class="math notranslate nohighlight">\(y = -5\)</span>, <span class="math notranslate nohighlight">\(z = 40\)</span>. Your algebra is correct. What does the answer tell you?</p></li>
+<li><p><strong>Find the mistake.</strong> “There are twice as many adults as children, so <span class="math notranslate nohighlight">\(2a = c\)</span>.”</p></li>
+<li><p>A student has three unknowns and three equations:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y + z &amp;= 60 \\ 2x + 2y + 2z &amp;= 120 \\ x &amp;= 2y. \end{aligned}\end{split}\]</div>
+<p>Why is there no single answer?</p>
+</li>
+<li><p><strong>Valid or invalid?</strong> “My quadratic function goes through all three data points, so it will predict the next one.”</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="16">
+<li><p><strong>Shortcut.</strong> Solve Exercises 7, 8 and 9 with <code class="docutils literal notranslate"><span class="pre">MMULT</span></code> and <code class="docutils literal notranslate"><span class="pre">MINVERSE</span></code>. Check each total with a formula.</p></li>
+<li><p><strong>A change in price.</strong> In Excel Example 3, suppose large vans rent for $105 and not $120. Which choice is cheapest now?</p></li>
+<li><p><strong>Trendline.</strong> Use an order 2 trendline to check Exercises 5, 6 and 11.</p></li>
+<li><p><strong>Plan your own breakfast.</strong> On the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, set the targets to 30 grams of protein, 80 of carbohydrate and 30 of fat. How many grams of each food do you need? Does it seem reasonable to eat?</p></li>
+<li><p><strong>Real data: Delaware.</strong> The <code class="docutils literal notranslate"><span class="pre">States</span></code> sheet has the census counts for 1990 to 2020. Set up the three equations of Example 6.3.6 for Delaware, with <span class="math notranslate nohighlight">\(x = 0, 1, 2\)</span>. Solve them in Excel and check the prediction for 2020.</p></li>
+<li><p><strong>Another state.</strong> Do the same for Texas. How far is the prediction from the 2020 count, in percent?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>A quadratic function passes through <span class="math notranslate nohighlight">\((0, p)\)</span>, <span class="math notranslate nohighlight">\((1, q)\)</span> and <span class="math notranslate nohighlight">\((2, r)\)</span>. Show that <span class="math notranslate nohighlight">\(f(3) = 3r - 3q + p\)</span>. Use this to check Example 6.3.6 with exact counts.</p></li>
+<li><p>For what total cost would the clinic in Example 6.3.1 need no wipes, if it still orders 60 boxes and twice as many gloves as masks?</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(b = \frac12s\)</span>, or <span class="math notranslate nohighlight">\(s - 2b = 0\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(5n + 10d + 25q = 435\)</span>.</p></li>
+<li><p>Infinitely many, or none. Never exactly one.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>4.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y + z &amp;= 40 \\ y &amp;= 2x \\ z &amp;= y + 5 \\ 5x + 5 &amp;= 40, \end{aligned}\end{split}\]</div>
+<p>so the numbers are 7, 14 and 19.</p>
+<p><strong>5.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} c &amp;= 3 \\ a + b + c &amp;= 6 \\ 4a + 2b + c &amp;= 13 \\ a + b &amp;= 3 \\ 4a + 2b &amp;= 10 \\ a &amp;= 2 \\ b &amp;= 1: \end{aligned}\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(f(x) = 2x^2 + x + 3\)</span>.</p>
+<p><strong>6.</strong> <span class="math notranslate nohighlight">\(f(x) = 2x^2 - 5x + 5\)</span>.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-4R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-4R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -4R_1: &amp; -4 &amp; -4 &amp; -4 &amp; -8 \\ +\,R_2: &amp; 4 &amp; 2 &amp; 1 &amp; 3 \\ \hline \text{new } R_2: &amp; 0 &amp; -2 &amp; -3 &amp; -5 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 1 &amp; 1 &amp; 2 \\[6pt] \mathbf{0} &amp; \mathbf{-2} &amp; \mathbf{-3} &amp; \mathbf{-5} \\[6pt] \enclose{box}{9} &amp; 3 &amp; 1 &amp; 8 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-9R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-9R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -9R_1: &amp; -9 &amp; -9 &amp; -9 &amp; -18 \\ +\,R_3: &amp; 9 &amp; 3 &amp; 1 &amp; 8 \\ \hline \text{new } R_3: &amp; 0 &amp; -6 &amp; -8 &amp; -10 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 2 \\[6pt] 0 &amp; \enclose{circle}{-2} &amp; -3 &amp; -5 \\[6pt] \mathbf{0} &amp; \enclose{box}{\mathbf{-6}} &amp; \mathbf{-8} &amp; \mathbf{-10} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-\frac{1}{2}R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\(\left(-\frac{1}{2}R_2 \to R_2\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_2: &amp; 0 &amp; -2 &amp; -3 &amp; -5 \\[3pt] -\frac{1}{2}R_2: &amp; 0 &amp; 1 &amp; \frac{3}{2} &amp; \frac{5}{2} \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 2 \\[6pt] \mathbf{0} &amp; \enclose{circle}{\mathbf{1}} &amp; \mathbf{\frac{3}{2}} &amp; \mathbf{\frac{5}{2}} \\[6pt] 0 &amp; \enclose{box}{-6} &amp; -8 &amp; -10 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(6R_2 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((6R_2 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} 6R_2: &amp; 0 &amp; 6 &amp; 9 &amp; 15 \\[3pt] +\,R_3: &amp; 0 &amp; -6 &amp; -8 &amp; -10 \\[3pt] \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 5 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 1 &amp; 1 &amp; 2 \\[3pt] 0 &amp; 1 &amp; \frac{3}{2} &amp; \frac{5}{2} \\[3pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{5} \end{array}\right]\end{split}\]</div>
+<p>Then <span class="math notranslate nohighlight">\(c = 5\)</span>, <span class="math notranslate nohighlight">\(b = \frac52 - \frac32(5) = -5\)</span> and <span class="math notranslate nohighlight">\(a = 2 + 5 - 5 = 2\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>7.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} t + s + f &amp;= 100 \\ 40t + 15s + 4f &amp;= 1310 \\ f &amp;= 4t. \end{aligned}\end{split}\]</div>
+<p>The solution is 10 trees, 50 shrubs and 40 flowers. <em>Check:</em> <span class="math notranslate nohighlight">\(400 + 750 + 160 = 1310\)</span>.</p>
+<p><strong>8.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + 2y + z &amp;= 70 \\ 2x + 3y + 3z &amp;= 160 \\ x + 2y + 3z &amp;= 130. \end{aligned}\end{split}\]</div>
+<p>The solution is 20 of A, 10 of B and 30 of C.</p>
+<p><em>Operation 1:</em> <span class="math notranslate nohighlight">\(-2R_1 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-2R_1 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_1: &amp; -2 &amp; -4 &amp; -2 &amp; -140 \\ +\,R_2: &amp; 2 &amp; 3 &amp; 3 &amp; 160 \\ \hline \text{new } R_2: &amp; 0 &amp; -1 &amp; 1 &amp; 20 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \enclose{circle}{1} &amp; 2 &amp; 1 &amp; 70 \\[6pt] \mathbf{0} &amp; \mathbf{-1} &amp; \mathbf{1} &amp; \mathbf{20} \\[6pt] \enclose{box}{1} &amp; 2 &amp; 3 &amp; 130 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 2:</em> <span class="math notranslate nohighlight">\(-R_1 + R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\((-R_1 + R_3 \to R_3)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -R_1: &amp; -1 &amp; -2 &amp; -1 &amp; -70 \\ +\,R_3: &amp; 1 &amp; 2 &amp; 3 &amp; 130 \\ \hline \text{new } R_3: &amp; 0 &amp; 0 &amp; 2 &amp; 60 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 2 &amp; 1 &amp; 70 \\[6pt] 0 &amp; \enclose{circle}{-1} &amp; 1 &amp; 20 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{2} &amp; \mathbf{60} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 3:</em> <span class="math notranslate nohighlight">\(-R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((-R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_2: &amp; 0 &amp; -1 &amp; 1 &amp; 20 \\ -R_2: &amp; 0 &amp; 1 &amp; -1 &amp; -20 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 2 &amp; 1 &amp; 70 \\[6pt] \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{-1} &amp; \mathbf{-20} \\[6pt] 0 &amp; 0 &amp; \enclose{circle}{2} &amp; 60 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 4:</em> <span class="math notranslate nohighlight">\(\frac{1}{2}R_3\)</span> replaces <span class="math notranslate nohighlight">\(R_3\)</span> <span class="math notranslate nohighlight">\(\left(\frac{1}{2}R_3 \to R_3\right)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 2 &amp; 60 \\ \frac{1}{2}R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 30 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; \enclose{box}{2} &amp; 1 &amp; 70 \\[6pt] 0 &amp; \enclose{circle}{1} &amp; -1 &amp; -20 \\[6pt] \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{30} \end{array}\right]\end{split}\]</div>
+<p><em>Operation 5:</em> <span class="math notranslate nohighlight">\(-2R_2 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-2R_2 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -2R_2: &amp; 0 &amp; -2 &amp; 2 &amp; 40 \\ +\,R_1: &amp; 1 &amp; 2 &amp; 1 &amp; 70 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 3 &amp; 110 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \enclose{box}{\mathbf{3}} &amp; \mathbf{110} \\[6pt] 0 &amp; 1 &amp; \enclose{box}{-1} &amp; -20 \\[6pt] 0 &amp; 0 &amp; \enclose{circle}{1} &amp; 30 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 6:</em> <span class="math notranslate nohighlight">\(-3R_3 + R_1\)</span> replaces <span class="math notranslate nohighlight">\(R_1\)</span> <span class="math notranslate nohighlight">\((-3R_3 + R_1 \to R_1)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} -3R_3: &amp; 0 &amp; 0 &amp; -3 &amp; -90 \\ +\,R_1: &amp; 1 &amp; 0 &amp; 3 &amp; 110 \\ \hline \text{new } R_1: &amp; 1 &amp; 0 &amp; 0 &amp; 20 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{0} &amp; \mathbf{20} \\[6pt] 0 &amp; 1 &amp; \enclose{box}{-1} &amp; -20 \\[6pt] 0 &amp; 0 &amp; \enclose{circle}{1} &amp; 30 \end{array}\right]\end{split}\]</div>
+<p><em>Operation 7:</em> <span class="math notranslate nohighlight">\(R_3 + R_2\)</span> replaces <span class="math notranslate nohighlight">\(R_2\)</span> <span class="math notranslate nohighlight">\((R_3 + R_2 \to R_2)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{array}{rrrr|r} R_3: &amp; 0 &amp; 0 &amp; 1 &amp; 30 \\ +\,R_2: &amp; 0 &amp; 1 &amp; -1 &amp; -20 \\ \hline \text{new } R_2: &amp; 0 &amp; 1 &amp; 0 &amp; 10 \end{array} \qquad\Rightarrow\qquad \left[\begin{array}{rrr|r} 1 &amp; 0 &amp; 0 &amp; 20 \\ \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{10} \\ 0 &amp; 0 &amp; 1 &amp; 30 \end{array}\right]\end{split}\]</div>
+<p><strong>9.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} x + y + z &amp;= 24000 \\ 4x + 6y + 9z &amp;= 132000 \\ x - y - z &amp;= 0. \end{aligned}\end{split}\]</div>
+<p>There is $12,000 at 4%, $8,000 at 6% and $4,000 at 9%. <em>Check:</em> <span class="math notranslate nohighlight">\(480 + 480 + 360 = 1320\)</span>.</p>
+<p><strong>10.</strong> <span class="math notranslate nohighlight">\(n + d + q = 12\)</span> and <span class="math notranslate nohighlight">\(5n + 10d + 25q = 165\)</span> give <span class="math notranslate nohighlight">\(n = 3q - 9\)</span> and <span class="math notranslate nohighlight">\(d = 21 - 4q\)</span>. Both must be at least 0, so <span class="math notranslate nohighlight">\(q\)</span> is 3, 4 or 5. The possibilities are 0 nickels, 9 dimes and 3 quarters; 3 nickels, 5 dimes and 4 quarters; and 6 nickels, 1 dime and 5 quarters.</p>
+<p><strong>11.</strong> <span class="math notranslate nohighlight">\(f(x) = -x^2 + 4x + 20\)</span>, so <span class="math notranslate nohighlight">\(f(3) = 23\)</span> degrees.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>12.</strong> No real order meets all the conditions. First check that the equations match the words. If they do, the conditions contradict each other in real life, and one of them must change.</p>
+<p><strong>13.</strong> Test it: with 10 children there are 20 adults, but <span class="math notranslate nohighlight">\(2(20) \ne 10\)</span>. The equation is <span class="math notranslate nohighlight">\(a = 2c\)</span>.</p>
+<p><strong>14.</strong> The second equation is twice the first, so it adds no information. There are really only two facts for three unknowns, and the system is dependent.</p>
+<p><strong>15.</strong> Invalid. A quadratic function can be found for any three points with different <span class="math notranslate nohighlight">\(x\)</span>-values that are not on a line. In Example 6.3.6 it missed the next count by 1.9%. Test the model with other data.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>16.</strong> The results are 10, 50, 40, then 20, 10, 30, then 12000, 8000, 4000.</p>
+<p><strong>17.</strong> The cost is <span class="math notranslate nohighlight">\(800 - 5z\)</span>, so the most large vans is best: <span class="math notranslate nohighlight">\(z = 4\)</span>, with 6 small, 0 medium and 4 large vans, for $780.</p>
+<p><strong>18.</strong> The equations are <span class="math notranslate nohighlight">\(y = 2x^2 + x + 3\)</span>, <span class="math notranslate nohighlight">\(y = 2x^2 - 5x + 5\)</span> and <span class="math notranslate nohighlight">\(y = -x^2 + 4x + 20\)</span>. Excel may show a very small number in place of 0 or a slightly rounded coefficient.</p>
+<p><strong>19.</strong> About 76 grams of oats, 530 grams of milk and 16 grams of almonds. That is a little more than two cups of milk, so it is possible, but it is a lot for one breakfast.</p>
+<p><strong>20.</strong> In people, the equations are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} c &amp;= 666168 \\ a + b + c &amp;= 783600 \\ 4a + 2b + c &amp;= 897934. \end{aligned}\end{split}\]</div>
+<p>Excel gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} a &amp;= -1549 \\ b &amp;= 118981 \\ c &amp;= 666168 \\ f(3) &amp;= 1009170. \end{aligned}\end{split}\]</div>
+<p>The count was 989,948.</p>
+<p><strong>21.</strong> The prediction for Texas is 29,867,733, and the count was 29,145,505. The prediction is about 2.5% too high.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>22.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} c &amp;= p \\ a + b &amp;= q - p \\ 4a + 2b &amp;= r - p. \end{aligned}\end{split}\]</div>
+<p>Subtract twice the second from the third: <span class="math notranslate nohighlight">\(2a = r - 2q + p\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} f(3) &amp;= 9a + 3b + c \\ &amp;= 6a + 3(a + b) + c \\ &amp;= 3(r - 2q + p) + 3(q - p) + p \\ &amp;= 3r - 3q + p. \end{aligned}\end{split}\]</div>
+<p>For Delaware,</p>
+<div class="math notranslate nohighlight">
+\[3(897934) - 3(783600) + 666168 = 1009170.\]</div>
+<p><strong>23.</strong> With</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} z &amp;= 0 \\ x + y &amp;= 60 \\ x &amp;= 2y \end{aligned}\end{split}\]</div>
+<p>give <span class="math notranslate nohighlight">\(y = 20\)</span> and <span class="math notranslate nohighlight">\(x = 40\)</span>. The cost is <span class="math notranslate nohighlight">\(6(40) + 9(20) = 420\)</span> dollars.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.3.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>To solve an applied problem, name the unknowns with units, write one equation for each fact, solve the system, and check the answer against the words. Totals of <em>amount</em> and totals of <em>value</em> usually give two different equations, and a comparison gives a third. If there are fewer independent facts than unknowns, the system is dependent, and conditions such as “whole numbers, not negative” may leave a short list of answers. Three points with different <span class="math notranslate nohighlight">\(x\)</span>-values that are not on a line determine one quadratic function <span class="math notranslate nohighlight">\(f(x) = ax^2 + bx + c\)</span>, and a linear system finds <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span>.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>The algebra gave <span class="math notranslate nohighlight">\(-2\)</span> vans. Was the algebra wrong?</em> Use the words <strong>solution</strong>, <strong>parameter</strong> and <strong>makes sense</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> So far a matrix has been a way to store a system. In Section 6.4 matrices hold tables of data, and you add them, subtract them and multiply them by numbers.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 6.3 (Applications of Systems of Linear Equations).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-larger-systems-of-linear-equations.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6.2 Larger Systems of Linear Equations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="00-overview-module-4.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 6, continued · Matrices</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-words-to-equations">6.3.1 From words to equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orders-and-budgets">6.3.2 Orders and budgets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#investments">6.3.3 Investments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mixtures">6.3.4 Mixtures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answers-that-must-be-whole-numbers">6.3.5 Answers that must be whole numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-parabola-through-three-points">6.3.6 A parabola through three points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">6.3.7 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">6.3.8 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-a-balanced-breakfast">6.3.9 Explore real data: a balanced breakfast</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.3.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.3.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

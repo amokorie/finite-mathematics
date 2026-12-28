@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8.1 Sets &#8212; Finite Mathematics with Data Science Applications</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch08/01-sets';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8.2 Applications of Venn Diagrams and Contingency Tables" href="02-venn-diagrams-and-contingency-tables.html" />
+    <link rel="prev" title="Chapter 8 · Sets and Probability" href="00-overview-module-7.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Finite Mathematics with Data Science Applications</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Finite Mathematics with Data Science Applications
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Chapter 4 · Exponential and Logarithmic Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-exponential-functions.html">4.1 Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-applications-of-exponential-functions.html">4.2 Applications of Exponential Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-logarithmic-functions.html">4.3 Logarithmic Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-logarithmic-and-exponential-equations.html">4.4 Logarithmic and Exponential Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Chapter 5 · Mathematics of Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-simple-interest-and-discount.html">5.1 Simple Interest and Discount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-compound-interest.html">5.2 Compound Interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-annuities-future-value-and-sinking-funds.html">5.3 Annuities, Future Value, and Sinking Funds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-annuities-present-value-and-amortization.html">5.4 Annuities, Present Value, and Amortization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-3.html">Chapter 6 · Systems of Linear Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-systems-of-two-linear-equations.html">6.1 Systems of Two Linear Equations in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-larger-systems-of-linear-equations.html">6.2 Larger Systems of Linear Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-applications-of-systems.html">6.3 Applications of Systems of Linear Equations</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview-module-4.html">Chapter 6, continued · Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-basic-matrix-operations.html">6.4 Basic Matrix Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-matrix-products-and-inverses.html">6.5 Matrix Products and Inverses</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-5.html">Chapter 7 · Linear Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-graphing-linear-inequalities.html">7.1 Graphing Linear Inequalities in Two Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-the-graphical-method.html">7.2 Linear Programming: The Graphical Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-applications-of-linear-programming.html">7.3 Applications of Linear Programming</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview-module-6.html">Chapter 7 · The Simplex Method</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-the-simplex-method.html">7.4 The Simplex Method: Maximization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-maximization-applications.html">7.5 Maximization Applications</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview-module-7.html">Chapter 8 · Sets and Probability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8.1 Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-venn-diagrams-and-contingency-tables.html">8.2 Applications of Venn Diagrams and Contingency Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-introduction-to-probability.html">8.3 Introduction to Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-basic-concepts-of-probability.html">8.4 Basic Concepts of Probability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8.1 Sets</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sets-and-elements">8.1.1 Sets and elements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subsets">8.1.2 Subsets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-subsets">8.1.3 How many subsets?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complement-intersection-and-union">8.1.4 Complement, intersection and union</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sets-in-words">8.1.5 Sets in words</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.1.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.1.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-a-food-filter">8.1.8 Explore real data: a food filter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.1.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="sets">
+<h1>8.1 Sets<a class="headerlink" href="#sets" title="Link to this heading">#</a></h1>
+<p>A shopping app lets you check two boxes: <em>high protein</em> and <em>low sodium</em>. Each box keeps some foods and removes others. When you check both, the app shows only the foods that pass both tests. Behind the boxes is a simple idea, the <strong>set</strong>. In this section you learn the words and symbols for sets. You will use them in every section of this chapter.</p>
+<!-- photo -->
+<figure class="align-default" id="id1">
+<img alt="A shopper points a phone at vegetables in a grocery store" src="../_images/scan.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 30 </span><span class="caption-text">A shopper uses a phone app to check foods in a store. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:FNS_Special_Supplemental_Nutrition_Program_for_Women,_Infants,_and_Children_%28WIC%29_%E2%80%93_Chickasaw_Nation_%2820240817-USDA-FNS-UNK-0021%29.jpg">U.S. Department of Agriculture</a>, public domain.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>8.1.1 Sets and elements</p></li>
+<li><p>8.1.2 Subsets</p></li>
+<li><p>8.1.3 How many subsets?</p></li>
+<li><p>8.1.4 Complement, intersection and union</p></li>
+<li><p>8.1.5 Sets in words</p></li>
+<li><p>8.1.6 Use Excel</p></li>
+<li><p>8.1.7 Use the TI-84 calculator</p></li>
+<li><p>8.1.8 Explore real data: a food filter</p></li>
+<li><p>8.1.9 Exercises</p></li>
+<li><p>8.1.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-section admonition">
+<p class="admonition-title">Objectives for this section</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>what makes two sets equal;</p></li>
+<li><p>the difference between an element of a set and a subset of a set;</p></li>
+<li><p>why a set with <span class="math notranslate nohighlight">\(n\)</span> elements has <span class="math notranslate nohighlight">\(2^n\)</span> subsets.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write a set as a list and in set-builder notation;</p></li>
+<li><p>decide whether one set is a subset or a proper subset of another;</p></li>
+<li><p>find complements, intersections and unions;</p></li>
+<li><p>translate between words and set symbols;</p></li>
+<li><p>build sets from a real table in Excel.</p></li>
+</ul>
+</div>
+<section id="sets-and-elements">
+<h2>8.1.1 Sets and elements<a class="headerlink" href="#sets-and-elements" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-8-1-1-set admonition">
+<p class="admonition-title">Definition 8.1.1 (Set)</p>
+<p>A <strong>set</strong> is a well-defined collection of objects. The objects are its <strong>elements</strong>. We write <span class="math notranslate nohighlight">\(x \in A\)</span> when <span class="math notranslate nohighlight">\(x\)</span> is an element of <span class="math notranslate nohighlight">\(A\)</span>, and <span class="math notranslate nohighlight">\(x \notin A\)</span> when it is not.</p>
+<p>Two sets are <strong>equal</strong> if they have exactly the same elements.</p>
+</div>
+<p><em>Well-defined</em> means that for every object there is a clear answer: in the set, or not. “The months with 31 days” is a set. “The best months” is not, because people disagree.</p>
+<p>There are two ways to write a set:</p>
+<ul class="simple">
+<li><p><strong>A list:</strong> <span class="math notranslate nohighlight">\(A = \{2, 4, 6, 8\}\)</span>.</p></li>
+<li><p><strong>Set-builder notation:</strong> <span class="math notranslate nohighlight">\(A = \{x \mid x \text{ is an even whole number from 2 to 8}\}\)</span>. Read the bar as “such that”.</p></li>
+</ul>
+<p>The order does not matter, and we write each element once: <span class="math notranslate nohighlight">\(\{4, 2, 8, 6\} = \{2, 4, 6, 8\}\)</span>.</p>
+<p><strong>Example 8.1.1.</strong> List the elements of each set.</p>
+<p>(a) <span class="math notranslate nohighlight">\(\{x \mid x \text{ is a whole number and } x &lt; 5\}\)</span></p>
+<p>(b) <span class="math notranslate nohighlight">\(\{x \mid x \text{ is a month whose name starts with J}\}\)</span></p>
+<p>(c) <span class="math notranslate nohighlight">\(\{x \mid x \text{ is a whole number and } x &lt; 0\}\)</span></p>
+<p><em>Solution.</em></p>
+<p>(a) <span class="math notranslate nohighlight">\(\{0, 1, 2, 3, 4\}\)</span>. The whole numbers start at 0.</p>
+<p>(b) <span class="math notranslate nohighlight">\(\{\text{January, June, July}\}\)</span></p>
+<p>(c) There are none. The set is empty.</p>
+<div class="admonition-definition-8-1-2-empty-set-number-of-elements admonition">
+<p class="admonition-title">Definition 8.1.2 (Empty set, number of elements)</p>
+<p>The <strong>empty set</strong>, written <span class="math notranslate nohighlight">\(\varnothing\)</span>, has no elements. The number of elements of a finite set <span class="math notranslate nohighlight">\(A\)</span> is written <span class="math notranslate nohighlight">\(n(A)\)</span>.</p>
+</div>
+<p>For example, <span class="math notranslate nohighlight">\(n(\{0, 1, 2, 3, 4\}) = 5\)</span> and <span class="math notranslate nohighlight">\(n(\varnothing) = 0\)</span>. The sets <span class="math notranslate nohighlight">\(\{0\}\)</span> and <span class="math notranslate nohighlight">\(\varnothing\)</span> are different: <span class="math notranslate nohighlight">\(\{0\}\)</span> has one element, the number 0.</p>
+</section>
+<section id="subsets">
+<h2>8.1.2 Subsets<a class="headerlink" href="#subsets" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-8-1-3-subset-proper-subset admonition">
+<p class="admonition-title">Definition 8.1.3 (Subset, proper subset)</p>
+<p><span class="math notranslate nohighlight">\(A\)</span> is a <strong>subset</strong> of <span class="math notranslate nohighlight">\(B\)</span>, written <span class="math notranslate nohighlight">\(A \subseteq B\)</span>, if every element of <span class="math notranslate nohighlight">\(A\)</span> is also an element of <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p><span class="math notranslate nohighlight">\(A\)</span> is a <strong>proper subset</strong> of <span class="math notranslate nohighlight">\(B\)</span>, written <span class="math notranslate nohighlight">\(A \subset B\)</span>, if <span class="math notranslate nohighlight">\(A \subseteq B\)</span> and <span class="math notranslate nohighlight">\(A \ne B\)</span>. So <span class="math notranslate nohighlight">\(B\)</span> has at least one element that <span class="math notranslate nohighlight">\(A\)</span> does not have.</p>
+</div>
+<p>The symbols are like <span class="math notranslate nohighlight">\(\le\)</span> and <span class="math notranslate nohighlight">\(&lt;\)</span> for numbers. Two facts are true for every set <span class="math notranslate nohighlight">\(A\)</span>: <span class="math notranslate nohighlight">\(A \subseteq A\)</span> and <span class="math notranslate nohighlight">\(\varnothing \subseteq A\)</span>.</p>
+<p><strong>Example 8.1.2.</strong> Let <span class="math notranslate nohighlight">\(A = \{1, 3, 5\}\)</span>, <span class="math notranslate nohighlight">\(B = \{1, 2, 3, 4, 5\}\)</span> and <span class="math notranslate nohighlight">\(C = \{3, 5, 1\}\)</span>. True or false?</p>
+<p>(a) <span class="math notranslate nohighlight">\(A \subseteq B\)</span> (b) <span class="math notranslate nohighlight">\(A \subset B\)</span> (c) <span class="math notranslate nohighlight">\(A \subseteq C\)</span> (d) <span class="math notranslate nohighlight">\(A \subset C\)</span> (e) <span class="math notranslate nohighlight">\(B \subseteq A\)</span> (f) <span class="math notranslate nohighlight">\(3 \subseteq A\)</span></p>
+<p><em>Solution.</em></p>
+<p>(a) True. The numbers 1, 3 and 5 are all in <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>(b) True. <span class="math notranslate nohighlight">\(B\)</span> also has 2 and 4.</p>
+<p>(c) True. (d) False, because <span class="math notranslate nohighlight">\(A = C\)</span>.</p>
+<p>(e) False. For example, <span class="math notranslate nohighlight">\(2 \in B\)</span> but <span class="math notranslate nohighlight">\(2 \notin A\)</span>.</p>
+<p>(f) False. The number 3 is an <em>element</em>, so <span class="math notranslate nohighlight">\(3 \in A\)</span>. The <em>set</em> <span class="math notranslate nohighlight">\(\{3\}\)</span> is a subset, so <span class="math notranslate nohighlight">\(\{3\} \subseteq A\)</span>.</p>
+<p><strong>Quick Check 1.</strong> Let <span class="math notranslate nohighlight">\(N\)</span> be the set of all nursing students at a university, and <span class="math notranslate nohighlight">\(S\)</span> the set of all its students. Which is true: <span class="math notranslate nohighlight">\(N \subseteq S\)</span> or <span class="math notranslate nohighlight">\(S \subseteq N\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 1</p>
+<p><span class="math notranslate nohighlight">\(N \subseteq S\)</span>. Every nursing student is a student.</p>
+</div>
+</section>
+<section id="how-many-subsets">
+<h2>8.1.3 How many subsets?<a class="headerlink" href="#how-many-subsets" title="Link to this heading">#</a></h2>
+<p><strong>Example 8.1.3.</strong> A pizza can have any of three toppings: mushrooms (m), onions (o) and peppers (p). List every possible choice.</p>
+<p><em>Solution.</em> A choice is a subset of <span class="math notranslate nohighlight">\(\{m, o, p\}\)</span>. Count by size:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Toppings</p></th>
+<th class="head"><p>Subsets</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p><span class="math notranslate nohighlight">\(\varnothing\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(\{m\}\)</span>, <span class="math notranslate nohighlight">\(\{o\}\)</span>, <span class="math notranslate nohighlight">\(\{p\}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\{m, o\}\)</span>, <span class="math notranslate nohighlight">\(\{m, p\}\)</span>, <span class="math notranslate nohighlight">\(\{o, p\}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\{m, o, p\}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>There are <span class="math notranslate nohighlight">\(1 + 3 + 3 + 1 = 8\)</span> choices. A plain pizza is the empty set.</p>
+<p>There is a faster way. For each topping you make one decision, yes or no. Three decisions with 2 answers each give <span class="math notranslate nohighlight">\(2 \times 2 \times 2 = 2^3 = 8\)</span>.</p>
+<div class="admonition-property-8-1-4-number-of-subsets admonition">
+<p class="admonition-title">Property 8.1.4 (Number of subsets)</p>
+<p>A set with <span class="math notranslate nohighlight">\(n\)</span> elements has <span class="math notranslate nohighlight">\(2^n\)</span> subsets. It has <span class="math notranslate nohighlight">\(2^n - 1\)</span> <em>proper</em> subsets, because the set itself does not count.</p>
+</div>
+<p><strong>Quick Check 2.</strong> A pizza shop has 10 toppings. How many different pizzas are possible?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 2</p>
+<p><span class="math notranslate nohighlight">\(2^{10} = 1024\)</span>, counting the plain pizza.</p>
+</div>
+</section>
+<section id="complement-intersection-and-union">
+<h2>8.1.4 Complement, intersection and union<a class="headerlink" href="#complement-intersection-and-union" title="Link to this heading">#</a></h2>
+<p>In each problem there is a <strong>universal set</strong> <span class="math notranslate nohighlight">\(U\)</span>, the set of all objects we are talking about.</p>
+<div class="admonition-definition-8-1-5-set-operations admonition">
+<p class="admonition-title">Definition 8.1.5 (Set operations)</p>
+<p>Let <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> be subsets of <span class="math notranslate nohighlight">\(U\)</span>.</p>
+<ul class="simple">
+<li><p>The <strong>complement</strong> <span class="math notranslate nohighlight">\(A'\)</span> is the set of elements of <span class="math notranslate nohighlight">\(U\)</span> that are <strong>not</strong> in <span class="math notranslate nohighlight">\(A\)</span>.</p></li>
+<li><p>The <strong>intersection</strong> <span class="math notranslate nohighlight">\(A \cap B\)</span> is the set of elements in <span class="math notranslate nohighlight">\(A\)</span> <strong>and</strong> in <span class="math notranslate nohighlight">\(B\)</span>.</p></li>
+<li><p>The <strong>union</strong> <span class="math notranslate nohighlight">\(A \cup B\)</span> is the set of elements in <span class="math notranslate nohighlight">\(A\)</span> <strong>or</strong> in <span class="math notranslate nohighlight">\(B\)</span>, or in both.</p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> are <strong>disjoint</strong> if they have no element in common: <span class="math notranslate nohighlight">\(A \cap B = \varnothing\)</span>.</p>
+</div>
+<p><img alt="Four Venn diagrams. A complement is the area outside A, A intersect B is the overlap, A union B is both circles, and A intersect B complement is the part of A outside B" src="../_images/fig_8_1_operations.png" /></p>
+<p><em>Figure 8.1. The operations as pictures. The rectangle is <span class="math notranslate nohighlight">\(U\)</span>.</em></p>
+<p>In mathematics, <em>or</em> includes <em>both</em>.</p>
+<p><strong>Example 8.1.4.</strong> Let <span class="math notranslate nohighlight">\(U = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</span>, <span class="math notranslate nohighlight">\(A = \{1, 2, 3, 4, 5\}\)</span>, <span class="math notranslate nohighlight">\(B = \{2, 4, 6, 8\}\)</span> and <span class="math notranslate nohighlight">\(C = \{7, 9\}\)</span>. Find each set.</p>
+<p>(a) <span class="math notranslate nohighlight">\(A'\)</span> (b) <span class="math notranslate nohighlight">\(A \cap B\)</span> (c) <span class="math notranslate nohighlight">\(A \cup B\)</span> (d) <span class="math notranslate nohighlight">\(A \cap B'\)</span> (e) <span class="math notranslate nohighlight">\((A \cup B)'\)</span> (f) <span class="math notranslate nohighlight">\(A \cap C\)</span></p>
+<p><em>Solution.</em></p>
+<p>(a) <span class="math notranslate nohighlight">\(A' = \{6, 7, 8, 9\}\)</span></p>
+<p>(b) <span class="math notranslate nohighlight">\(A \cap B = \{2, 4\}\)</span></p>
+<p>(c) <span class="math notranslate nohighlight">\(A \cup B = \{1, 2, 3, 4, 5, 6, 8\}\)</span>. We write 2 and 4 once.</p>
+<p>(d) First <span class="math notranslate nohighlight">\(B' = \{1, 3, 5, 7, 9\}\)</span>. Then <span class="math notranslate nohighlight">\(A \cap B' = \{1, 3, 5\}\)</span>.</p>
+<p>(e) <span class="math notranslate nohighlight">\((A \cup B)' = \{7, 9\}\)</span></p>
+<p>(f) <span class="math notranslate nohighlight">\(A \cap C = \varnothing\)</span>. The sets <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(C\)</span> are disjoint.</p>
+<p>Work inside parentheses first, as in arithmetic.</p>
+<p><strong>Quick Check 3.</strong> With the same sets, find <span class="math notranslate nohighlight">\(B \cup C\)</span> and <span class="math notranslate nohighlight">\(A' \cap B\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p><span class="math notranslate nohighlight">\(B \cup C = \{2, 4, 6, 7, 8, 9\}\)</span> and <span class="math notranslate nohighlight">\(A' \cap B = \{6, 8\}\)</span>.</p>
+</div>
+<p><strong>Example 8.1.5 (De Morgan’s laws).</strong> With the sets of Example 8.1.4, compare <span class="math notranslate nohighlight">\((A \cup B)'\)</span> with <span class="math notranslate nohighlight">\(A' \cap B'\)</span>.</p>
+<p><em>Solution.</em> From part (e), <span class="math notranslate nohighlight">\((A \cup B)' = \{7, 9\}\)</span>. Also <span class="math notranslate nohighlight">\(A' = \{6, 7, 8, 9\}\)</span> and <span class="math notranslate nohighlight">\(B' = \{1, 3, 5, 7, 9\}\)</span>, so <span class="math notranslate nohighlight">\(A' \cap B' = \{7, 9\}\)</span>. They are equal.</p>
+<div class="admonition-property-8-1-6-de-morgan-s-laws admonition">
+<p class="admonition-title">Property 8.1.6 (De Morgan’s laws)</p>
+<p>For all subsets <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> of <span class="math notranslate nohighlight">\(U\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} (A \cup B)' &amp;= A' \cap B' \\ \text{and} \qquad (A \cap B)' &amp;= A' \cup B'. \end{aligned}\end{split}\]</div>
+</div>
+<p>In words: “not (A or B)” is the same as “not A <strong>and</strong> not B”.</p>
+</section>
+<section id="sets-in-words">
+<h2>8.1.5 Sets in words<a class="headerlink" href="#sets-in-words" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Words</p></th>
+<th class="head"><p>Symbol</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>not</p></td>
+<td><p>complement, <span class="math notranslate nohighlight">\('\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>and, both</p></td>
+<td><p>intersection, <span class="math notranslate nohighlight">\(\cap\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>or, at least one</p></td>
+<td><p>union, <span class="math notranslate nohighlight">\(\cup\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>neither</p></td>
+<td><p><span class="math notranslate nohighlight">\((A \cup B)'\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A\)</span> but not <span class="math notranslate nohighlight">\(B\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(A \cap B'\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 8.1.6.</strong> At a college, let <span class="math notranslate nohighlight">\(W\)</span> be the students who work and <span class="math notranslate nohighlight">\(C\)</span> the students who commute. Write each group with symbols.</p>
+<p>(a) students who work and commute (b) students who work but do not commute (c) students who neither work nor commute</p>
+<p><em>Solution.</em> (a) <span class="math notranslate nohighlight">\(W \cap C\)</span> (b) <span class="math notranslate nohighlight">\(W \cap C'\)</span> (c) <span class="math notranslate nohighlight">\((W \cup C)'\)</span>, or <span class="math notranslate nohighlight">\(W' \cap C'\)</span></p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Mixing <span class="math notranslate nohighlight">\(\in\)</span> and <span class="math notranslate nohighlight">\(\subseteq\)</span>.</strong> Use <span class="math notranslate nohighlight">\(\in\)</span> for an element, such as <span class="math notranslate nohighlight">\(3 \in A\)</span>, and <span class="math notranslate nohighlight">\(\subseteq\)</span> for a set, such as <span class="math notranslate nohighlight">\(\{3\} \subseteq A\)</span>.</p>
+<p><strong>Writing <span class="math notranslate nohighlight">\(\{\varnothing\}\)</span> or <span class="math notranslate nohighlight">\(\{0\}\)</span> for the empty set.</strong> Write <span class="math notranslate nohighlight">\(\varnothing\)</span> or <span class="math notranslate nohighlight">\(\{\ \}\)</span>.</p>
+<p><strong>Listing an element twice in a union.</strong> <span class="math notranslate nohighlight">\(\{1, 2\} \cup \{2, 3\} = \{1, 2, 3\}\)</span>.</p>
+<p><strong>Forgetting the universal set.</strong> You cannot find <span class="math notranslate nohighlight">\(A'\)</span> without knowing <span class="math notranslate nohighlight">\(U\)</span>.</p>
+<p><strong>Changing “not (A or B)” to “not A or not B”.</strong> De Morgan’s law changes <em>or</em> to <em>and</em>.</p>
+<p><strong>Forgetting the empty set and the set itself</strong> when you count subsets.</p>
+</div>
+</section>
+<section id="use-excel">
+<h2>8.1.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>
+<!-- paste-ready -->
+<p><strong>How to use the copy and paste blocks.</strong> Every Excel example below has a block with the whole sheet, and every formula in it is complete. Point at the block and choose the copy button in its corner. In Excel, click the cell that is named above the block, and press <strong>Ctrl+V</strong> (on a Mac, <strong>Cmd+V</strong>). The headings, the numbers and all the formulas go into their own cells, so you have nothing to fill down. Change the numbers and the results change.</p>
+<div class="note admonition">
+<p class="admonition-title">Functions in this section, with full syntax</p>
+<p>Inputs in [square brackets] may be left out. Type the formula without the brackets.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Full syntax</p></th>
+<th class="head"><p>What it does and what the inputs mean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=AND(test1,</span> <span class="pre">[test2],</span> <span class="pre">...)</span></code></p></td>
+<td><p>TRUE when every test is true</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNTIF(range,</span> <span class="pre">criterion)</span></code></p></td>
+<td><p>how many cells in the range match; put words and comparisons in quotes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=COUNTIFS(range1,</span> <span class="pre">criterion1,</span> <span class="pre">[range2,</span> <span class="pre">criterion2],</span> <span class="pre">...)</span></code></p></td>
+<td><p>how many rows match every criterion; the ranges must have the same length</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=IF(test,</span> <span class="pre">value_if_true,</span> <span class="pre">value_if_false)</span></code></p></td>
+<td><p>chooses one of two results</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=INT(number)</span></code></p></td>
+<td><p>rounds down to a whole number</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=MOD(number,</span> <span class="pre">divisor)</span></code></p></td>
+<td><p>the remainder after dividing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=OR(test1,</span> <span class="pre">[test2],</span> <span class="pre">...)</span></code></p></td>
+<td><p>TRUE when at least one test is true</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">=SUM(range)</span></code></p></td>
+<td><p>adds the numbers in the range</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- /paste-ready -->
+<p>Excel can test each element of <span class="math notranslate nohighlight">\(U\)</span>. A 1 means “in the set”, and a 0 means “not in the set”.</p>
+<p><strong>Excel Example 1 (Membership).</strong> In a new sheet type the headings <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">and</span> <span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">or</span> <span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">A</span></code> in <code class="docutils literal notranslate"><span class="pre">A1:F1</span></code>. Type 1 to 9 in <code class="docutils literal notranslate"><span class="pre">A2:A10</span></code>. Use the sets of Example 8.1.4.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">B2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(A2&lt;=5,1,0)</span></code>. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(AND(A2&lt;=8,MOD(A2,2)=0),1,0)</span></code>. The function <code class="docutils literal notranslate"><span class="pre">MOD(A2,2)</span></code> is the remainder after you divide by 2.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">D2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(AND(B2=1,C2=1),1,0)</span></code>. In <code class="docutils literal notranslate"><span class="pre">E2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(OR(B2=1,C2=1),1,0)</span></code>. In <code class="docutils literal notranslate"><span class="pre">F2</span></code> type <code class="docutils literal notranslate"><span class="pre">=1-B2</span></code>.</p></li>
+<li><p>Select <code class="docutils literal notranslate"><span class="pre">B2:F2</span></code> and fill down to row 10.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">B11</span></code> type <code class="docutils literal notranslate"><span class="pre">=SUM(B2:B10)</span></code> and fill right to <code class="docutils literal notranslate"><span class="pre">F11</span></code>.</p></li>
+</ol>
+<p>Row 11 shows <code class="docutils literal notranslate"><span class="pre">5,</span> <span class="pre">4,</span> <span class="pre">2,</span> <span class="pre">7,</span> <span class="pre">4</span></code>. These are <span class="math notranslate nohighlight">\(n(A)\)</span>, <span class="math notranslate nohighlight">\(n(B)\)</span>, <span class="math notranslate nohighlight">\(n(A \cap B)\)</span>, <span class="math notranslate nohighlight">\(n(A \cup B)\)</span> and <span class="math notranslate nohighlight">\(n(A')\)</span>.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 1</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	A	B	A and B	A or B	not A
+1	=IF(A2&lt;=5,1,0)	=IF(AND(A2&lt;=8,MOD(A2,2)=0),1,0)	=IF(AND(B2=1,C2=1),1,0)	=IF(OR(B2=1,C2=1),1,0)	=1-B2
+2	=IF(A3&lt;=5,1,0)	=IF(AND(A3&lt;=8,MOD(A3,2)=0),1,0)	=IF(AND(B3=1,C3=1),1,0)	=IF(OR(B3=1,C3=1),1,0)	=1-B3
+3	=IF(A4&lt;=5,1,0)	=IF(AND(A4&lt;=8,MOD(A4,2)=0),1,0)	=IF(AND(B4=1,C4=1),1,0)	=IF(OR(B4=1,C4=1),1,0)	=1-B4
+4	=IF(A5&lt;=5,1,0)	=IF(AND(A5&lt;=8,MOD(A5,2)=0),1,0)	=IF(AND(B5=1,C5=1),1,0)	=IF(OR(B5=1,C5=1),1,0)	=1-B5
+5	=IF(A6&lt;=5,1,0)	=IF(AND(A6&lt;=8,MOD(A6,2)=0),1,0)	=IF(AND(B6=1,C6=1),1,0)	=IF(OR(B6=1,C6=1),1,0)	=1-B6
+6	=IF(A7&lt;=5,1,0)	=IF(AND(A7&lt;=8,MOD(A7,2)=0),1,0)	=IF(AND(B7=1,C7=1),1,0)	=IF(OR(B7=1,C7=1),1,0)	=1-B7
+7	=IF(A8&lt;=5,1,0)	=IF(AND(A8&lt;=8,MOD(A8,2)=0),1,0)	=IF(AND(B8=1,C8=1),1,0)	=IF(OR(B8=1,C8=1),1,0)	=1-B8
+8	=IF(A9&lt;=5,1,0)	=IF(AND(A9&lt;=8,MOD(A9,2)=0),1,0)	=IF(AND(B9=1,C9=1),1,0)	=IF(OR(B9=1,C9=1),1,0)	=1-B9
+9	=IF(A10&lt;=5,1,0)	=IF(AND(A10&lt;=8,MOD(A10,2)=0),1,0)	=IF(AND(B10=1,C10=1),1,0)	=IF(OR(B10=1,C10=1),1,0)	=1-B10
+Count	=SUM(B2:B10)	=SUM(C2:C10)	=SUM(D2:D10)	=SUM(E2:E10)	=SUM(F2:F10)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 2 (De Morgan).</strong> In <code class="docutils literal notranslate"><span class="pre">G1</span></code> type <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">(A</span> <span class="pre">or</span> <span class="pre">B)</span></code> and in <code class="docutils literal notranslate"><span class="pre">H1</span></code> type <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">A</span> <span class="pre">and</span> <span class="pre">not</span> <span class="pre">B</span></code>. In <code class="docutils literal notranslate"><span class="pre">G2</span></code> type <code class="docutils literal notranslate"><span class="pre">=1-E2</span></code>. In <code class="docutils literal notranslate"><span class="pre">H2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(AND(B2=0,C2=0),1,0)</span></code>. Fill both down to row 10. The two columns are the same: only 7 and 9 have a 1.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 2</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x	A	B	A and B	A or B	not A	not (A or B)	not A and not B
+1	=IF(A2&lt;=5,1,0)	=IF(AND(A2&lt;=8,MOD(A2,2)=0),1,0)	=IF(AND(B2=1,C2=1),1,0)	=IF(OR(B2=1,C2=1),1,0)	=1-B2	=1-E2	=IF(AND(B2=0,C2=0),1,0)
+2	=IF(A3&lt;=5,1,0)	=IF(AND(A3&lt;=8,MOD(A3,2)=0),1,0)	=IF(AND(B3=1,C3=1),1,0)	=IF(OR(B3=1,C3=1),1,0)	=1-B3	=1-E3	=IF(AND(B3=0,C3=0),1,0)
+3	=IF(A4&lt;=5,1,0)	=IF(AND(A4&lt;=8,MOD(A4,2)=0),1,0)	=IF(AND(B4=1,C4=1),1,0)	=IF(OR(B4=1,C4=1),1,0)	=1-B4	=1-E4	=IF(AND(B4=0,C4=0),1,0)
+4	=IF(A5&lt;=5,1,0)	=IF(AND(A5&lt;=8,MOD(A5,2)=0),1,0)	=IF(AND(B5=1,C5=1),1,0)	=IF(OR(B5=1,C5=1),1,0)	=1-B5	=1-E5	=IF(AND(B5=0,C5=0),1,0)
+5	=IF(A6&lt;=5,1,0)	=IF(AND(A6&lt;=8,MOD(A6,2)=0),1,0)	=IF(AND(B6=1,C6=1),1,0)	=IF(OR(B6=1,C6=1),1,0)	=1-B6	=1-E6	=IF(AND(B6=0,C6=0),1,0)
+6	=IF(A7&lt;=5,1,0)	=IF(AND(A7&lt;=8,MOD(A7,2)=0),1,0)	=IF(AND(B7=1,C7=1),1,0)	=IF(OR(B7=1,C7=1),1,0)	=1-B7	=1-E7	=IF(AND(B7=0,C7=0),1,0)
+7	=IF(A8&lt;=5,1,0)	=IF(AND(A8&lt;=8,MOD(A8,2)=0),1,0)	=IF(AND(B8=1,C8=1),1,0)	=IF(OR(B8=1,C8=1),1,0)	=1-B8	=1-E8	=IF(AND(B8=0,C8=0),1,0)
+8	=IF(A9&lt;=5,1,0)	=IF(AND(A9&lt;=8,MOD(A9,2)=0),1,0)	=IF(AND(B9=1,C9=1),1,0)	=IF(OR(B9=1,C9=1),1,0)	=1-B9	=1-E9	=IF(AND(B9=0,C9=0),1,0)
+9	=IF(A10&lt;=5,1,0)	=IF(AND(A10&lt;=8,MOD(A10,2)=0),1,0)	=IF(AND(B10=1,C10=1),1,0)	=IF(OR(B10=1,C10=1),1,0)	=1-B10	=1-E10	=IF(AND(B10=0,C10=0),1,0)
+Count	=SUM(B2:B10)	=SUM(C2:C10)	=SUM(D2:D10)	=SUM(E2:E10)	=SUM(F2:F10)
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 3 (Compare two lists).</strong> In a new sheet type the list 1, 3, 5, 7, 9, 11 in <code class="docutils literal notranslate"><span class="pre">A2:A7</span></code> and the list 2, 3, 5, 7, 11, 13 in <code class="docutils literal notranslate"><span class="pre">B2:B7</span></code>. In <code class="docutils literal notranslate"><span class="pre">C2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(COUNTIF($B$2:$B$7,A2)&gt;0,&quot;in</span> <span class="pre">both&quot;,&quot;&quot;)</span></code> and fill down to <code class="docutils literal notranslate"><span class="pre">C7</span></code>. The words appear next to 3, 5, 7 and 11. This is the intersection.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 3</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>List 1	List 2	Intersection
+1	2	=IF(COUNTIF($B$2:$B$7,A2)&gt;0,"in both","")
+3	3	=IF(COUNTIF($B$2:$B$7,A3)&gt;0,"in both","")
+5	5	=IF(COUNTIF($B$2:$B$7,A4)&gt;0,"in both","")
+7	7	=IF(COUNTIF($B$2:$B$7,A5)&gt;0,"in both","")
+9	11	=IF(COUNTIF($B$2:$B$7,A6)&gt;0,"in both","")
+11	13	=IF(COUNTIF($B$2:$B$7,A7)&gt;0,"in both","")
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<p><strong>Excel Example 4 (Every subset).</strong> List all the pizzas of Example 8.1.3. In a new sheet type 0 to 7 in <code class="docutils literal notranslate"><span class="pre">A2:A9</span></code>. Type these formulas and fill down to row 9:</p>
+<ul class="simple">
+<li><p>in <code class="docutils literal notranslate"><span class="pre">B2</span></code>: <code class="docutils literal notranslate"><span class="pre">=IF(MOD(A2,2)=1,&quot;m&quot;,&quot;&quot;)</span></code></p></li>
+<li><p>in <code class="docutils literal notranslate"><span class="pre">C2</span></code>: <code class="docutils literal notranslate"><span class="pre">=IF(MOD(INT(A2/2),2)=1,&quot;o&quot;,&quot;&quot;)</span></code></p></li>
+<li><p>in <code class="docutils literal notranslate"><span class="pre">D2</span></code>: <code class="docutils literal notranslate"><span class="pre">=IF(MOD(INT(A2/4),2)=1,&quot;p&quot;,&quot;&quot;)</span></code></p></li>
+</ul>
+<p>Each row is one subset, and all 8 are different. Row 2 is the empty set. For the number of subsets, type <code class="docutils literal notranslate"><span class="pre">=2^3</span></code> in a blank cell.</p>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: Excel Example 4</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">A1</span></code> in a new sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Number	m	o	p
+0	=IF(MOD(A2,2)=1,"m","")	=IF(MOD(INT(A2/2),2)=1,"o","")	=IF(MOD(INT(A2/4),2)=1,"p","")
+1	=IF(MOD(A3,2)=1,"m","")	=IF(MOD(INT(A3/2),2)=1,"o","")	=IF(MOD(INT(A3/4),2)=1,"p","")
+2	=IF(MOD(A4,2)=1,"m","")	=IF(MOD(INT(A4/2),2)=1,"o","")	=IF(MOD(INT(A4/4),2)=1,"p","")
+3	=IF(MOD(A5,2)=1,"m","")	=IF(MOD(INT(A5/2),2)=1,"o","")	=IF(MOD(INT(A5/4),2)=1,"p","")
+4	=IF(MOD(A6,2)=1,"m","")	=IF(MOD(INT(A6/2),2)=1,"o","")	=IF(MOD(INT(A6/4),2)=1,"p","")
+5	=IF(MOD(A7,2)=1,"m","")	=IF(MOD(INT(A7/2),2)=1,"o","")	=IF(MOD(INT(A7/4),2)=1,"p","")
+6	=IF(MOD(A8,2)=1,"m","")	=IF(MOD(INT(A8/2),2)=1,"o","")	=IF(MOD(INT(A8/4),2)=1,"p","")
+7	=IF(MOD(A9,2)=1,"m","")	=IF(MOD(INT(A9/2),2)=1,"o","")	=IF(MOD(INT(A9/4),2)=1,"p","")
+
+Subsets	=2^3
+</pre></div>
+</div>
+</div>
+<!-- /paste-ready -->
+<div class="warning admonition">
+<p class="admonition-title">If Excel gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A 1 for every element</p></td>
+<td><p>You used <code class="docutils literal notranslate"><span class="pre">OR</span></code> in place of <code class="docutils literal notranslate"><span class="pre">AND</span></code></p></td>
+<td><p>Compare the words: both, or at least one?</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#NAME?</span></code></p></td>
+<td><p>Text without quotes, such as <code class="docutils literal notranslate"><span class="pre">=IF(A2=1,m,&quot;&quot;)</span></code></p></td>
+<td><p>Put quotes around text: <code class="docutils literal notranslate"><span class="pre">&quot;m&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIF</span></code> misses some elements</p></td>
+<td><p>The list address moves when you fill down</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">$</span></code> signs: <code class="docutils literal notranslate"><span class="pre">$B$2:$B$7</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COUNTIF</span></code> misses text that looks the same</p></td>
+<td><p>A space after a word</p></td>
+<td><p>Delete the space, or use <code class="docutils literal notranslate"><span class="pre">TRIM</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n(A</span> <span class="pre">or</span> <span class="pre">B)</span></code> is larger than <code class="docutils literal notranslate"><span class="pre">n(U)</span></code></p></td>
+<td><p>You added <code class="docutils literal notranslate"><span class="pre">n(A)</span></code> and <code class="docutils literal notranslate"><span class="pre">n(B)</span></code></p></td>
+<td><p>Count the column for <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">or</span> <span class="pre">B</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1.27E+30</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(2^n\)</span> is huge when <span class="math notranslate nohighlight">\(n\)</span> is large</p></td>
+<td><p>This is <span class="math notranslate nohighlight">\(1.27 \times 10^{30}\)</span>, which is close to <span class="math notranslate nohighlight">\(2^{100}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- calculator -->
+</section>
+<section id="use-the-ti-84-calculator">
+<h2>8.1.7 Use the TI-84 calculator<a class="headerlink" href="#use-the-ti-84-calculator" title="Link to this heading">#</a></h2>
+<p>A TI-84 has no commands for sets. You find a union or an intersection by hand, and the calculator helps only with counting subsets. No calculator of your own? Use <a class="reference external" href="https://ti84.io/">ti84.io</a>.</p>
+<p><strong>TI-84 Example 1 (How many pizzas?).</strong> A shop has 10 toppings, as in Quick Check 2. Type <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>^</kbd> <code class="docutils literal notranslate"><span class="pre">10</span></code> <kbd>enter</kbd>.</p>
+<p><strong>TI-84 Example 2 (Proper subsets).</strong> The set in Example 8.1.3 has 3 elements. The number of proper subsets is <span class="math notranslate nohighlight">\(2^3 - 1\)</span>. Type <code class="docutils literal notranslate"><span class="pre">2</span></code> <kbd>^</kbd> <code class="docutils literal notranslate"><span class="pre">3</span></code>, then press <kbd>▶</kbd> to leave the exponent, and type <code class="docutils literal notranslate"><span class="pre">-1</span></code> <kbd>enter</kbd>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><img alt="Calculator screen: 1,024 pizzas, and 7 proper subsets" src="../_images/81-power.png" /></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1,024 pizzas, and 7 proper subsets</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If you forget <kbd>▶</kbd>, the calculator finds <span class="math notranslate nohighlight">\(2^{3-1} = 4\)</span>, and this is wrong.</p>
+<div class="warning admonition">
+<p class="admonition-title">If the calculator gives a strange answer</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>4 in place of 7</p></td>
+<td><p>The <span class="math notranslate nohighlight">\(-1\)</span> is in the exponent</p></td>
+<td><p>Press <kbd>▶</kbd> before you type <code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>20 in place of 1,024</p></td>
+<td><p>You typed <code class="docutils literal notranslate"><span class="pre">2*10</span></code></p></td>
+<td><p>Use <kbd>^</kbd></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">SYNTAX</span></code></p></td>
+<td><p>You used <kbd>(−)</kbd> for a subtraction</p></td>
+<td><p>Use the <kbd>-</kbd> key</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Try it.</strong> A form has 8 boxes that you can check or leave empty. In how many ways can you fill it in? In how many ways is at least one box checked?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Try it</p>
+<p><span class="math notranslate nohighlight">\(2^8 = 256\)</span> ways. Only one of these has no box checked, so there are <span class="math notranslate nohighlight">\(256 - 1 = 255\)</span> ways with at least one.</p>
+</div>
+<!-- /calculator -->
+</section>
+<section id="explore-real-data-a-food-filter">
+<h2>8.1.8 Explore real data: a food filter<a class="headerlink" href="#explore-real-data-a-food-filter" title="Link to this heading">#</a></h2>
+<!-- photo -->
+<figure class="align-default" id="id2">
+<img alt="The nutrition facts label on a food can" src="../_images/label.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 31 </span><span class="caption-text">A nutrition label gives the percent of the daily value for each nutrient. Photo: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Spam_Can_Nutritional_Label.jpg">Lhe3460</a>, <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<!-- /photo -->
+<p>The U.S. Department of Agriculture lists the nutrients in 100 grams of each food. The Food and Drug Administration says that 20% or more of the daily value is <em>high</em> and 5% or less is <em>low</em>. Its rule is for one serving. We use it for 100 grams, so that all the foods are compared in the same way.</p>
+<p>The universal set <span class="math notranslate nohighlight">\(U\)</span> is the 12 foods in the table. The daily values are 50 g of protein, 2,300 mg of sodium and 20 g of saturated fat, so let</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(P\)</span> = foods with high protein, at least 10 g;</p></li>
+<li><p><span class="math notranslate nohighlight">\(L\)</span> = foods with low sodium, at most 115 mg;</p></li>
+<li><p><span class="math notranslate nohighlight">\(F\)</span> = foods with high saturated fat, at least 4 g.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Food (100 g)</p></th>
+<th class="head"><p>Protein (g)</p></th>
+<th class="head"><p>Sodium (mg)</p></th>
+<th class="head"><p>Saturated fat (g)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Almonds</p></td>
+<td><p>21.2</p></td>
+<td><p>1</p></td>
+<td><p>3.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>Apples, raw, with skin</p></td>
+<td><p>0.26</p></td>
+<td><p>1</p></td>
+<td><p>0.028</p></td>
+</tr>
+<tr class="row-even"><td><p>Black beans, dry</p></td>
+<td><p>21.6</p></td>
+<td><p>5</p></td>
+<td><p>0.366</p></td>
+</tr>
+<tr class="row-odd"><td><p>Broccoli, raw</p></td>
+<td><p>2.82</p></td>
+<td><p>33</p></td>
+<td><p>0.114</p></td>
+</tr>
+<tr class="row-even"><td><p>Butter, salted</p></td>
+<td><p>0.85</p></td>
+<td><p>643</p></td>
+<td><p>51.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cheddar cheese</p></td>
+<td><p>22.9</p></td>
+<td><p>653</p></td>
+<td><p>18.9</p></td>
+</tr>
+<tr class="row-even"><td><p>Chicken breast, raw</p></td>
+<td><p>22.5</p></td>
+<td><p>45</p></td>
+<td><p>0.563</p></td>
+</tr>
+<tr class="row-odd"><td><p>Egg, whole, raw</p></td>
+<td><p>12.6</p></td>
+<td><p>142</p></td>
+<td><p>3.13</p></td>
+</tr>
+<tr class="row-even"><td><p>Honey</p></td>
+<td><p>0.3</p></td>
+<td><p>4</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Milk, whole</p></td>
+<td><p>3.15</p></td>
+<td><p>43</p></td>
+<td><p>1.86</p></td>
+</tr>
+<tr class="row-even"><td><p>Peanut butter, no salt</p></td>
+<td><p>22.2</p></td>
+<td><p>17</p></td>
+<td><p>10.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Salmon, farmed, raw</p></td>
+<td><p>20.4</p></td>
+<td><p>59</p></td>
+<td><p>3.05</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Try it.</strong> Download <a class="reference download internal" download="" href="../_downloads/9f3e7c7f364aa4a94639c0664726f50a/section_8_1_data.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">section_8_1_data.xlsx</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet has the table, with protein in column B, sodium in C and saturated fat in D.</p>
+<ol class="arabic simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">E1:G1</span></code> type <code class="docutils literal notranslate"><span class="pre">P</span></code>, <code class="docutils literal notranslate"><span class="pre">L</span></code>, <code class="docutils literal notranslate"><span class="pre">F</span></code>. In <code class="docutils literal notranslate"><span class="pre">E2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(B2&gt;=10,1,0)</span></code>, in <code class="docutils literal notranslate"><span class="pre">F2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(C2&lt;=115,1,0)</span></code>, and in <code class="docutils literal notranslate"><span class="pre">G2</span></code> type <code class="docutils literal notranslate"><span class="pre">=IF(D2&gt;=4,1,0)</span></code>. Fill down to row 13.</p></li>
+<li><p>List the foods in <span class="math notranslate nohighlight">\(P \cap L\)</span>.</p></li>
+<li><p>List the foods in <span class="math notranslate nohighlight">\(P \cap L \cap F'\)</span>. Say in words what this set is.</p></li>
+<li><p>Which foods are in <span class="math notranslate nohighlight">\((P \cup L)'\)</span>?</p></li>
+</ol>
+<!-- paste-ready -->
+<div class="tip admonition">
+<p class="admonition-title">Copy and paste: the real data</p>
+<p>Copy the block, click <code class="docutils literal notranslate"><span class="pre">E1</span></code> in the <code class="docutils literal notranslate"><span class="pre">Foods</span></code> sheet, and paste.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>P	L	F	P and L and not F
+=IF(B2&gt;=10,1,0)	=IF(C2&lt;=115,1,0)	=IF(D2&gt;=4,1,0)	=IF(AND(E2=1,F2=1,G2=0),1,0)
+=IF(B3&gt;=10,1,0)	=IF(C3&lt;=115,1,0)	=IF(D3&gt;=4,1,0)	=IF(AND(E3=1,F3=1,G3=0),1,0)
+=IF(B4&gt;=10,1,0)	=IF(C4&lt;=115,1,0)	=IF(D4&gt;=4,1,0)	=IF(AND(E4=1,F4=1,G4=0),1,0)
+=IF(B5&gt;=10,1,0)	=IF(C5&lt;=115,1,0)	=IF(D5&gt;=4,1,0)	=IF(AND(E5=1,F5=1,G5=0),1,0)
+=IF(B6&gt;=10,1,0)	=IF(C6&lt;=115,1,0)	=IF(D6&gt;=4,1,0)	=IF(AND(E6=1,F6=1,G6=0),1,0)
+=IF(B7&gt;=10,1,0)	=IF(C7&lt;=115,1,0)	=IF(D7&gt;=4,1,0)	=IF(AND(E7=1,F7=1,G7=0),1,0)
+=IF(B8&gt;=10,1,0)	=IF(C8&lt;=115,1,0)	=IF(D8&gt;=4,1,0)	=IF(AND(E8=1,F8=1,G8=0),1,0)
+=IF(B9&gt;=10,1,0)	=IF(C9&lt;=115,1,0)	=IF(D9&gt;=4,1,0)	=IF(AND(E9=1,F9=1,G9=0),1,0)
+=IF(B10&gt;=10,1,0)	=IF(C10&lt;=115,1,0)	=IF(D10&gt;=4,1,0)	=IF(AND(E10=1,F10=1,G10=0),1,0)
+=IF(B11&gt;=10,1,0)	=IF(C11&lt;=115,1,0)	=IF(D11&gt;=4,1,0)	=IF(AND(E11=1,F11=1,G11=0),1,0)
+=IF(B12&gt;=10,1,0)	=IF(C12&lt;=115,1,0)	=IF(D12&gt;=4,1,0)	=IF(AND(E12=1,F12=1,G12=0),1,0)
+=IF(B13&gt;=10,1,0)	=IF(C13&lt;=115,1,0)	=IF(D13&gt;=4,1,0)	=IF(AND(E13=1,F13=1,G13=0),1,0)
+=SUM(E2:E13)	=SUM(F2:F13)	=SUM(G2:G13)	=SUM(H2:H13)
+</pre></div>
+</div>
+<p>Column H is <span class="math notranslate nohighlight">\(P \cap L \cap F'\)</span>, and row 14 counts each set.</p>
+</div>
+<!-- /paste-ready -->
+<div class="dropdown admonition">
+<p class="admonition-title">What you should find</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(n(P) = 7\)</span>, <span class="math notranslate nohighlight">\(n(L) = 9\)</span> and <span class="math notranslate nohighlight">\(n(F) = 3\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P \cap L\)</span> has 5 foods: almonds, black beans, chicken breast, peanut butter and salmon.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P \cap L \cap F'\)</span> has 4: almonds, black beans, chicken breast and salmon. They are high in protein, low in sodium and not high in saturated fat.</p></li>
+<li><p><span class="math notranslate nohighlight">\((P \cup L)'\)</span> has only butter. It is neither high in protein nor low in sodium.</p></li>
+</ul>
+</div>
+<p><strong>What the data leaves out.</strong> Nobody eats 100 grams of every food. A serving of butter is much smaller than a serving of chicken. A filter for real servings can give different sets.</p>
+<p><em>Data sources:</em> U.S. Department of Agriculture, <a class="reference external" href="https://fdc.nal.usda.gov/">FoodData Central</a>, SR Legacy; the workbook gives the link for each food. U.S. Food and Drug Administration, <a class="reference external" href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels">Daily Value on the Nutrition and Supplement Facts Labels</a>. All accessed December 28, 2026.</p>
+</section>
+<section id="exercises">
+<h2>8.1.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>List the elements of <span class="math notranslate nohighlight">\(\{x \mid x \text{ is a vowel in the word } \textit{finite}\}\)</span>.</p></li>
+<li><p>True or false? (a) <span class="math notranslate nohighlight">\(4 \in \{2, 4, 6\}\)</span> (b) <span class="math notranslate nohighlight">\(\{4\} \subseteq \{2, 4, 6\}\)</span> (c) <span class="math notranslate nohighlight">\(\varnothing \subseteq \{2, 4, 6\}\)</span> (d) <span class="math notranslate nohighlight">\(\{2, 4, 6\} \subset \{2, 4, 6\}\)</span></p></li>
+<li><p>How many subsets does <span class="math notranslate nohighlight">\(\{a, b, c, d\}\)</span> have? How many are proper?</p></li>
+<li><p>Let <span class="math notranslate nohighlight">\(U = \{1, 2, 3, 4, 5\}\)</span> and <span class="math notranslate nohighlight">\(A = \{1, 5\}\)</span>. Find <span class="math notranslate nohighlight">\(A'\)</span> and <span class="math notranslate nohighlight">\(n(A')\)</span>.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<p>For Exercises 5 to 9 let <span class="math notranslate nohighlight">\(U = \{1, 2, \ldots, 12\}\)</span>, <span class="math notranslate nohighlight">\(A = \{1, 2, 3, 4, 6, 12\}\)</span>, <span class="math notranslate nohighlight">\(B = \{3, 6, 9, 12\}\)</span> and <span class="math notranslate nohighlight">\(C = \{5, 7, 11\}\)</span>.</p>
+<ol class="arabic simple" start="5">
+<li><p>Find <span class="math notranslate nohighlight">\(A \cap B\)</span> and <span class="math notranslate nohighlight">\(A \cup B\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(B'\)</span> and <span class="math notranslate nohighlight">\(A \cap B'\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\((A \cup B \cup C)'\)</span>.</p></li>
+<li><p>Which two of the sets <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span>, <span class="math notranslate nohighlight">\(C\)</span> are disjoint? Is there more than one pair?</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\((A \cap B)' = A' \cup B'\)</span> for these sets.</p></li>
+<li><p>Write in set-builder notation: (a) <span class="math notranslate nohighlight">\(\{10, 20, 30, 40\}\)</span> (b) <span class="math notranslate nohighlight">\(\{\text{Saturday, Sunday}\}\)</span></p></li>
+</ol>
+</section>
+<section id="applications">
+<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="11">
+<li><p>A phone plan has 6 optional features. You may choose any of them, or none. How many different plans are possible?</p></li>
+<li><p>In a company let <span class="math notranslate nohighlight">\(M\)</span> be the managers, <span class="math notranslate nohighlight">\(R\)</span> the people who work from home, and <span class="math notranslate nohighlight">\(T\)</span> the people hired this year. Write with symbols: (a) managers who work from home, (b) people hired this year who are not managers, (c) people who work from home or were hired this year, (d) people who are not managers and do not work from home.</p></li>
+<li><p>With the sets of Exercise 12, describe in words: (a) <span class="math notranslate nohighlight">\(R \cap T\)</span> (b) <span class="math notranslate nohighlight">\((M \cup T)'\)</span> (c) <span class="math notranslate nohighlight">\(M \cap R' \cap T'\)</span></p></li>
+<li><p>A team tests an app with 5 switches. Each switch is on or off. How many settings must be tested? How many are left if at least one switch must be on?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="15">
+<li><p><strong>Find the mistake.</strong> “<span class="math notranslate nohighlight">\(\{1, 2, 3\} \cup \{3, 4\}\)</span> has <span class="math notranslate nohighlight">\(3 + 2 = 5\)</span> elements.”</p></li>
+<li><p><strong>True or false?</strong> If <span class="math notranslate nohighlight">\(A \subseteq B\)</span>, then <span class="math notranslate nohighlight">\(A \cap B = A\)</span> and <span class="math notranslate nohighlight">\(A \cup B = B\)</span>. Draw a picture to explain.</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\(\varnothing\)</span> the same as <span class="math notranslate nohighlight">\(\{\varnothing\}\)</span>? Explain with <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>A sign says, “No dogs or bicycles.” Use De Morgan’s law to say exactly what you may bring.</p></li>
+</ol>
+</section>
+<section id="explore-with-excel">
+<h3>Explore with Excel<a class="headerlink" href="#explore-with-excel" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="19">
+<li><p><strong>Check your work.</strong> Use the sheet of Excel Example 1 for Exercises 5 to 7. The set <span class="math notranslate nohighlight">\(A\)</span> is the divisors of 12, so a formula for column B is <code class="docutils literal notranslate"><span class="pre">=IF(MOD(12,A2)=0,1,0)</span></code>.</p></li>
+<li><p><strong>Growth.</strong> Make a table of <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(2^n\)</span> for <span class="math notranslate nohighlight">\(n = 0, 1, \ldots, 30\)</span>. For which <span class="math notranslate nohighlight">\(n\)</span> does the number of subsets first pass one million? One billion?</p></li>
+<li><p><strong>Four toppings.</strong> Extend Excel Example 4 to a fourth topping, spinach (s). How many rows do you need, and what is the new formula?</p></li>
+<li><p><strong>Real data.</strong> In the food table, find <span class="math notranslate nohighlight">\(F \cap L\)</span>. What does this food show about “low sodium” as a sign of healthy food?</p></li>
+<li><p><strong>Real data.</strong> Use <code class="docutils literal notranslate"><span class="pre">COUNTIFS</span></code> to count the foods with at least 20 g of protein and at most 50 mg of sodium, without new columns.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="24">
+<li><p>A set has 64 subsets. How many elements does it have? A set has 127 proper subsets. How many elements does it have?</p></li>
+<li><p>Let <span class="math notranslate nohighlight">\(U\)</span> have 10 elements, with <span class="math notranslate nohighlight">\(n(A) = 6\)</span>, <span class="math notranslate nohighlight">\(n(B) = 7\)</span> and <span class="math notranslate nohighlight">\((A \cup B)' = \varnothing\)</span>. Find <span class="math notranslate nohighlight">\(n(A \cap B)\)</span>, and explain with a picture.</p></li>
+</ol>
+</section>
+<section id="solutions">
+<h3>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\{i, e\}\)</span>. We write each letter once.</p></li>
+<li><p>(a) True. (b) True. (c) True. (d) False, because the sets are equal.</p></li>
+<li><p><span class="math notranslate nohighlight">\(2^4 = 16\)</span> subsets, and 15 are proper.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A' = \{2, 3, 4\}\)</span> and <span class="math notranslate nohighlight">\(n(A') = 3\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> <span class="math notranslate nohighlight">\(A \cap B = \{3, 6, 12\}\)</span> and <span class="math notranslate nohighlight">\(A \cup B = \{1, 2, 3, 4, 6, 9, 12\}\)</span>.</p>
+<p><strong>6.</strong> <span class="math notranslate nohighlight">\(B' = \{1, 2, 4, 5, 7, 8, 10, 11\}\)</span> and <span class="math notranslate nohighlight">\(A \cap B' = \{1, 2, 4\}\)</span>.</p>
+<p><strong>7.</strong> <span class="math notranslate nohighlight">\(A \cup B \cup C = \{1, 2, 3, 4, 5, 6, 7, 9, 11, 12\}\)</span>, so the complement is <span class="math notranslate nohighlight">\(\{8, 10\}\)</span>.</p>
+<p><strong>8.</strong> <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(C\)</span> are disjoint, and <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(C\)</span> are disjoint. <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> are not.</p>
+<p><strong>9.</strong> <span class="math notranslate nohighlight">\((A \cap B)' = \{1, 2, 4, 5, 7, 8, 9, 10, 11\}\)</span>. Also <span class="math notranslate nohighlight">\(A' = \{5, 7, 8, 9, 10, 11\}\)</span> and <span class="math notranslate nohighlight">\(B' = \{1, 2, 4, 5, 7, 8, 10, 11\}\)</span>. Their union is the same set.</p>
+<p><strong>10.</strong> Other answers are possible. (a) <span class="math notranslate nohighlight">\(\{x \mid x \text{ is a multiple of 10 from 10 to 40}\}\)</span> (b) <span class="math notranslate nohighlight">\(\{x \mid x \text{ is a day of the weekend}\}\)</span></p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Applications</p>
+<p><strong>11.</strong> <span class="math notranslate nohighlight">\(2^6 = 64\)</span>.</p>
+<p><strong>12.</strong> (a) <span class="math notranslate nohighlight">\(M \cap R\)</span> (b) <span class="math notranslate nohighlight">\(T \cap M'\)</span> (c) <span class="math notranslate nohighlight">\(R \cup T\)</span> (d) <span class="math notranslate nohighlight">\(M' \cap R'\)</span>, or <span class="math notranslate nohighlight">\((M \cup R)'\)</span></p>
+<p><strong>13.</strong> (a) People who work from home and were hired this year. (b) People who are not managers and were not hired this year. (c) Managers who do not work from home and were not hired this year.</p>
+<p><strong>14.</strong> <span class="math notranslate nohighlight">\(2^5 = 32\)</span> settings. Without “all off” there are 31.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>15.</strong> The 3 is in both sets, and it counts once. The union is <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span>, with 4 elements.</p>
+<p><strong>16.</strong> True. The circle of <span class="math notranslate nohighlight">\(A\)</span> is inside the circle of <span class="math notranslate nohighlight">\(B\)</span>. The overlap is all of <span class="math notranslate nohighlight">\(A\)</span>, and the two circles together are just <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p><strong>17.</strong> No. <span class="math notranslate nohighlight">\(n(\varnothing) = 0\)</span>, but <span class="math notranslate nohighlight">\(\{\varnothing\}\)</span> is a set with one element, so <span class="math notranslate nohighlight">\(n(\{\varnothing\}) = 1\)</span>.</p>
+<p><strong>18.</strong> Not (dogs or bicycles) means no dogs <em>and</em> no bicycles. You may bring anything that is neither.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Explore with Excel</p>
+<p><strong>19.</strong> Use 1 to 12 in column A. For <span class="math notranslate nohighlight">\(B\)</span> use <code class="docutils literal notranslate"><span class="pre">=IF(MOD(A2,3)=0,1,0)</span></code>. The counts are <span class="math notranslate nohighlight">\(n(A) = 6\)</span>, <span class="math notranslate nohighlight">\(n(B) = 4\)</span>, <span class="math notranslate nohighlight">\(n(A \cap B) = 3\)</span> and <span class="math notranslate nohighlight">\(n(A \cup B) = 7\)</span>.</p>
+<p><strong>20.</strong> <span class="math notranslate nohighlight">\(2^{20} = 1{,}048{,}576\)</span> is the first above one million, and <span class="math notranslate nohighlight">\(2^{30} = 1{,}073{,}741{,}824\)</span> is the first above one billion.</p>
+<p><strong>21.</strong> You need 16 rows, 0 to 15. The new formula is <code class="docutils literal notranslate"><span class="pre">=IF(MOD(INT(A2/8),2)=1,&quot;s&quot;,&quot;&quot;)</span></code>.</p>
+<p><strong>22.</strong> <span class="math notranslate nohighlight">\(F \cap L\)</span> has only peanut butter. It is low in sodium but high in saturated fat. One filter does not tell the whole story. (This is one point of view about one nutrient, not nutrition advice.)</p>
+<p><strong>23.</strong> <code class="docutils literal notranslate"><span class="pre">=COUNTIFS(B2:B13,&quot;&gt;=20&quot;,C2:C13,&quot;&lt;=50&quot;)</span></code> gives 4: almonds, black beans, chicken breast and peanut butter.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Challenge</p>
+<p><strong>24.</strong> <span class="math notranslate nohighlight">\(2^6 = 64\)</span>, so 6 elements. <span class="math notranslate nohighlight">\(2^n - 1 = 127\)</span> gives <span class="math notranslate nohighlight">\(2^n = 128\)</span>, so 7 elements.</p>
+<p><strong>25.</strong> Every element is in <span class="math notranslate nohighlight">\(A\)</span> or <span class="math notranslate nohighlight">\(B\)</span>. If we add <span class="math notranslate nohighlight">\(6 + 7 = 13\)</span>, the elements in both are counted twice. There are only 10 elements, so <span class="math notranslate nohighlight">\(n(A \cap B) = 13 - 10 = 3\)</span>. Section 8.2 turns this into a rule.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>8.1.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A <strong>set</strong> is a well-defined collection. <span class="math notranslate nohighlight">\(A \subseteq B\)</span> means that every element of <span class="math notranslate nohighlight">\(A\)</span> is in <span class="math notranslate nohighlight">\(B\)</span>. A set with <span class="math notranslate nohighlight">\(n\)</span> elements has <span class="math notranslate nohighlight">\(2^n\)</span> subsets. The <strong>complement</strong> <span class="math notranslate nohighlight">\(A'\)</span> is “not”, the <strong>intersection</strong> <span class="math notranslate nohighlight">\(A \cap B\)</span> is “and”, and the <strong>union</strong> <span class="math notranslate nohighlight">\(A \cup B\)</span> is “or, including both”. <strong>De Morgan’s laws</strong> say how “not” works with “and” and “or”.</p>
+<div class="admonition-say-it-out-loud admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>What is the difference between “neither” and “not both”?</em> Use the words <strong>union</strong>, <strong>intersection</strong> and <strong>complement</strong>.</p>
+</div>
+<p><strong>Looking ahead.</strong> In Section 8.2 you put numbers in the regions of a Venn diagram and count large groups without counting anyone twice.</p>
+<p><em>Parallel reading:</em> Lial, Hungerford, Holcomb and Mullins, <em>Mathematics with Applications in the Management, Natural, and Social Sciences</em>, Section 8.1 (Sets).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch08"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview-module-7.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 8 · Sets and Probability</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-venn-diagrams-and-contingency-tables.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">8.2 Applications of Venn Diagrams and Contingency Tables</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sets-and-elements">8.1.1 Sets and elements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subsets">8.1.2 Subsets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-subsets">8.1.3 How many subsets?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complement-intersection-and-union">8.1.4 Complement, intersection and union</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sets-in-words">8.1.5 Sets in words</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-excel">8.1.6 Use Excel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-ti-84-calculator">8.1.7 Use the TI-84 calculator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-real-data-a-food-filter">8.1.8 Explore real data: a food filter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-with-excel">Explore with Excel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">8.1.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
