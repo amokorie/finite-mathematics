@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Section 5.3</title><link rel="icon" href="data:,"><link rel="stylesheet" href="figure.css"></head>
+<body><script src="plotly.min.js"></script><script src="figure.js"></script>
+<script>figure(Object.assign({section: "5.3"}, {title: "What you pay in, and what the interest adds", about: "The same deposit at the end of every month, with interest compounded monthly. The rate stays the same all the time, which a real account does not promise.",
+ controls: [{id: "p", label: "Monthly deposit PMT (dollars)", min: 50, max: 500, step: 50, value: 200}, {id: "r", label: "Yearly rate", min: 1, max: 10, step: 1, value: 6, format: v => v + "%"}, {id: "t", label: "Years", min: 5, max: 40, step: 5, value: 20}],
+ draw({p, r, t}) { const i = r / 1200, V = u => p * ((1 + i) ** (12 * u) - 1) / i, B = u => 12 * p * u, Z = () => 0; return {traces: [between(B, Z, 0, t, "rgba(31,58,107,.30)", {name: "paid in"}), between(V, B, 0, t, "rgba(27,122,61,.35)", {name: "interest"}), curve(V, 0, 40, {name: "future value"}), curve(B, 0, 40, {color: GREY, dash: "dash"}), dot(t, V(t))], layout: {xaxis: axis("years", 0, 41), yaxis: axis("dollars", 0, 1.15 * Math.max(V(t), B(10)))},
+  read: [`After ${t} years: future value FV = <b>${num(V(t), 0)}</b> dollars.`, `Paid in: <b>${num(B(t))}</b> dollars. Interest: <b>${num(V(t) - B(t), 0)}</b> dollars.`, `Interest is <b>${num(100 * (1 - B(t) / V(t)), 1)}</b>% of the account.`]}; }}));</script></body></html>

@@ -37,7 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -65,6 +66,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch08/02-venn-diagrams-and-contingency-tables';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
+    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="8.3 Introduction to Probability" href="03-introduction-to-probability.html" />
@@ -281,6 +284,10 @@
 <li class="toctree-l2"><a class="reference internal" href="05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
 </ul>
 </details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive figures</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../interactive-figures.html">Interactive Figures</a></li>
 </ul>
 
     </div>
@@ -500,6 +507,16 @@
 <p>(e) Region 8.</p>
 <p><img alt="Left, the shaded set A union B complement. Right, the shaded set of A union B without C" src="../_images/fig_8_3_shading.png" /></p>
 <p><em>Figure 8.3. Left: <span class="math notranslate nohighlight">\(A \cup B'\)</span>. Right: <span class="math notranslate nohighlight">\((A \cup B) \cap C'\)</span> from Example 8.2.1.</em></p>
+<!-- live -->
+<p><strong>Interactive figure for Section 8.2: Fill a Venn diagram from the middle.</strong> Move a slider with the mouse, with a finger, or with the arrow keys.</p>
+<iframe class="live-figure" src="../_static/interactive/8-2.html" title="Interactive figure: Fill a Venn diagram from the middle" loading="lazy"></iframe>
+<p><a href="../_static/interactive/8-2.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> Leave 45 students with a sport and 60 with a job. Move the number in both from 0 to 50. Which numbers are possible?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>Only the numbers from 5 to 45 are possible. With 0, the union has 105 students, more than 100. With 50, more students are in both than play a sport.</p>
+</div>
+<!-- /live -->
 <p>To shade a union, shade each part. To shade an intersection, shade each part lightly and keep only the area with both shadings.</p>
 </section>
 <section id="the-addition-rule-for-counting">

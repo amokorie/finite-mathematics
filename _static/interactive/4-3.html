@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Section 4.3</title><link rel="icon" href="data:,"><link rel="stylesheet" href="figure.css"></head>
+<body><script src="plotly.min.js"></script><script src="figure.js"></script>
+<script>figure(Object.assign({section: "4.3"}, {title: "A logarithm undoes a power", about: "The graph of y = a to the power x and the graph of the logarithm with the same base. Each one is the mirror image of the other in the dashed line y = x.",
+ controls: [{id: "a", label: "Base ~a~", list: [1.5, 2, 3, 4], value: 2}, {id: "x", label: "Exponent ~x~", min: -3, max: 3, step: 0.5, value: 2}],
+ draw({a, x}) { const f = t => a ** t, g = t => Math.log(t) / Math.log(a), y = f(x); return {traces: [line([-5, 11], [-5, 11], {dash: "dash", name: "~y~ = ~x~"}), curve(f, -5, 5, {name: "~y~ = " + num(a) + "<sup>~x~</sup>"}), curve(g, 0.003, 11, {n: 900, color: GREEN, name: "~y~ = log<sub>" + num(a) + "</sub>(~x~)"}), line([x, y], [y, x], {dash: "dot", color: GOLD}), dot(x, y, {color: NAVY}), dot(y, x, {color: GREEN})],
+  layout: {xaxis: axis("~x~", -5, 11), yaxis: axis("~y~", -4, 10)}, read: [`Blue point: ${num(a)}<sup>${num(x)}</sup> = <b>${num(y, 4)}</b>.`, `Green point: log<sub>${num(a)}</sub>(${num(y, 4)}) = <b>${num(x)}</b>.`]}; }}));</script></body></html>

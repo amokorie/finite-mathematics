@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{margin:0;padding:10px 14px;font:16px/1.45 "Source Sans 3","Segoe UI",Arial,sans-serif;color:#1b2233;background:#fff}
+h1{font-size:1.15rem;margin:0 0 6px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 4px}
+.control{flex:1 1 240px;max-width:520px}
+.control label{display:block;font-weight:600}
+.control output{color:#b00020;font-weight:700}
+input[type=range]{width:100%;height:28px;accent-color:#1f3a6b;cursor:pointer}
+select{font:inherit;padding:4px 6px;border:1px solid #6b7690;border-radius:5px;background:#fff;max-width:100%}
+input:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.check{align-self:center;flex:0 1 auto}
+.check input{width:20px;height:20px;vertical-align:middle}
+#plot{width:100%;height:430px}
+#read{border-left:4px solid #1f3a6b;background:#eef3fa;padding:6px 12px;margin:4px 0 6px}
+#read .ln{margin:2px 0}
+.about{font-size:.88rem;color:#444c60;margin:4px 0 0}
+.mat{border-collapse:collapse;margin:4px 0;font-variant-numeric:tabular-nums}
+.mat td,.mat th{padding:1px 9px;text-align:right;font-weight:400}
+.mat .head th{font-style:italic;text-align:right}
+.mat .l,.mat .r{width:7px;padding:0;border:2px solid #1b2233}
+.mat .l{border-right:0}.mat .r{border-left:0}
+.mat .bar{border-left:1.5px solid #1b2233}
+.mat .rule td:not(.l):not(.r){border-top:1.5px solid #1b2233}
+.mat .mark{color:#b00020;font-weight:700}

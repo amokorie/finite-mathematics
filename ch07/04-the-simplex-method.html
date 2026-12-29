@@ -37,7 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -65,6 +66,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/04-the-simplex-method';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
+    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="7.5 Maximization Applications" href="05-maximization-applications.html" />
@@ -281,6 +284,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
 </ul>
 </details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive figures</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../interactive-figures.html">Interactive Figures</a></li>
 </ul>
 
     </div>
@@ -653,6 +660,16 @@
 <p>The studio should make 10 mugs and 15 bowls, for $360. No labor and no clay are left. Section 7.2 found the same answer with a graph.</p>
 <p><img alt="The feasible region of the pottery studio. Arrows go from the corner (0, 0) to (0, 20) and then to (10, 15)" src="../_images/fig_7_9_simplex_path.png" /></p>
 <p><em>Figure 7.9. The path of the simplex method. Each round of pivoting moves to a neighboring corner with a larger <span class="math notranslate nohighlight">\(z\)</span>.</em></p>
+<!-- live -->
+<p><strong>Interactive figure for Section 7.4: Every tableau is a corner.</strong> Move a slider with the mouse, with a finger, or with the arrow keys.</p>
+<iframe class="live-figure" src="../_static/interactive/7-4.html" title="Interactive figure: Every tableau is a corner" loading="lazy"></iframe>
+<p><a href="../_static/interactive/7-4.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> Start with 0 rounds and read the tableau. Then do round 1 and round 2. Which corner belongs to each tableau?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>The corners are <span class="math notranslate nohighlight">\((0, 0)\)</span>, <span class="math notranslate nohighlight">\((7, 0)\)</span> and <span class="math notranslate nohighlight">\((5, 4)\)</span>, with <span class="math notranslate nohighlight">\(z = 0\)</span>, 35 and 41. After round 2 no indicator is negative, so 41 is the maximum.</p>
+</div>
+<!-- /live -->
 <p><strong>Why stop when no indicator is negative?</strong> The last row says <span class="math notranslate nohighlight">\(6s_1 + 2s_2 + z = 360\)</span>, so <span class="math notranslate nohighlight">\(z = 360 - 6s_1 - 2s_2\)</span>. The slack variables cannot be negative. Any plan with labor or clay left over earns <em>less</em> than $360.</p>
 </section>
 <section id="the-complete-method">

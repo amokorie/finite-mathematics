@@ -37,7 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -65,6 +66,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch05/03-annuities-future-value-and-sinking-funds';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
+    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="5.4 Annuities, Present Value, and Amortization" href="04-annuities-present-value-and-amortization.html" />
@@ -281,6 +284,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
 </ul>
 </details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive figures</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../interactive-figures.html">Interactive Figures</a></li>
 </ul>
 
     </div>
@@ -636,6 +643,16 @@
 <p>Ben deposits three times as much, but Amara’s balance is only about 2% smaller. If she had not stopped, she would have had far more than Ben. In this example the ten early years do nearly as much as the thirty later ones. The rate is assumed. Real returns change from year to year.</p>
 <p><img alt="Left, the value of each yearly deposit in Example 5.3.1. Right, the balances of the two savers" src="../_images/fig_5_3_annuity.png" /></p>
 <p><em>Figure 5.3. Left: the four deposits in Example 5.3.1 and the interest each one earns. Right: the two savers in Example 5.3.5.</em></p>
+<!-- live -->
+<p><strong>Interactive figure for Section 5.3: What you pay in, and what the interest adds.</strong> Move a slider with the mouse, with a finger, or with the arrow keys.</p>
+<iframe class="live-figure" src="../_static/interactive/5-3.html" title="Interactive figure: What you pay in, and what the interest adds" loading="lazy"></iframe>
+<p><a href="../_static/interactive/5-3.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> Deposit $200 a month at 6%. Compare 20 years with 40 years. The time is twice as long. Is the future value twice as large?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>The future value grows from $92,408 to $398,298. This is more than four times as much. After 40 years, about 76% of the account is interest.</p>
+</div>
+<!-- /live -->
 </section>
 <section id="use-excel">
 <h2>5.3.6 Use Excel<a class="headerlink" href="#use-excel" title="Link to this heading">#</a></h2>

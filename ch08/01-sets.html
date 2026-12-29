@@ -37,7 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -65,6 +66,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch08/01-sets';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
+    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="8.2 Applications of Venn Diagrams and Contingency Tables" href="02-venn-diagrams-and-contingency-tables.html" />
@@ -281,6 +284,10 @@
 <li class="toctree-l2"><a class="reference internal" href="05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
 </ul>
 </details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive figures</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../interactive-figures.html">Interactive Figures</a></li>
 </ul>
 
     </div>
@@ -588,6 +595,16 @@
 </div>
 <p><img alt="Four Venn diagrams. A complement is the area outside A, A intersect B is the overlap, A union B is both circles, and A intersect B complement is the part of A outside B" src="../_images/fig_8_1_operations.png" /></p>
 <p><em>Figure 8.1. The operations as pictures. The rectangle is <span class="math notranslate nohighlight">\(U\)</span>.</em></p>
+<!-- live -->
+<p><strong>Interactive figure for Section 8.1: Shade a set.</strong> Choose from the list, and watch the picture and the numbers change.</p>
+<iframe class="live-figure" src="../_static/interactive/8-1.html" title="Interactive figure: Shade a set" loading="lazy"></iframe>
+<p><a href="../_static/interactive/8-1.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> Compare <span class="math notranslate nohighlight">\((A \cup B)'\)</span> with <span class="math notranslate nohighlight">\(A' \cap B'\)</span>. Then compare <span class="math notranslate nohighlight">\((A \cap B)'\)</span> with <span class="math notranslate nohighlight">\(A' \cup B'\)</span>. What do you see?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>The sets in each pair are the same. “Not in <span class="math notranslate nohighlight">\(A\)</span> or <span class="math notranslate nohighlight">\(B\)</span>” means “not in <span class="math notranslate nohighlight">\(A\)</span> and not in <span class="math notranslate nohighlight">\(B\)</span>”.</p>
+</div>
+<!-- /live -->
 <p>In mathematics, <em>or</em> includes <em>both</em>.</p>
 <p><strong>Example 8.1.4.</strong> Let <span class="math notranslate nohighlight">\(U = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</span>, <span class="math notranslate nohighlight">\(A = \{1, 2, 3, 4, 5\}\)</span>, <span class="math notranslate nohighlight">\(B = \{2, 4, 6, 8\}\)</span> and <span class="math notranslate nohighlight">\(C = \{7, 9\}\)</span>. Find each set.</p>
 <p>(a) <span class="math notranslate nohighlight">\(A'\)</span> (b) <span class="math notranslate nohighlight">\(A \cap B\)</span> (c) <span class="math notranslate nohighlight">\(A \cup B\)</span> (d) <span class="math notranslate nohighlight">\(A \cap B'\)</span> (e) <span class="math notranslate nohighlight">\((A \cup B)'\)</span> (f) <span class="math notranslate nohighlight">\(A \cap C\)</span></p>

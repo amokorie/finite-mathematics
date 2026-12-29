@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Section 4.2</title><link rel="icon" href="data:,"><link rel="stylesheet" href="figure.css"></head>
+<body><script src="plotly.min.js"></script><script src="figure.js"></script>
+<script>figure(Object.assign({section: "4.2"}, {title: "Which two points give the best model?", about: "Seven data points and an exponential model through two of them. The numbers are made up.",
+ controls: [{id: "p", label: "First point at ~t~", min: 0, max: 5, step: 1, value: 0}, {id: "q", label: "Second point at ~t~", min: 1, max: 6, step: 1, value: 1}, {id: "e", label: "Show the Excel trendline", check: 1}],
+ draw({p, q, e}) { const D = [10, 14, 17, 23, 33, 41, 60], T = D.map((_, i) => i), ok = q > p, a = ok ? (D[q] / D[p]) ** (1 / (q - p)) : 1, b = D[p] / a ** p, err = g => T.reduce((s, t) => s + Math.abs(g(t) - D[t]), 0) / 7;
+  const L = D.map(Math.log), mL = L.reduce((s, v) => s + v) / 7, k = T.reduce((s, t) => s + (t - 3) * (L[t] - mL), 0) / 28, c = Math.exp(mL - 3 * k), m = t => b * a ** t, x = t => c * Math.exp(k * t);
+  return {traces: [...(ok ? [curve(m, -0.3, 6.4, {color: RED, name: "model through two points"})] : []), ...(e ? [curve(x, -0.3, 6.4, {color: GREEN, dash: "dash", name: "Excel trendline"})] : []), dot(T, D, {color: NAVY, size: 10, name: "data"}), dot([p, q], [D[p], D[q]], {size: 15})], layout: {xaxis: axis("~t~", -0.3, 6.5), yaxis: axis("~y~", 0, 80)},
+  read: [ok ? `Model: ~y~ = ~y~<sub>0</sub> \u00b7 ~a~<sup>~t~</sup> with ~y~<sub>0</sub> = <b>${num(b, 2)}</b> and ~a~ = <b>${num(a, 4)}</b>.` : "Choose a second point to the right of the first one.", ...(ok ? [`Average distance between the model and the data: <b>${num(err(m), 2)}</b>.`] : []), ...(e ? [`Excel trendline: ~y~ = ${num(c, 2)} \u00b7 ~e~<sup>${num(k, 4)}~t~</sup>, average distance <b>${num(err(x), 2)}</b>.`] : [])]}; }}));</script></body></html>

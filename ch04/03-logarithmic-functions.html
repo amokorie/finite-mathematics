@@ -37,7 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -65,6 +66,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/03-logarithmic-functions';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
+    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="4.4 Logarithmic and Exponential Equations" href="04-logarithmic-and-exponential-equations.html" />
@@ -281,6 +284,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
 </ul>
 </details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive figures</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../interactive-figures.html">Interactive Figures</a></li>
 </ul>
 
     </div>
@@ -623,6 +630,16 @@
 <p>If <span class="math notranslate nohighlight">\((2, 4)\)</span> is on the graph of <span class="math notranslate nohighlight">\(y = 2^x\)</span>, then <span class="math notranslate nohighlight">\((4, 2)\)</span> is on the graph of <span class="math notranslate nohighlight">\(y = \log_2 x\)</span>. Swapping the coordinates of every point reflects the graph across the line <span class="math notranslate nohighlight">\(y = x\)</span>.</p>
 <p><img alt="Graph of a logarithm as a reflection, and three logarithms compared" src="../_images/fig_4_7_logs.png" /></p>
 <p><em>Figure 4.7. Left: <span class="math notranslate nohighlight">\(y = 2^x\)</span> and <span class="math notranslate nohighlight">\(y = \log_2 x\)</span> are mirror images. Right: every logarithm passes through <span class="math notranslate nohighlight">\((1, 0)\)</span>.</em></p>
+<!-- live -->
+<p><strong>Interactive figure for Section 4.3: A logarithm undoes a power.</strong> Move a slider with the mouse, with a finger, or with the arrow keys.</p>
+<iframe class="live-figure" src="../_static/interactive/4-3.html" title="Interactive figure: A logarithm undoes a power" loading="lazy"></iframe>
+<p><a href="../_static/interactive/4-3.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> Set <span class="math notranslate nohighlight">\(a = 3\)</span> and <span class="math notranslate nohighlight">\(x = 2\)</span>. Read the two points. What do the two graphs do with each other’s numbers?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p><span class="math notranslate nohighlight">\(3^2 = 9\)</span> and <span class="math notranslate nohighlight">\(\log_3 9 = 2\)</span>. The point <span class="math notranslate nohighlight">\((2, 9)\)</span> becomes <span class="math notranslate nohighlight">\((9, 2)\)</span>. The logarithm undoes the power.</p>
+</div>
+<!-- /live -->
 <div class="admonition-properties-4-3-4-the-graph-of-f-x-log-a-x admonition">
 <p class="admonition-title">Properties 4.3.4 (The graph of <span class="math notranslate nohighlight">\(f(x) = \log_a x\)</span>)</p>
 <ol class="arabic simple">

@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Section 5.1</title><link rel="icon" href="data:,"><link rel="stylesheet" href="figure.css"></head>
+<body><script src="plotly.min.js"></script><script src="figure.js"></script>
+<script>figure(Object.assign({section: "5.1"}, {title: "What does a discount really cost?", about: "The bank takes the interest away at the start. So the borrower gets less money, and pays a higher rate than the discount rate. The loan of 10,000 dollars is made up.",
+ controls: [{id: "d", label: "Discount rate", min: 2, max: 20, step: 1, value: 8, format: v => v + "%"}, {id: "m", label: "Time", list: [3, 6, 9, 12, 18, 24, 36], value: 12, format: v => v + " months"}],
+ draw({d, m}) { const t = m / 12, D = 100 * d * t, P = 10000 - D, r = u => d / (1 - d * u / 100), R = r(t); return {traces: [curve(u => r(u / 12), 0, 36, {color: RED, name: "actual rate"}), line([0, 36], [d, d], {dash: "dash", color: NAVY, width: 3, name: "discount rate"}), line([m, m], [d, R], {dash: "dot"}), dot(m, R)], layout: {xaxis: axis("time (months)", 0, 37), yaxis: axis("rate (percent)", 0, Math.max(1.6 * d, 1.12 * r(3)))},
+  read: [`Discount: 10,000 \u00b7 ${num(d / 100)} \u00b7 ${num(t)} = <b>${num(D)}</b> dollars. The borrower gets <b>${num(P)}</b> dollars and pays back 10,000.`, `Actual rate: ${num(D)} / (${num(P)} \u00b7 ${num(t)}) = <b>${R.toFixed(2)}</b>%.`]}; }}));</script></body></html>

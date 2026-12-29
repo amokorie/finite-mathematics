@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Section 6.3</title><link rel="icon" href="data:,"><link rel="stylesheet" href="figure.css"></head>
+<body><script src="plotly.min.js"></script><script src="figure.js"></script>
+<script>figure(Object.assign({section: "6.3"}, {title: "Mix two kinds of coffee", about: "Coffee A costs 6 dollars a pound and coffee B costs 14 dollars a pound. One line shows the total weight, and the other line shows the total cost. The prices are made up.",
+ controls: [{id: "T", label: "Pounds of the mixture", min: 10, max: 40, step: 10, value: 20}, {id: "p", label: "Price of the mixture (dollars a pound)", min: 4, max: 16, step: 1, value: 9}],
+ draw({T, p}) { const y = T * (p - 6) / 8, x = T - y, ok = x >= 0 && y >= 0; return {traces: [region(box(0, 60, 0, 60), "rgba(27,122,61,.08)"), edge([1, 1, T], -20, 60, {color: NAVY, width: 3, name: "weight"}), edge([6, 14, p * T], -20, 60, {color: RED, width: 3, name: "cost"}), dot(x, y, {color: ok ? GREEN : GOLD, name: "solution"})], layout: {xaxis: axis("~x~, pounds of coffee A", -15, 55), yaxis: axis("~y~, pounds of coffee B", -15, 55)},
+  read: [`Weight: ~x~ + ~y~ = ${T}. Cost: 6~x~ + 14~y~ = ${num(p)} \u00b7 ${T} = ${num(p * T)}.`, `Solution: ~x~ = <b>${num(x, 3)}</b> and ~y~ = <b>${num(y, 3)}</b>.`, ok ? "Both numbers are 0 or more, so this mixture is possible." : "One number is negative. The system has a solution, but this mixture is not possible."]}; }}));</script></body></html>

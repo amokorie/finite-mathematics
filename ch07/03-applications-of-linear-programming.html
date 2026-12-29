@@ -37,7 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -65,6 +66,8 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/03-applications-of-linear-programming';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
+    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Chapter 7 · The Simplex Method" href="00-overview-module-6.html" />
@@ -281,6 +284,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch08/05-conditional-probability-and-independent-events.html">8.5 Conditional Probability and Independent Events</a></li>
 </ul>
 </details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive figures</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../interactive-figures.html">Interactive Figures</a></li>
 </ul>
 
     </div>
@@ -589,6 +596,16 @@
 <p><em>Check:</em> the cost is <span class="math notranslate nohighlight">\(150 + 150 = \$300\)</span>, and the space is <span class="math notranslate nohighlight">\(1500 + 600 = 2100\)</span> square feet.</p>
 <p><img alt="Left, the feasible region for the dinner with corners (0, 0), (21, 0), (15, 10) and (0, 20). Right, the unbounded region for the shelter food with corners (0, 12), (6, 3) and (12, 0)" src="../_images/fig_7_7_business_health.png" /></p>
 <p><em>Figure 7.7. Left: Example 7.3.1, “at most” limits and a bounded region. Right: Example 7.3.2, “at least” requirements and an unbounded region.</em></p>
+<!-- live -->
+<p><strong>Interactive figure for Section 7.3: The cheapest meal when prices change.</strong> Move a slider with the mouse, with a finger, or with the arrow keys.</p>
+<iframe class="live-figure" src="../_static/interactive/7-3.html" title="Interactive figure: The cheapest meal when prices change" loading="lazy"></iframe>
+<p><a href="../_static/interactive/7-3.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> Leave the beans at 40 cents and raise the price of rice from 30 to 100 cents. When does the cheapest meal change?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>Up to 70 cents the best corner is <span class="math notranslate nohighlight">\((2, 4)\)</span>. At 80 cents two corners have the same cost. At 90 cents the best corner is <span class="math notranslate nohighlight">\((0, 8)\)</span>: no rice at all.</p>
+</div>
+<!-- /live -->
 </section>
 <section id="health-the-lowest-cost">
 <h2>7.3.3 Health: the lowest cost<a class="headerlink" href="#health-the-lowest-cost" title="Link to this heading">#</a></h2>

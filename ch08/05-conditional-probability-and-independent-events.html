@@ -37,7 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=390bb3fe" />
+    <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -65,8 +66,11 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch08/05-conditional-probability-and-independent-events';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
+    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Interactive Figures" href="../interactive-figures.html" />
     <link rel="prev" title="8.4 Basic Concepts of Probability" href="04-basic-concepts-of-probability.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -280,6 +284,10 @@
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">8.5 Conditional Probability and Independent Events</a></li>
 </ul>
 </details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interactive figures</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../interactive-figures.html">Interactive Figures</a></li>
 </ul>
 
     </div>
@@ -637,6 +645,16 @@
 <p><em>Solution.</em> Let <span class="math notranslate nohighlight">\(W\)</span> be “works” and <span class="math notranslate nohighlight">\(N\)</span> be “does not work”.</p>
 <p><img alt="A tree with four paths. W then W has probability 42 over 90, W then N 21 over 90, N then W 21 over 90, and N then N 6 over 90" src="../_images/fig_8_8_phones.png" /></p>
 <p><em>Figure 8.8. The numbers on the second branches depend on the first phone.</em></p>
+<!-- live -->
+<p><strong>Interactive figure for Section 8.5: A test is positive. What now?</strong> Move a slider with the mouse, with a finger, or with the arrow keys.</p>
+<iframe class="live-figure" src="../_static/interactive/8-5.html" title="Interactive figure: A test is positive. What now?" loading="lazy"></iframe>
+<p><a href="../_static/interactive/8-5.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> 2% of the people are sick, and the test finds 90% of them. It is also positive for 10% of the healthy people. A person has a positive test. How likely is it that this person is sick?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>Only 0.155. There are 180 sick people and 980 healthy people with a positive test. The healthy group is much larger, so its mistakes add up.</p>
+</div>
+<!-- /live -->
 <p>Two paths have exactly one phone that works:</p>
 <div class="math notranslate nohighlight">
 \[P = \frac{21}{90} + \frac{21}{90} = \frac{42}{90} = \frac{7}{15}.\]</div>
@@ -1251,6 +1269,15 @@ P(J)	=C6/(B6+C6)
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">8.4 Basic Concepts of Probability</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="../interactive-figures.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Interactive Figures</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
