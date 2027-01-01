@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
-    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=4a0fad87" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/03-logarithmic-functions';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
-    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
+    <script src="../_static/interactive/figure.js?v=84238c8d"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="4.4 Logarithmic and Exponential Equations" href="04-logarithmic-and-exponential-equations.html" />
@@ -631,7 +631,7 @@
 <p><img alt="Graph of a logarithm as a reflection, and three logarithms compared" src="../_images/fig_4_7_logs.png" /></p>
 <p><em>Figure 4.7. Left: <span class="math notranslate nohighlight">\(y = 2^x\)</span> and <span class="math notranslate nohighlight">\(y = \log_2 x\)</span> are mirror images. Right: every logarithm passes through <span class="math notranslate nohighlight">\((1, 0)\)</span>.</em></p>
 <!-- live -->
-<p><strong>Interactive figure for Section 4.3: A logarithm undoes a power.</strong> Move a slider with the mouse, with a finger, or with the arrow keys.</p>
+<p><strong>Interactive figure for Section 4.3: A logarithm undoes a power.</strong> Move a slider with the mouse, with a finger, or with the arrow keys. You can also type your own values in the boxes.</p>
 <iframe class="live-figure" src="../_static/interactive/4-3.html" title="Interactive figure: A logarithm undoes a power" loading="lazy"></iframe>
 <p><a href="../_static/interactive/4-3.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
 <p><strong>Explore.</strong> Set <span class="math notranslate nohighlight">\(a = 3\)</span> and <span class="math notranslate nohighlight">\(x = 2\)</span>. Read the two points. What do the two graphs do with each other’s numbers?</p>
@@ -653,6 +653,25 @@
 <p>Compare this with <span class="math notranslate nohighlight">\(y = a^x\)</span>: the domain and range trade places, and the horizontal asymptote becomes a vertical one.</p>
 <p><strong>Example 4.3.7 (A shift).</strong> Find the domain, asymptote and <span class="math notranslate nohighlight">\(x\)</span>-intercept of <span class="math notranslate nohighlight">\(f(x) = \ln(x - 2)\)</span>.</p>
 <p><em>Solution.</em> The input of the logarithm must be positive, so <span class="math notranslate nohighlight">\(x - 2 &gt; 0\)</span> and the domain is <span class="math notranslate nohighlight">\((2, \infty)\)</span>. The graph of <span class="math notranslate nohighlight">\(\ln x\)</span> has moved right 2 units, so the asymptote is <span class="math notranslate nohighlight">\(x = 2\)</span>. The <span class="math notranslate nohighlight">\(x\)</span>-intercept is where <span class="math notranslate nohighlight">\(x - 2 = 1\)</span>, at <span class="math notranslate nohighlight">\((3, 0)\)</span>.</p>
+<!-- live2 -->
+<p><strong>Interactive figure: Shift, stretch and reflect a graph.</strong> This figure shows all the changes together:</p>
+<div class="math notranslate nohighlight">
+\[g(x) = a \cdot f(b(x - h)) + k\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(h\)</span> shifts the graph to the right or to the left, and <span class="math notranslate nohighlight">\(k\)</span> shifts it up or down.</p></li>
+<li><p><span class="math notranslate nohighlight">\(a\)</span> stretches the graph vertically when <span class="math notranslate nohighlight">\(a &gt; 1\)</span>, and compresses it when <span class="math notranslate nohighlight">\(0 &lt; a &lt; 1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(b\)</span> compresses the graph horizontally when <span class="math notranslate nohighlight">\(b &gt; 1\)</span>, and stretches it when <span class="math notranslate nohighlight">\(0 &lt; b &lt; 1\)</span>.</p></li>
+<li><p>A minus sign in front of <span class="math notranslate nohighlight">\(f\)</span> reflects the graph in the <span class="math notranslate nohighlight">\(x\)</span>-axis, and a minus sign in front of <span class="math notranslate nohighlight">\(b\)</span> reflects it in the <span class="math notranslate nohighlight">\(y\)</span>-axis.</p></li>
+</ul>
+<p>Choose an exponential or a logarithmic function from the list, or type your own.</p>
+<iframe class="live-figure" src="../_static/interactive/transformations.html?f=3" title="Interactive figure: Shift, stretch and reflect a graph" loading="lazy"></iframe>
+<p><a href="../_static/interactive/transformations.html?f=3" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> Keep <span class="math notranslate nohighlight">\(f(x) = \log_2 x\)</span>. Set the horizontal factor to 4, and look at the graph. Go back to the original graph, and shift it 2 up. What do you notice? Then go back again, choose <span class="math notranslate nohighlight">\(\ln x\)</span> and shift it 2 to the right. Compare the asymptote and the domain with Example 4.3.7.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>The first two changes give the same graph, because <span class="math notranslate nohighlight">\(\log_2(4x) = \log_2 4 + \log_2 x = 2 + \log_2 x\)</span>. The graph of <span class="math notranslate nohighlight">\(\ln(x - 2)\)</span> has the asymptote <span class="math notranslate nohighlight">\(x = 2\)</span> and the domain <span class="math notranslate nohighlight">\((2, \infty)\)</span>.</p>
+</div>
+<!-- /live2 -->
 </section>
 <section id="using-logarithmic-models">
 <h2>4.3.5 Using logarithmic models<a class="headerlink" href="#using-logarithmic-models" title="Link to this heading">#</a></h2>

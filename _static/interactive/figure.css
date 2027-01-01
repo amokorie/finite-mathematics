@@ -2,11 +2,11 @@
 body{margin:0;padding:10px 14px;font:16px/1.45 "Source Sans 3","Segoe UI",Arial,sans-serif;color:#1b2233;background:#fff}
 h1{font-size:1.15rem;margin:0 0 6px}
 .controls{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 4px}
-.control{flex:1 1 240px;max-width:520px}
+.control{flex:1 1 240px;max-width:520px;min-width:0}
 .control label{display:block;font-weight:600}
 .control output{color:#b00020;font-weight:700}
 input[type=range]{width:100%;height:28px;accent-color:#1f3a6b;cursor:pointer}
-select{font:inherit;padding:4px 6px;border:1px solid #6b7690;border-radius:5px;background:#fff;max-width:100%}
+select{text-overflow:ellipsis;font:inherit;padding:4px 6px;border:1px solid #6b7690;border-radius:5px;background:#fff;max-width:100%}
 input:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
 .check{align-self:center;flex:0 1 auto}
 .check input{width:20px;height:20px;vertical-align:middle}
@@ -22,3 +22,15 @@ input:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offse
 .mat .bar{border-left:1.5px solid #1b2233}
 .mat .rule td:not(.l):not(.r){border-top:1.5px solid #1b2233}
 .mat .mark{color:#b00020;font-weight:700}
+[hidden]{display:none!important}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.top label{display:inline}
+.num{width:6.2em;font:inherit;font-weight:700;color:#b00020;text-align:right;padding:1px 6px;border:1px solid #6b7690;border-radius:5px;background:#fff}
+.control>input[type=text]{width:100%;font:1rem Consolas,Menlo,monospace;padding:5px 8px;border:1px solid #6b7690;border-radius:5px;background:#fff}
+input[aria-invalid=true]{border-color:#b00020;border-width:2px}
+.warn{color:#b00020;font-size:.9rem;min-height:0}
+.warn:empty{display:none}
+button{font:inherit;font-weight:600;padding:5px 12px;border:1px solid #1f3a6b;border-radius:5px;background:#eef3fa;color:#1f3a6b;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+summary{cursor:pointer;font-weight:600}
+code{font-family:Consolas,Menlo,monospace;background:#eef1f6;padding:0 4px;border-radius:3px}

@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/lecture-notes.css?v=cd2d73b9" />
-    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=73ebf844" />
+    <link rel="stylesheet" type="text/css" href="../_static/interactive/figure.css?v=4a0fad87" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -67,7 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/01-exponential-functions';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/interactive/plotly.min.js?v=fa5fb0ee"></script>
-    <script src="../_static/interactive/figure.js?v=3afc5d67"></script>
+    <script src="../_static/interactive/figure.js?v=84238c8d"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="4.2 Applications of Exponential Functions" href="02-applications-of-exponential-functions.html" />
@@ -784,7 +784,7 @@
 <p><img alt="Four exponential graphs: growth with bases 2 and 3, and decay with bases one half and one third" src="../_images/fig_4_1_growth_decay.png" /></p>
 <p><em>Figure 4.1. Left: with a base greater than 1, a larger base climbs faster to the right. Right: with a base between 0 and 1, a smaller base falls faster to the right. All four graphs pass through (0, 1).</em></p>
 <!-- live -->
-<p><strong>Interactive figure for Section 4.1: Starting value and base.</strong> Move a slider with the mouse, with a finger, or with the arrow keys.</p>
+<p><strong>Interactive figure for Section 4.1: Starting value and base.</strong> Move a slider with the mouse, with a finger, or with the arrow keys. You can also type your own values. Lists with “Enter your own” take your own function, equation, data or sets.</p>
 <iframe class="live-figure" src="../_static/interactive/4-1.html" title="Interactive figure: Starting value and base" loading="lazy"></iframe>
 <p><a href="../_static/interactive/4-1.html" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
 <p><strong>Explore.</strong> Set <span class="math notranslate nohighlight">\(a = 1.5\)</span> and move the point <span class="math notranslate nohighlight">\(x\)</span>. What do you notice about the second value divided by the first? Now change <span class="math notranslate nohighlight">\(b\)</span>. Does it matter?</p>
@@ -866,6 +866,25 @@
 <p class="admonition-title">Answer to Quick Check 3</p>
 <p>The graph of <span class="math notranslate nohighlight">\(y = 5^x\)</span> moves down 4 units, so the asymptote is <span class="math notranslate nohighlight">\(y = -4\)</span> and the range is <span class="math notranslate nohighlight">\((-4, \infty)\)</span>.</p>
 </div>
+<!-- live2 -->
+<p><strong>Interactive figure: Shift, stretch and reflect a graph.</strong> This figure shows all the changes together:</p>
+<div class="math notranslate nohighlight">
+\[g(x) = a \cdot f(b(x - h)) + k\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(h\)</span> shifts the graph to the right or to the left, and <span class="math notranslate nohighlight">\(k\)</span> shifts it up or down.</p></li>
+<li><p><span class="math notranslate nohighlight">\(a\)</span> stretches the graph vertically when <span class="math notranslate nohighlight">\(a &gt; 1\)</span>, and compresses it when <span class="math notranslate nohighlight">\(0 &lt; a &lt; 1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(b\)</span> compresses the graph horizontally when <span class="math notranslate nohighlight">\(b &gt; 1\)</span>, and stretches it when <span class="math notranslate nohighlight">\(0 &lt; b &lt; 1\)</span>.</p></li>
+<li><p>A minus sign in front of <span class="math notranslate nohighlight">\(f\)</span> reflects the graph in the <span class="math notranslate nohighlight">\(x\)</span>-axis, and a minus sign in front of <span class="math notranslate nohighlight">\(b\)</span> reflects it in the <span class="math notranslate nohighlight">\(y\)</span>-axis.</p></li>
+</ul>
+<p>Choose an exponential or a logarithmic function from the list, or type your own.</p>
+<iframe class="live-figure" src="../_static/interactive/transformations.html?f=0" title="Interactive figure: Shift, stretch and reflect a graph" loading="lazy"></iframe>
+<p><a href="../_static/interactive/transformations.html?f=0" target="_blank" rel="noopener">Open this figure in a new tab</a></p>
+<p><strong>Explore.</strong> Keep <span class="math notranslate nohighlight">\(f(x) = 2^x\)</span>. Shift the graph 1 to the right, and look at it. Go back to the original graph, and set the vertical factor to 0.5. What do you notice? Then go back again and shift the graph 3 up. What happens to the asymptote?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>The first two changes give the same graph, because <span class="math notranslate nohighlight">\(2^{x-1} = 2^x \cdot 2^{-1} = 0.5 \cdot 2^x\)</span>. After the shift up, the asymptote is <span class="math notranslate nohighlight">\(y = 3\)</span> and the range is <span class="math notranslate nohighlight">\((3, \infty)\)</span>.</p>
+</div>
+<!-- /live2 -->
 </section>
 <section id="the-number-e">
 <h2>4.1.6 The number <span class="math notranslate nohighlight">\(e\)</span><a class="headerlink" href="#the-number-e" title="Link to this heading">#</a></h2>
